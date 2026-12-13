@@ -36,7 +36,7 @@ const check = (label, good, detail = '') => {
     FROM _prisma_migrations ORDER BY started_at DESC LIMIT 8`;
   migrations.slice().reverse().forEach((m) => console.log(`   ${m.finishedAt && !m.rolledBackAt ? '✔' : '✖'} ${m.name}`));
   check('Aucune migration en échec', migrations.every((m) => m.finishedAt && !m.rolledBackAt));
-  const expected = ['20261213120000_enable_rls_all_tables', '20261213130000_profil_membre_annuaire_mentors', '20261213150000_mentorat_collectif', '20261213170000_suivi_resultats'];
+  const expected = ['20261213120000_enable_rls_all_tables', '20261213130000_profil_membre_annuaire_mentors', '20261213150000_mentorat_collectif', '20261213170000_suivi_resultats', '20261213180000_retire_droits_publics'];
   const applied = new Set((await prisma.$queryRaw`SELECT migration_name AS name FROM _prisma_migrations WHERE finished_at IS NOT NULL`).map((r) => r.name));
   expected.forEach((name) => check(`Migration appliquée : ${name}`, applied.has(name)));
 
