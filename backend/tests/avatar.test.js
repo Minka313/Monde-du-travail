@@ -2,6 +2,7 @@ const request = require('supertest');
 const { app } = require('../src/app');
 const { signAccessToken } = require('../src/utils/tokens');
 const { createTestUser, cleanupTestUsers, prisma } = require('./helpers/fixtures');
+const r2Storage = require('../src/services/r2StorageService');
 
 // Photo de profil : fichier envoyé au stockage, avatars illustrés, suppression
 const EMAILS = ['avatar@profile.test.com'];
@@ -16,6 +17,13 @@ describe('Photo de profil', () => {
     token = signAccessToken(user);
   });
 
+  // Test hermétique : jamais d'envoi réel vers le stockage (le .env local peut pointer vers la production)
+  let uploadFile;
+  beforeEach(() => {
+    uploadFile = jest.spyOn(r2Storage, 'uploadFile').mockImplementation(async ({ originalName, folder }) => ({ url: `https://stockage.test/${folder}/${originalName.replace(/^avatar/, 'abc123')}` }));
+  });
+  afterEach(() => jest.restoreAllMocks());
+
   afterAll(async () => {
     await cleanupTestUsers(EMAILS);
     await prisma.$disconnect();
@@ -29,6 +37,8 @@ describe('Photo de profil', () => {
     const res = await upload(JPEG);
     expect(res.status).toBe(200);
     expect(res.body.data.avatarUrl).toMatch(/^https:\/\/.+\/avatars\/.+\.jpe?g$/);
+    expect(uploadFile).toHaveBeenCalledTimes(1);
+    expect(uploadFile.mock.calls[0][0].folder).toBe('avatars');
     const saved = await prisma.user.findUnique({ where: { id: user.id }, select: { avatarUrl: true } });
     expect(saved.avatarUrl).toBe(res.body.data.avatarUrl);
   });

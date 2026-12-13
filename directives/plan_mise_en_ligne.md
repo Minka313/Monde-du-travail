@@ -77,7 +77,7 @@ Doit afficher uniquement des ✅ (accueil, fusion Ressources et redirections, me
 - [ ] Sur une fiche de bourse : la carte « Où en es-tu ? » enregistre une réponse.
 - [ ] Administration, « Profils visiteurs » : bloc « Impact : jeunes accompagnés » (chiffres modestes au début : normal) et export CSV.
 - [ ] Google Search Console : renvoyer le sitemap (les adresses ont changé : `/ressources`, `/ressource?slug=…`).
-- [ ] Onglet Actions de GitHub : la CI. **Attendu : 2 tests en rouge** (voir « Points connus »).
+- [ ] Onglet Actions de GitHub : la CI doit être **entièrement verte** (55 suites, 509 tests, vérifiés sur une base neuve).
 
 ## Surveillance (24 à 48 h)
 - Sentry : aucune nouvelle erreur récurrente.
@@ -95,7 +95,7 @@ Doit afficher uniquement des ✅ (accueil, fusion Ressources et redirections, me
 | Données endommagées | Rare | Restauration depuis la sauvegarde de l'étape 0 (`directives/sauvegarde_restauration.md`) |
 
 ## Points connus (non bloquants)
-- **CI GitHub : 2 tests en rouge.** `mentoring-sessions` est périmé depuis le commit `3a1e655` (le compte du mentor est maintenant créé dès l'acceptation, comportement voulu, mais le test attend l'ancien) ; `avatar` dépend du réseau (stockage). Ni l'un ni l'autre ne bloque Vercel ni ne concerne cette mise à jour. À corriger dans un commit séparé.
+- **CI GitHub : verte.** Deux tests qui échouaient avant cette mise à jour ont été corrigés : `mentoring-sessions` (périmé depuis `3a1e655`, qui crée aussitôt le compte du mentor à l'acceptation : le test couvre maintenant ce comportement et le cas des mentors acceptés avant) et `avatar` (il envoyait un vrai fichier vers le stockage ; il est maintenant hermétique). Si la CI affiche malgré tout un échec, ne pas le minimiser : le noter et me l'envoyer.
 - `scripts/data/opportunites/RECHERCHE_CATALOGUE_ET_SOURCES.md` n'est pas suivi par git : il n'est pas inclus.
 - Aucun guide ni document n'est publié d'office : le contenu doit venir de l'équipe, avec sa source.
 - Les chiffres d'impact ne comptent que les actions enregistrées sur un compte ; ils seront modestes au départ. Ne rien afficher publiquement sans validation de la Présidence.

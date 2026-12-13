@@ -102,11 +102,28 @@ describe('Mentorat : séances et candidatures', () => {
     expect(mails.find((m) => m.to === EMAILS[4]).subject).toContain('acceptée');
   });
 
-  it("attribue le rôle à la première connexion quand le candidat n'avait pas de compte", async () => {
+  it("crée aussitôt le compte du mentor à l'acceptation d'une candidature sans compte", async () => {
+    await cleanupTestUsers([EMAILS[5]]);
     await request(app).post('/api/mentor-applications').send({ fullName: 'Ibrahima Ba', email: EMAILS[5], profession: 'Comptable', domains: 'Finance', motivation: 'Accompagner les jeunes vers les métiers de la finance au Sénégal.', consent: true });
     const a = await prisma.mentorApplication.findFirst({ where: { email: EMAILS[5] } });
-    await request(app).post(`/api/mentoring/applications/${a.id}/decision`).set(as(t.ultra)).send({ decision: 'ACCEPTED', response: 'Bienvenue !' });
-    expect((await prisma.mentorApplication.findUnique({ where: { id: a.id } })).roleGrantedAt).toBeNull();
+    const res = await request(app).post(`/api/mentoring/applications/${a.id}/decision`).set(as(t.ultra)).send({ decision: 'ACCEPTED', response: 'Bienvenue !' });
+    expect(res.status).toBe(200);
+
+    // Comportement actuel : compte créé et rôle attribué sans attendre une première connexion
+    const after = await prisma.mentorApplication.findUnique({ where: { id: a.id } });
+    expect(after.roleGrantedAt).not.toBeNull();
+    const user = await prisma.user.findUnique({ where: { email: EMAILS[5] } });
+    expect(user).not.toBeNull();
+    expect(user.role).toBe('MEMBER');
+    const roles = await prisma.userAdminRole.findMany({ where: { userId: user.id, status: 'APPROVED' }, include: { role: true } });
+    expect(roles.map((r) => r.role.name)).toContain('MENTOR_EXPERT');
+  });
+
+  it("attribue le rôle à la première connexion d'un mentor accepté avant, resté sans compte", async () => {
+    // Cas hérité : candidature acceptée avant la création automatique du compte (pas de compte, rôle non attribué)
+    await cleanupTestUsers([EMAILS[5]]);
+    await prisma.mentorApplication.deleteMany({ where: { email: EMAILS[5] } });
+    await prisma.mentorApplication.create({ data: { fullName: 'Ibrahima Ba', email: EMAILS[5], profession: 'Comptable', domains: 'Finance', motivation: 'Accompagner les jeunes vers les métiers de la finance.', status: 'ACCEPTED' } });
 
     const user = await createTestUser({ email: EMAILS[5], role: 'VISITOR' });
     const login = await request(app).post('/api/auth/login').send({ email: EMAILS[5], password: require('./helpers/fixtures').TEST_PASSWORD });
