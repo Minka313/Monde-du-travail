@@ -4,7 +4,7 @@ const prisma = require('../config/database');
 const STATIC_PAGES = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/metiers', changefreq: 'weekly', priority: '0.9' },
-  { path: '/opportunites', changefreq: 'daily', priority: '0.8' },
+  { path: '/ressources', changefreq: 'daily', priority: '0.8' },
   { path: '/formations', changefreq: 'weekly', priority: '0.8' },
   { path: '/test-riasec', changefreq: 'monthly', priority: '0.8' },
   { path: '/blog', changefreq: 'daily', priority: '0.8' },
@@ -92,7 +92,7 @@ class SitemapService {
       ...opportunities
         .filter((opportunity) => SLUG_PATTERN.test(opportunity.slug))
         .map((opportunity) => urlEntry(
-          `${baseUrl}/opportunite?slug=${encodeURIComponent(opportunity.slug)}`,
+          `${baseUrl}/ressource?slug=${encodeURIComponent(opportunity.slug)}`,
           { lastmod: opportunity.updatedAt, changefreq: 'weekly', priority: '0.7' }
         )),
     ];

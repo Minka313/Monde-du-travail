@@ -1,5 +1,5 @@
 /**
- * Fiche détaillée d'une annonce « Concours & opportunités » (opportunite.html?slug=… ou ?id=…).
+ * Fiche détaillée d'une annonce « Ressources » (ressource.html?slug=… ou ?id=…).
  * Tout ce qu'il faut pour candider : conditions, dossier (liste à cocher), épreuves, parcours,
  * calendrier, frais, contacts, source vérifiée, export agenda, partage et signalement d'erreur.
  */
@@ -265,12 +265,12 @@
 
   // ---------- Référencement ----------
   function setMeta(o) {
-    document.title = `${o.title} — Concours & Opportunités | Le Monde du Travail`;
+    document.title = `${o.title} — Ressources | Le Monde du Travail`;
     const description = `${o.summary}`.slice(0, 300);
     document.getElementById('metaDescription')?.setAttribute('content', description);
     document.getElementById('ogTitle')?.setAttribute('content', o.title);
     if (o.slug) {
-      const canonical = `https://lemondedutravail.org/opportunite?slug=${encodeURIComponent(o.slug)}`;
+      const canonical = `https://lemondedutravail.org/ressource?slug=${encodeURIComponent(o.slug)}`;
       document.getElementById('canonicalLink')?.setAttribute('href', canonical);
       document.getElementById('ogUrl')?.setAttribute('content', canonical);
     }
@@ -438,7 +438,7 @@
       <div class="opp-empty">
         <span class="opp-empty-icon" aria-hidden="true">🔎</span>
         <strong>${esc(message)}</strong><br>Elle a peut-être été retirée ou remplacée par une nouvelle session.
-        <div style="margin-top:1rem;"><a class="btn btn-primary" href="opportunites.html">Voir toutes les annonces</a></div>
+        <div style="margin-top:1rem;"><a class="btn btn-primary" href="ressources.html">Voir toutes les annonces</a></div>
       </div>`;
   }
 
@@ -447,7 +447,7 @@
     const params = new URLSearchParams(window.location.search);
     const key = (params.get('slug') || params.get('id') || '').slice(0, 120);
     if (!key) {
-      window.location.replace('opportunites.html');
+      window.location.replace('ressources.html');
       return;
     }
     let o;

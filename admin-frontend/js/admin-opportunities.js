@@ -46,7 +46,7 @@
   const day = (value) => (value ? String(value).slice(0, 10) : '');
   const frDate = (value) => (value ? new Date(value).toLocaleDateString('fr-FR', { timeZone: 'UTC' }) : '—');
   const badge = ([label, cls]) => `<span class="badge ${cls}">${esc(label)}</span>`;
-  const previewUrl = (item) => `../frontend/opportunite.html?${item.slug ? `slug=${encodeURIComponent(item.slug)}` : `id=${encodeURIComponent(item.id)}`}`;
+  const previewUrl = (item) => `../frontend/ressource.html?${item.slug ? `slug=${encodeURIComponent(item.slug)}` : `id=${encodeURIComponent(item.id)}`}`;
 
   function daysSince(value) {
     return value ? Math.floor((Date.now() - new Date(value)) / 86400000) : Infinity;

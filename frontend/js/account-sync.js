@@ -13,7 +13,7 @@
   const PENDING_KEY = 'lmdt_sync_pending';
   const RELOAD_FLAG = 'lmdt_sync_reloaded';
   // Pages qui affichent ces données : rechargées une fois si l'autre appareil a changé quelque chose
-  const PAGES_SHOWING_DATA = ['profile', 'opportunites', 'opportunite', 'test-riasec', 'job-detail'];
+  const PAGES_SHOWING_DATA = ['profile', 'ressources', 'ressource', 'opportunites', 'opportunite', 'test-riasec', 'job-detail'];
 
   const storage = window.localStorage;
   if (!storage || !window.Api || !window.Api.me) return;

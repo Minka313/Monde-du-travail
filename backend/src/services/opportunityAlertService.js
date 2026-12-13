@@ -16,7 +16,7 @@ const PRIORITY = ['D2', 'D7', 'OPEN', 'SESSION'];
 
 const day = (date) => new Date(date).toISOString().slice(0, 10);
 const baseUrl = () => (process.env.FRONTEND_URL || 'https://lemondedutravail.org').replace(/\/$/, '');
-const pageUrl = (o, params = '') => `${baseUrl()}/opportunite?${o.slug ? `slug=${encodeURIComponent(o.slug)}` : `id=${encodeURIComponent(o.id)}`}${params}`;
+const pageUrl = (o, params = '') => `${baseUrl()}/ressource?${o.slug ? `slug=${encodeURIComponent(o.slug)}` : `id=${encodeURIComponent(o.id)}`}${params}`;
 
 function dueEvents(alert, o, now = new Date()) {
   const events = [];

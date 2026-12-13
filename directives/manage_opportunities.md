@@ -31,3 +31,9 @@
 - Concours nationaux : communiqués officiels des écoles, repris dans *Le Manuel des concours au Sénégal*, édition 2026 (Wakil Mouhamed Ba, STAR SCHOOL).
 - Bourses, stages, programmes : sites officiels (Campus France, Chevening, Stipendium Hungaricum, Türkiye Bursları, DAAD, MEXT, Mastercard Foundation, YALI, Erasmus+, ONU, Banque mondiale, AMCI, AIMS, GKS).
 - maboursedetudes.com a servi d'inspiration pour les rubriques (licence, master, doctorat, stages, programmes) ; son contenu n'a pas été copié.
+
+## Fusion dans « Ressources » (2026-12-13)
+La rubrique publique s'appelle désormais **Ressources** (bourses, concours, examens, appels à candidatures).
+- Pages : `frontend/ressources.html` (liste, `/ressources`) et `frontend/ressource.html` (fiche, `/ressource?slug=…`).
+- Anciennes adresses `/opportunites` et `/opportunite` : `opportunites.html` et `opportunite.html` ne sont plus que des pages de redirection (la fiche conserve `?slug=` ou `?id=`, utile pour les e-mails d'alerte déjà envoyés) ; `/opportunites` fait aussi l'objet d'une redirection 301 dans `vercel.json`.
+- Inchangés : l'API (`/api/opportunities`), le modèle `Opportunity`, les permissions `opportunite.*` et les fichiers JS/CSS internes. Le sitemap et les e-mails d'alerte utilisent les nouvelles adresses.

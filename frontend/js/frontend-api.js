@@ -381,7 +381,7 @@ return headers;
       },
     },
 
-    // Concours & opportunités
+    // Ressources
     opportunities: {
       getAll: (params = {}) => {
         const query = new URLSearchParams();

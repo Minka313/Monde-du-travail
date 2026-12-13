@@ -22,7 +22,7 @@
   const SECTIONS = {
     'job': 'orientation', 'job-detail': 'orientation', 'metiers': 'orientation', 'orientation': 'orientation',
     'test-riasec': 'riasec', 'test-orientation': 'riasec',
-    'opportunites': 'opportunites', 'opportunite': 'opportunites',
+    'ressources': 'opportunites', 'ressource': 'opportunites', 'opportunites': 'opportunites', 'opportunite': 'opportunites',
     'formations': 'formations', 'formation-detail': 'formations',
     'forum': 'forum', 'forum-topic': 'forum', 'forum-create': 'forum',
     'profile': 'mon-espace', 'bureau': 'bureau', 'mentor': 'mentor', 'visio': 'visio',

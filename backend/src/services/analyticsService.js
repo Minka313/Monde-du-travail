@@ -198,7 +198,8 @@ class AnalyticsService {
         '/about': 'À Propos du Club',
         '/forum': 'Forum & Entraide',
         '/login': 'Connexion & Adhésion',
-        '/opportunites': 'Concours & Opportunités',
+        '/ressources': 'Ressources',
+        '/opportunites': 'Ressources',
         '/test-riasec': 'Test d\'orientation RIASEC',
       };
 

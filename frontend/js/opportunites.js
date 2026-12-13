@@ -1,5 +1,5 @@
 /**
- * Page « Concours & opportunités » : toutes les annonces publiées sont chargées une fois,
+ * Page « Ressources » : toutes les annonces publiées sont chargées une fois,
  * puis filtrées, triées et affichées sur place (fiches groupées par statut ou calendrier).
  * Les filtres sont reflétés dans l'adresse : une recherche se partage par simple lien.
  */
@@ -486,7 +486,7 @@
     // Anciens liens partagés (fiche ouverte dans une fenêtre) : redirection vers la page de la fiche
     const legacyId = new URLSearchParams(window.location.search).get('id');
     if (legacyId) {
-      window.location.replace(`opportunite.html?id=${encodeURIComponent(legacyId)}`);
+      window.location.replace(`ressource.html?id=${encodeURIComponent(legacyId)}`);
       return;
     }
     els = {

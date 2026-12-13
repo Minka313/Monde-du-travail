@@ -374,7 +374,7 @@ describe('Concours & opportunités', () => {
 
     it('référence la fiche publiée dans le sitemap', async () => {
       const res = await request(app).get('/sitemap.xml');
-      expect(res.text).toContain(`/opportunite?slug=${slug}`);
+      expect(res.text).toContain(`/ressource?slug=${slug}`);
     });
   });
 });

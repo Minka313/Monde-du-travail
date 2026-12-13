@@ -1,6 +1,6 @@
 /**
- * Rubrique « Concours & opportunités » : briques partagées par la liste
- * (opportunites.html) et la fiche détaillée (opportunite.html).
+ * Rubrique « Ressources » : briques partagées par la liste
+ * (ressources.html) et la fiche détaillée (ressource.html).
  * Libellés, dates, phases, favoris, export agenda (.ics) et carte d'annonce.
  */
 (function () {
@@ -96,7 +96,7 @@
   const isFree = (o) => Boolean(o.fees) && /gratuit|aucun frais|sans frais/i.test(o.fees);
 
   function detailUrl(o) {
-    return o.slug ? `opportunite.html?slug=${encodeURIComponent(o.slug)}` : `opportunite.html?id=${encodeURIComponent(o.id)}`;
+    return o.slug ? `ressource.html?slug=${encodeURIComponent(o.slug)}` : `ressource.html?id=${encodeURIComponent(o.id)}`;
   }
 
   // Dates à venir d'une annonce : ouverture, clôture et dates clés
