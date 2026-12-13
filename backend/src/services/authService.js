@@ -15,7 +15,7 @@ class AuthService {
   // Inscription d'un nouveau membre : le compte reste inactif et une demande
   // d'adhésion est créée pour validation par un administrateur.
   static async register(userData) {
-    const { email, password, firstName, lastName, motivation } = userData;
+    const { email, password, firstName, lastName, motivation, profileType } = userData;
 
     if (!(await SettingsService.registrationsOpen())) {
       throw new ForbiddenError('Les inscriptions sont momentanément fermées. Reviens bientôt !');
@@ -37,6 +37,7 @@ class AuthService {
         password: hashedPassword,
         firstName,
         lastName,
+        ...(profileType ? { profileType } : {}),
         role: 'MEMBER',
         isActive: false,
         isVerified: false,
@@ -115,7 +116,7 @@ class AuthService {
    * Compte visiteur gratuit : forum, alertes, profil d'orientation. Actif dès que l'adresse
    * e-mail est confirmée ; l'adhésion au club (formations, mentorat) se demande ensuite.
    */
-  static async registerVisitor({ email, password, firstName, lastName }) {
+  static async registerVisitor({ email, password, firstName, lastName, profileType }) {
     if (!(await SettingsService.registrationsOpen())) {
       throw new ForbiddenError('Les inscriptions sont momentanément fermées. Reviens bientôt !');
     }
@@ -129,6 +130,7 @@ class AuthService {
         password: await bcrypt.hash(password, 12),
         firstName,
         lastName,
+        ...(profileType ? { profileType } : {}),
         role: 'VISITOR',
         isActive: false,
         isVerified: false,

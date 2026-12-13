@@ -220,6 +220,19 @@
                             <div><strong>Statut :</strong> <span id="sideStatusText">Adhérent</span></div>
                             <div><strong>Rôle :</strong> <span id="sideRoleText">Membre</span></div>
                             <div><strong>Email :</strong> <span id="sideEmailText">-</span></div>
+                            <div style="margin-top:0.4rem;">
+                                <label for="sideProfileType"><strong>Ma situation :</strong></label>
+                                <select id="sideProfileType" style="width:100%;margin-top:0.2rem;padding:0.4rem 0.5rem;border-radius:8px;border:1px solid var(--color-gray-200);font:inherit;background:transparent;color:inherit;">
+                                    <option value="">Non précisée</option>
+                                    <option value="LYCEEN">Lycéen·ne ou élève</option>
+                                    <option value="ETUDIANT">Étudiant·e</option>
+                                    <option value="DIPLOME">Jeune diplômé·e</option>
+                                    <option value="EMPLOI">À la recherche d'un emploi</option>
+                                    <option value="ENTREPRENEUR">Entrepreneur·e ou porteur·se de projet</option>
+                                    <option value="AUTRE">Autre</option>
+                                </select>
+                                <small id="sideProfileTypeMsg" role="status" aria-live="polite" style="display:block;min-height:1.1em;font-size:0.8rem;"></small>
+                            </div>
                         </div>
                         <hr style="margin: 1rem 0; border: none; border-top: 1px solid var(--color-gray-200);">
                         <button type="button" class="btn btn-outline btn-sm" id="btnSideLogout" style="width: 100%; justify-content: center; color: #dc2626; border-color: #fecaca;">
@@ -1172,6 +1185,27 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 <script defer src="js/pwa.js?v=20261028-1"></script>
+<script>
+  // Situation du membre (facultative) : adapte l'accueil et les recommandations
+  document.addEventListener('DOMContentLoaded', async () => {
+    const select = document.getElementById('sideProfileType');
+    const msg = document.getElementById('sideProfileTypeMsg');
+    if (!select || !window.Api?.request) return;
+    try {
+      const res = await window.Api.request('/me/profile');
+      select.value = res?.data?.profileType || '';
+    } catch (_) { return; }
+    select.addEventListener('change', async () => {
+      msg.textContent = 'Enregistrement…';
+      try {
+        await window.Api.request('/me/profile', { method: 'PUT', body: JSON.stringify({ profileType: select.value || null }) });
+        msg.textContent = 'Enregistré ✔';
+      } catch (_) {
+        msg.textContent = 'Impossible d\'enregistrer pour le moment.';
+      }
+    });
+  });
+</script>
 <script defer src="js/guide-hint.js?v=20261029-4"></script>
 <script defer src="js/riasec-engine.js?v=20261024-1"></script>
 <script defer src="js/account-sync.js?v=20261029-1"></script>

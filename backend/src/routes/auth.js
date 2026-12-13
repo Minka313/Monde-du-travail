@@ -31,6 +31,8 @@ const registerSchema = z.object({
     firstName: z.string().min(2, 'Prénom requis'),
     lastName: z.string().min(2, 'Nom requis'),
     motivation: z.string().max(1000, 'Motivation trop longue (max 1000 caractères)').optional(),
+    // Situation (facultative) : adapte l'accueil et les recommandations
+    profileType: z.enum(['LYCEEN', 'ETUDIANT', 'DIPLOME', 'EMPLOI', 'ENTREPRENEUR', 'AUTRE']).optional(),
   }),
 });
 

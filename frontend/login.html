@@ -166,6 +166,19 @@
                                 <input type="password" id="regPassword" class="form-input" placeholder="••••••••" required minlength="8" autocomplete="new-password">
                                 <small>8 caractères minimum, avec au moins une lettre et un chiffre.</small>
                             </div>
+                            <div class="form-group">
+                                <label for="regProfileType" class="form-label">Ta situation (facultatif)</label>
+                                <select id="regProfileType" class="form-input">
+                                    <option value="">Je préfère ne pas répondre</option>
+                                    <option value="LYCEEN">Lycéen·ne ou élève</option>
+                                    <option value="ETUDIANT">Étudiant·e</option>
+                                    <option value="DIPLOME">Jeune diplômé·e</option>
+                                    <option value="EMPLOI">À la recherche d'un emploi</option>
+                                    <option value="ENTREPRENEUR">Entrepreneur·e ou porteur·se de projet</option>
+                                    <option value="AUTRE">Autre</option>
+                                </select>
+                                <small>Cela nous aide à te proposer des contenus adaptés. Tu pourras la changer à tout moment.</small>
+                            </div>
                             <div class="form-group" id="regMotivationGroup" hidden>
                                 <label for="regMotivation" class="form-label">Ta motivation (facultatif)</label>
                                 <textarea id="regMotivation" class="form-input" rows="3" placeholder="Pourquoi souhaites-tu rejoindre le club ?"></textarea>
@@ -982,6 +995,8 @@
                 motivation: (document.getElementById('regMotivation').value || '').trim(),
                 kind: (document.querySelector('input[name="regKind"]:checked') || {}).value || 'visitor',
               };
+              const regProfileType = (document.getElementById('regProfileType') || {}).value;
+              if (regProfileType) data.profileType = regProfileType;
 
               function showRegFieldError(message, inputToFocus) {
                 if (errorEl) {
