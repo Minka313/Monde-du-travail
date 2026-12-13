@@ -115,6 +115,8 @@ Chaque étape : migration additive, tests, démonstration, validation, puis push
 
 - Fraîcheur des ressources (`opportunityFreshnessService`, branché sur le passage horaire existant, aucune migration) : chaque lundi à partir de 8 h UTC, la Présidence et les porteurs de `opportunite.update` reçoivent un rappel unique par semaine listant les fiches publiées non vérifiées depuis plus de 60 jours (une fiche close, non récurrente, n'est plus comptée). L'administration signale les mêmes fiches (seuil de 60 jours). Tests : `opportunity-freshness.test.js` (5).
 
+- Navigation du site alignée sur les sept espaces du plan (décembre 2026) : **Accueil, Orientation** (`job.html`, avec le test RIASEC), **Formations, Mentorat** (`mentors.html` ; groupes et devenir mentor en sont des pages filles), **Communauté** (nouvelle page `communaute.html`, qui réunit forum, blog, groupes, réunions en visio et salon des membres), **Ressources, À propos**. « Mon espace » reste le bouton de connexion de l'en-tête. L'espace actif reste surligné sur les pages filles (une discussion du forum surligne « Communauté »). Le menu est dupliqué dans chaque page (et `fragments/nav.html`) : toute modification doit être répercutée partout. Pied de page : colonne « Navigation » (les sept espaces) et « Pour aller plus loin ».
+
 ## 13. Risques
 | Risque | Réponse |
 |---|---|
