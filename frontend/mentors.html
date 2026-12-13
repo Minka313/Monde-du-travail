@@ -52,6 +52,43 @@
         .md-cta { margin-top: 1.6rem; padding: 1.2rem; border-radius: 16px; background: #fff6e0; border: 1px solid #f5d9a0; color: #0f2b46; line-height: 1.55; }
         [data-theme="dark"] .md-cta { background: #2a2110; border-color: #5b4519; color: #f3e6c8; }
         .md-cta .btn { margin-top: 0.5rem; }
+        .mt-hero .container { max-width: 860px; }
+        .mt-hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.3rem; }
+        .mt-hero .btn-primary { background: #f5a623; border-color: #f5a623; color: #0f172a; font-weight: 700; }
+        .mt-hero .mt-btn-light { color: #fff; border: 2px solid rgba(255,255,255,.6); background: transparent; }
+        .mt-hero .mt-btn-light:hover { background: rgba(255,255,255,.12); }
+        .mt-wrap { padding: 2rem 1.5rem 3rem; max-width: 1080px; }
+        .mt-wrap h2 { margin: 0 0 0.4rem; color: #0f172a; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+        .md-grid .md-empty { grid-column: 1 / -1; }
+        .mt-section { margin-top: 2.6rem; }
+        .mt-sub { margin: 0 0 1rem; color: #475569; }
+        .mt-status { display: flex; gap: 1.1rem; align-items: flex-start; padding: 1.4rem 1.5rem; border-radius: 20px; background: #fff; border: 2px solid #f5a623; box-shadow: 0 8px 24px rgba(245,166,35,.16); }
+        .mt-status-icon { flex: 0 0 auto; width: 3.2rem; height: 3.2rem; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; border-radius: 16px; background: #fff7e6; }
+        .mt-status-body h2 { font-size: 1.25rem; }
+        .mt-status-body p { margin: 0.2rem 0 0.8rem; color: #334155; line-height: 1.6; }
+        .mt-status-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .mt-status-actions .btn-primary { background: #f5a623; border-color: #f5a623; color: #0f172a; font-weight: 700; }
+        .mt-btn-dark { color: #0f2b46; border: 2px solid #0f2b46; background: transparent; }
+        .mt-btn-dark:hover { background: #0f2b46; color: #fff; }
+        .mt-steps { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+        .mt-steps li { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.1rem; border-radius: 16px; background: #fff; border: 1px solid #e2e8f0; }
+        .mt-steps p { margin: 0.25rem 0 0; font-size: 0.9rem; line-height: 1.55; color: #475569; }
+        .mt-n { width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #0f2b46; color: #fff; font-weight: 800; }
+        .mt-note { margin: 0.9rem 0 0; font-size: 0.9rem; color: #475569; }
+        .mt-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2.6rem; }
+        .mt-card { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; padding: 1.4rem; border-radius: 18px; background: #f1f5f9; border: 1px solid #e2e8f0; }
+        .mt-card h3 { margin: 0; color: #0f172a; font-size: 1.1rem; }
+        .mt-card p { margin: 0 0 0.4rem; color: #475569; line-height: 1.6; font-size: 0.93rem; flex: 1; }
+        .mt-card-icon { font-size: 1.8rem; }
+        .mt-faq { border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; padding: 0.75rem 1rem; margin-top: 0.6rem; }
+        .mt-faq summary { cursor: pointer; font-weight: 700; color: #0f172a; }
+        .mt-faq p { margin: 0.6rem 0 0; color: #475569; line-height: 1.6; }
+        [data-theme="dark"] .mt-wrap h2, [data-theme="dark"] .mt-card h3, [data-theme="dark"] .mt-faq summary { color: #f1f5f9; }
+        [data-theme="dark"] .mt-status, [data-theme="dark"] .mt-steps li, [data-theme="dark"] .mt-faq { background: #14202e; border-color: #26364a; }
+        [data-theme="dark"] .mt-card { background: #14202e; border-color: #26364a; }
+        [data-theme="dark"] .mt-status-body p, [data-theme="dark"] .mt-steps p, [data-theme="dark"] .mt-card p, [data-theme="dark"] .mt-faq p, [data-theme="dark"] .mt-sub, [data-theme="dark"] .mt-note { color: #cbd5e1; }
+        @media (max-width: 900px) { .mt-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mt-two { grid-template-columns: 1fr; } }
+        @media (max-width: 560px) { .mt-steps { grid-template-columns: 1fr; } .mt-status { flex-direction: column; } .mt-wrap { padding: 1.5rem 1rem 2.5rem; } }
     </style>
 </head>
 <body>
@@ -110,26 +147,74 @@
 </nav>
 
     <main id="main-content" class="guide-page">
-        <section class="guide-hero">
+        <section class="guide-hero mt-hero">
             <div class="container">
                 <span class="section-label">Mentorat</span>
-                <h1>Nos mentors</h1>
-                <p>Des professionnels et des étudiants avancés qui ont accepté de présenter leur parcours pour accompagner des jeunes. Cherche un domaine qui t'intéresse, puis demande un accompagnement.</p>
+                <h1>Ne reste pas seul(e) face à tes choix</h1>
+                <p>Un mentor est un professionnel ou un étudiant avancé qui a fait le chemin avant toi. Il t'aide à fixer des objectifs, à avancer étape par étape et à garder le cap : choix de filière, concours, premier stage, premier emploi.</p>
+                <div class="mt-hero-actions">
+                    <a class="btn btn-primary" href="#mtMyStatus" id="mtHeroCta">Demander un mentor</a>
+                    <a class="btn btn-outline mt-btn-light" href="devenir-mentor.html">Je veux devenir mentor</a>
+                </div>
             </div>
         </section>
 
-        <div class="container" style="padding:2rem 1.5rem;">
-            <div class="md-tools" role="search">
-                <label>Rechercher<input id="mdSearch" type="search" maxlength="80" placeholder="Métier, entreprise, mot-clé…" autocomplete="off"></label>
-                <label>Domaine<input id="mdDomain" type="search" maxlength="80" placeholder="Ex. : BTP, santé, informatique…" autocomplete="off"></label>
-            </div>
-            <p id="mdStatus" class="md-meta" role="status" aria-live="polite"></p>
-            <div id="mdGrid" class="md-grid"></div>
-            <div class="md-cta">
-                <strong>🙋 Tu veux être accompagné ?</strong><br>
-                Connecte-toi, puis fais ta demande depuis « Mon espace » : la Présidence te met en relation avec le mentor le plus adapté. Les coordonnées des mentors ne sont jamais publiées.
-                <div><a class="btn btn-primary btn-sm" href="profile.html">Demander un mentor</a> <a class="btn btn-outline btn-sm" href="groupes.html">Rejoindre un groupe</a> <a class="btn btn-outline btn-sm" href="devenir-mentor.html">Devenir mentor</a></div>
-            </div>
+        <div class="container mt-wrap">
+            <!-- Où j'en suis : s'adapte à la personne (visiteur, compte gratuit, adhérent, déjà accompagné) -->
+            <section class="mt-status" id="mtMyStatus" aria-live="polite" aria-labelledby="mtStatusTitle">
+                <div class="mt-status-icon" aria-hidden="true">🤝</div>
+                <div class="mt-status-body">
+                    <h2 id="mtStatusTitle">Ton accompagnement</h2>
+                    <p id="mtStatusText">Un instant, on regarde où tu en es…</p>
+                    <div class="mt-status-actions" id="mtStatusActions"></div>
+                </div>
+            </section>
+
+            <section class="mt-section" aria-labelledby="mtHowTitle">
+                <h2 id="mtHowTitle">Comment ça se passe</h2>
+                <ol class="mt-steps">
+                    <li><span class="mt-n">1</span><div><strong>Tu fais ta demande</strong><p>Depuis ton espace, tu expliques ce que tu attends et ton domaine d'intérêt. Le mentorat est réservé aux adhérents du club.</p></div></li>
+                    <li><span class="mt-n">2</span><div><strong>La Présidence te met en relation</strong><p>Elle choisit le mentor le plus adapté à ton projet et te prévient. Les coordonnées des mentors ne sont jamais publiées.</p></div></li>
+                    <li><span class="mt-n">3</span><div><strong>Vous fixez des objectifs</strong><p>Avec ton mentor, vous définissez des objectifs découpés en étapes, que tu suis et coches dans ton espace.</p></div></li>
+                    <li><span class="mt-n">4</span><div><strong>Vous vous voyez régulièrement</strong><p>Environ une séance par mois, en visio sur le site, au téléphone ou en présentiel. Après chaque séance, tu donnes ton avis.</p></div></li>
+                </ol>
+                <p class="mt-note">Tu peux aussi signaler un souci à tout moment depuis ton espace : la Présidence suit chaque accompagnement.</p>
+            </section>
+
+            <section class="mt-section" aria-labelledby="mtDirTitle">
+                <h2 id="mtDirTitle">Les mentors du club</h2>
+                <p class="mt-sub">Ils ont accepté de présenter leur parcours. Cherche un domaine qui t'intéresse.</p>
+                <div class="md-tools" role="search">
+                    <label>Rechercher<input id="mdSearch" type="search" maxlength="80" placeholder="Métier, entreprise, mot-clé…" autocomplete="off"></label>
+                    <label>Domaine<input id="mdDomain" type="search" maxlength="80" placeholder="Ex. : BTP, santé, informatique…" autocomplete="off"></label>
+                </div>
+                <p id="mdStatus" class="md-meta" role="status" aria-live="polite"></p>
+                <div id="mdGrid" class="md-grid"></div>
+            </section>
+
+            <section class="mt-two" aria-label="Autres façons de se faire accompagner">
+                <article class="mt-card">
+                    <span class="mt-card-icon" aria-hidden="true">👥</span>
+                    <h3>Préfères-tu avancer en groupe ?</h3>
+                    <p>Un mentor, plusieurs jeunes, des séances en visio : prépare un concours ou une orientation avec d'autres. Les places sont limitées et chaque demande est examinée par le mentor.</p>
+                    <a class="btn btn-outline mt-btn-dark" href="groupes.html">Voir les groupes de mentorat</a>
+                </article>
+                <article class="mt-card">
+                    <span class="mt-card-icon" aria-hidden="true">🌟</span>
+                    <h3>Tu as de l'expérience à transmettre ?</h3>
+                    <p>Professionnel, entrepreneur, enseignant ou étudiant avancé : quelques heures par mois suffisent pour aider un jeune à choisir sa voie. Ta candidature est examinée par la Présidence.</p>
+                    <a class="btn btn-outline mt-btn-dark" href="devenir-mentor.html">Devenir mentor</a>
+                </article>
+            </section>
+
+            <section class="mt-section" aria-labelledby="mtFaqTitle">
+                <h2 id="mtFaqTitle">Questions fréquentes</h2>
+                <details class="mt-faq"><summary>Qui peut demander un mentor ?</summary><p>Les adhérents du club. Si tu as un compte gratuit, ta demande d'adhésion se fait depuis ton espace ; elle est examinée par le bureau et tu reçois un e-mail dès qu'elle est validée.</p></details>
+                <details class="mt-faq"><summary>Comment est choisi mon mentor ?</summary><p>La Présidence regarde ton objectif, ton domaine et ta disponibilité, puis te met en relation avec le mentor le plus adapté. Tu peux préciser le format que tu préfères (visio, téléphone, présentiel).</p></details>
+                <details class="mt-faq"><summary>Que se passe-t-il si cela ne se passe pas bien ?</summary><p>Tu peux signaler un problème depuis ton espace, à tout moment. La Présidence est prévenue et intervient.</p></details>
+                <details class="mt-faq"><summary>Mes informations sont-elles publiques ?</summary><p>Non. Seuls les mentors qui l'ont accepté apparaissent dans l'annuaire, avec leur parcours, jamais leurs coordonnées. Ta demande n'est vue que par la Présidence et ton mentor.</p></details>
+                <details class="mt-faq"><summary>Je ne sais pas encore ce que je veux faire : est-ce utile ?</summary><p>Oui, c'est même un bon point de départ. Tu peux d'abord passer le <a href="test-riasec.html">test RIASEC</a> pour mieux te connaître, puis en parler avec ton mentor.</p></details>
+            </section>
         </div>
     </main>
 
@@ -239,7 +324,7 @@
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script defer src="js/scrollytelling-engine.js?v=20261028-1"></script>
     <script defer src="js/config.js"></script>
-    <script defer src="js/frontend-api.js?v=20261029-2"></script>
+    <script defer src="js/frontend-api.js?v=20261214-1"></script>
     <script defer src="js/analytics-tracker.js"></script>
     <script defer src="js/layout.js"></script>
     <script defer src="js/main.js?v=20261107-2"></script>
@@ -279,7 +364,12 @@
         const list = res.data || [];
         grid.innerHTML = list.map(card).join('');
         status.textContent = list.length ? `${list.length} mentor${list.length > 1 ? 's' : ''}` : '';
-        if (!list.length) grid.innerHTML = '<div class="md-empty"><strong>Aucun mentor ne correspond pour le moment.</strong><br>Les mentors apparaissent ici avec leur accord. Essaie un autre mot-clé, ou fais une demande : la Présidence te mettra en relation.</div>';
+        if (!list.length) {
+          const filtered = Boolean(search.value.trim() || domain.value.trim());
+          grid.innerHTML = filtered
+            ? '<div class="md-empty"><strong>Aucun mentor ne correspond à cette recherche.</strong><br>Essaie un autre mot-clé ou vide les champs. Tu peux aussi faire ta demande : la Présidence te met en relation avec le mentor le plus adapté.</div>'
+            : '<div class="md-empty"><strong>L\'annuaire se remplit progressivement.</strong><br>Les mentors n\'apparaissent ici qu\'avec leur accord. En attendant, tu peux faire ta demande : la Présidence te met en relation avec un mentor du club.</div>';
+        }
       } catch (_) {
         if (mine !== seq) return;
         status.textContent = '';
@@ -290,6 +380,42 @@
     search.addEventListener('input', later);
     domain.addEventListener('input', later);
     load();
+
+    // Où en est la personne ? La carte du haut s'adapte et propose la bonne action.
+    (async function myStatus() {
+      const text = document.getElementById('mtStatusText');
+      const actions = document.getElementById('mtStatusActions');
+      const heroCta = document.getElementById('mtHeroCta');
+      const link = (href, label, primary) => `<a class="btn ${primary ? 'btn-primary' : 'btn-outline mt-btn-dark'}" href="${href}">${label}</a>`;
+      const set = (msg, html, hero) => { text.textContent = msg; actions.innerHTML = html; if (hero) { heroCta.textContent = hero[0]; heroCta.href = hero[1]; } };
+      if (!(window.Api && window.Api.isLoggedIn && window.Api.isLoggedIn())) {
+        set('Connecte-toi pour faire ta demande. Si tu n\'as pas encore de compte, tu peux en créer un gratuitement : il te donne accès au forum, aux alertes et à ton espace personnel.',
+          link('login.html?redirect=mentors.html', 'Se connecter ou créer un compte', true) + link('#mdGrid', 'Voir les mentors', false), ['Se connecter pour demander', 'login.html?redirect=mentors.html']);
+        return;
+      }
+      try {
+        const m = (await window.Api.mentoring.me()).data || {};
+        const mentorship = (m.mentorships || [])[0];
+        if (mentorship) {
+          const next = (mentorship.upcomingSessions || [])[0];
+          const when = next ? ' Prochaine séance : ' + new Date(next.scheduledAt).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + ' à ' + new Date(next.scheduledAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '.' : '';
+          set('Tu es accompagné(e) par ' + mentorship.mentor.fullName + '.' + when + ' Retrouve tes objectifs, tes étapes et tes séances dans ton espace.',
+            link('profile.html#mentor', 'Ouvrir mon suivi', true), ['Ouvrir mon suivi', 'profile.html#mentor']);
+        } else if (m.request && m.request.status === 'PENDING') {
+          set('Ta demande est en cours d\'examen par la Présidence. Tu seras prévenu(e) dès qu\'un mentor te sera proposé : tu peux suivre l\'avancement dans ton espace.',
+            link('profile.html#mentor', 'Voir ma demande', true), ['Voir ma demande', 'profile.html#mentor']);
+        } else if (!m.isAdherent) {
+          set('Le mentorat est réservé aux adhérents du club. Ton compte gratuit te permet de déposer ta demande d\'adhésion depuis ton espace : elle est examinée par le bureau.',
+            link('profile.html#accueil', 'Demander mon adhésion', true) + link('#mdGrid', 'Voir les mentors', false), ['Demander mon adhésion', 'profile.html#accueil']);
+        } else {
+          const declined = m.request && m.request.response ? ' Ta précédente demande n\'a pas pu aboutir (« ' + m.request.response + ' »), mais tu peux en faire une nouvelle.' : '';
+          set('Tu peux faire ta demande dès maintenant : explique ce que tu attends, ton domaine et ta disponibilité. Ça prend deux minutes.' + declined,
+            link('profile.html#mentor', 'Faire ma demande', true) + link('#mdGrid', 'Voir les mentors', false), ['Demander un mentor', 'profile.html#mentor']);
+        }
+      } catch (_) {
+        set('Impossible de vérifier ta situation pour le moment. Tu peux accéder directement à ton espace.', link('profile.html#mentor', 'Ouvrir mon espace', true));
+      }
+    })();
   });
 </script>
 <script defer src="js/guide-hint.js?v=20261029-4"></script>
