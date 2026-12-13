@@ -51,9 +51,14 @@ const allowedOrigins = isProduction
   ? [process.env.FRONTEND_URL || 'http://localhost:3000', 'https://lemondedutravail.org', 'https://www.lemondedutravail.org']
   : ['http://localhost:3000', 'http://localhost:3001', 'http://localhost:5500', 'http://localhost:5501', 'http://127.0.0.1:3000', 'http://127.0.0.1:5500', 'null'];
 
+// Origines supplémentaires autorisées (ex. un déploiement de prévisualisation précis), séparées par des virgules.
+// En production, les sous-domaines *.vercel.app ne sont PAS acceptés en bloc : n'importe qui peut en créer un.
+const extraOrigins = (process.env.CORS_EXTRA_ORIGINS || '').split(',').map((o) => o.trim()).filter(Boolean);
+
 const corsOptions = {
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin) || (typeof origin === 'string' && origin.endsWith('.vercel.app'))) {
+    const vercelPreviewOk = !isProduction && typeof origin === 'string' && origin.endsWith('.vercel.app');
+    if (!origin || allowedOrigins.includes(origin) || extraOrigins.includes(origin) || vercelPreviewOk) {
       callback(null, true);
     } else {
       callback(new Error('Origin not allowed by CORS'));

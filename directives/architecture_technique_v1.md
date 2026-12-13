@@ -1,0 +1,112 @@
+# Architecture technique : Le Monde du Travail (Phase 3)
+
+Version 0.1 (brouillon). Elle accompagne [cahier_des_charges_v1.md](cahier_des_charges_v1.md). Principe : **évolution additive**, aucune table supprimée, aucune réécriture.
+
+## 1. Architecture actuelle (constatée)
+```
+Navigateur (HTML + JS natif, PWA)         Admin (admin-frontend, JS natif)
+        │  fetch + cookies httpOnly / jeton            │
+        └───────────────► API Express (backend/src) ◄──┘
+                           routes → contrôleurs → services (35) → Prisma
+                                      │
+                         Supabase PostgreSQL (55 modèles)
+Hébergement : Vercel (api/index.js serverless + fichiers statiques, région lhr1)
+Annexes : Resend (e-mail), web-push, Sentry, JaaS (visio), stockage médias Supabase
+Exploitation : GitHub Actions (CI, sauvegarde hebdo chiffrée, veille horaire)
+```
+- Authentification **maison** (bcrypt, JWT, 2FA), indépendante de Supabase Auth. À conserver.
+- Accès aux données uniquement par l'API (le frontend n'appelle jamais Supabase).
+- Synchronisation légère du navigateur vers le compte via `account-sync.js` et `UserSavedData` (clé/valeur JSON).
+
+## 2. Décisions d'architecture (ADR courts)
+| # | Décision | Raison |
+|---|---|---|
+| A1 | Garder Express + Prisma + Vercel + Supabase | 262 commits, 50 fichiers de tests, rien ne justifie une migration |
+| A2 | Rester en monolithe modulaire (un module par espace : routes, contrôleurs, services) | Équipe réduite ; simple à déployer et à reprendre |
+| A3 | Pas de framework frontend maintenant | Pages légères pour mobiles à faible débit ; on isole les modules JS et on partage un noyau (`layout.js`, `frontend-api.js`) |
+| A4 | Migrations **additives** uniquement, via `./scripts/migrer-prod.sh` | Zéro perte ; retour arrière simple |
+| A5 | Données relationnelles en vraies tables ; `UserSavedData` reste pour les préférences locales | Favoris et parcours doivent être interrogeables et comptés |
+| A6 | Recherche globale en PostgreSQL (`pg_trgm` + `unaccent`), sans service externe | Gratuit, assez pour quelques milliers de fiches ; moteur dédié seulement si la volumétrie l'exige |
+| A7 | Sécurité par défaut : RLS activé sur toutes les tables, sans politique publique | Le backend (propriétaire) n'est pas affecté ; l'API Supabase ne peut rien exposer |
+
+## 3. Modules et frontières
+| Module | Backend | Données principales | État |
+|---|---|---|---|
+| Identité | `auth`, `users`, `rbac` | User, AdminRole, Permission | Existe |
+| Orientation | `jobs`, RIASEC (frontend) | Job, UserSavedData | Existe ; résultats RIASEC à persister |
+| Ressources | `opportunities` | Opportunity, OpportunityAlert, OpportunityReport | Existe ; renommage + règle de fraîcheur |
+| Mentorat | `mentoring`, `mentorApplications`, `meetings` | MentorProfile, MentorRequest, Mentorship, MentorSession | Existe ; ajout du collectif |
+| Formations | `formations` | Formation, FormationRegistration, FormationTrainer | Existe ; source + parcours |
+| Communauté | `forum`, chat | Topic, Reply, ChatChannel | Existe ; groupes en V2 |
+| Parcours | **nouveau** `pathways` | Pathway, PathwayStep, Favorite | À créer |
+| Recherche | **nouveau** `search` | index SQL sur les tables ci-dessus | À créer |
+| Impact | `analytics`, `stats` | AnalyticsEvent, AnalyticsDailyStat | Existe ; indicateurs à définir |
+
+Règle : un module n'importe jamais les tables d'un autre ; il passe par le service de l'autre. Le **parcours** est le seul module qui référence tous les autres, par identifiants et type.
+
+## 4. Évolutions du modèle de données (toutes additives)
+```
+User            + profileType (enum: LYCEEN|ETUDIANT|DIPLOME|EMPLOI|ENTREPRENEUR|AUTRE, nullable)
+                + birthYear Int? (facultatif)
+MentorProfile   + isPublic Boolean @default(false)      -- consentement annuaire
+                + domainTags String[]                   -- remplace le texte libre `domains` (conservé)
+Formation       + sourceType (LMT|PARTENAIRE|EXTERNE) @default(LMT), externalUrl String?
+Favorite        id, userId, itemType (JOB|FORMATION|RESOURCE|MENTOR), itemId, createdAt
+                @@unique([userId,itemType,itemId])
+Pathway         id, userId, title, createdAt           -- un parcours par objectif
+PathwayStep     id, pathwayId, order, itemType, itemId, status (TODO|DOING|DONE), note
+MentorGroup     id, title, domain, format, status, createdById, capacity
+MentorGroupMember id, groupId, userId, role (MENTOR|MENTEE), joinedAt  @@unique([groupId,userId])
+MentorGroupSession id, groupId, startsAt, meetingId?   -- réutilise Meeting existant
+RiasecResult    id, userId, scores Json, topCodes String, createdAt
+-- V2: Group, GroupMember, GroupPost (communauté)
+```
+Index : `Favorite(userId)`, `PathwayStep(pathwayId,order)`, `MentorProfile(isPublic)`, index trigramme sur `Job.title`, `Opportunity.title`, `Formation.title`.
+**Relier sans casser :** les fiches existantes restent telles quelles ; `itemType + itemId` évite des clés étrangères vers chaque table (intégrité vérifiée dans le service).
+
+## 5. Sécurité et accès
+- **RLS :** migration `enable_rls_all_tables` : `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` sur chaque table du schéma `public`, sans politique. Retrait des droits `anon` / `authenticated` sur le schéma. Le backend se connecte avec le rôle propriétaire (contourne le RLS). **À exécuter après vérification de l'état réel de la base** (non vérifié à ce jour).
+- **Autorisations applicatives :** inchangées (middleware RBAC + permissions). Nouvelles permissions : `mentorat.read|manage`, `communaute.moderate|manage`, `pathway.read` ; rôles d'équipe créés comme `AdminRole`.
+- **Données publiques vs privées :** public = fiches métiers, ressources publiées, formations publiées, mentors `isPublic`. Privé = profil, résultats RIASEC, parcours, favoris, demandes, notes de mentors.
+- **Correctifs en attente :** CORS restreint aux domaines du projet ; `JWT_SECRET` obligatoire au démarrage ; sortie progressive des jetons de `localStorage`.
+- **Confidentialité :** export et suppression des données d'un membre (route + écran dans Paramètres) ; conservation définie (analytics anonymisées).
+- **Fichiers :** stockage Supabase privé pour documents sensibles, public pour images ; limites de taille et de type (déjà dans `upload`).
+
+## 6. Recherche globale
+Route `GET /api/search?q=...&types=job,resource,formation,mentor,topic` : une requête par type, `unaccent(lower(titre)) ILIKE` + `similarity()` (trigramme), limite de 5 résultats par type, résultats groupés. Mentors : uniquement `isPublic`. Mise en cache courte (30 s) des requêtes fréquentes. Aucun service tiers.
+
+## 7. Notifications et automatisations
+Existant : notifications en base, push web, e-mail Resend, rappels de réunions. À ajouter : alerte « fiche à vérifier » (60 jours) au responsable ressources ; rappel d'échéance de ressource favorite (7 jours avant) ; notification de mise en relation mentor. Tâches planifiées : GitHub Actions ou cron Vercel appelant une route protégée par secret.
+
+## 8. Environnements et déploiement
+| Environnement | Base | Usage |
+|---|---|---|
+| Local | PostgreSQL local (CI utilise déjà `mdt_test`) | Développement et tests |
+| Prévisualisation | Vercel preview + **branche de test** de la base | Validation avant production |
+| Production | Supabase | `main` déployé par Vercel |
+Règles : tests (`npm test`) verts avant tout push ; migrations testées en local puis `migrer-prod.sh` ; **mode maintenance** activé pour toute migration longue ou non additive et pour le basculement de navigation Opportunités vers Ressources ; je préviens avant chaque push concerné.
+
+## 9. Sauvegarde et reprise
+Existant : sauvegarde chiffrée hebdomadaire (12 conservées), veille horaire. Recommandé : passer à une sauvegarde **quotidienne**, tester une restauration complète sur une copie chaque trimestre, documenter l'objectif (perte maximale acceptée : 24 h).
+
+## 10. Performance et mobile
+Mesurer d'abord (Lighthouse mobile sur l'accueil, métiers, ressources). Pistes déjà identifiées : le catalogue métiers est chargé en JS (`catalog-lite.js` et fichiers `orientation-*-data.js`) à charger à la demande ; images en WebP ; mise en cache du service worker ; pagination des listes côté API.
+
+## 11. Stratégie de migration et ordre d'exécution
+1. Vérifier l'état réel de la base (RLS, droits) puis migration RLS (additive).
+2. Correctifs CORS et JWT (code uniquement).
+3. Migration « profil » : `profileType`, `MentorProfile.isPublic`, `Favorite`, `RiasecResult`.
+4. Fusion Opportunités vers Ressources (front + redirections 301), **sous maintenance courte**.
+5. Module `pathways` + recherche globale.
+6. Mentorat collectif (`MentorGroup*`).
+7. Source des formations ; règle de fraîcheur des ressources.
+Chaque étape : migration additive, tests, démonstration, validation, puis push.
+
+## 12. Risques
+| Risque | Réponse |
+|---|---|
+| État du RLS inconnu | Vérification en lecture seule dès que le réseau le permet |
+| Dépendance à une seule personne | Documentation (ce dossier, `DOCUMENTATION.md`), tests, ADR |
+| Base gratuite mise en pause ou limitée | Veille horaire existante ; passage à un plan payant si l'usage grandit |
+| Données de jeunes | RLS, 2FA admin, journal d'audit, export/suppression |
+| Contenu périmé | Règle de fraîcheur et alertes |

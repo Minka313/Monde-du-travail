@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const prisma = require('../config/database');
+const { getJwtSecret } = require('../config/secrets');
 const { UnauthorizedError, ConflictError, BadRequestError, ForbiddenError } = require('../utils/errors');
 const logger = require('../utils/logger');
 const AuditService = require('./auditService');
@@ -469,7 +470,7 @@ class AuthService {
    * réinitialisation, mais valable 7 jours ; il devient inutilisable dès que le mot de passe a été choisi.
    */
   static passwordSetupUrl(user, expiresIn = '7d') {
-    const secret = (process.env.JWT_SECRET || 'jwt_secret_dev') + user.password;
+    const secret = getJwtSecret() + user.password;
     const token = jwt.sign({ id: user.id, email: user.email, scope: 'password_reset' }, secret, { expiresIn });
     const base = (process.env.FRONTEND_URL || 'https://lemondedutravail.org').replace(/\/$/, '');
     return `${base}/frontend/reset-password.html?token=${encodeURIComponent(token)}`;
@@ -496,7 +497,7 @@ class AuthService {
     // Le secret de signature intègre le hash actuel du mot de passe :
     // - Dès que le mot de passe change, le token devient instantanément caduc.
     // - Zéro champ supplémentaire ou migration de table requise.
-    const resetSecret = (process.env.JWT_SECRET || 'jwt_secret_dev') + user.password;
+    const resetSecret = getJwtSecret() + user.password;
     const resetToken = jwt.sign(
       { id: user.id, email: user.email, scope: 'password_reset' },
       resetSecret,
@@ -562,7 +563,7 @@ class AuthService {
       throw new BadRequestError('Utilisateur introuvable ou compte désactivé');
     }
 
-    const resetSecret = (process.env.JWT_SECRET || 'jwt_secret_dev') + user.password;
+    const resetSecret = getJwtSecret() + user.password;
     try {
       jwt.verify(token, resetSecret);
     } catch (err) {
