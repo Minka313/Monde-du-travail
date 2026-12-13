@@ -1,0 +1,498 @@
+/**
+ * Mon espace (profile.html) : le centre de la plateforme.
+ * - barre latérale + panneaux (navigation par #ancre) ;
+ * - Accueil guidé : prochaine étape, parcours, besoin du jour, à venir, notifications, pistes pour toi ;
+ * - range les anciennes boîtes du profil (qui gardent leur logique) dans les bons panneaux.
+ * Rien n'est inventé : chaque carte vient des données réelles du compte (profil, test RIASEC, favoris,
+ * mentorat, réunions, notifications, suivi de candidatures).
+ */
+(function () {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const readJson = (key, fallback) => { try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; } catch (_) { return fallback; } };
+  const fmtDay = (d) => new Date(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const fmtHour = (d) => new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const track = (name, detail) => { try { window.AnalyticsTracker && window.AnalyticsTracker.track(name, 'mon-espace', detail); } catch (_) { /* mesure indisponible */ } };
+
+  const PANELS = {
+    accueil: { title: 'Accueil' },
+    parcours: { title: 'Mon parcours', lead: 'Ce que tu sais de toi, ce que tu as déjà fait, et ce qu\'il te reste à explorer.' },
+    formations: { title: 'Mes formations', lead: 'Tes inscriptions aux formations et ateliers du club.' },
+    mentor: { title: 'Mon mentor', lead: 'Un professionnel ou un étudiant avancé qui t\'accompagne, avec des objectifs et des étapes clairs.' },
+    favoris: { title: 'Mes favoris', lead: 'Les métiers et les ressources que tu as gardés de côté, et ce que tu en fais.' },
+    agenda: { title: 'Agenda', lead: 'Tes prochaines séances de mentorat et réunions, au même endroit.' },
+    notifications: { title: 'Notifications', lead: 'Les nouvelles qui te concernent : réponses, rappels, invitations.' },
+    communaute: { title: 'Communauté', lead: 'Pose tes questions, partage ton expérience et rencontre d\'autres jeunes comme toi.' },
+    espaces: { title: 'Mes espaces', lead: 'Les outils liés à ta fonction au sein du club.' },
+    compte: { title: 'Mon compte', lead: 'Tes informations, ta situation et ta session.' },
+  };
+
+  const TYPES = [
+    { value: 'LYCEEN', label: 'Lycéen·ne ou élève', icon: '🎒' },
+    { value: 'ETUDIANT', label: 'Étudiant·e', icon: '🎓' },
+    { value: 'DIPLOME', label: 'Jeune diplômé·e', icon: '📜' },
+    { value: 'EMPLOI', label: 'En recherche d\'emploi', icon: '🔎' },
+    { value: 'ENTREPRENEUR', label: 'Entrepreneur·e', icon: '🚀' },
+    { value: 'AUTRE', label: 'Autre', icon: '✨' },
+  ];
+
+  // Pistes proposées selon la situation (liens vers des pages qui existent)
+  const SUGGEST = {
+    LYCEEN: [
+      ['🧭', 'Choisis ta filière', 'Compare les métiers et les parcours pour savoir quoi viser après le bac.', 'job.html'],
+      ['🎯', 'Concours et bourses', 'Les concours à préparer, avec dates limites et liens officiels.', 'ressources.html'],
+      ['🤝', 'Parle à un mentor', 'Un regard extérieur pour avancer plus sûr(e) de toi.', 'mentors.html'],
+    ],
+    ETUDIANT: [
+      ['🌍', 'Bourses et programmes', 'Bourses d\'études et programmes ouverts aux étudiants.', 'ressources.html'],
+      ['📚', 'Développe tes compétences', 'Les formations et ateliers du club, à ton rythme.', 'formations.html'],
+      ['🤝', 'Trouve un mentor', 'Des aînés qui ont déjà fait le chemin.', 'mentors.html'],
+    ],
+    DIPLOME: [
+      ['📣', 'Appels à candidatures', 'Concours et programmes ouverts, avec les conditions.', 'ressources.html'],
+      ['📚', 'Monte en compétences', 'Formations utiles pour entrer sur le marché du travail.', 'formations.html'],
+      ['💼', 'Explore les métiers', 'Fiches détaillées : compétences et débouchés.', 'job.html'],
+    ],
+    EMPLOI: [
+      ['📣', 'Opportunités à saisir', 'Concours, programmes et appels à candidatures.', 'ressources.html'],
+      ['📚', 'Développe tes compétences', 'Formations et ateliers pour te démarquer.', 'formations.html'],
+      ['💬', 'Échange avec la communauté', 'Partage ton expérience et pose tes questions.', 'forum.html'],
+    ],
+    ENTREPRENEUR: [
+      ['💡', 'Appels pour projets', 'Programmes et appels à surveiller pour faire avancer ton projet.', 'ressources.html'],
+      ['📚', 'Formations', 'Ateliers pour structurer et présenter ton projet.', 'formations.html'],
+      ['🤝', 'Mentors', 'Quelqu\'un qui connaît le terrain.', 'mentors.html'],
+    ],
+    DEFAULT: [
+      ['🧭', 'Découvre ton profil', 'Le test RIASEC t\'aide à repérer les métiers qui te correspondent.', 'test-riasec.html'],
+      ['💼', 'Explore les métiers', 'Fiches détaillées : études, compétences, débouchés.', 'job.html'],
+      ['🎯', 'Concours et bourses', 'Les opportunités à saisir, avec leurs dates limites.', 'ressources.html'],
+    ],
+  };
+
+  // « De quoi as-tu besoin aujourd'hui ? » : chaque réponse mène à une aide réelle
+  const NEEDS = [
+    { id: 'choisir', label: 'Je ne sais pas quoi choisir', text: 'C\'est très courant, et ça se travaille. Commence par mieux te connaître : le test RIASEC te donne tes centres d\'intérêt dominants et des métiers adaptés, puis tu pourras comparer des pistes concrètes.', actions: [['Passer le test RIASEC', 'test-riasec.html', true], ['Explorer les métiers', 'job.html']] },
+    { id: 'bourse', label: 'Je cherche une bourse ou un concours', text: 'Les fiches de la rubrique Ressources indiquent les conditions, les dates limites et le lien officiel pour candidater. Garde celles qui t\'intéressent en favori pour ne rien manquer.', actions: [['Voir les ressources', 'ressources.html', true]] },
+    { id: 'accompagne', label: 'Je veux être accompagné(e)', text: 'Un mentor t\'aide à fixer des objectifs, à avancer étape par étape et à garder le cap. Tu peux voir les mentors du club et faire ta demande.', actions: [['Demander un mentor', '#mentor', true], ['Voir les mentors', 'mentors.html']] },
+    { id: 'question', label: 'J\'ai une question', text: 'Pose-la à la communauté : d\'autres jeunes et des membres du club répondent, et ta question aidera aussi ceux qui se la posent.', actions: [['Poser une question', 'forum-create.html', true], ['Lire les discussions', 'forum.html']] },
+    { id: 'former', label: 'Je veux me former', text: 'Le club propose des formations et ateliers pour développer des compétences utiles : prise de parole, CV, entretien, méthode de travail…', actions: [['Voir les formations', 'formations.html', true]] },
+    { id: 'perdu', label: 'Je me sens perdu(e)', text: 'Merci de le dire : ce n\'est pas un échec, c\'est le point de départ de beaucoup de parcours. Fais une chose à la fois. Le test RIASEC prend quelques minutes, et un mentor ou la communauté peuvent t\'écouter et te conseiller.', actions: [['Faire le test (5 min)', 'test-riasec.html', true], ['Parler à un mentor', '#mentor'], ['En parler au forum', 'forum-create.html']] },
+  ];
+
+  const state = {
+    user: null, isVisitor: true, profileType: null, riasec: null, favJobs: [], formations: [], oppFavs: [],
+    mentoring: null, meetings: [], outcomes: [], notifs: [], unread: 0, loaded: {},
+  };
+  let currentPanel = 'accueil';
+
+  // ---------- Panneaux et navigation ----------
+  function buildPanels() {
+    Object.keys(PANELS).forEach((key) => {
+      const panel = $('msPanel-' + key);
+      if (!panel) return;
+      const head = key === 'accueil' ? '' : `<header><h2 class="ms-title" id="msTitle-${key}" tabindex="-1">${esc(PANELS[key].title)}</h2><p class="ms-lead">${esc(PANELS[key].lead)}</p></header>`;
+      panel.innerHTML = head + `<div class="ms-slot" data-slot="${key}"></div>`;
+    });
+  }
+
+  const slot = (key) => document.querySelector(`#msPanel-${key} .ms-slot`);
+  function move(id, key) { const el = $(id); const s = slot(key); if (el && s) s.appendChild(el); }
+
+  function show(name, { focus = false, scroll = false } = {}) {
+    if (!PANELS[name]) name = 'accueil';
+    if (name === 'espaces' && $('msNavEspaces').hidden) name = 'accueil';
+    currentPanel = name;
+    document.querySelectorAll('.ms-panel').forEach((p) => { p.hidden = p.dataset.panel !== name; });
+    document.querySelectorAll('#msNav a').forEach((a) => {
+      if (a.dataset.panel === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (name === 'notifications') markNotifsSeen();
+    if (focus) { const h = $('msTitle-' + name) || $('msHelloTitle'); if (h) h.focus({ preventScroll: true }); }
+    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function route() {
+    const name = (location.hash || '#accueil').replace('#', '');
+    show(name, { focus: Boolean(location.hash), scroll: Boolean(location.hash) && window.innerWidth <= 960 });
+  }
+
+  // Les liens « #mentor » des cartes passent par le même routage
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || !$('msShell') || !$('msShell').contains(a)) return;
+    const name = a.getAttribute('href').slice(1);
+    if (!PANELS[name]) return;
+    e.preventDefault();
+    if (location.hash !== '#' + name) history.pushState(null, '', '#' + name);
+    route();
+  });
+  window.addEventListener('hashchange', route);
+
+  // ---------- Accueil ----------
+  function buildHome() {
+    const p = slot('accueil');
+    p.innerHTML = `
+      <div class="ms-hello" role="region" aria-label="Bienvenue">
+        <span class="ms-hello-kicker" id="msHelloKicker">Mon espace</span>
+        <h2 id="msHelloTitle" tabindex="-1">Bonjour</h2>
+        <p id="msHelloText">On prépare ton espace…</p>
+      </div>
+      <div id="msAlerts"></div>
+      <div id="msNext"></div>
+      <div id="msJoinSlot"></div>
+      <div class="ms-card" id="msProgressCard"><div class="ms-card-head"><h3>Ton parcours</h3></div><div id="msProgress"></div></div>
+      <div class="ms-grid-2">
+        <div class="ms-card" id="msNeeds"></div>
+        <div class="ms-card" id="msSoon"></div>
+      </div>
+      <div class="ms-card" id="msForYou"></div>
+      <div class="ms-card" id="msShortcuts"></div>`;
+    const join = $('profileJoinBox');
+    if (join) $('msJoinSlot').appendChild(join);
+  }
+
+  function greeting() {
+    const h = new Date().getHours();
+    return h < 5 ? 'Bonsoir' : h < 18 ? 'Bonjour' : 'Bonsoir';
+  }
+
+  function renderHello() {
+    const first = (state.user && state.user.firstName) || 'toi';
+    $('msHelloTitle').textContent = `${greeting()} ${first}`;
+    const steps = computeSteps();
+    const done = steps.filter((s) => s.done).length;
+    let text;
+    if (done === steps.length) text = 'Tu as parcouru toutes les étapes. Continue d\'explorer, de poser des questions et de saisir les opportunités.';
+    else if (done === 0) text = 'Bienvenue dans ton espace. Il te guide pas à pas : on t\'indique toujours la prochaine étape, tu avances à ton rythme.';
+    else text = `Tu as déjà fait ${done} étape${done > 1 ? 's' : ''} sur ${steps.length}. Voici la suite.`;
+    $('msHelloText').textContent = text;
+  }
+
+  // Étapes du parcours, dans l'ordre le plus utile pour un jeune qui s'oriente
+  function computeSteps() {
+    const mentoring = state.mentoring || {};
+    const hasMentor = (mentoring.mentorships || []).length > 0;
+    const steps = [
+      { id: 'situation', label: 'Dire qui tu es', done: Boolean(state.profileType) },
+      { id: 'riasec', label: 'Passer le test RIASEC', done: Boolean(state.riasec), href: 'test-riasec.html' },
+      { id: 'metiers', label: 'Garder des métiers en favori', done: state.favJobs.length > 0, href: state.riasec ? 'test-riasec.html?resultat' : 'job.html' },
+      { id: 'ressource', label: 'Suivre une opportunité', done: state.outcomes.length > 0 || state.oppFavs.length > 0, href: 'ressources.html' },
+      { id: 'formation', label: 'S\'inscrire à une formation', done: state.formations.length > 0, href: 'formations.html' },
+    ];
+    if (state.isVisitor) steps.push({ id: 'adhesion', label: 'Rejoindre le club', done: false, href: '#accueil' });
+    else steps.push({ id: 'mentor', label: 'Être accompagné(e) par un mentor', done: hasMentor || (mentoring.request && mentoring.request.status === 'PENDING'), href: '#mentor' });
+    return steps;
+  }
+
+  function nextStepCard() {
+    const steps = computeSteps();
+    const next = steps.find((s) => !s.done);
+    const box = $('msNext');
+    if (!next) {
+      box.innerHTML = `<div class="ms-next"><div class="ms-next-icon" aria-hidden="true">🌟</div><div><div class="ms-next-label">Bravo</div><h3>Tu as fait le tour des étapes</h3><p>Continue sur ta lancée : pose une question à la communauté, partage ton expérience ou aide un autre jeune.</p></div><a class="ms-btn ms-btn-gold" href="forum.html">Aller au forum</a></div>`;
+      return;
+    }
+    const COPY = {
+      situation: ['🙋', 'Dis-nous qui tu es', 'Ta situation nous permet d\'adapter les pistes qu\'on te propose. Choisis ce qui te ressemble :'],
+      riasec: ['🧭', 'Découvre ton profil d\'intérêts', 'Le test RIASEC prend 5 à 10 minutes. Tu obtiens ton code de Holland et des métiers classés pour toi.'],
+      metiers: ['💼', state.riasec ? 'Explore les métiers qui te correspondent' : 'Explore les métiers', state.riasec ? 'Ton profil est prêt : vois les métiers classés par affinité et garde ceux qui t\'inspirent en favori.' : 'Parcours les 21 familles professionnelles et garde en favori les métiers qui t\'inspirent.'],
+      ressource: ['🎯', 'Repère une opportunité à saisir', 'Concours, bourses, programmes : garde une fiche en favori ou suis ta candidature pour ne rien manquer.'],
+      formation: ['📚', 'Développe une compétence', 'Choisis une formation ou un atelier du club et inscris-toi.'],
+      mentor: ['🤝', 'Fais-toi accompagner par un mentor', 'Un mentor t\'aide à fixer des objectifs et à avancer étape par étape. Il suffit de faire une demande.'],
+      adhesion: ['🏛️', 'Rejoins le club pour être accompagné(e)', 'En devenant adhérent·e, tu accèdes aux formations, au mentorat, au salon et aux réunions.'],
+    };
+    const [icon, title, text] = COPY[next.id];
+    let action = '';
+    if (next.id === 'situation') {
+      action = `<div class="ms-chips" id="msSituationChips" role="group" aria-label="Ma situation">${TYPES.map((t) => `<button type="button" class="ms-chip" data-type="${t.value}" aria-pressed="false">${t.icon} ${esc(t.label)}</button>`).join('')}</div>`;
+    } else if (next.id === 'adhesion') {
+      action = '<button type="button" class="ms-btn ms-btn-gold" id="msJoinGo">Faire ma demande d\'adhésion</button>';
+    } else {
+      action = `<a class="ms-btn ms-btn-gold" href="${next.href}" data-next="${next.id}">Commencer →</a>`;
+    }
+    box.innerHTML = `<div class="ms-next" role="region" aria-label="Ta prochaine étape"><div class="ms-next-icon" aria-hidden="true">${icon}</div><div><div class="ms-next-label">Ta prochaine étape</div><h3>${esc(title)}</h3><p>${esc(text)}</p>${next.id === 'situation' ? action : ''}</div>${next.id === 'situation' ? '<span></span>' : action}</div>`;
+    box.querySelectorAll('#msSituationChips .ms-chip').forEach((b) => b.addEventListener('click', () => saveSituation(b.dataset.type, b)));
+    const jg = $('msJoinGo');
+    if (jg) jg.addEventListener('click', () => { const j = $('profileJoinBox'); if (j) { j.scrollIntoView({ behavior: 'smooth', block: 'center' }); const t = $('profileJoinMotivation'); if (t) t.focus({ preventScroll: true }); } });
+    box.querySelectorAll('[data-next]').forEach((a) => a.addEventListener('click', () => track('next_step_click', a.dataset.next)));
+  }
+
+  async function saveSituation(type, btn) {
+    document.querySelectorAll('#msSituationChips .ms-chip').forEach((b) => { b.disabled = true; b.setAttribute('aria-pressed', String(b === btn)); });
+    try {
+      await window.Api.request('/me/profile', { method: 'PUT', body: JSON.stringify({ profileType: type }) });
+      state.profileType = type;
+      try { localStorage.setItem('mdt_profile_type', type); } catch (_) { /* stockage indisponible */ }
+      const sel = $('sideProfileType'); if (sel) sel.value = type;
+      track('situation_set', type);
+      renderHome();
+    } catch (_) {
+      document.querySelectorAll('#msSituationChips .ms-chip').forEach((b) => { b.disabled = false; b.setAttribute('aria-pressed', 'false'); });
+      const p = $('msNext').querySelector('p'); if (p) p.textContent = 'Impossible d\'enregistrer pour le moment. Réessaie dans un instant.';
+    }
+  }
+
+  function renderProgress() {
+    const steps = computeSteps();
+    const done = steps.filter((s) => s.done).length;
+    const pct = Math.round((done / steps.length) * 100);
+    const list = steps.map((s) => {
+      const inner = `<b class="ms-step-dot" aria-hidden="true">${s.done ? '✓' : ''}</b><span>${esc(s.label)}${s.done ? '<span class="sr-only"> (fait)</span>' : ''}</span>`;
+      return s.done || !s.href ? `<li class="ms-step${s.done ? ' done' : ''}">${inner}</li>` : `<li><a class="ms-step" href="${s.href}">${inner}</a></li>`;
+    }).join('');
+    const html = `<div class="ms-progress"><div class="ms-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Avancement de ton parcours"><div class="ms-bar-fill" style="width:${pct}%">&nbsp;</div></div><strong>${done} / ${steps.length}</strong></div><ul class="ms-steps" style="list-style:none;padding:0;margin:0;">${list}</ul>`;
+    $('msProgress').innerHTML = html;
+    const full = slot('parcours') && $('msParcoursProgress');
+    if (full) full.innerHTML = html;
+  }
+
+  function renderNeeds() {
+    const box = $('msNeeds');
+    box.innerHTML = `<div class="ms-card-head"><h3>De quoi as-tu besoin aujourd'hui ?</h3></div><div class="ms-chips" role="group" aria-label="Mon besoin du jour">${NEEDS.map((n) => `<button type="button" class="ms-chip" data-need="${n.id}" aria-pressed="false">${esc(n.label)}</button>`).join('')}</div><div id="msNeedAnswer" aria-live="polite"></div>`;
+    box.querySelectorAll('[data-need]').forEach((b) => b.addEventListener('click', () => {
+      const need = NEEDS.find((n) => n.id === b.dataset.need);
+      box.querySelectorAll('[data-need]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('msNeedAnswer').innerHTML = `<div class="ms-answer"><p>${esc(need.text)}</p><div class="ms-actions">${need.actions.map(([label, href, primary]) => `<a class="ms-btn${primary ? ' ms-btn-gold' : ''}" href="${href}">${esc(label)}</a>`).join('')}</div></div>`;
+      track('need_click', need.id);
+    }));
+  }
+
+  // Séances et réunions à venir (agenda)
+  function agendaItems() {
+    const items = [];
+    ((state.mentoring && state.mentoring.mentorships) || []).forEach((m) => {
+      (m.upcomingSessions || []).forEach((s) => items.push({ at: s.scheduledAt, title: s.topic || 'Séance de mentorat', sub: `avec ${m.mentor.fullName}${s.place ? ' · ' + s.place : ''}`, href: '#mentor', kind: 'mentor' }));
+    });
+    (state.meetings || []).filter((m) => m.status === 'UPCOMING' || m.status === 'LIVE').forEach((m) => {
+      items.push({ at: m.startsAt, title: m.title, sub: `Réunion · ${m.organizer}`, href: 'reunions.html', kind: 'meeting', live: m.status === 'LIVE' });
+    });
+    return items.sort((a, b) => new Date(a.at) - new Date(b.at));
+  }
+
+  function itemHtml(it) {
+    const d = new Date(it.at);
+    return `<a class="ms-item" href="${it.href}"><span class="ms-item-date" aria-hidden="true"><b>${d.getDate()}</b><small>${d.toLocaleDateString('fr-FR', { month: 'short' })}</small></span><span class="ms-item-body"><strong>${esc(it.title)}${it.live ? '<span class="ms-live">EN DIRECT</span>' : ''}</strong><small>${esc(fmtDay(it.at))} à ${esc(fmtHour(it.at))} · ${esc(it.sub)}</small></span></a>`;
+  }
+
+  function renderSoon() {
+    const items = agendaItems().slice(0, 3);
+    $('msSoon').innerHTML = `<div class="ms-card-head"><h3>À venir</h3><a class="ms-link" href="#agenda">Tout l'agenda</a></div>` + (items.length
+      ? `<div class="ms-list">${items.map(itemHtml).join('')}</div>`
+      : '<p class="ms-empty">Rien de prévu pour le moment. Quand tu auras une séance de mentorat ou une réunion, elle apparaîtra ici.</p>');
+  }
+
+  function renderAgenda() {
+    const s = slot('agenda');
+    const items = agendaItems();
+    s.innerHTML = items.length
+      ? `<div class="ms-list">${items.map(itemHtml).join('')}</div>`
+      : '<div class="ms-card"><p class="ms-empty">Aucune séance ni réunion à venir. Les séances planifiées avec ton mentor et les réunions auxquelles tu es invité(e) s\'afficheront ici.</p></div>';
+  }
+
+  function alerts() {
+    const out = [];
+    const live = (state.meetings || []).find((m) => m.status === 'LIVE');
+    if (live) out.push(['🔴', `La réunion « ${live.title} » est en cours`, 'Rejoindre', 'reunions.html']);
+    ((state.mentoring && state.mentoring.mentorships) || []).forEach((m) => {
+      const soon = (m.upcomingSessions || []).find((s) => new Date(s.scheduledAt) - Date.now() < 36 * 3600000);
+      if (soon) {
+        const when = new Date(soon.scheduledAt);
+        const tomorrow = new Date(Date.now() + 86400000);
+        const day = when.toDateString() === new Date().toDateString() ? 'aujourd\'hui' : when.toDateString() === tomorrow.toDateString() ? 'demain' : fmtDay(when);
+        out.push(['📅', `Séance avec ${m.mentor.fullName} ${day} à ${fmtHour(when)}`, 'Voir', '#mentor']);
+      }
+      if ((m.toReview || []).length) out.push(['✍️', 'Donne ton avis sur ta dernière séance : ça aide ton mentor', 'Donner mon avis', '#mentor']);
+    });
+    if (state.unread > 0) out.push(['🔔', `${state.unread} notification${state.unread > 1 ? 's' : ''} non lue${state.unread > 1 ? 's' : ''}`, 'Lire', '#notifications']);
+    return out.slice(0, 3);
+  }
+
+  function renderAlerts() {
+    const list = alerts();
+    $('msAlerts').innerHTML = list.length ? `<div class="ms-list" role="region" aria-label="À ne pas manquer">${list.map(([i, t, cta, href]) => `<a class="ms-item unread" href="${href}"><span aria-hidden="true" style="font-size:1.3rem">${i}</span><span class="ms-item-body"><strong>${esc(t)}</strong></span><span class="ms-link">${esc(cta)} →</span></a>`).join('')}</div>` : '';
+  }
+
+  function renderForYou() {
+    const picks = SUGGEST[state.profileType] || SUGGEST.DEFAULT;
+    const label = (TYPES.find((t) => t.value === state.profileType) || {}).label;
+    $('msForYou').innerHTML = `<div class="ms-card-head"><h3>Pour toi</h3>${label ? `<small class="ms-empty">${esc(label)}</small>` : ''}</div><div class="ms-tiles">${picks.map(([i, t, d, h]) => `<a class="ms-tile" href="${h}"><span class="ms-tile-icon" aria-hidden="true">${i}</span><strong>${esc(t)}</strong><small>${esc(d)}</small></a>`).join('')}</div>`;
+  }
+
+  function renderShortcuts() {
+    const tiles = [
+      ['🧭', 'Test RIASEC', state.riasec ? `Ton profil : ${state.riasec.code}` : 'Découvre ton profil', state.riasec ? 'test-riasec.html?resultat' : 'test-riasec.html'],
+      ['💼', 'Métiers', '21 familles, 535 métiers', 'job.html'],
+      ['🎓', 'Formations', 'Ateliers et programmes', 'formations.html'],
+      ['🎯', 'Ressources', 'Concours, bourses, guides', 'ressources.html'],
+      ['🤝', 'Mentors', 'Ils t\'accompagnent', 'mentors.html'],
+      ['💬', 'Forum', 'Pose ta question', 'forum.html'],
+    ];
+    if (!state.isVisitor) tiles.push(['🗨️', 'Salon des membres', 'Discute avec les adhérents', 'salon.html']);
+    $('msShortcuts').innerHTML = `<div class="ms-card-head"><h3>Raccourcis</h3></div><div class="ms-tiles">${tiles.map(([i, t, d, h]) => `<a class="ms-tile" href="${h}"><span class="ms-tile-icon" aria-hidden="true">${i}</span><strong>${esc(t)}</strong><small>${esc(d)}</small></a>`).join('')}</div>`;
+  }
+
+  function renderHome() {
+    renderHello(); renderAlerts(); nextStepCard(); renderProgress(); if (!$('msNeeds').firstChild) renderNeeds(); renderSoon(); renderForYou(); renderShortcuts();
+    renderAgenda();
+    renderParcours();
+    renderFavoris();
+    renderMentorFallback();
+  }
+
+  // ---------- Panneaux annexes ----------
+  function buildOtherPanels() {
+    // Parcours : avancement + test + profil d'orientation
+    slot('parcours').innerHTML = '<div class="ms-card"><div class="ms-card-head"><h3>Mon avancement</h3></div><div id="msParcoursProgress"></div></div>';
+    move('profileRiasecBox', 'parcours');
+    move('profileSurveyBox', 'parcours');
+    move('profileFormationsBox', 'formations');
+    // Mentor : l'ancienne boîte (si le compte y a droit) + un message clair sinon
+    const m = slot('mentor');
+    m.innerHTML = '<div id="msMentorFallback"></div>';
+    move('profileMentorshipBox', 'mentor');
+    // Favoris : métiers (ancienne boîte) + ressources suivies
+    slot('favoris').innerHTML = '<div id="msFavOpps"></div>';
+    move('profileFavoritesBox', 'favoris');
+    // Agenda, notifications : rendus par le script
+    slot('notifications').innerHTML = '<div id="msNotifList"></div>';
+    // Communauté
+    const c = slot('communaute');
+    c.innerHTML = `<div class="ms-tiles">
+      <a class="ms-tile" href="forum-create.html"><span class="ms-tile-icon" aria-hidden="true">✍️</span><strong>Poser une question</strong><small>La communauté te répond.</small></a>
+      <a class="ms-tile" href="forum.html"><span class="ms-tile-icon" aria-hidden="true">💬</span><strong>Discussions actives</strong><small>Lis et participe.</small></a>
+      <a class="ms-tile" href="groupes.html"><span class="ms-tile-icon" aria-hidden="true">👥</span><strong>Groupes de mentors</strong><small>Rejoins un groupe de ton domaine.</small></a>
+      <a class="ms-tile" href="blog.html"><span class="ms-tile-icon" aria-hidden="true">📰</span><strong>Blog</strong><small>Conseils et témoignages.</small></a>
+      <a class="ms-tile" href="communaute.html"><span class="ms-tile-icon" aria-hidden="true">🌍</span><strong>Toute la communauté</strong><small>Salon, réunions, salon annuel.</small></a></div>`;
+    move('profileForumBox', 'communaute');
+    // Espaces liés à une fonction
+    ['profileBureauBox', 'profileMentorBox', 'profileSalonBox', 'profileMeetingsBox'].forEach((id) => move(id, 'espaces'));
+    slot('espaces').insertAdjacentHTML('beforeend', '<div id="msAdminTile"></div>');
+    // Compte
+    move('profileAccountBox', 'compte');
+  }
+
+  function renderParcours() { renderProgress(); }
+
+  function renderMentorFallback() {
+    const box = $('msMentorFallback');
+    if (!box) return;
+    const legacy = $('profileMentorshipBox');
+    const m = state.mentoring;
+    const legacyShown = legacy && !legacy.hidden;
+    if (legacyShown) { box.innerHTML = ''; return; }
+    if (!state.loaded.mentoring) { box.innerHTML = '<div class="ms-card"><p class="ms-empty">Chargement…</p></div>'; return; }
+    box.innerHTML = state.isVisitor || !(m && m.isAdherent)
+      ? '<div class="ms-card"><h3>Le mentorat est réservé aux adhérents</h3><p class="ms-empty">En rejoignant le club, tu peux demander un mentor qui t\'accompagne avec des objectifs et des étapes. En attendant, tu peux découvrir les mentors du club.</p><p style="margin:0.8rem 0 0;display:flex;gap:0.5rem;flex-wrap:wrap;"><a class="ms-btn ms-btn-gold" href="#accueil">Rejoindre le club</a><a class="ms-btn" href="mentors.html">Voir les mentors</a></p></div>'
+      : '<div class="ms-card"><p class="ms-empty">Ton suivi de mentorat apparaîtra ici.</p></div>';
+  }
+
+  function renderFavoris() {
+    const box = $('msFavOpps');
+    if (!box) return;
+    const STATUS = { APPLIED: 'Candidature envoyée', SUCCEEDED: 'Retenu·e 🎉', NOT_SELECTED: 'Non retenu·e', DID_NOT_APPLY: 'Pas candidaté' };
+    const outcomes = state.outcomes.map((o) => `<a class="ms-item" href="ressource.html?${o.opportunity && o.opportunity.slug ? 'slug=' + encodeURIComponent(o.opportunity.slug) : 'id=' + encodeURIComponent(o.opportunityId || '')}"><span class="ms-item-body"><strong>${esc((o.opportunity && o.opportunity.title) || 'Opportunité')}</strong><small>${esc(STATUS[o.status] || o.status)}</small></span><span class="ms-link">Ouvrir →</span></a>`).join('');
+    box.innerHTML = `<div class="ms-card"><div class="ms-card-head"><h3>🎯 Mes candidatures et opportunités suivies</h3><a class="ms-link" href="ressources.html">Voir les ressources</a></div>${outcomes ? `<div class="ms-list">${outcomes}</div>` : '<p class="ms-empty">Tu ne suis encore aucune opportunité. Ouvre une fiche de la rubrique Ressources pour indiquer où tu en es : on te relancera au bon moment.</p>'}${state.oppFavs.length ? `<p class="ms-empty" style="margin-top:0.7rem;">Tu as aussi ${state.oppFavs.length} fiche${state.oppFavs.length > 1 ? 's' : ''} gardée${state.oppFavs.length > 1 ? 's' : ''} en favori dans <a href="ressources.html">Ressources</a>.</p>` : ''}</div>`;
+  }
+
+  // ---------- Notifications ----------
+  function renderNotifs() {
+    const cnt = $('msNotifCount');
+    if (cnt) { cnt.hidden = state.unread <= 0; cnt.textContent = state.unread > 99 ? '99+' : String(state.unread); }
+    const box = $('msNotifList');
+    if (!box) return;
+    if (!state.loaded.notifs) { box.innerHTML = '<div class="ms-card"><p class="ms-empty">Chargement…</p></div>'; return; }
+    if (!state.notifs.length) { box.innerHTML = '<div class="ms-card"><p class="ms-empty">Aucune notification pour le moment. Les réponses à tes questions, les rappels et les invitations arriveront ici.</p></div>'; return; }
+    box.innerHTML = `<div class="ms-card-head" style="margin-bottom:0.6rem"><span class="ms-empty">${state.unread ? state.unread + ' non lue' + (state.unread > 1 ? 's' : '') : 'Tout est lu'}</span>${state.unread ? '<button type="button" class="ms-link" id="msReadAll">Tout marquer comme lu</button>' : ''}</div><div class="ms-list">${state.notifs.map((n) => {
+      const date = new Date(n.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+      const tag = n.url ? 'a' : 'div';
+      return `<${tag} class="ms-item${n.isRead ? '' : ' unread'}" ${n.url ? `href="${esc(n.url)}"` : ''} data-nid="${esc(n.id)}"><span class="ms-item-body"><strong>${esc(n.title)}</strong><small>${esc(n.message)} · ${esc(date)}</small></span></${tag}>`;
+    }).join('')}</div>`;
+    const all = $('msReadAll');
+    if (all) all.addEventListener('click', async () => {
+      all.disabled = true;
+      try { await window.Api.request('/notifications/read-all', { method: 'PATCH' }); state.notifs.forEach((n) => { n.isRead = true; }); state.unread = 0; renderNotifs(); renderAlerts(); } catch (_) { all.disabled = false; }
+    });
+    box.querySelectorAll('[data-nid]').forEach((el) => el.addEventListener('click', () => {
+      const n = state.notifs.find((x) => x.id === el.dataset.nid);
+      if (n && !n.isRead) { n.isRead = true; state.unread = Math.max(0, state.unread - 1); window.Api.request(`/notifications/${encodeURIComponent(n.id)}/read`, { method: 'PATCH' }).catch(() => {}); }
+    }));
+  }
+  function markNotifsSeen() { renderNotifs(); }
+
+  // ---------- Rôles : « Mes espaces » ----------
+  function renderRoles() {
+    const u = state.user || {};
+    const adminRoles = u.adminRoles || [];
+    const isAdmin = u.role === 'ULTRA_ADMIN' || adminRoles.length > 0;
+    const hasBureau = (u.bureauPositions || []).length > 0 || u.role === 'ULTRA_ADMIN';
+    const isMentor = adminRoles.includes('MENTOR_EXPERT');
+    const any = isAdmin || hasBureau || isMentor;
+    $('msNavEspaces').hidden = !any;
+    if (isAdmin) {
+      const adminUrl = location.protocol === 'file:' ? '../admin-frontend/index.html' : '/admin-frontend/index.html';
+      $('msAdminTile').innerHTML = `<div class="ms-card" style="margin-top:1rem"><h3>🛡️ Administration</h3><p class="ms-empty" style="margin-bottom:0.7rem">Gère les contenus et les accès qui relèvent de ton rôle.</p><a class="ms-btn ms-btn-gold" href="${adminUrl}">Ouvrir l'administration →</a></div>`;
+    }
+  }
+
+  // ---------- Chargement des données ----------
+  async function load() {
+    const A = window.Api;
+    state.profileType = (function () { try { return localStorage.getItem('mdt_profile_type') || null; } catch (_) { return null; } })();
+    const read = () => {
+      const r = readJson('lmdt_riasec_result', null);
+      state.riasec = r && /^[RIASEC]{3}$/.test(r.code) ? r : null;
+      state.favJobs = readJson('member_favorite_jobs', []);
+      state.formations = readJson('member_registered_formations', []);
+      const f = readJson('opp:favorites', []);
+      state.oppFavs = Array.isArray(f) ? f : Object.keys(f || {});
+    };
+    read();
+    renderHome();
+    window.addEventListener('lmdt:account-synced', () => { read(); renderHome(); });
+
+    const safe = (p) => p.catch(() => null);
+    const jobs = [
+      safe(A.request('/me/profile')).then((r) => { if (r && r.data) { state.profileType = r.data.profileType || state.profileType; if (r.data.profileType) { try { localStorage.setItem('mdt_profile_type', r.data.profileType); } catch (_) { /* stockage */ } } } state.loaded.profile = true; renderHome(); }),
+      safe(A.request('/me/outcomes')).then((r) => { state.outcomes = (r && r.data) || []; state.loaded.outcomes = true; renderHome(); }),
+      safe(A.request('/notifications?limit=30')).then((r) => { state.notifs = (r && r.data) || []; state.unread = (r && r.pagination && r.pagination.unreadCount) != null ? r.pagination.unreadCount : state.notifs.filter((n) => !n.isRead).length; state.loaded.notifs = true; renderNotifs(); renderAlerts(); }),
+    ];
+    if (!state.isVisitor) {
+      jobs.push(safe(A.mentoring.me()).then((r) => { state.mentoring = (r && r.data) || null; state.loaded.mentoring = true; renderHome(); }));
+      jobs.push(safe(A.request('/meetings')).then((r) => { state.meetings = (r && r.data) || []; state.loaded.meetings = true; renderHome(); }));
+    } else {
+      state.loaded.mentoring = true;
+      renderMentorFallback();
+    }
+    await Promise.all(jobs);
+  }
+
+  async function init() {
+    if (!$('msShell') || !window.Api || !window.Api.isLoggedIn || !window.Api.isLoggedIn()) return; // la page d'origine redirige vers la connexion
+    let user = readJson('currentUser', null);
+    state.user = user || {};
+    state.isVisitor = !user || user.role === 'VISITOR';
+    buildPanels();
+    buildHome();
+    buildOtherPanels();
+    renderRoles();
+    renderNotifs();
+    $('msLegacy').hidden = true; // toutes les boîtes ont été rangées dans leurs panneaux
+    const legacyMentor = $('profileMentorshipBox');
+    if (legacyMentor && window.MutationObserver) new MutationObserver(renderMentorFallback).observe(legacyMentor, { attributes: true, attributeFilter: ['hidden'] });
+    route();
+    // Le compte à jour (rôle, adhésion) arrive de l'API : on rafraîchit ce qui en dépend
+    try {
+      const me = await window.Api.auth.me();
+      if (me && me.data) { state.user = me.data; state.isVisitor = me.data.role === 'VISITOR'; }
+    } catch (_) { /* on garde le compte en cache */ }
+    renderRoles();
+    await load();
+    // Les anciennes boîtes se remplissent après coup : on remet à jour ce qui dépend de leur visibilité
+    setTimeout(renderMentorFallback, 1200);
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

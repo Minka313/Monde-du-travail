@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="css/profile-riasec.css?v=20261109-1">
     <script src="js/theme-engine.js"></script>
     <script src="js/wow-brand.js?v=20261024-1"></script>
+    <link rel="stylesheet" href="css/my-space.css?v=20261214-1">
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
@@ -77,29 +78,58 @@
     </div>
 </nav>
 
-<main id="main-content">
-    <!-- Profil Hero Banner -->
-    <section class="profile-hero">
-        <div class="container">
-            <div class="profile-header-flex">
+<main id="main-content" class="ms-main-wrap">
+    <div class="ms-shell" id="msShell">
+        <!-- Barre latérale : identité + navigation de l'espace personnel -->
+        <aside class="ms-side" aria-label="Mon espace">
+            <div class="ms-id">
                 <div class="profile-avatar-wrapper" id="profileAvatarWrapper" title="Cliquer pour changer ta photo de profil">
                     <div class="profile-avatar-big" id="profileBigAvatar">👤</div>
                     <button type="button" class="avatar-edit-badge" id="btnOpenAvatarModal" aria-label="Modifier la photo de profil" title="Modifier la photo">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
                             <circle cx="12" cy="13" r="4"></circle>
                         </svg>
                     </button>
                 </div>
-                <div class="profile-identity">
+                <div class="ms-id-text">
+                    <span class="ms-kicker">Mon espace</span>
                     <h1 id="profileFullName">Chargement...</h1>
                     <p id="profileEmail">Vérification de la session en cours...</p>
                     <div id="profileStatusBadge"></div>
                 </div>
             </div>
-        </div>
-    </section>
+            <nav class="ms-nav" id="msNav" aria-label="Sections de mon espace">
+                <a href="#accueil" data-panel="accueil"><span aria-hidden="true">🏠</span><span>Accueil</span></a>
+                <a href="#parcours" data-panel="parcours"><span aria-hidden="true">🧭</span><span>Mon parcours</span></a>
+                <a href="#formations" data-panel="formations"><span aria-hidden="true">🎓</span><span>Mes formations</span></a>
+                <a href="#mentor" data-panel="mentor"><span aria-hidden="true">🤝</span><span>Mon mentor</span></a>
+                <a href="#favoris" data-panel="favoris"><span aria-hidden="true">⭐</span><span>Mes favoris</span></a>
+                <a href="#agenda" data-panel="agenda"><span aria-hidden="true">📅</span><span>Agenda</span></a>
+                <a href="#notifications" data-panel="notifications"><span aria-hidden="true">🔔</span><span>Notifications</span><b class="ms-count" id="msNotifCount" hidden></b></a>
+                <a href="#communaute" data-panel="communaute"><span aria-hidden="true">💬</span><span>Communauté</span></a>
+                <a href="#espaces" data-panel="espaces" id="msNavEspaces" hidden><span aria-hidden="true">🏛️</span><span>Mes espaces</span></a>
+                <a href="#compte" data-panel="compte"><span aria-hidden="true">⚙️</span><span>Mon compte</span></a>
+            </nav>
+        </aside>
 
+        <!-- Contenu : un panneau à la fois -->
+        <div class="ms-content" id="msContent">
+            <section class="ms-panel" id="msPanel-accueil" data-panel="accueil" aria-labelledby="msTitle-accueil"></section>
+            <section class="ms-panel" id="msPanel-parcours" data-panel="parcours" aria-labelledby="msTitle-parcours" hidden></section>
+            <section class="ms-panel" id="msPanel-formations" data-panel="formations" aria-labelledby="msTitle-formations" hidden></section>
+            <section class="ms-panel" id="msPanel-mentor" data-panel="mentor" aria-labelledby="msTitle-mentor" hidden></section>
+            <section class="ms-panel" id="msPanel-favoris" data-panel="favoris" aria-labelledby="msTitle-favoris" hidden></section>
+            <section class="ms-panel" id="msPanel-agenda" data-panel="agenda" aria-labelledby="msTitle-agenda" hidden></section>
+            <section class="ms-panel" id="msPanel-notifications" data-panel="notifications" aria-labelledby="msTitle-notifications" hidden></section>
+            <section class="ms-panel" id="msPanel-communaute" data-panel="communaute" aria-labelledby="msTitle-communaute" hidden></section>
+            <section class="ms-panel" id="msPanel-espaces" data-panel="espaces" aria-labelledby="msTitle-espaces" hidden></section>
+            <section class="ms-panel" id="msPanel-compte" data-panel="compte" aria-labelledby="msTitle-compte" hidden></section>
+        </div>
+    </div>
+
+    <!-- Anciennes boîtes : my-space.js les range dans les panneaux ci-dessus (elles gardent leurs identifiants et leur logique) -->
+    <div id="msLegacy">
     <!-- Corps du Tableau de Bord -->
     <section class="section" style="padding-top: var(--space-6); background: #f8fafc;">
         <div class="container">
@@ -164,7 +194,7 @@
                     </div>
 
                     <!-- Formations réservées -->
-                    <div class="profile-box">
+                    <div class="profile-box" id="profileFormationsBox">
                         <h2><span>🎓</span> Mes Inscriptions aux Formations</h2>
                         <div id="profileFormationsList">
                             <div class="profile-empty-hint">
@@ -181,18 +211,18 @@
                     </div>
 
                     <!-- Métiers favoris -->
-                    <div class="profile-box">
+                    <div class="profile-box" id="profileFavoritesBox">
                         <h2><span>⭐</span> Mes Métiers & Domaines Favoris</h2>
                         <div id="profileFavoriteJobsList">
                             <div class="profile-empty-hint">
                                 <p>Aucun métier enregistré dans tes favoris pour le moment.</p>
-                                <a href="job.html" class="btn btn-outline btn-sm">🧭 Découvrir les métiers &rarr;</a>
+                                <a href="job.html" class="btn btn-primary btn-sm">🧭 Découvrir les métiers &rarr;</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Forum & Échanges -->
-                    <div class="profile-box">
+                    <div class="profile-box" id="profileForumBox">
                         <h2><span>💬</span> Communauté & Forum</h2>
                         <p style="color: var(--color-gray-600); font-size: 0.95rem; margin-bottom: 1rem;">
                             Participe aux discussions, pose tes questions d'orientation et partage tes retours d'expérience.
@@ -206,7 +236,7 @@
 
                 <!-- Colonne Latérale / Sidebar Membre -->
                 <aside class="profile-side-col">
-                    <div class="profile-box">
+                    <div class="profile-box" id="profileSurveyBox">
                         <h2><span>🎯</span> Mon profil d'orientation</h2>
                         <div id="profileSurveySummary" style="font-size: 0.9rem; line-height: 1.7; color: var(--color-gray-700);">
                             <p style="margin:0;">Dis-nous qui tu es pour recevoir des suggestions adaptées.</p>
@@ -214,7 +244,7 @@
                         <button type="button" class="btn btn-outline btn-sm" id="btnEditSurvey" style="width: 100%; justify-content: center; margin-top: 0.75rem;">Compléter mon profil</button>
                     </div>
 
-                    <div class="profile-box">
+                    <div class="profile-box" id="profileAccountBox">
                         <h2><span>📋</span> Informations Compte</h2>
                         <div style="font-size: 0.9rem; line-height: 1.8; color: var(--color-gray-700);">
                             <div><strong>Statut :</strong> <span id="sideStatusText">Adhérent</span></div>
@@ -244,6 +274,7 @@
             </div>
         </div>
     </section>
+</div>
 </main>
 
 <footer data-layout="footer" class="site-footer">
@@ -1193,6 +1224,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
+<script defer src="js/my-space.js?v=20261214-1"></script>
 <script defer src="js/pwa.js?v=20261028-1"></script>
 <script>
   // Situation du membre (facultative) : adapte l'accueil et les recommandations
