@@ -13,6 +13,7 @@ const STATIC_PAGES = [
   { path: '/guide', changefreq: 'monthly', priority: '0.5' },
   { path: '/legal', changefreq: 'yearly', priority: '0.3' },
   { path: '/devenir-mentor', changefreq: 'monthly', priority: '0.5' },
+  { path: '/mentors', changefreq: 'weekly', priority: '0.6' },
 ];
 
 // Les fiches métiers sont rendues depuis le catalogue d'orientation, indexé par slug.

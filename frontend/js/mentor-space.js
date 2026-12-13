@@ -582,6 +582,10 @@
             ${field('city', 'Ville', { max: 100 })}
             ${field('languages', 'Langues parlées', { max: 150, placeholder: 'Ex. : français, wolof, anglais' })}
             ${field('linkedinUrl', 'Profil en ligne (LinkedIn…)', { placeholder: 'https://' })}
+            <label style="display:flex;gap:0.55rem;align-items:flex-start;font-weight:400;">
+              <input type="checkbox" name="isPublic" ${p.isPublic ? 'checked' : ''} style="margin-top:0.25rem;">
+              <span><strong>Apparaître dans l'annuaire public des mentors</strong><br><span class="ms-hint">Les jeunes (même sans compte) verront ton nom, ta photo, ton métier, tes domaines, ta présentation, ta ville et tes langues. Jamais ton e-mail, ton téléphone ni ton profil en ligne. Tu peux retirer ton accord à tout moment ; ton métier, tes domaines et ta présentation doivent être remplis.</span></span>
+            </label>
             <button type="submit" class="ms-btn ms-btn-primary">Enregistrer mon profil</button>
           </form>
         </section>`;
@@ -1078,6 +1082,7 @@
       if (profileForm) {
         e.preventDefault();
         const body = Object.fromEntries(['headline', 'organization', 'domains', 'bio', 'experience', 'city', 'languages', 'linkedinUrl'].map((k) => [k, profileForm[k].value.trim() || null]));
+        body.isPublic = Boolean(profileForm.isPublic?.checked);
         if (!body.headline || !body.domains || !body.bio) { toast('Indique au moins ton métier, tes domaines et une présentation', 'error'); return; }
         if (await run(profileForm.querySelector('button[type=submit]'), () => api('/profile', json('PUT', body)), 'Profil de mentor enregistré')) refresh();
         return;
