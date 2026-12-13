@@ -179,81 +179,6 @@
             </div>
         </section>
 
-        <!-- Simulateur Express d'Orientation Soft Skills -->
-        <section class="section section-simulator scene" id="scene-diagnostic" style="background: var(--bg-alt, #f8fafc); padding: var(--space-8, 3rem) 0; border-top: 1px solid var(--border-color, #e2e8f0); border-bottom: 1px solid var(--border-color, #e2e8f0);">
-            <div class="container page-content">
-                <div class="simulator-card reveal-up">
-                    <div class="simulator-header text-center" style="max-width: 720px; margin: 0 auto 2rem auto;">
-                        <span class="section-label" style="display:inline-block;margin-bottom:0.4rem;">🧭 Diagnostic Express</span>
-                        <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">Quelle compétence clé te manque-t-il ?</h2>
-                        <p style="color: var(--text-muted, #64748b); font-size: 0.95rem;">En 2 clics, identifie le module d'immersion adapté pour propulser ton insertion ou accélérer ta carrière.</p>
-                    </div>
-
-                    <div class="simulator-interactive-area" id="softSkillsSimulator">
-                        <!-- Étape 1 : Profil -->
-                        <div class="simulator-step active" id="simStep1">
-                            <h4 class="sim-question-title">1. Quel est ton profil actuel ?</h4>
-                            <div class="sim-options-grid">
-                                <button type="button" class="sim-option-btn" data-profile="etudiant">
-                                    <span class="sim-opt-icon">🎓</span>
-                                    <span class="sim-opt-text"><strong>Étudiant / En fin de cycle</strong><br><small style="color:#64748b;">Je prépare ma transition vers l'entreprise</small></span>
-                                </button>
-                                <button type="button" class="sim-option-btn" data-profile="chercheur">
-                                    <span class="sim-opt-icon">💼</span>
-                                    <span class="sim-opt-text"><strong>Primo-demandeur d'emploi</strong><br><small style="color:#64748b;">Je souhaite booster mon CV et réussir mes entretiens</small></span>
-                                </button>
-                                <button type="button" class="sim-option-btn" data-profile="pro">
-                                    <span class="sim-opt-icon">🚀</span>
-                                    <span class="sim-opt-text"><strong>Jeune professionnel en poste</strong><br><small style="color:#64748b;">Je veux monter en responsabilités et manager</small></span>
-                                </button>
-                                <button type="button" class="sim-option-btn" data-profile="porteur">
-                                    <span class="sim-opt-icon">💡</span>
-                                    <span class="sim-opt-text"><strong>Porteur de projet / Entrepreneur</strong><br><small style="color:#64748b;">Je veux concrétiser et monétiser une idée en Afrique</small></span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Étape 2 : Défi -->
-                        <div class="simulator-step" id="simStep2" style="display:none;">
-                            <div class="sim-back-nav">
-                                <button type="button" class="btn-sim-back" id="btnSimBack">&larr; Modifier mon profil</button>
-                            </div>
-                            <h4 class="sim-question-title">2. Quel est ton défi prioritaire aujourd'hui ?</h4>
-                            <div class="sim-options-grid">
-                                <button type="button" class="sim-option-btn" data-target-training="Prise de parole en public">
-                                    <span class="sim-opt-icon">🗣️</span>
-                                    <span class="sim-opt-text"><strong>Prise de parole & Éloquence</strong><br><small style="color:#64748b;">Vaincre le trac, structurer un pitch et captiver mon auditoire</small></span>
-                                </button>
-                                <button type="button" class="sim-option-btn" data-target-training="Leadership & Management">
-                                    <span class="sim-opt-icon">🤝</span>
-                                    <span class="sim-opt-text"><strong>Leadership & Travail d'équipe</strong><br><small style="color:#64748b;">Fédérer une équipe, déléguer et résoudre les conflits</small></span>
-                                </button>
-                                <button type="button" class="sim-option-btn" data-target-training="Entrepreneuriat">
-                                    <span class="sim-opt-icon">⚡</span>
-                                    <span class="sim-opt-text"><strong>Entrepreneuriat & Innovation</strong><br><small style="color:#64748b;">Valider mon modèle économique et décrocher mes premiers clients</small></span>
-                                </button>
-                                <button type="button" class="sim-option-btn" data-target-training="Énergies renouvelables">
-                                    <span class="sim-opt-icon">🌱</span>
-                                    <span class="sim-opt-text"><strong>Transition Écologique & Climat</strong><br><small style="color:#64748b;">Découvrir les métiers d'avenir du solaire et de l'énergie en Afrique</small></span>
-                                </button>
-                                <button type="button" class="sim-option-btn" data-target-training="Développement personnel">
-                                    <span class="sim-opt-icon">🧠</span>
-                                    <span class="sim-opt-text"><strong>Mindset & Clarté Professionnelle</strong><br><small style="color:#64748b;">Vaincre la procrastination et aligner mes valeurs professionnelles</small></span>
-                                </button>
-                                <button type="button" class="sim-option-btn" data-target-training="Communication efficace">
-                                    <span class="sim-opt-icon">💬</span>
-                                    <span class="sim-opt-text"><strong>Communication & Négociation</strong><br><small style="color:#64748b;">Mieux écouter, négocier avec tact et enrichir mon réseau</small></span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Étape 3 : Résultat Recommandé -->
-                        <div class="simulator-result" id="simResult" style="display:none;"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <section class="section scene" id="scene-catalogue" style="padding-top: var(--space-8);">
             <div class="container page-content">
                 <div class="section-header reveal-up">
@@ -1023,75 +948,6 @@
           }
         }
 
-        function initSimulator() {
-          const simStep1 = document.getElementById('simStep1');
-          const simStep2 = document.getElementById('simStep2');
-          const simResult = document.getElementById('simResult');
-          const btnSimBack = document.getElementById('btnSimBack');
-
-          if (!simStep1 || !simStep2 || !simResult) return;
-
-          let chosenProfile = '';
-
-          simStep1.querySelectorAll('.sim-option-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              chosenProfile = btn.getAttribute('data-profile');
-              simStep1.style.display = 'none';
-              simStep2.style.display = 'block';
-            });
-          });
-
-          if (btnSimBack) {
-            btnSimBack.addEventListener('click', () => {
-              simStep2.style.display = 'none';
-              simStep1.style.display = 'block';
-            });
-          }
-
-          simStep2.querySelectorAll('.sim-option-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const targetTitle = btn.getAttribute('data-target-training');
-              const matched = allFormations.find(f => f.title === targetTitle) || allFormations[0];
-
-              if (!matched) return;
-
-              simStep2.style.display = 'none';
-              simResult.style.display = 'block';
-
-              simResult.innerHTML = `
-                <div class="sim-result-card reveal-scale">
-                  <span class="sim-result-badge">🎯 Recommandation personnalisée pour ton profil</span>
-                  <h3 style="font-size:1.35rem;color:#0f172a;margin:0.5rem 0;">${escapeHtml(matched.icon || '🎓')} ${escapeHtml(matched.title)}</h3>
-                  <p style="color:#475569;font-size:0.95rem;max-width:680px;margin:0 auto 1.25rem auto;line-height:1.6;">${escapeHtml(matched.description)}</p>
-                  <div style="display:flex;gap:0.75rem;justify-content:center;align-items:center;flex-wrap:wrap;">
-                    <button type="button" class="btn btn-primary btn-sm" id="btnSimOpenMatched" style="background:#0284c7;border-color:#0284c7;color:#fff;padding:0.6rem 1.4rem;font-weight:600;">
-                      Consulter ce programme &rarr;
-                    </button>
-                    <button type="button" class="btn btn-outline btn-sm" id="btnSimReset">
-                      Refaire le diagnostic
-                    </button>
-                  </div>
-                </div>
-              `;
-
-              const openBtn = simResult.querySelector('#btnSimOpenMatched');
-              if (openBtn) {
-                openBtn.addEventListener('click', () => {
-                  openFormationDetailModal(matched);
-                });
-              }
-
-              const resetBtn = simResult.querySelector('#btnSimReset');
-              if (resetBtn) {
-                resetBtn.addEventListener('click', () => {
-                  simResult.style.display = 'none';
-                  simStep1.style.display = 'block';
-                });
-              }
-            });
-          });
-        }
-
         async function loadCategories() {
           try {
             const res = await window.Api.formations.getCategories();
@@ -1454,7 +1310,6 @@
 
         await loadCategories();
         initSearchInput();
-        initSimulator();
         renderCards();
         checkInitialUrlParams();
       });
