@@ -3,7 +3,7 @@ const { BadRequestError } = require('../utils/errors');
 
 // Données personnelles synchronisées entre les appareils d'un compte.
 // Liste fermée : rien d'autre ne peut être rangé ici.
-const KEY_PATTERN = /^(opp:favorites|member_favorite_jobs|lmdt_riasec_result|opp:docs:[A-Za-z0-9_-]{1,64})$/;
+const KEY_PATTERN = /^(opp:favorites|member_favorite_jobs|member_favorite_formations|member_favorite_mentors|mdt_pathway|lmdt_riasec_result|opp:docs:[A-Za-z0-9_-]{1,64})$/;
 // Le corps d'une requête est limité à 10 ko (app.js) : une valeur reste bien en dessous
 const MAX_VALUE_BYTES = 6000;
 const MAX_KEYS_PER_USER = 300;

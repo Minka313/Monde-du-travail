@@ -25,8 +25,8 @@ Exploitation : GitHub Actions (CI, sauvegarde hebdo chiffrée, veille horaire)
 | A2 | Rester en monolithe modulaire (un module par espace : routes, contrôleurs, services) | Équipe réduite ; simple à déployer et à reprendre |
 | A3 | Pas de framework frontend maintenant | Pages légères pour mobiles à faible débit ; on isole les modules JS et on partage un noyau (`layout.js`, `frontend-api.js`) |
 | A4 | Migrations **additives** uniquement, via `./scripts/migrer-prod.sh` | Zéro perte ; retour arrière simple |
-| A5 | Données relationnelles en vraies tables ; `UserSavedData` reste pour les préférences locales | Favoris et parcours doivent être interrogeables et comptés |
-| A6 | Recherche globale en PostgreSQL (`pg_trgm` + `unaccent`), sans service externe | Gratuit, assez pour quelques milliers de fiches ; moteur dédié seulement si la volumétrie l'exige |
+| A5 | **Corrigé (2026-12-13) :** favoris, résultat RIASEC et parcours restent dans `UserSavedData` (déjà synchronisé entre appareils) ; clés ajoutées : `member_favorite_formations`, `member_favorite_mentors`, `mdt_pathway` | Les tables `Favorite` et `RiasecResult` auraient fait doublon. Les comptages d'impact passent par les événements d'analytique existants (`riasec_result`...) |
+| A6 | Recherche globale en PostgreSQL (`ILIKE` insensible à la casse via Prisma, comme les services existants), sans extension ni service externe | Gratuit, assez pour quelques milliers de fiches ; moteur dédié seulement si la volumétrie l'exige |
 | A7 | Sécurité par défaut : RLS activé sur toutes les tables, sans politique publique | Le backend (propriétaire) n'est pas affecté ; l'API Supabase ne peut rien exposer |
 
 ## 3. Modules et frontières
@@ -102,7 +102,12 @@ Mesurer d'abord (Lighthouse mobile sur l'accueil, métiers, ressources). Pistes 
 7. Source des formations ; règle de fraîcheur des ressources.
 Chaque étape : migration additive, tests, démonstration, validation, puis push.
 
-## 12. Risques
+## 12. Avancement (2026-12-13)
+- Fait en local et testé sur une base jetable : migration RLS (55 tables sur 55), `ProfileType` + `GET/PUT /api/me/profile`, `MentorProfile.isPublic` (consentement, profil complet exigé), annuaire public `GET /api/mentors`, nouvelles clés `UserSavedData`.
+- Les tables `Favorite`, `Pathway`, `PathwayStep`, `RiasecResult` de la section 4 sont **abandonnées** (voir A5).
+- Tests : 47 suites sur 50 passent ; `meetings` et `mentoring-sessions` échouent aussi sans ces changements (rôles de démarrage absents d'une base vierge) ; `avatar` dépend du réseau.
+
+## 13. Risques
 | Risque | Réponse |
 |---|---|
 | État du RLS inconnu | Vérification en lecture seule dès que le réseau le permet |

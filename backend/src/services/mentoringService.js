@@ -42,7 +42,7 @@ const frDateTime = (d) => new Date(d).toLocaleString('fr-FR', { weekday: 'long',
 const PROFILE_FIELDS = ['headline', 'organization', 'domains', 'bio', 'experience', 'linkedinUrl', 'city', 'languages'];
 function mentorProfileDto(profile) {
   if (!profile) return null;
-  return Object.fromEntries(PROFILE_FIELDS.map((k) => [k, profile[k] || null]));
+  return { ...Object.fromEntries(PROFILE_FIELDS.map((k) => [k, profile[k] || null])), isPublic: Boolean(profile.isPublic) };
 }
 
 function sessionDto(session) {
@@ -518,6 +518,7 @@ class MentoringService {
       linkedinUrl: application?.linkedinUrl || null,
       city: null,
       languages: null,
+      isPublic: false,
       complete: false,
       draft: true,
     };
@@ -527,6 +528,17 @@ class MentoringService {
     if (!isMentor(user)) throw new ForbiddenError('Réservé aux mentors du club');
     const clean = Object.fromEntries(PROFILE_FIELDS.filter((k) => data[k] !== undefined).map((k) => [k, String(data[k] || '').trim() || null]));
     if (clean.linkedinUrl && !/^https?:\/\//.test(clean.linkedinUrl)) throw new BadRequestError('Le lien doit commencer par https://');
+    if (typeof data.isPublic === 'boolean') {
+      if (data.isPublic) {
+        // On ne publie qu'un profil assez complet pour être utile à un jeune
+        const current = await prisma.mentorProfile.findUnique({ where: { userId: user.id } });
+        const merged = { ...(current || {}), ...clean };
+        if (!(merged.headline && merged.domains && merged.bio)) {
+          throw new BadRequestError('Complète ton titre, tes domaines et ta présentation avant d\'apparaître dans l\'annuaire public');
+        }
+      }
+      clean.isPublic = data.isPublic;
+    }
     const profile = await prisma.mentorProfile.upsert({
       where: { userId: user.id },
       update: clean,

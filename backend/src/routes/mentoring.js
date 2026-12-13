@@ -58,6 +58,7 @@ const schemas = {
       linkedinUrl: z.string().trim().max(300).nullable().optional(),
       city: z.string().trim().max(100).nullable().optional(),
       languages: z.string().trim().max(150).nullable().optional(),
+      isPublic: z.boolean().optional(),
     }).strict(),
   }),
   feedback: z.object({ body: z.object({ rating: z.number().int().min(1).max(5), comment: z.string().trim().max(1500).nullable().optional() }).strict() }),

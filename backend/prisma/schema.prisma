@@ -565,6 +565,8 @@ model User {
   twoFactorEmailExpires  DateTime?
   twoFactorEmailAttempts Int                     @default(0)
   avatarUrl              String?                 @map("avatar_url")
+  // Situation du membre (facultatif) : sert à adapter l'accueil et les recommandations
+  profileType            ProfileType?
   createdAt              DateTime                @default(now())
   updatedAt              DateTime                @updatedAt
   lastLoginAt            DateTime?
@@ -887,10 +889,13 @@ model MentorProfile {
   linkedinUrl  String?
   city         String?
   languages    String?
+  // Consentement du mentor à figurer dans l'annuaire public (désactivé par défaut)
+  isPublic     Boolean  @default(false)
   updatedAt    DateTime @updatedAt
   createdAt    DateTime @default(now())
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@index([isPublic])
   @@map("mentor_profiles")
 }
 
@@ -1177,6 +1182,15 @@ model ApprovalStep {
 // (ADMIN_FORMATION, ADMIN_METIER, ADMIN_BLOG, ADMIN_FORUM...) vivent
 // uniquement dans AdminRole/UserAdminRole : c'est la table RBAC qui fait foi.
 // ADMIN = membre du staff (au moins un rôle admin approuvé ou rôle de base).
+enum ProfileType {
+  LYCEEN
+  ETUDIANT
+  DIPLOME
+  EMPLOI
+  ENTREPRENEUR
+  AUTRE
+}
+
 enum Role {
   ADMIN
   MEMBER
