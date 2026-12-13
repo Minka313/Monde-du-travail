@@ -9,6 +9,7 @@ const rateLimit = require('express-rate-limit');
 const cookieParser = require('cookie-parser');
 const logger = require('./utils/logger');
 const errorHandler = require('./middleware/errorHandler');
+const { ForbiddenError } = require('./utils/errors');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
 const eventRoutes = require('./routes/events');
@@ -63,7 +64,8 @@ const corsOptions = {
     if (!origin || allowedOrigins.includes(origin) || extraOrigins.includes(origin) || vercelPreviewOk) {
       callback(null, true);
     } else {
-      callback(new Error('Origin not allowed by CORS'));
+      // Refus propre (403) : une origine inconnue n'est pas une panne serveur et ne doit pas alerter Sentry
+      callback(new ForbiddenError('Origine non autorisée'));
     }
   },
   credentials: true,

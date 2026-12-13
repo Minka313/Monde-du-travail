@@ -35,7 +35,8 @@ cors() {
   if [ "$attendu" = "accepte" ]; then
     if [ "$code" = "200" ] && [ "$acao" = "$origine" ]; then pass "$nom"; else fail "$nom : code $code, en-tête « $acao »"; fi
   else
-    if [ "$code" = "200" ] && [ -z "$acao" ]; then pass "$nom"; else fail "$nom : code $code, en-tête « $acao » (le CORS n'est pas strict ou le site ne répond pas)"; fi
+    # Refus propre : 403 (nouveau) ou 200 sans en-tête d'autorisation ; jamais 500 (erreur serveur) ni en-tête accordé
+    if { [ "$code" = "403" ] || [ "$code" = "200" ]; } && [ -z "$acao" ]; then pass "$nom (code $code)"; else fail "$nom : code $code, en-tête « $acao » (le CORS n'est pas strict ou le site ne répond pas)"; fi
   fi
 }
 
