@@ -613,8 +613,8 @@
               else if (adminRoles.includes('ADMIN_FORUM')) targetHash = 'forum';
               window.location.href = '../admin-frontend/index.html#' + targetHash;
             } else {
-              // Membre normal → accueil
-              window.location.href = 'index.html';
+              // Membre normal → son espace personnel, centre de la plateforme
+              window.location.href = 'profile.html';
             }
           } catch (error) {
             const status = error.status;
