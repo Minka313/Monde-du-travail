@@ -55,9 +55,9 @@ Favorite        id, userId, itemType (JOB|FORMATION|RESOURCE|MENTOR), itemId, cr
                 @@unique([userId,itemType,itemId])
 Pathway         id, userId, title, createdAt           -- un parcours par objectif
 PathwayStep     id, pathwayId, order, itemType, itemId, status (TODO|DOING|DONE), note
-MentorGroup     id, title, domain, format, status, createdById, capacity
-MentorGroupMember id, groupId, userId, role (MENTOR|MENTEE), joinedAt  @@unique([groupId,userId])
-MentorGroupSession id, groupId, startsAt, meetingId?   -- réutilise Meeting existant
+MentorGroup     id, title, description, domain, mentorId, capacity, status (OPEN|CLOSED|ARCHIVED), createdById   [FAIT]
+MentorGroupMember id, groupId, userId, status (PENDING|ACTIVE|REFUSED|LEFT), message  @@unique([groupId,userId])   [FAIT]
+MentorGroupSession id, groupId, meetingId (unique), topic   -- réutilise Meeting (visio, invités, rappels)   [FAIT]
 RiasecResult    id, userId, scores Json, topCodes String, createdAt
 -- V2: Group, GroupMember, GroupPost (communauté)
 ```
@@ -106,6 +106,8 @@ Chaque étape : migration additive, tests, démonstration, validation, puis push
 - Fait en local et testé sur une base jetable : migration RLS (55 tables sur 55), `ProfileType` + `GET/PUT /api/me/profile`, `MentorProfile.isPublic` (consentement, profil complet exigé), annuaire public `GET /api/mentors`, nouvelles clés `UserSavedData`.
 - Les tables `Favorite`, `Pathway`, `PathwayStep`, `RiasecResult` de la section 4 sont **abandonnées** (voir A5).
 - Tests : 47 suites sur 50 passent ; `meetings` et `mentoring-sessions` échouent aussi sans ces changements (rôles de démarrage absents d'une base vierge) ; `avatar` dépend du réseau.
+
+- Mentorat collectif (migration `20261213150000_mentorat_collectif`, API `/api/mentor-groups`, page `groupes.html`) : groupes animés par un mentor, demandes validées par le mentor ou la Présidence, places limitées, séances = réunions en visio dont les invités suivent les membres actifs. Les membres ne voient jamais la liste des autres membres. Tests : `mentor-groups.test.js` (10).
 
 ## 13. Risques
 | Risque | Réponse |

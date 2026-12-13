@@ -49,12 +49,14 @@ const canOrganize = async (user) => Boolean(await organizerLevel(user));
 
 /** Personnes qu'un mentor (non membre du bureau) peut inviter : ses mentorés, les autres mentors, le bureau */
 async function mentorCircleIds(user) {
-  const [mentees, mentors, bureau] = await Promise.all([
+  const [mentees, groupMembers, mentors, bureau] = await Promise.all([
     prisma.mentorship.findMany({ where: { mentorId: user.id, menteeId: { not: null } }, select: { menteeId: true } }),
+    // Membres actifs des groupes de mentorat collectif animés par ce mentor
+    prisma.mentorGroupMember.findMany({ where: { status: 'ACTIVE', group: { mentorId: user.id } }, select: { userId: true } }),
     prisma.userAdminRole.findMany({ where: { isActive: true, status: 'APPROVED', role: { name: MENTOR_ROLE } }, select: { userId: true } }),
     prisma.clubAssignment.findMany({ where: { isActive: true }, select: { userId: true } }),
   ]);
-  return new Set([...mentees.map((m) => m.menteeId), ...mentors.map((m) => m.userId), ...bureau.map((b) => b.userId)]);
+  return new Set([...mentees.map((m) => m.menteeId), ...groupMembers.map((m) => m.userId), ...mentors.map((m) => m.userId), ...bureau.map((b) => b.userId)]);
 }
 
 const INCLUDE = {

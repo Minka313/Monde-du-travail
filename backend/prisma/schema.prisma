@@ -567,6 +567,9 @@ model User {
   avatarUrl              String?                 @map("avatar_url")
   // Situation du membre (facultatif) : sert à adapter l'accueil et les recommandations
   profileType            ProfileType?
+  mentorGroupsLed        MentorGroup[]           @relation("MentorGroupMentor")
+  mentorGroupsCreated    MentorGroup[]           @relation("MentorGroupCreator")
+  mentorGroupMemberships MentorGroupMember[]
   createdAt              DateTime                @default(now())
   updatedAt              DateTime                @updatedAt
   lastLoginAt            DateTime?
@@ -829,25 +832,26 @@ model MentorRequest {
 // Notes privées de la Présidence sur un mentor (jamais visibles du mentor)
 // Réunion en visio du club (bureau, mentors, adhérents ou personnes choisies) : salle ouverte par l'organisateur
 model Meeting {
-  id                 String           @id @default(cuid())
+  id                 String              @id @default(cuid())
   title              String
   description        String?
   startsAt           DateTime
-  durationMinutes    Int              @default(60)
+  durationMinutes    Int                 @default(60)
   // Groupes invités : BUREAU, MENTORS, MEMBERS (tous les adhérents)
-  audiences          String[]         @default([])
+  audiences          String[]            @default([])
   createdById        String
-  visioStatus        String           @default("CLOSED")
+  visioStatus        String              @default("CLOSED")
   visioRoomId        String?
   cancelledAt        DateTime?
   // Rappels automatiques (veille, puis peu avant) et dernier rappel envoyé à la main par l'organisateur
   reminderDaySentAt  DateTime?
   reminderSoonSentAt DateTime?
   manualReminderAt   DateTime?
-  createdAt          DateTime         @default(now())
-  updatedAt          DateTime         @updatedAt
-  createdBy          User             @relation("MeetingCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  createdBy          User                @relation("MeetingCreator", fields: [createdById], references: [id], onDelete: Cascade)
   invitees           MeetingInvitee[]
+  groupSession       MentorGroupSession?
 
   @@index([startsAt])
   @@index([createdById])
@@ -1394,4 +1398,59 @@ model AnalyticsDailyStat {
   @@index([entityType, entityId], map: "idx_analytics_daily_stats_entity")
   @@index([eventType], map: "idx_analytics_daily_stats_type")
   @@map("analytics_daily_stats")
+}
+
+// ===== Mentorat collectif =====
+// Un groupe est animé par un mentor (ou plusieurs séances pour un même groupe de mentorés).
+// status : OPEN (demandes acceptées), CLOSED (complet ou fermé aux demandes), ARCHIVED (terminé)
+model MentorGroup {
+  id          String               @id @default(cuid())
+  title       String
+  description String?
+  domain      String?
+  mentorId    String
+  capacity    Int                  @default(10)
+  status      String               @default("OPEN")
+  createdById String
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+  mentor      User                 @relation("MentorGroupMentor", fields: [mentorId], references: [id], onDelete: Cascade)
+  createdBy   User                 @relation("MentorGroupCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  members     MentorGroupMember[]
+  sessions    MentorGroupSession[]
+
+  @@index([status])
+  @@index([mentorId])
+  @@map("mentor_groups")
+}
+
+// status : PENDING (demande en attente), ACTIVE (membre), REFUSED, LEFT (parti ou retiré)
+model MentorGroupMember {
+  id        String      @id @default(cuid())
+  groupId   String
+  userId    String
+  status    String      @default("PENDING")
+  message   String?
+  decidedAt DateTime?
+  createdAt DateTime    @default(now())
+  group     MentorGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, userId])
+  @@index([userId])
+  @@map("mentor_group_members")
+}
+
+// Séance d'un groupe : une réunion en visio (invités, rappels et salle gérés par les Réunions)
+model MentorGroupSession {
+  id        String      @id @default(cuid())
+  groupId   String
+  meetingId String      @unique
+  topic     String?
+  createdAt DateTime    @default(now())
+  group     MentorGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  meeting   Meeting     @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+
+  @@index([groupId])
+  @@map("mentor_group_sessions")
 }

@@ -122,11 +122,11 @@
       "headers": { "Location": "/ressources" }
     },
     {
-      "src": "^/(about|formations|opportunites|job|job-detail|blog|blog-post|forum|forum-topic|forum-create|login|reset-password|bureau|formation-detail|mentor|test-riasec|opportunite|guide|legal|devenir-mentor|mentors|ressources|ressource)$",
+      "src": "^/(about|formations|opportunites|job|job-detail|blog|blog-post|forum|forum-topic|forum-create|login|reset-password|bureau|formation-detail|mentor|test-riasec|opportunite|guide|legal|devenir-mentor|mentors|ressources|ressource|groupes)$",
       "dest": "/frontend/$1.html"
     },
     {
-      "src": "^/(about|formations|opportunites|job|job-detail|blog|blog-post|forum|forum-topic|forum-create|login|reset-password|bureau|formation-detail|mentor|test-riasec|opportunite|guide|legal|devenir-mentor|mentors|ressources|ressource)\\.html$",
+      "src": "^/(about|formations|opportunites|job|job-detail|blog|blog-post|forum|forum-topic|forum-create|login|reset-password|bureau|formation-detail|mentor|test-riasec|opportunite|guide|legal|devenir-mentor|mentors|ressources|ressource|groupes)\\.html$",
       "dest": "/frontend/$1.html"
     },
     {
