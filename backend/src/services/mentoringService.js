@@ -13,6 +13,7 @@ const { NotFoundError, BadRequestError, ForbiddenError } = require('../utils/err
 const { MENTOR_TEMPLATES } = require('../config/reportTemplates');
 const ReportService = require('./reportService');
 const FormationService = require('./formationService');
+const { summary: goalsSummary } = require('./mentorshipGoalService');
 const NotificationService = require('./notificationService');
 const AuditService = require('./auditService');
 const logger = require('../utils/logger');
@@ -184,6 +185,7 @@ class MentoringService {
           mentee: { select: USER_SUMMARY },
           reports: { select: { id: true, status: true, createdAt: true }, orderBy: { createdAt: 'desc' } },
           sessions: { where: { status: 'PLANNED', scheduledAt: { gte: new Date(Date.now() - 3 * 3600000) } }, orderBy: { scheduledAt: 'asc' }, take: 5 },
+          objectives: { select: { status: true } },
         },
         orderBy: [{ status: 'asc' }, { startDate: 'desc' }],
       }),
@@ -234,6 +236,7 @@ class MentoringService {
         id: m.id,
         status: m.status,
         goals: m.goals,
+        objectives: goalsSummary(m.objectives),
         startDate: m.startDate,
         endDate: m.endDate,
         mentor: { id: m.mentor.id, fullName: fullName(m.mentor) },
@@ -682,6 +685,7 @@ class MentoringService {
           // Seule la date de la prochaine séance sort des comptes rendus (confidentiels)
           reports: { where: { kind: 'MENTORAT', status: { not: 'DRAFT' } }, select: { content: true, createdAt: true }, orderBy: { createdAt: 'desc' }, take: 1 },
           sessions: { where: { status: 'PLANNED', scheduledAt: { gte: new Date(Date.now() - 3 * 3600000) } }, orderBy: { scheduledAt: 'asc' }, take: 5 },
+          objectives: { select: { status: true } },
         },
         orderBy: { startDate: 'desc' },
       }),
@@ -709,6 +713,7 @@ class MentoringService {
           id: m.id,
           status: m.status,
           goals: m.goals,
+          objectives: goalsSummary(m.objectives),
           startDate: m.startDate,
           mentor: { id: m.mentor.id, fullName: fullName(m.mentor), avatarUrl: m.mentor.avatarUrl, profile: mentorProfileDto(m.mentor.mentorProfile) },
           nextSession: typeof next === 'string' && next >= today ? next : null,

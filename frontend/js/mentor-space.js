@@ -212,6 +212,7 @@
           </div>
           ${president ? `<p class="ms-meta">Mentor : <strong>${esc(m.mentor.fullName)}</strong></p>` : ''}
           <p class="ms-goals">${m.goals ? esc(m.goals) : '<em>Objectifs à définir</em>'}</p>
+          ${m.objectives && m.objectives.total ? `<p class="ms-meta">🎯 <strong>${m.objectives.done}/${m.objectives.total}</strong> objectif${m.objectives.total > 1 ? 's' : ''} atteint${m.objectives.done > 1 ? 's' : ''}</p>` : ''}
           <p class="ms-meta">Depuis le ${esc(frDate(m.startDate))} · ${m.reportsCount} compte(s) rendu(s)${m.lastReportAt ? ` · dernier le ${esc(frDate(m.lastReportAt))}` : ''}${m.rating ? ` · ⭐ ${String(m.rating.average).replace('.', ',')}/5 (${m.rating.count} avis)` : ''}</p>
           ${(m.upcomingSessions || []).length ? `<ul class="ms-sessions">${m.upcomingSessions.map((x) => `
             <li>
@@ -225,7 +226,8 @@
           <div class="ms-actions">
             ${m.status !== 'ENDED' ? `<button type="button" class="ms-btn ms-btn-ghost" data-act="session-new" data-id="${esc(m.id)}">📅 Planifier une séance</button>` : ''}
             ${state.ctx.isMentor && !president ? `<button type="button" class="ms-btn ms-btn-primary" data-act="report-new" data-kind="MENTORAT" data-id="${esc(m.id)}">+ Compte rendu de séance</button>` : ''}
-            <button type="button" class="ms-btn ms-btn-ghost" data-act="pair-edit" data-id="${esc(m.id)}">${president ? 'Gérer' : 'Objectifs'}</button>
+            ${window.MentorshipGoals ? `<button type="button" class="ms-btn ms-btn-ghost" data-act="goals" data-id="${esc(m.id)}" data-name="${esc(m.menteeName)}">🎯 Suivi</button>` : ''}
+            <button type="button" class="ms-btn ms-btn-ghost" data-act="pair-edit" data-id="${esc(m.id)}">${president ? 'Gérer' : 'Notes'}</button>
           </div>
         </article>`;
     }
@@ -993,6 +995,12 @@
       });
     }
 
+    // Suivi du binôme par objectifs et étapes (composant partagé avec le profil du mentoré)
+    function openGoals(mentorshipId, name) {
+      const overlay = modal(`<h2 class="ms-modal-title">Suivi de ${esc(name || 'ce binôme')}</h2><div id="msGoals"></div>`, { label: 'Objectifs du mentorat' });
+      window.MentorshipGoals.mount(overlay.querySelector('#msGoals'), { request, mentorshipId, onChange: () => refresh() });
+    }
+
     // ===== Événements =====
 
     async function onClick(e) {
@@ -1003,6 +1011,7 @@
       const { act, id } = btn.dataset;
       if (act === 'pair-new') openPairForm(btn.dataset.mentor);
       if (act === 'pair-edit') openPairEdit(id);
+      if (act === 'goals') openGoals(id, btn.dataset.name);
       if (act === 'trainers') openTrainers(id);
       if (act === 'registrations') openRegistrations(id);
       if (act === 'schedule') openSchedule(id);

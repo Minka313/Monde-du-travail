@@ -783,6 +783,7 @@ model Mentorship {
   request       MentorRequest?
   sessions      MentorSession[]
   concerns      MentorshipConcern[]
+  objectives    MentorshipGoal[]
 
   @@index([mentorId])
   @@index([menteeId])
@@ -1476,4 +1477,40 @@ model OpportunityOutcome {
   @@index([opportunityId])
   @@index([status])
   @@map("opportunity_outcomes")
+}
+
+// ===== Suivi des mentorats par objectifs =====
+// Un binôme se fixe des objectifs (status : TODO, DOING, DONE), chacun découpé en étapes à cocher.
+// Visibles du mentor, du mentoré et de la Présidence uniquement.
+model MentorshipGoal {
+  id           String           @id @default(cuid())
+  mentorshipId String
+  title        String
+  description  String?
+  status       String           @default("TODO")
+  targetDate   DateTime?
+  position     Int              @default(0)
+  completedAt  DateTime?
+  createdById  String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  mentorship   Mentorship       @relation(fields: [mentorshipId], references: [id], onDelete: Cascade)
+  steps        MentorshipStep[]
+
+  @@index([mentorshipId, position])
+  @@map("mentorship_goals")
+}
+
+model MentorshipStep {
+  id        String         @id @default(cuid())
+  goalId    String
+  title     String
+  done      Boolean        @default(false)
+  doneAt    DateTime?
+  position  Int            @default(0)
+  createdAt DateTime       @default(now())
+  goal      MentorshipGoal @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
+  @@index([goalId, position])
+  @@map("mentorship_steps")
 }

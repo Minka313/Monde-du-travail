@@ -61,7 +61,7 @@ Rôles d'équipe cibles, à créer comme `AdminRole` : responsable de programme,
 - **À ajouter :**
   - V1 : annuaire public des mentors **consentants** avec recherche par domaine (`domains` est un texte libre, à transformer en liste normalisée) ; demande de mentorat avec objectifs ; validation et mise en relation par le responsable du mentorat.
   - V1 : **mentorat collectif**, c'est-à-dire des groupes (un ou deux mentors, plusieurs mentorés) avec rencontres planifiées. Nouveau modèle : `MentorGroup` + `MentorGroupMember`.
-  - V2 : suivi par objectifs et étapes, avis.
+  - V2 : suivi par objectifs et étapes (**fait**, décembre 2026), avis.
 - **Règles de protection :** les mentors n'exposent pas leurs coordonnées ; échanges avec mineurs encadrés (voir 6) ; tout signalement va au responsable du mentorat.
 
 ### 4.5 Formations

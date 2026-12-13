@@ -109,6 +109,8 @@ Chaque étape : migration additive, tests, démonstration, validation, puis push
 
 - Mentorat collectif (migration `20261213150000_mentorat_collectif`, API `/api/mentor-groups`, page `groupes.html`) : groupes animés par un mentor, demandes validées par le mentor ou la Présidence, places limitées, séances = réunions en visio dont les invités suivent les membres actifs. Les membres ne voient jamais la liste des autres membres. Tests : `mentor-groups.test.js` (10).
 
+- Suivi des mentorats par objectifs (migration `20261214100000_objectifs_mentorat`, API `/api/mentorship-goals`, composant `frontend/js/mentorship-goals.js` partagé entre le profil du mentoré, l'espace mentor et l'administration) : un binôme se fixe des objectifs découpés en étapes à cocher ; l'état de l'objectif suit les étapes (une cochée = en cours, toutes = atteint). Visible du mentor, du mentoré et de la Présidence seulement ; les deux participants ajoutent et cochent, l'auteur, le mentor et la Présidence modifient ou suppriment ; accompagnement terminé = lecture seule ; limites : 12 objectifs en cours, 30 au total, 15 étapes par objectif. Tests : `mentorship-goals.test.js` (11).
+
 ## 13. Risques
 | Risque | Réponse |
 |---|---|
