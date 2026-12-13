@@ -83,7 +83,7 @@ Mission, vision, équipe (bureau existant), programmes, partenaires, réalisatio
 Tableau de bord (prochaines échéances, recommandations, prochaine séance), profil, orientation, formations, mentorat, favoris, notifications, paramètres (confidentialité, 2FA, export et suppression des données). Notifications et push existent déjà.
 
 ### 4.9 Administration
-Existe : utilisateurs, rôles, approbations, journal d'audit, statistiques, maintenance. À faire : interface unifiée par rôle (chacun ne voit que son domaine), tableau de bord d'impact, alertes de fraîcheur des ressources.
+Existe : utilisateurs, rôles, approbations, journal d'audit, statistiques, maintenance. Fait (décembre 2026) : interface unifiée par rôle (menu par domaine, page « Mon espace », espace mentor), tableau de bord d'impact. À faire : alertes de fraîcheur des ressources.
 
 ## 5. Priorités (MoSCoW)
 | Priorité | Contenu |

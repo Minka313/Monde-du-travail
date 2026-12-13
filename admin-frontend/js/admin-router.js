@@ -9,8 +9,7 @@
       const hash = (window.location.hash || '').replace(/^#\/?/, '').trim();
       const authorized = window.AdminApp?.authorizedModules || [];
       if (hash && authorized.includes(hash)) return hash;
-      if (authorized.includes('dashboard')) return 'dashboard';
-      return authorized[0] || null;
+      return window.AdminApp?.getDefaultModule(authorized) || null;
     },
 
     navigate: async function(module, updateHash = true) {
@@ -31,7 +30,7 @@
 
       let targetModule = module;
       if (!targetModule || !authorized.includes(targetModule)) {
-        targetModule = authorized.includes('dashboard') ? 'dashboard' : authorized[0];
+        targetModule = window.AdminApp.getDefaultModule(authorized);
       }
 
       if (!targetModule || !authorized.includes(targetModule)) {
@@ -45,9 +44,8 @@
       // Si le module n'est pas encore enregistré dans availableModules, fallback sur dashboard
       if (!availableModules[targetModule]) {
         console.warn(`[AdminRouter] Module ${targetModule} non présent dans ADMIN_MODULES.`);
-        if (availableModules['dashboard'] && authorized.includes('dashboard')) {
-          targetModule = 'dashboard';
-        }
+        const fallback = window.AdminApp.getDefaultModule(authorized);
+        if (fallback && availableModules[fallback]) targetModule = fallback;
       }
 
       const denied = document.getElementById('admin-denied');

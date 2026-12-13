@@ -172,7 +172,23 @@
         || (user?.adminRoles || []).length > 0;
     },
 
+    // Modules accessibles à tout compte de l'équipe, en plus de ceux que ses permissions ouvrent :
+    // « accueil » (Mon espace) pour tous, « espace_mentor » pour les mentors (la Présidence passe par « Mentorat »).
     getAuthorizedModules: function(user) {
+      if (!user) return [];
+      const modules = this.getPermittedModules(user);
+      const isMentor = (user.adminRoles || []).includes('MENTOR_EXPERT');
+      if (isMentor && !modules.includes('mentorat')) modules.push('espace_mentor');
+      modules.push('accueil');
+      return modules;
+    },
+
+    // Page d'arrivée : le tableau de bord pour qui y a droit, sinon l'accueil personnalisé
+    getDefaultModule: function(authorized = this.authorizedModules || []) {
+      return authorized.includes('dashboard') ? 'dashboard' : (authorized.includes('accueil') ? 'accueil' : authorized[0] || null);
+    },
+
+    getPermittedModules: function(user) {
       if (!user) return [];
       // Seul l'ULTRA_ADMIN (ou porteur de la permission globale *) a accès à tous les modules
       if (user?.role === 'ULTRA_ADMIN' || (user?.permissions || []).includes('*')) {

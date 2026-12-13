@@ -2,6 +2,7 @@
   'use strict';
 
   const ADMIN_MODULES = {
+    accueil: { label: 'Mon espace', icon: '🏠' },
     dashboard: { label: 'Tableau de bord', icon: '📊' },
     vitrine: { label: 'Vitrine & Éditorial', icon: '🎨' },
     analytics: { label: 'Audience & Présence', icon: '📈' },
@@ -9,6 +10,7 @@
     organization: { label: 'Organisation & Fonctionnement', icon: '🏛️' },
     rapports: { label: 'Rapports du bureau', icon: '📑' },
     mentorat: { label: 'Mentorat', icon: '🧑‍🏫' },
+    espace_mentor: { label: 'Mon espace mentor', icon: '🤝' },
     suggestions: { label: 'Propositions des mentors', icon: '✏️' },
     notifications: { label: 'Notifications Push', icon: '🔔' },
     formations: { label: 'Formations', icon: '📚' },
@@ -23,6 +25,41 @@
     settings: { label: 'Paramètres', icon: '⚙️' },
   };
 
+  // Le menu est rangé par domaine ; chacun ne voit que les domaines qui lui sont ouverts.
+  // `hint` : une phrase simple sur la page d'accueil « Mon espace ».
+  const NAV_GROUPS = [
+    { title: 'Pilotage', modules: {
+      dashboard: "Vue d'ensemble de la plateforme et alertes",
+      analytics: 'Fréquentation du site en direct',
+      visiteurs: 'Profils des visiteurs et jeunes accompagnés (impact)',
+      rapports: 'Comptes rendus du bureau à examiner',
+    } },
+    { title: 'Contenus', modules: {
+      opportunites: 'Concours, bourses, guides et documents',
+      metiers: 'Fiches métiers',
+      formations: 'Formations et inscriptions',
+      blog: 'Articles du blog',
+      vitrine: "Contenus et pages d'accueil du site",
+      suggestions: 'Propositions des mentors sur les fiches',
+    } },
+    { title: 'Mentorat & communauté', modules: {
+      mentorat: 'Mentors, binômes et demandes des jeunes',
+      espace_mentor: 'Tes mentorés, tes séances et tes comptes rendus',
+      forum: 'Modération du forum',
+      notifications: 'Envoyer une notification aux membres',
+    } },
+    { title: 'Équipe & membres', modules: {
+      users: 'Membres, adhésions et comptes',
+      approvals: 'Demandes en attente de validation',
+      admins: "Équipe d'administration et rôles",
+      organization: 'Bureau et postes du club',
+    } },
+    { title: 'Système', modules: {
+      logs: 'Qui a fait quoi, et quand',
+      settings: 'Paramètres de la plateforme',
+    } },
+  ];
+
   function getAuthorizedModules(user) {
     return window.AdminApp?.getAuthorizedModules(user) || [];
   }
@@ -31,16 +68,24 @@
     ULTRA_ADMIN: '👑 Ultra Admin',
     ADMIN_FORMATION: 'Admin Formations',
     ADMIN_METIER: 'Admin Métiers',
-    ADMIN_OPPORTUNITE: 'Admin Opportunités',
+    ADMIN_OPPORTUNITE: 'Admin Ressources',
+    MENTOR_EXPERT: 'Mentor',
     ADMIN_BLOG: 'Admin Blog',
     ADMIN_FORUM: 'Admin Forum',
   };
+
+  // Rôle système : libellé connu ; rôle créé par la Présidence : son nom lisible (VALIDEUR_RESSOURCES → Valideur ressources)
+  function roleLabel(name) {
+    if (ROLE_DISPLAY_NAMES[name]) return ROLE_DISPLAY_NAMES[name];
+    const words = String(name || '').toLowerCase().replace(/_/g, ' ').trim();
+    return words.charAt(0).toUpperCase() + words.slice(1);
+  }
 
   function formatUserRole(user) {
     if (user?.role === 'ULTRA_ADMIN') return '👑 Ultra Admin';
     const roles = user?.adminRoles || [];
     if (roles.length > 0) {
-      return roles.map(r => ROLE_DISPLAY_NAMES[r] || r).join(', ');
+      return roles.map(roleLabel).join(', ');
     }
     return user?.role || '';
   }
@@ -195,6 +240,7 @@
       const can = perm => window.AdminApp?.hasPermission(window.AdminApp.currentUser, perm);
 
       const allActions = [
+        { module: 'accueil', label: 'Mon espace', icon: '🏠', shortcut: 'Naviguer', action: () => window.AdminRouter.navigate('accueil') },
         { module: 'dashboard', label: 'Tableau de bord', icon: '📊', shortcut: 'Naviguer', action: () => window.AdminRouter.navigate('dashboard') },
         { module: 'vitrine', label: 'Vitrine & Éditorial (À la Une / Jalons)', icon: '🎨', shortcut: 'Naviguer', action: () => window.AdminRouter.navigate('vitrine') },
         { module: 'metiers', label: 'Métiers & Fiches', icon: '💼', shortcut: 'Naviguer', action: () => window.AdminRouter.navigate('metiers') },
@@ -308,6 +354,11 @@
   }
 
   function updateSidebarBadgesDOM() {
+    document.querySelectorAll('[data-home-badge]').forEach((el) => {
+      const n = sidebarBadges[el.dataset.homeBadge] || 0;
+      el.textContent = n;
+      el.hidden = n <= 0;
+    });
     const nav = document.getElementById('admin-nav');
     if (!nav) return;
     const approvalBtn = nav.querySelector('[data-module="approvals"]');
@@ -377,9 +428,7 @@
 
     nav.innerHTML = '';
 
-    Object.entries(ADMIN_MODULES).forEach(([key, mod]) => {
-      if (!authorizedModules.includes(key)) return;
-
+    const addItem = (key, mod) => {
       const btn = document.createElement('button');
       btn.className = 'nav-item' + (key === currentModule ? ' active' : '');
       btn.setAttribute('data-module', key);
@@ -389,6 +438,18 @@
         window.AdminRouter.navigate(key);
       });
       nav.appendChild(btn);
+    };
+
+    // « Mon espace » en tête, puis un bloc par domaine (les blocs vides ne s'affichent pas)
+    if (authorizedModules.includes('accueil')) addItem('accueil', ADMIN_MODULES.accueil);
+    NAV_GROUPS.forEach((group) => {
+      const keys = Object.keys(group.modules).filter((key) => authorizedModules.includes(key) && ADMIN_MODULES[key]);
+      if (!keys.length) return;
+      const heading = document.createElement('div');
+      heading.className = 'nav-section';
+      heading.textContent = group.title;
+      nav.appendChild(heading);
+      keys.forEach((key) => addItem(key, ADMIN_MODULES[key]));
     });
 
     updateSidebarBadgesDOM();
@@ -518,7 +579,7 @@
           <p style="color:var(--color-muted);line-height:1.6;margin-bottom:1.75rem;font-size:0.95rem;">
             Votre compte administrateur n'a pas les droits nécessaires pour accéder à l'espace <strong>« ${escapeHtml(ADMIN_MODULES[module]?.label || module)} »</strong>.
           </p>
-          <button type="button" class="btn btn-primary" onclick="window.AdminRouter.navigate('${authorized[0] || 'dashboard'}')">
+          <button type="button" class="btn btn-primary" onclick="window.AdminRouter.navigate('${window.AdminApp?.getDefaultModule(authorized) || 'accueil'}')">
             ← Revenir à mon espace de travail
           </button>
         </div>
@@ -570,6 +631,12 @@
         case 'suggestions':
           html = await window.AdminSuggestions.render();
           break;
+        case 'accueil':
+          html = renderHome();
+          break;
+        case 'espace_mentor':
+          html = '<div class="card"><div class="card-header"><div><h2 style="margin:0 0 0.25rem;">🤝 Mon espace mentor</h2><p style="margin:0;font-size:0.85rem;color:#64748b;">Tes mentorés, tes séances, tes formations et tes comptes rendus. Tu peux aussi y accéder depuis le site.</p></div><a class="btn btn-outline" style="text-decoration:none;" href="../frontend/mentor.html" target="_blank" rel="noopener">Ouvrir sur le site</a></div></div><div id="admin-mentor-root"></div>';
+          break;
         case 'mentorat':
           html = '<div class="card"><div class="card-header"><div><h2 style="margin:0 0 0.25rem;">🧑‍🏫 Mentorat</h2><p style="margin:0;font-size:0.85rem;color:#64748b;">Binômes, formations confiées aux mentors, comptes rendus à valider et messages. Les mentors travaillent depuis leur Espace Mentor sur le site.</p></div><a class="btn btn-outline" style="text-decoration:none;" href="../frontend/mentor.html" target="_blank" rel="noopener">Espace Mentor du site</a></div></div><div id="admin-mentor-root"></div>';
           break;
@@ -613,6 +680,39 @@
     } finally {
       hideTopLoader();
     }
+  }
+
+  // « Mon espace » : page d'arrivée de chaque membre de l'équipe, rangée par domaine et limitée à ses droits
+  function renderHome() {
+    const user = window.AdminApp.currentUser;
+    const authorized = window.AdminApp.authorizedModules || [];
+    const roles = user.role === 'ULTRA_ADMIN' ? ['ULTRA_ADMIN'] : (user.adminRoles || []);
+    const groups = NAV_GROUPS.map((group) => ({
+      title: group.title,
+      items: Object.entries(group.modules).filter(([key]) => authorized.includes(key) && ADMIN_MODULES[key]),
+    })).filter((group) => group.items.length);
+    const badge = (key) => (key === 'approvals' || key === 'users' ? `<span class="home-badge" data-home-badge="${key}" hidden></span>` : '');
+    return `
+      <div class="card home-hero">
+        <h2 style="margin:0 0 0.35rem;">Bonjour ${escapeHtml(user.firstName || '')} 👋</h2>
+        <p style="margin:0 0 0.6rem;color:var(--color-muted);line-height:1.55;">${groups.length
+          ? 'Voici les espaces que ton rôle t\'ouvre. Tu ne vois que ce qui te concerne : le reste reste réservé à la Présidence.'
+          : 'Aucun espace de travail ne t\'a encore été attribué. La Présidence peut t\'en ouvrir un depuis « Administrateurs ».'}</p>
+        <div class="home-roles">${roles.map((r) => `<span class="home-role">${escapeHtml(roleLabel(r))}</span>`).join('')}</div>
+      </div>
+      ${groups.map((group) => `
+        <section class="home-group" aria-label="${escapeHtml(group.title)}">
+          <h3 class="home-group-title">${escapeHtml(group.title)}</h3>
+          <div class="home-grid">
+            ${group.items.map(([key, hint]) => `
+              <button type="button" class="home-card" data-home-go="${key}">
+                <span class="home-card-icon" aria-hidden="true">${ADMIN_MODULES[key].icon}</span>
+                <span class="home-card-text"><strong>${escapeHtml(ADMIN_MODULES[key].label)}</strong><small>${escapeHtml(hint)}</small></span>
+                ${badge(key)}
+              </button>`).join('')}
+          </div>
+        </section>`).join('')}
+      <p class="home-help">Une question ? <a href="../frontend/guide.html#admin" target="_blank" rel="noopener noreferrer">Le guide d'utilisation</a> explique chaque espace.</p>`;
   }
 
   async function loadDashboard() {
@@ -6683,7 +6783,14 @@
       window.AdminSuggestions.bind();
       return;
     }
-    if (module === 'mentorat') {
+    if (module === 'accueil') {
+      document.querySelectorAll('[data-home-go]').forEach((el) => {
+        el.addEventListener('click', () => window.AdminRouter.navigate(el.dataset.homeGo));
+      });
+      updateSidebarBadgesDOM();
+      return;
+    }
+    if (module === 'mentorat' || module === 'espace_mentor') {
       window.MentorSpace.mount(document.getElementById('admin-mentor-root'), { request: window.AdminApi.request, user: window.AdminApp.currentUser });
       return;
     }
@@ -8212,6 +8319,8 @@
     buildSidebar,
     loadPage,
     escapeHtml,
+    formatUserRole,
+    roleLabel,
     showToast,
   };
 })();

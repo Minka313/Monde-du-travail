@@ -2607,3 +2607,82 @@ body[data-theme="dark"] .vz-period.is-active { background: #f5a623; border-color
 .vz-top small { color: var(--vz-muted); margin-left: 0.25rem; }
 .vz-tooltip { position: fixed; z-index: 10070; pointer-events: none; padding: 0.4rem 0.6rem; border-radius: 8px; background: #0f172a; color: #f8fafc; font-size: 0.8rem; font-weight: 600; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); max-width: 280px; }
 body[data-theme="dark"] .vz-tooltip { background: #f8fafc; color: #0f172a; }
+
+
+/* ==========================================================================
+   MENU PAR DOMAINE ET PAGE « MON ESPACE » (administration unifiée par rôle)
+   ========================================================================== */
+.nav-section {
+  margin: 1rem 0.5rem 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.home-hero { margin-bottom: 1.25rem; }
+.home-roles { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.home-role {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #075985;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.home-group { margin-bottom: 1.4rem; }
+.home-group-title {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted, #64748b);
+}
+.home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+.home-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  min-height: 64px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.home-card:hover, .home-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: #2563eb;
+  box-shadow: 0 6px 18px rgba(15, 43, 70, 0.12);
+}
+.home-card-icon { font-size: 1.6rem; flex: none; }
+.home-card-text { display: grid; gap: 0.15rem; min-width: 0; }
+.home-card-text strong { font-size: 0.97rem; }
+.home-card-text small { color: var(--color-muted, #64748b); line-height: 1.4; }
+.home-badge {
+  margin-left: auto;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.home-badge[hidden] { display: none; }
+.home-help { margin: 0.5rem 0 0; color: var(--color-muted, #64748b); font-size: 0.9rem; }
+body[data-theme="dark"] .home-card { background: #14202e; border-color: #26364a; }
+body[data-theme="dark"] .home-role { background: #0c4a6e; color: #e0f2fe; }
+@media (prefers-reduced-motion: reduce) { .home-card { transition: none; } }
