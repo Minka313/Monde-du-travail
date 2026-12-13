@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  const CATEGORIES = { CONCOURS: '🏆 Concours', BOURSE: '🎓 Bourse', ADMISSION: '🏫 Admission', STAGE: '💼 Stage', PROGRAMME: '🌍 Programme', EXAMEN: '📝 Examen' };
+  const CATEGORIES = { CONCOURS: '🏆 Concours', BOURSE: '🎓 Bourse', ADMISSION: '🏫 Admission', STAGE: '💼 Stage', PROGRAMME: '🌍 Programme', EXAMEN: '📝 Examen', GUIDE: '📘 Guide', DOCUMENT: '📄 Document' };
   const LEVELS = {
     PRIMAIRE: 'Primaire (CM2)', COLLEGE: 'Collège', LYCEE: 'Lycée (Terminale)', BACHELIER: 'Bachelier', ETUDIANT: 'Étudiant',
     DIPLOME: 'Diplômé (licence/master)', PROFESSIONNEL: 'Professionnel en poste',
@@ -57,6 +57,18 @@
     const has = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v && String(v).trim()));
     const competitive = ['CONCOURS', 'ADMISSION', 'EXAMEN'].includes(o.category);
     const funded = ['BOURSE', 'PROGRAMME'].includes(o.category);
+    // Guide ou document : pas de date limite, de dossier ni de candidature
+    if (['GUIDE', 'DOCUMENT'].includes(o.category)) {
+      const refChecks = [
+        ['Source vérifiée (lien officiel)', has(o.officialUrl) && Boolean(o.lastVerifiedAt || o.markVerified)],
+        ['Public (niveaux)', has(o.levels)],
+        ['Domaine', has(o.domains)],
+        ['Contenu détaillé', has(o.details)],
+        ['Source citée', has(o.sourceNote)],
+      ];
+      const refMissing = refChecks.filter(([, ok]) => !ok).map(([label]) => label);
+      return { score: Math.round(((refChecks.length - refMissing.length) / refChecks.length) * 100), missing: refMissing };
+    }
     const checks = [
       ['Lien officiel vérifié', has(o.officialUrl) && Boolean(o.lastVerifiedAt || o.markVerified)],
       ['Public (niveaux)', has(o.levels)],

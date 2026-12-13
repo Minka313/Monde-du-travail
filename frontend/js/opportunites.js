@@ -15,6 +15,7 @@
     ['SOON', 'Ouvrent bientôt'],
     ['NEXT', 'Prochaine session attendue'],
     ['CLOSED', 'Clôturées'],
+    ['REFERENCE', 'Guides et documents'],
     ['', 'Toutes'],
   ];
   const WITHIN = [['', 'Peu importe'], ['7', 'Dans 7 jours'], ['30', 'Dans 30 jours'], ['90', 'Dans 3 mois']];
@@ -22,6 +23,7 @@
     { key: 'OPEN', title: 'Candidatures ouvertes', icon: '🟢', hint: 'Dépose ton dossier avant la date limite.' },
     { key: 'SOON', title: 'Ouvrent bientôt', icon: '🔵', hint: 'Les dates sont annoncées : prépare ton dossier dès maintenant.' },
     { key: 'NEXT', title: 'Prochaine session attendue', icon: '🔁', hint: "La dernière session est passée : voici le calendrier habituel pour t'organiser." },
+    { key: 'REFERENCE', title: 'Guides et documents', icon: '📘', hint: 'À consulter à tout moment : sources vérifiées par le club.' },
     { key: 'CLOSED', title: 'Clôturées et résultats', icon: '⚪', hint: 'Pour information et pour préparer la session suivante.' },
   ];
   const DEFAULTS = {
@@ -41,6 +43,7 @@
     if (o.nextSession) return 'NEXT';
     if (o.phase === 'UPCOMING') return 'SOON';
     if (o.phase === 'OPEN') return 'OPEN';
+    if (o.phase === 'REFERENCE') return 'REFERENCE';
     return 'CLOSED';
   }
 

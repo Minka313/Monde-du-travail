@@ -37,3 +37,10 @@ La rubrique publique s'appelle désormais **Ressources** (bourses, concours, exa
 - Pages : `frontend/ressources.html` (liste, `/ressources`) et `frontend/ressource.html` (fiche, `/ressource?slug=…`).
 - Anciennes adresses `/opportunites` et `/opportunite` : `opportunites.html` et `opportunite.html` ne sont plus que des pages de redirection (la fiche conserve `?slug=` ou `?id=`, utile pour les e-mails d'alerte déjà envoyés) ; `/opportunites` fait aussi l'objet d'une redirection 301 dans `vercel.json`.
 - Inchangés : l'API (`/api/opportunities`), le modèle `Opportunity`, les permissions `opportunite.*` et les fichiers JS/CSS internes. Le sitemap et les e-mails d'alerte utilisent les nouvelles adresses.
+
+### Guides et documents (catégories `GUIDE` et `DOCUMENT`)
+- Ressources permanentes, sans échéance : leur phase est toujours `REFERENCE` (« À consulter »), jamais « ouverte » ni « clôturée ». Pas de migration : `category` est un simple texte.
+- Règles inchangées : un lien officiel (la source, ou le fichier du document) et une vérification sont exigés pour publier ; la date de dernière vérification s'affiche sur la carte et la fiche.
+- La fiche masque candidature, calendrier, dossier et alertes e-mail ; elle affiche « Pour qui ? », « Contenu du guide » (champ `details`), la source et la vérification.
+- Dans l'administration, la complétude d'un guide ou d'un document se mesure sur : source vérifiée, public, domaine, contenu détaillé, source citée.
+- Aucun guide n'est publié d'office : le contenu vient de l'équipe, avec sa source.

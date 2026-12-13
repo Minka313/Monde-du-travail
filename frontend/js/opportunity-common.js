@@ -13,6 +13,8 @@
     STAGE: { label: 'Stage', plural: 'Stages', icon: '💼' },
     PROGRAMME: { label: 'Programme', plural: 'Programmes', icon: '🌍' },
     EXAMEN: { label: 'Examen', plural: 'Examens', icon: '📝' },
+    GUIDE: { label: 'Guide', plural: 'Guides', icon: '📘' },
+    DOCUMENT: { label: 'Document', plural: 'Documents', icon: '📄' },
   };
   const LEVEL = {
     PRIMAIRE: 'CM2', COLLEGE: 'Collège (BFEM)', LYCEE: 'Terminale', BACHELIER: 'Bachelier', ETUDIANT: 'Étudiant',
@@ -34,7 +36,7 @@
     SPORT: 'Sport & animation',
   };
   const FUNDING = { FULL: 'Bourse complète', PARTIAL: 'Financement partiel', NONE: 'Sans financement' };
-  const PHASE = { OPEN: 'Candidatures ouvertes', UPCOMING: 'À venir', CLOSED: 'Clôturé', RESULTS: 'Résultats publiés', NEXT: 'Prochaine session' };
+  const PHASE = { OPEN: 'Candidatures ouvertes', UPCOMING: 'À venir', CLOSED: 'Clôturé', RESULTS: 'Résultats publiés', NEXT: 'Prochaine session', REFERENCE: 'À consulter' };
 
   const DAY_MS = 86400000;
   // Au-delà, l'annonce est signalée comme « à revérifier » au public
@@ -60,7 +62,8 @@
   }
 
   const phaseKey = (o) => (o.nextSession ? 'NEXT' : o.phase);
-  const isActive = (o) => ['OPEN', 'UPCOMING'].includes(o.phase);
+  const isActive = (o) => ['OPEN', 'UPCOMING', 'REFERENCE'].includes(o.phase);
+  const isReference = (o) => o.phase === 'REFERENCE';
 
   function countdown(o) {
     if (o.nextSession) return null;
@@ -166,6 +169,7 @@
   const place = (o) => [o.location, o.country].filter(Boolean).join(', ') || (o.destination ? DESTINATION[o.destination].replace(/^\S+\s/, '') : '');
 
   function deadlineFact(o) {
+    if (isReference(o)) return ['Vérifié le', o.lastVerifiedAt ? formatDay(o.lastVerifiedAt) : 'À vérifier'];
     if (o.nextSession) {
       const next = expectedNext(o);
       return ['Prochaine session', next ? `Vers ${next.label} (estimation)` : 'Dates à venir'];
@@ -233,7 +237,7 @@
   window.Opp = {
     REGIONS, regionOf,
     CATEGORY, LEVEL, DESTINATION, DOMAIN, FUNDING, PHASE, STALE_DAYS,
-    esc, toDate, formatDay, todayKey, dayKey, daysUntil, phaseKey, isActive, countdown, verification, isFree,
+    esc, toDate, formatDay, todayKey, dayKey, daysUntil, phaseKey, isActive, isReference, countdown, verification, isFree,
     detailUrl, events, expectedNext, favorites, icsText, downloadIcs, badges, levelText, place, renderCard,
   };
 })();

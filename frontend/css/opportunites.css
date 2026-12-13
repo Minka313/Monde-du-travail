@@ -406,3 +406,10 @@
 @media (prefers-reduced-motion: reduce) { .opp-sidebar { transition: none; } }
 
 .opp-more { display: flex; justify-content: center; margin-top: 1.25rem; }
+
+/* Ressources permanentes : guides et documents */
+.opp-badge--GUIDE { background: rgba(37, 99, 235, 0.1); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.3); }
+.opp-badge--DOCUMENT { background: rgba(100, 116, 139, 0.12); color: #475569; border-color: rgba(100, 116, 139, 0.35); }
+.opp-phase--REFERENCE { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+[data-theme="dark"] .opp-badge--GUIDE { color: #93c5fd; }
+[data-theme="dark"] .opp-badge--DOCUMENT { color: #cbd5e1; }

@@ -130,8 +130,8 @@
     const rows = [
       o.nextSession && O.expectedNext(o) ? ['Attendue vers', `${O.expectedNext(o).label} (estimation)`] : null,
       o.nextSession ? ['Calendrier habituel', o.usualPeriod || 'Dates à venir'] : null,
-      !o.nextSession && o.openingDate ? ['Ouverture', O.formatDay(o.openingDate)] : null,
-      !o.nextSession ? ['Date limite', o.deadline ? O.formatDay(o.deadline) : 'Non communiquée'] : null,
+      !o.nextSession && !O.isReference(o) && o.openingDate ? ['Ouverture', O.formatDay(o.openingDate)] : null,
+      !o.nextSession && !O.isReference(o) ? ['Date limite', o.deadline ? O.formatDay(o.deadline) : 'Non communiquée'] : null,
       o.fees ? ['Frais de dossier', o.fees] : null,
       o.places ? ['Places', String(o.places)] : null,
       o.funding ? ['Prise en charge', O.FUNDING[o.funding]] : null,
@@ -139,7 +139,8 @@
       o.destination ? ['Destination', `${O.DESTINATION[o.destination]}${o.country ? ` · ${o.country}` : ''}`] : null,
     ].filter(Boolean);
     let status;
-    if (timer) status = `<div class="opp-aside-status${timer.urgent ? ' is-urgent' : ''}"><strong>${esc(timer.text)}</strong><span>${esc(o.phase === 'OPEN' ? `Clôture le ${O.formatDay(o.deadline)}` : `Ouverture le ${O.formatDay(o.openingDate)}`)}</span></div>`;
+    if (O.isReference(o)) status = `<div class="opp-aside-status"><strong>${o.category === 'DOCUMENT' ? 'Document à consulter' : 'Guide à consulter'}</strong><span>${o.lastVerifiedAt ? `Source vérifiée le ${esc(O.formatDay(o.lastVerifiedAt))}` : 'Source en cours de vérification'}</span></div>`;
+    else if (timer) status = `<div class="opp-aside-status${timer.urgent ? ' is-urgent' : ''}"><strong>${esc(timer.text)}</strong><span>${esc(o.phase === 'OPEN' ? `Clôture le ${O.formatDay(o.deadline)}` : `Ouverture le ${O.formatDay(o.openingDate)}`)}</span></div>`;
     else if (o.nextSession) status = `<div class="opp-aside-status is-next"><strong>Prochaine session attendue</strong><span>La session précédente est terminée. Les nouvelles dates seront publiées ici dès leur annonce officielle.</span></div>`;
     else if (o.phase === 'OPEN') status = '<div class="opp-aside-status"><strong>Candidatures ouvertes</strong><span>Date limite non communiquée : renseigne-toi vite.</span></div>';
     else status = `<div class="opp-aside-status is-closed"><strong>${esc(O.PHASE[o.phase] || '')}</strong><span>${o.deadline ? `Clôturé le ${esc(O.formatDay(o.deadline))}` : ''}</span></div>`;
@@ -149,9 +150,9 @@
         ${status}
         <dl class="opp-aside-facts">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         <div class="opp-aside-actions">
-          ${officialUrl ? `<a class="btn btn-primary" href="${esc(officialUrl)}" target="_blank" rel="noopener noreferrer nofollow">Site officiel ↗</a>` : ''}
+          ${officialUrl ? `<a class="btn btn-primary" href="${esc(officialUrl)}" target="_blank" rel="noopener noreferrer nofollow">${o.category === 'DOCUMENT' ? 'Ouvrir le document ↗' : o.category === 'GUIDE' ? 'Consulter la source ↗' : 'Site officiel ↗'}</a>` : ''}
           ${hasEvents ? '<button type="button" class="btn btn-outline" data-action="ics">📅 Ajouter à mon agenda</button>' : ''}
-          <button type="button" class="btn btn-outline" data-action="alert">🔔 M'alerter par e-mail</button>
+          ${O.isReference(o) ? '' : '<button type="button" class="btn btn-outline" data-action="alert">🔔 M\'alerter par e-mail</button>'}
           <button type="button" class="btn btn-outline" data-action="fav" aria-pressed="${fav}">${fav ? '★ Dans mes favoris' : '☆ Ajouter à mes favoris'}</button>
           <div class="opp-share">
             <a class="btn btn-ghost btn-sm" data-action="whatsapp" target="_blank" rel="noopener noreferrer" href="#">WhatsApp</a>
@@ -173,6 +174,9 @@
     const faq = Array.isArray(o.faq) ? o.faq : [];
     const tips = tipsFor(o);
     const steps = journey(o);
+    // Guide ou document : pas de candidature, de calendrier ni de dossier à fournir
+    const ref = O.isReference(o);
+    const REF_HIDDEN = ['parcours', 'calendrier', 'dossier', 'epreuves', 'candidature', 'avantages', 'conseils'];
     const done = docState(o).filter((i) => i < documents.length);
 
     const who = [
@@ -194,7 +198,7 @@
         <ol class="opp-steps">${steps.map((s, i) => `
           <li><span class="opp-step-n">${i + 1}</span><div><strong>${s.anchor ? `<a href="#${s.anchor}">${esc(s.title)}</a>` : esc(s.title)}</strong>${s.detail ? `<p>${esc(s.detail)}</p>` : ''}</div></li>`).join('')}
         </ol>`),
-      section('conditions', '👤', 'Qui peut candidater ?', `${who ? `<div class="opp-who-grid">${who}</div>` : ''}${o.eligibility ? paragraphs(o.eligibility) : ''}`),
+      section('conditions', '👤', ref ? 'Pour qui ?' : 'Qui peut candidater ?', `${who ? `<div class="opp-who-grid">${who}</div>` : ''}${o.eligibility ? paragraphs(o.eligibility) : ''}`),
       section('calendrier', '🗓️', 'Calendrier', `
         ${o.nextSession ? `<div class="opp-note">🔁 <strong>Dates de la dernière session.</strong> La prochaine session suit en général le même calendrier${o.usualPeriod ? ` : ${esc(o.usualPeriod)}` : ''}. Vérifie le communiqué officiel.</div>` : ''}
         ${timeline ? `<ol class="opp-timeline2">${timelineItems.map((d) => `
@@ -213,7 +217,7 @@
         <tbody>${exams.map((e) => `<tr><td>${esc(e.subject)}</td><td>${esc(e.duration || '—')}</td><td>${esc(e.coefficient || '—')}</td></tr>`).join('')}</tbody></table></div>` : ''),
       section('candidature', '📨', 'Comment candidater', `${o.applyMode ? paragraphs(o.applyMode) : ''}${o.contact ? `<div class="opp-contact"><span>Contact</span>${paragraphs(o.contact)}</div>` : ''}`),
       section('avantages', '🎁', o.category === 'BOURSE' || o.category === 'PROGRAMME' ? 'Ce que couvre la bourse' : 'Ce que tu y gagnes', `${o.funding ? `<p><span class="opp-badge opp-badge--funded">${esc(O.FUNDING[o.funding])}</span></p>` : ''}${o.benefits ? paragraphs(o.benefits) : ''}`.trim()),
-      section('details', 'ℹ️', 'À savoir aussi', o.details ? paragraphs(o.details) : ''),
+      section('details', 'ℹ️', ref ? (o.category === 'DOCUMENT' ? 'À propos du document' : 'Contenu du guide') : 'À savoir aussi', o.details ? paragraphs(o.details) : ''),
       section('ressources', '🔗', 'Liens utiles', resources.length ? `<ul class="opp-links">${resources.map((r) => `<li><a href="${esc(window.safeUrl(r.url))}" target="_blank" rel="noopener noreferrer nofollow">${esc(r.label)} ↗</a></li>`).join('')}</ul>` : ''),
       section('conseils', '💡', 'Conseils du club pour réussir', `<ul class="opp-tips">${tips.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         <p class="opp-muted">${tips.custom ? 'Conseils rédigés par l\'équipe du club pour cette annonce.' : 'Conseils généraux du club pour ce type de candidature.'} <a href="formations.html">Prépare l'oral et l'entretien avec nos formations →</a></p>`),
@@ -227,7 +231,7 @@
         </ul>
         <div class="opp-note opp-note--warn">⚠️ Le site et les communiqués officiels font foi. Personne ne doit te demander d'argent par message ou par Mobile Money pour « réserver » une place.</div>
         <button type="button" class="btn btn-outline btn-sm" data-action="report">🚩 Signaler une erreur sur cette fiche</button>`),
-    ].filter(Boolean);
+    ].filter(Boolean).filter((html) => !ref || !REF_HIDDEN.includes((html.match(/id="([^"]+)" aria-labelledby/) || [])[1]));
 
     const nav = sections.map((html) => {
       const [, id, title] = html.match(/id="([^"]+)" aria-labelledby="[^"]+"><h2 id="[^"]+"><span aria-hidden="true">[^<]*<\/span> ([^<]+)<\/h2>/) || [];

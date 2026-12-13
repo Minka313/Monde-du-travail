@@ -7,7 +7,7 @@
   'use strict';
 
   const LABELS = {
-    opportunity: { what: 'ce concours', heading: 'Questions sur ce concours' },
+    opportunity: { what: 'cette fiche', heading: 'Questions sur cette fiche' },
     job: { what: 'ce métier', heading: 'Questions sur ce métier' },
     formation: { what: 'cette formation', heading: 'Questions sur cette formation' },
   };

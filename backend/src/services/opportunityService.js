@@ -1,14 +1,17 @@
 const prisma = require('../config/database');
 const { NotFoundError, BadRequestError } = require('../utils/errors');
 
-// Rubrique « Concours & opportunités »
-const CATEGORIES = ['BOURSE', 'CONCOURS', 'EXAMEN', 'ADMISSION', 'STAGE', 'PROGRAMME'];
+// Rubrique « Ressources » : annonces à échéance (bourses, concours...) et ressources permanentes (guides, documents)
+const CATEGORIES = ['BOURSE', 'CONCOURS', 'EXAMEN', 'ADMISSION', 'STAGE', 'PROGRAMME', 'GUIDE', 'DOCUMENT'];
+// Sans calendrier : jamais « ouvert » ni « clôturé », toujours à consulter (et à revérifier régulièrement)
+const REFERENCE_CATEGORIES = ['GUIDE', 'DOCUMENT'];
 // PRIMAIRE : CM2 (Prytanée, Mariama Ba) ; DIPLOME : licence ou master ; PROFESSIONNEL : en poste (concours professionnels)
 const LEVELS = ['PRIMAIRE', 'COLLEGE', 'LYCEE', 'BACHELIER', 'ETUDIANT', 'DIPLOME', 'PROFESSIONNEL'];
 const DESTINATIONS = ['SENEGAL', 'AFRIQUE', 'INTERNATIONAL'];
 // UPCOMING : candidatures pas encore ouvertes ; OPEN : ouvertes ;
-// CLOSED : date limite passée ; RESULTS : résultats publiés (forçage manuel)
-const PHASES = ['UPCOMING', 'OPEN', 'CLOSED', 'RESULTS'];
+// CLOSED : date limite passée ; RESULTS : résultats publiés (forçage manuel) ;
+// REFERENCE : guide ou document permanent, sans échéance
+const PHASES = ['UPCOMING', 'OPEN', 'CLOSED', 'RESULTS', 'REFERENCE'];
 // Domaines d'études ou de métier visés : filtre « Domaine » de la page publique
 const DOMAINS = ['PLURIDISCIPLINAIRE', 'INGENIERIE', 'NUMERIQUE', 'SCIENCES', 'SANTE', 'DEFENSE', 'ENSEIGNEMENT',
   'ADMINISTRATION', 'ECONOMIE', 'AGRICULTURE', 'COMMUNICATION', 'SPORT'];
@@ -95,6 +98,7 @@ async function uniqueSlug(text) {
 }
 
 function computePhase(opportunity, now = new Date()) {
+  if (REFERENCE_CATEGORIES.includes(opportunity.category)) return 'REFERENCE';
   if (opportunity.phaseOverride) return opportunity.phaseOverride;
   if (isNextSession(opportunity, now)) return 'UPCOMING';
   if (opportunity.openingDate && now < opportunity.openingDate) return 'UPCOMING';
@@ -103,7 +107,7 @@ function computePhase(opportunity, now = new Date()) {
 }
 
 // Ouvertes d'abord (date limite la plus proche en tête), puis à venir, puis terminées
-const PHASE_ORDER = { OPEN: 0, UPCOMING: 1, CLOSED: 2, RESULTS: 2 };
+const PHASE_ORDER = { OPEN: 0, UPCOMING: 1, REFERENCE: 1.5, CLOSED: 2, RESULTS: 2 };
 
 function compareForDisplay(a, b) {
   const order = PHASE_ORDER[a.phase] - PHASE_ORDER[b.phase];
@@ -389,6 +393,7 @@ class OpportunityService {
 
 module.exports = OpportunityService;
 module.exports.CATEGORIES = CATEGORIES;
+module.exports.REFERENCE_CATEGORIES = REFERENCE_CATEGORIES;
 module.exports.LEVELS = LEVELS;
 module.exports.DESTINATIONS = DESTINATIONS;
 module.exports.PHASES = PHASES;
