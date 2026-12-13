@@ -24,7 +24,7 @@
   const STATUSES = { DRAFT: ['Brouillon', 'badge-muted'], PENDING_REVIEW: ['En attente', 'badge-warning'], PUBLISHED: ['Publiée', 'badge-success'], ARCHIVED: ['Archivée', 'badge-danger'] };
   const REPORT_KINDS = { DATE: '📅 Date', LIEN: '🔗 Lien', CONDITIONS: '👤 Conditions', FRAIS: '💳 Frais / places', ARNAQUE: '⚠️ Arnaque', AUTRE: '💬 Autre' };
   // Au-delà, une annonce publiée mérite une nouvelle vérification de sa source
-  const STALE_VERIFICATION_DAYS = 30;
+  const STALE_VERIFICATION_DAYS = 60; // même seuil que le rappel du lundi (opportunityFreshnessService)
 
   const TABS = [
     ['essentiel', '1. Essentiel'],

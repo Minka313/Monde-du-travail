@@ -172,7 +172,9 @@ class OpportunityController {
       const meetings = await require('../services/meetingService').sendReminders();
       // Relance « ta candidature ? » après la date limite des annonces suivies
       const outcomes = await require('../services/outcomeService').sendFollowUps();
-      res.json({ success: true, data: { sessions, alerts, forumDigest, mentoring, meetings, outcomes } });
+      // Rappel hebdomadaire (lundi) des ressources non vérifiées depuis plus de 60 jours
+      const freshness = await require('../services/opportunityFreshnessService').sendWeeklyReminder();
+      res.json({ success: true, data: { sessions, alerts, forumDigest, mentoring, meetings, outcomes, freshness } });
     } catch (error) {
       next(error);
     }

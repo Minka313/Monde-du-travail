@@ -113,6 +113,8 @@ Chaque étape : migration additive, tests, démonstration, validation, puis push
 
 - Administration unifiée par rôle (frontend uniquement, aucune migration) : menu rangé par domaine (Pilotage, Contenus, Mentorat & communauté, Équipe & membres, Système), blocs vides masqués ; page d'arrivée « Mon espace » (`accueil`) pour tout compte de l'équipe, avec ses espaces par domaine et des compteurs d'éléments en attente ; module « Mon espace mentor » (`espace_mentor`) pour les mentors, qui n'avaient auparavant que l'écran « Accès refusé » (la Présidence garde « Mentorat ») ; page d'arrivée = tableau de bord pour qui y a droit, sinon « Mon espace » ; libellés de rôles lisibles (« Admin Ressources », « Mentor », rôles créés par la Présidence). Les droits restent décidés par le serveur (permissions) : le menu ne fait que refléter ce que chacun peut faire. Un rôle de « valideur de ressources » se crée dans Administrateurs avec les permissions `opportunite.*` voulues.
 
+- Fraîcheur des ressources (`opportunityFreshnessService`, branché sur le passage horaire existant, aucune migration) : chaque lundi à partir de 8 h UTC, la Présidence et les porteurs de `opportunite.update` reçoivent un rappel unique par semaine listant les fiches publiées non vérifiées depuis plus de 60 jours (une fiche close, non récurrente, n'est plus comptée). L'administration signale les mêmes fiches (seuil de 60 jours). Tests : `opportunity-freshness.test.js` (5).
+
 ## 13. Risques
 | Risque | Réponse |
 |---|---|
