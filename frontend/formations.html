@@ -30,6 +30,35 @@
     <link rel="stylesheet" href="css/styles.min.css?v=20261024-4">
     <script src="js/theme-engine.js"></script>
     <script src="js/wow-brand.js?v=20261024-1"></script>
+    <style>
+        /* Page Formations : le catalogue passe avant l'argumentaire */
+        .hero.fm-hero { min-height: 0 !important; height: auto !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+        .fm-hero .hero-inner { padding: 3rem 1.25rem 3.4rem; min-height: 0 !important; }
+        .fm-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+        .fm-hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin-top: 1.2rem; }
+        .fm-hero .btn-primary { background: #f5a623; border-color: #f5a623; color: #0f172a; font-weight: 700; }
+        .fm-hero .fm-hero-ghost { color: #fff; border: 2px solid rgba(255,255,255,.65); background: transparent; }
+        .fm-hero .fm-hero-ghost:hover { background: rgba(255,255,255,.14); }
+        .fm-hero-facts { margin: 1rem 0 0; font-size: 0.9rem; color: #dbe7f3; }
+        .fm-intents { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: center; margin: 0.9rem 0 0; }
+        .fm-intents-label { font-weight: 700; color: #334155; margin-right: 0.2rem; }
+        .fm-chip { padding: 0.5rem 0.95rem; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; color: #334155; font: inherit; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+        .fm-chip:hover { border-color: #0f2b46; }
+        .fm-chip[aria-pressed="true"] { background: #0f2b46; border-color: #0f2b46; color: #fff; }
+        .fm-state { font-size: 0.74rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; }
+        .fm-state-open { background: #dcfce7; color: #166534; }
+        .fm-state-closed { background: #e2e8f0; color: #475569; }
+        .fm-state-mine { background: #dbeafe; color: #1e3a8a; }
+        .fm-unsure { padding-top: 1rem; }
+        .fm-unsure-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 1000px; margin: 0 auto; }
+        .fm-unsure-card { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.2rem; border-radius: 16px; background: #fff; border: 1px solid #e2e8f0; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+        .fm-unsure-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,43,70,.12); }
+        .fm-unsure-card span { font-size: 1.7rem; }
+        .fm-unsure-card strong { color: #0f172a; }
+        .fm-unsure-card small { color: #475569; line-height: 1.55; font-size: 0.88rem; }
+        .learning-pathway .pathway-track { padding-left: 1rem; padding-right: 1rem; }
+        @media (max-width: 800px) { .fm-unsure-grid { grid-template-columns: 1fr; } }
+    </style>
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
@@ -87,7 +116,7 @@
 </nav>
 
     <main id="main-content">
-        <section class="hero hero-visual scene" id="scene-formations-hero">
+        <section class="hero hero-visual scene fm-hero" id="scene-formations-hero">
             <img src="images/formations_hero_960.webp"
                  srcset="images/formations_hero_480.webp 480w,
                          images/formations_hero_960.webp 960w,
@@ -99,31 +128,111 @@
                 <div class="hero-content">
                     <span class="hero-label">🎓 Formations & Soft Skills</span>
                     <h1>Formations & Soft Skills d'Avenir</h1>
-                    <p>Parce que le diplôme ne suffit pas, le club te forme aux compétences indispensables pour s'épanouir professionnellement.</p>
+                    <p>Parce que le diplôme ne suffit pas, le club te forme aux compétences qui font la différence au travail.</p>
+                    <div class="fm-hero-actions">
+                        <a class="btn btn-primary" href="#scene-catalogue" id="fmHeroCatalogue">Voir les formations</a>
+                        <a class="btn fm-hero-ghost" href="profile.html#formations" id="fmHeroMine">Mes inscriptions</a>
+                    </div>
+                    <p class="fm-hero-facts" id="fmHeroFacts" aria-live="polite"></p>
                 </div>
             </div>
             <div class="scene-divider" aria-hidden="true"></div>
         </section>
 
+        <section class="section scene" id="scene-catalogue" style="padding-top: var(--space-8);">
+            <div class="container page-content">
+                <div class="section-header reveal-up">
+                    <span class="section-label">Catalogue des formations</span>
+                    <h2>Choisis ta formation</h2>
+                    <p>Cherche par mot-clé, par thème ou par envie. Chaque fiche détaille le programme, la durée et les modalités d'inscription.</p>
+                </div>
+
+                <!-- Barre de Recherche Instantanée & Compteur Dynamique -->
+                <div class="formation-search-box-wrap reveal-up">
+                    <div class="formation-search-input-group">
+                        <span class="formation-search-icon" aria-hidden="true">🔍</span>
+                        <input type="text" id="formationSearchInput" class="formation-search-input" placeholder="Rechercher (ex. parole, CV, solaire…)" aria-label="Rechercher une formation">
+                        <button type="button" id="formationSearchClear" class="formation-search-clear" aria-label="Effacer la recherche" style="display:none;">&times;</button>
+                    </div>
+                    <div class="formation-search-meta">
+                        <span id="formationResultsCount" class="formation-results-badge">6 formations disponibles</span>
+                        <span style="font-size:0.8rem;color:#64748b;">Les formations du club ne sont pas certifiantes pour le moment.</span>
+                    </div>
+                </div>
+
+                <div id="formationCategoryPills" class="domain-pills-bar">
+                    <!-- Généré dynamiquement -->
+                </div>
+
+                <div class="fm-intents" id="formationIntentChips" role="group" aria-label="Je veux…">
+                    <span class="fm-intents-label">Je veux…</span>
+                    <button type="button" class="fm-chip" data-q="parole" aria-pressed="false">Prendre la parole</button>
+                    <button type="button" class="fm-chip" data-q="entretien" aria-pressed="false">Réussir mes entretiens</button>
+                    <button type="button" class="fm-chip" data-q="entrepren" aria-pressed="false">Entreprendre</button>
+                    <button type="button" class="fm-chip" data-q="argent" aria-pressed="false">Gérer mon argent</button>
+                    <button type="button" class="fm-chip" data-q="leadership" aria-pressed="false">Diriger une équipe</button>
+                    <button type="button" class="fm-chip" data-q="numérique" aria-pressed="false">Me former au numérique</button>
+                </div>
+
+                <div class="cards-grid" id="formationsGrid" style="margin-top: 1.5rem;">
+                    <div class="skeleton-card">
+                        <div class="skeleton skeleton-img"></div>
+                        <div class="skeleton skeleton-badge"></div>
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text-sm"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton skeleton-img"></div>
+                        <div class="skeleton skeleton-badge"></div>
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text-sm"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton skeleton-img"></div>
+                        <div class="skeleton skeleton-badge"></div>
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text-sm"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section scene fm-unsure" id="scene-unsure" aria-labelledby="fmUnsureTitle">
+            <div class="container page-content">
+                <div class="section-header text-center">
+                    <span class="section-label">Pas sûr(e) de ce qu'il te faut ?</span>
+                    <h2 id="fmUnsureTitle">Prends le temps de bien choisir</h2>
+                </div>
+                <div class="fm-unsure-grid">
+                    <a class="fm-unsure-card" href="test-riasec.html"><span aria-hidden="true">🧭</span><strong>Fais le test RIASEC</strong><small>Découvre tes centres d'intérêt et les métiers qui te correspondent, puis choisis les compétences à développer.</small></a>
+                    <a class="fm-unsure-card" href="mentors.html"><span aria-hidden="true">🤝</span><strong>Parles-en à un mentor</strong><small>Un regard extérieur t'aide à choisir la formation qui sert vraiment ton projet.</small></a>
+                    <a class="fm-unsure-card" href="ressources.html"><span aria-hidden="true">📚</span><strong>Consulte les guides</strong><small>CV, lettre de motivation, entretien, concours : des guides pour t'y préparer.</small></a>
+                </div>
+            </div>
+        </section>
+
         <section class="section section-editorial-compact scene" id="scene-formations-intro">
             <div class="container page-content">
                 <div class="centered-editorial reveal-up">
-                    <span class="section-label">Développe tes talents</span>
-                    <h2>Les compétences humaines et techniques pour réussir</h2>
-                    <p>Des programmes intensifs, axés sur la pratique et l'immersion professionnelle pour booster ton employabilité.</p>
+                    <span class="section-label">Notre façon de former</span>
+                    <h2>Des formations pensées pour passer à l'action</h2>
+                    <p>Des programmes courts, axés sur la pratique, pour développer des compétences que tu peux utiliser tout de suite.</p>
                 </div>
                 
                 <!-- Ruban de fonctionnalités interactif apportant de la valeur -->
                 <div class="formation-features-grid stagger-group">
                     <div class="feature-card reveal-scale">
                         <div class="feature-icon-badge">💡</div>
-                        <h3>100% Pratique & Ateliers</h3>
+                        <h3>Surtout de la pratique</h3>
                         <p>Jeux de rôles, études de cas réels et simulations pour ancrer immédiatement les réflexes professionnels.</p>
                     </div>
                     <div class="feature-card reveal-scale">
                         <div class="feature-icon-badge">🤝</div>
-                        <h3>Mentorat d'Experts</h3>
-                        <p>Des cadres et professionnels chevronnés en activité partagent leurs méthodes et leurs réseaux.</p>
+                        <h3>Des professionnels qui transmettent</h3>
+                        <p>Des mentors et professionnels partagent leurs méthodes et leur expérience du terrain.</p>
                     </div>
                     <div class="feature-card reveal-scale">
                         <div class="feature-icon-badge">📜</div>
@@ -139,8 +248,8 @@
             <div class="container page-content">
                 <div class="section-header text-center reveal-up">
                     <span class="section-label">Méthodologie</span>
-                    <h2>Un parcours immersif en 6 étapes</h2>
-                    <p>De la découverte des réalités du travail jusqu'au passage à l'action en entreprise.</p>
+                    <h2>Une progression en 6 étapes</h2>
+                    <p>De la découverte des réalités du travail jusqu'au passage à l'action.</p>
                 </div>
                 <div class="learning-pathway">
                     <div class="pathway-track stagger-group">
@@ -179,64 +288,6 @@
             </div>
         </section>
 
-        <section class="section scene" id="scene-catalogue" style="padding-top: var(--space-8);">
-            <div class="container page-content">
-                <div class="section-header reveal-up">
-                    <span class="section-label">Catalogue des formations</span>
-                    <h2>Développe tes compétences clés</h2>
-                    <p>Des formations pratiques animées par des professionnels chevronnés.</p>
-                </div>
-
-                <!-- Barre de Recherche Instantanée & Compteur Dynamique -->
-                <div class="formation-search-box-wrap reveal-up">
-                    <div class="formation-search-input-group">
-                        <span class="formation-search-icon" aria-hidden="true">🔍</span>
-                        <input type="text" id="formationSearchInput" class="formation-search-input" placeholder="Rechercher par mot-clé (ex: parole, leadership, solaire, pitch, gestion...)" aria-label="Rechercher une formation">
-                        <button type="button" id="formationSearchClear" class="formation-search-clear" aria-label="Effacer la recherche" style="display:none;">&times;</button>
-                    </div>
-                    <div class="formation-search-meta">
-                        <span id="formationResultsCount" class="formation-results-badge">6 formations disponibles</span>
-                        <span style="font-size:0.8rem;color:#64748b;">💡 Ateliers pratiques à Dakar & webinaires interactifs</span>
-                    </div>
-                </div>
-
-                <div id="formationCategoryPills" class="domain-pills-bar">
-                    <!-- Généré dynamiquement -->
-                </div>
-
-                <div id="formationFormatFilters" class="format-filters-row">
-                    <button type="button" class="format-pill active" data-format="">🌐 Tous les formats</button>
-                    <button type="button" class="format-pill" data-format="Présentiel">🏢 Présentiel</button>
-                    <button type="button" class="format-pill" data-format="En ligne">💻 En ligne / Webinaire</button>
-                    <button type="button" class="format-pill" data-format="Atelier">🤝 Ateliers Pratiques</button>
-                </div>
-
-                <div class="cards-grid" id="formationsGrid" style="margin-top: 1.5rem;">
-                    <div class="skeleton-card">
-                        <div class="skeleton skeleton-img"></div>
-                        <div class="skeleton skeleton-badge"></div>
-                        <div class="skeleton skeleton-title"></div>
-                        <div class="skeleton skeleton-text"></div>
-                        <div class="skeleton skeleton-text-sm"></div>
-                    </div>
-                    <div class="skeleton-card">
-                        <div class="skeleton skeleton-img"></div>
-                        <div class="skeleton skeleton-badge"></div>
-                        <div class="skeleton skeleton-title"></div>
-                        <div class="skeleton skeleton-text"></div>
-                        <div class="skeleton skeleton-text-sm"></div>
-                    </div>
-                    <div class="skeleton-card">
-                        <div class="skeleton skeleton-img"></div>
-                        <div class="skeleton skeleton-badge"></div>
-                        <div class="skeleton skeleton-title"></div>
-                        <div class="skeleton skeleton-text"></div>
-                        <div class="skeleton skeleton-text-sm"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <section class="section section-alt">
             <div class="container page-content">
                 <div class="section-header text-center" style="max-width: 820px; margin: 0 auto var(--space-8) auto;">
@@ -247,10 +298,7 @@
                 <div class="section-box section-box--yellow" style="max-width: 860px; margin: 0 auto var(--space-6) auto; text-align: center;">
                     <p class="geopolitique" style="text-align: center; margin: 0 auto;">"Une meilleure compréhension du monde passe aussi par l'analyse de la géopolitique mondiale. Comprendre les dynamiques internationales permet de mieux anticiper les mutations professionnelles."</p>
                 </div>
-                <div class="motivation-box mt-2" style="max-width: 860px; margin: 0 auto; text-align: center;">
-                    <h3 style="text-align: center;">Le savais-tu ?</h3>
-                    <p style="text-align: center; margin: 0 auto; max-width: 680px;">85% de la réussite professionnelle vient des Soft Skills. Prépare-toi dès maintenant avec nous !</p>
-                </div>
+
             </div>
         </section>
     </main>
@@ -376,6 +424,9 @@
 
         let currentCategory = '';
         let currentFormat = '';
+        let registrationsGloballyOpen = true;
+        let registeredIds = new Set();
+        try { registeredIds = new Set((JSON.parse(localStorage.getItem('member_registered_formations') || '[]') || []).map(r => String(r.id))); } catch (_) { /* stockage indisponible */ }
         let searchQuery = '';
         let allFormations = [];
         const formationsMap = {};
@@ -1064,6 +1115,14 @@
             if (formation.duration) metaBadges.push(`<span class="badge" style="background:#f1f5f9;color:#475569;font-size:0.75rem;padding:0.2rem 0.5rem;border-radius:4px;"><i class="fas fa-clock"></i> ${escapeHtml(formation.duration)}</span>`);
             if (formation.location) metaBadges.push(`<span class="badge" style="background:#f1f5f9;color:#475569;font-size:0.75rem;padding:0.2rem 0.5rem;border-radius:4px;"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(formation.location)}</span>`);
 
+            // État des inscriptions et inscription déjà faite (ne concerne que les formations enregistrées en base)
+            if (registeredIds.has(String(formation.id))) {
+              metaBadges.push('<span class="fm-state fm-state-mine">✓ Tu es inscrit(e)</span>');
+            } else if (formation.createdAt) {
+              if (!registrationsGloballyOpen || formation.registrationOpen === false) metaBadges.push('<span class="fm-state fm-state-closed">🔒 Inscriptions fermées</span>');
+              else metaBadges.push('<span class="fm-state fm-state-open">Inscriptions ouvertes</span>');
+            }
+
             return `
               <article class="card formation-card" style="display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform 0.2s ease, box-shadow 0.2s ease;" data-id="${formation.id}">
                 <div>
@@ -1319,6 +1378,28 @@
         await loadCategories();
         initSearchInput();
         renderCards();
+
+        // Bandeau : chiffres réels du catalogue chargé
+        const facts = document.getElementById('fmHeroFacts');
+        if (facts) facts.textContent = `${allFormations.length} formations · de 3 à 8 semaines · Dakar et en ligne · non certifiantes pour le moment`;
+
+        // Puces « Je veux… » : lancent la recherche, un second clic l'annule
+        const chips = document.querySelectorAll('#formationIntentChips .fm-chip');
+        chips.forEach((chip) => chip.addEventListener('click', () => {
+          const active = chip.getAttribute('aria-pressed') === 'true';
+          chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+          if (!active) chip.setAttribute('aria-pressed', 'true');
+          if (searchInput) {
+            searchInput.value = active ? '' : chip.dataset.q;
+            searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          window.AnalyticsTracker?.track('formation_intent_click', 'training', chip.dataset.q);
+        }));
+
+        // Interrupteur général des inscriptions
+        window.Api?.formations?.isRegistrationOpen?.({}).then((open) => {
+          if (!open) { registrationsGloballyOpen = false; renderCards(); }
+        });
         checkInitialUrlParams();
       });
     </script>
