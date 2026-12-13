@@ -400,6 +400,17 @@ return headers;
 
     // Formations
     formations: {
+      // Les inscriptions sont-elles ouvertes ? Interrupteur général (réglages publics) + celui de la formation.
+      // En cas de doute (réseau), on laisse ouvert : le serveur refuse de toute façon une inscription fermée.
+      isRegistrationOpen: async (formation) => {
+        if (formation && formation.registrationOpen === false) return false;
+        try {
+          const res = await apiRequest('/settings/public');
+          return res?.data?.['formations.registrationsOpen'] !== false;
+        } catch (_) {
+          return true;
+        }
+      },
       getAll: (params = {}) => {
         if (typeof params === 'string') {
           const q = params ? `?category=${encodeURIComponent(params)}` : '';

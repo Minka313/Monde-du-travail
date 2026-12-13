@@ -26,6 +26,7 @@ const formationSchema = z.object({
     syllabus: z.any().optional().nullable(),
     certification: z.string().optional().nullable(),
     videoUrl: z.string().optional().nullable(),
+    registrationOpen: z.boolean().optional(),
   }),
 });
 
@@ -50,6 +51,10 @@ const updateRegistrationStatusSchema = z.object({
   }),
 });
 
+const registrationToggleSchema = z.object({
+  body: z.object({ open: z.boolean() }).strict(),
+});
+
 const adminGate = [authenticate, AdminApprovalMiddleware.middleware, requireModulePermission('formation')];
 
 // Routes publiques : uniquement le contenu publié
@@ -65,6 +70,7 @@ router.get('/admin/list', ...adminGate, authorize('formation.read'), formationCo
 
 // Inscrits d'une formation (espace admin)
 router.get('/:id/registrations', ...adminGate, authorize('formation.read'), formationController.getRegistrations);
+router.put('/registrations-open', ...adminGate, authorize('formation.update'), validate(registrationToggleSchema), formationController.setGlobalRegistrationsOpen);
 router.patch('/registrations/:registrationId', ...adminGate, authorize('formation.update'), validate(updateRegistrationStatusSchema), formationController.updateRegistrationStatus);
 
 // Salle Virtuelle (Visioconférence Jitsi Meet)
@@ -87,6 +93,7 @@ router.post('/bulk-delete', ...adminGate, authorize('formation.delete'), require
 router.post('/:id/submit', ...adminGate, authorize('formation.update'), formationController.submitFormation);
 router.post('/:id/publish', ...adminGate, authorize('formation.publish'), formationController.publishFormation);
 router.post('/:id/unpublish', ...adminGate, authorize('formation.publish'), formationController.unpublishFormation);
+router.patch('/:id/registration-open', ...adminGate, authorize('formation.update'), validate(registrationToggleSchema), formationController.setRegistrationOpen);
 router.post('/:id/archive', ...adminGate, authorize('formation.archive'), formationController.archiveFormation);
 
 module.exports = router;

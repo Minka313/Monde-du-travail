@@ -20,7 +20,7 @@
     { key: 'related', icon: '🧭', label: 'Métiers liés', print: '' },
   ];
 
-  const state = { formation: null, dbFormation: null };
+  const state = { formation: null, dbFormation: null, registrationOpen: true };
 
   function track(eventType, metadata = {}) {
     try {
@@ -376,7 +376,7 @@
         <button type="button" class="fd-modal-close" data-close aria-label="Fermer">&times;</button>
         <p class="fd-modal-kicker">${esc(f.icon)} Inscription</p>
         <h2 id="fdRegTitle">${esc(f.title)}</h2>
-        ${db && access !== 'member' ? window.Api.membersOnlyHtml(access, `formation-detail.html${location.search}`) : db ? `
+        ${state.registrationOpen === false ? '<p>Les inscriptions à cette formation sont <strong>fermées</strong> pour le moment. Pose ta question sur le forum ou suis le club pour être prévenu(e) de la prochaine session.</p><a href="forum.html" class="btn btn-primary">Aller au forum</a>' : db && access !== 'member' ? window.Api.membersOnlyHtml(access, `formation-detail.html${location.search}`) : db ? `
           <form class="fd-reg-form" novalidate>
             <label>Nom complet<input name="name" required minlength="2" autocomplete="name" value="${esc(user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() : '')}"></label>
             <label>E-mail<input name="email" type="email" required autocomplete="email" value="${esc(user?.email || '')}"></label>
@@ -416,7 +416,20 @@
     window.addEventListener('beforeprint', () => {
       document.querySelectorAll('.fd-faq').forEach((d) => { d.open = true; });
     });
-    $('fdBtnRegister').addEventListener('click', () => openRegistration(f));
+    const regBtn = $('fdBtnRegister');
+    regBtn.addEventListener('click', () => openRegistration(f));
+    // Inscriptions fermées : le bouton le dit clairement au lieu de proposer un formulaire voué à l'échec
+    window.Api.formations.isRegistrationOpen(state.dbFormation).then((open) => {
+      state.registrationOpen = open;
+      if (open) return;
+      regBtn.disabled = true;
+      regBtn.setAttribute('aria-disabled', 'true');
+      regBtn.title = 'Les inscriptions à cette formation sont fermées pour le moment';
+      regBtn.querySelector('.tool-icon').textContent = '🔒';
+      regBtn.querySelector('.tool-label').textContent = 'Inscriptions fermées';
+      regBtn.style.opacity = '0.75';
+      regBtn.style.cursor = 'not-allowed';
+    });
     $('fdBtnPdf').addEventListener('click', () => {
       const previous = document.title;
       document.title = `Fiche formation WOW - ${f.title}`;

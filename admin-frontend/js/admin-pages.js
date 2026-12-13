@@ -1838,6 +1838,10 @@
     if (moduleKey === 'formations') {
       html += `<a href="../frontend/formations.html?id=${encodeURIComponent(item.id)}" target="_blank" class="btn btn-sm btn-outline" style="text-decoration:none;display:inline-flex;align-items:center;gap:0.25rem;margin-right:0.25rem;" title="Voir la formation sur le site public"><span>👁️</span> <span>Voir</span></a>`;
       html += `<button type="button" class="btn btn-sm btn-info btn-formation-registrations" data-formation-id="${item.id}" data-formation-title="${encodeURIComponent(item.title || '')}" style="margin-right:0.25rem;display:inline-flex;align-items:center;gap:0.25rem;" title="Consulter la liste des inscrits et candidats"><span>👥</span> <span>Inscrits</span></button>`;
+      if (can('formation.update')) {
+        const open = item.registrationOpen !== false;
+        html += `<button type="button" class="btn btn-sm btn-formation-toggle-registration ${open ? 'btn-outline' : 'btn-warning'}" data-formation-id="${item.id}" data-open="${open}" style="margin-right:0.25rem;" title="${open ? 'Les inscriptions sont ouvertes : cliquer pour les fermer' : 'Les inscriptions sont fermées : cliquer pour les rouvrir'}">${open ? '🟢 Inscriptions ouvertes' : '🔴 Inscriptions fermées'}</button>`;
+      }
       html += `<button type="button" class="btn btn-sm btn-outline btn-formation-visio" data-formation-id="${item.id}" data-formation-title="${encodeURIComponent(item.title || '')}" style="margin-right:0.25rem;display:inline-flex;align-items:center;gap:0.25rem;border-color:#0284c7;color:#0284c7;" title="Lancer ou gérer la visioconférence Jitsi Meet"><span>🎥</span> <span>Visio Live</span></button>`;
     }
     if (can(`${permPrefix}.publish`)) {
@@ -1876,6 +1880,15 @@
     }
     contentCache[moduleKey] = {};
     items.forEach(item => { contentCache[moduleKey][item.id] = item; });
+
+    // Interrupteur général des inscriptions (formations)
+    let globalRegistrationsOpen = true;
+    if (!isJob) {
+      try {
+        const pub = await window.AdminApi.formations.publicSettings();
+        globalRegistrationsOpen = pub?.data?.['formations.registrationsOpen'] !== false;
+      } catch (_) { /* par défaut : ouvert */ }
+    }
 
     // Filtrage complémentaire local pour une réactivité instantanée
     let filtered = items;
@@ -1951,6 +1964,11 @@
             ${isJob ? `<p style="margin:0;font-size:0.85rem;color:#64748b;">Catalogue certifié & fiches métiers d'orientation en base de données Supabase.</p>` : `<p style="margin:0;font-size:0.85rem;color:#64748b;">Catalogue certifié des programmes & formations pratiques en base de données Supabase.</p>`}
           </div>
           <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+            ${!isJob && window.AdminApp.hasPermission(window.AdminApp.currentUser, 'formation.update') ? `
+              <button class="btn ${globalRegistrationsOpen ? 'btn-outline' : 'btn-warning'}" id="btn-formations-global-registration" data-open="${globalRegistrationsOpen}" title="Interrupteur général des inscriptions aux formations">
+                ${globalRegistrationsOpen ? '🟢 Inscriptions ouvertes (général)' : '🔴 Inscriptions fermées (général)'}
+              </button>
+            ` : ''}
             ${isJob ? `
               <button class="btn btn-secondary" id="btn-sync-metiers-catalog" style="display:inline-flex;align-items:center;gap:0.4rem;" title="Synchroniser avec le catalogue d'orientation">
                 <span>🔄</span> <span>Resynchroniser</span>
@@ -2318,6 +2336,11 @@
 
         <label style="margin-top:0.5rem;">Lien vidéo YouTube de présentation
           <input type="url" name="videoUrl" value="${escapeHtml(item?.videoUrl || '')}" placeholder="https://www.youtube.com/watch?v=...">
+        </label>
+
+        <label style="margin-top:0.75rem;display:flex;align-items:flex-start;gap:0.6rem;padding:0.7rem 0.85rem;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;cursor:pointer;">
+          <input type="checkbox" name="registrationOpen" value="1" ${item?.registrationOpen === false ? '' : 'checked'} style="margin-top:0.2rem;">
+          <span><strong>Inscriptions ouvertes</strong><br><span style="font-size:0.8rem;color:#475569;">Décoche pour fermer les inscriptions à cette formation : la fiche reste visible, mais le formulaire d'inscription est remplacé par « Inscriptions fermées ».</span></span>
         </label>
       </div>
     `;
@@ -2693,6 +2716,8 @@
           data.saviezVous = null;
         }
       } else {
+        // Case à cocher : absente du FormData quand elle est décochée
+        data.registrationOpen = formData.has('registrationOpen');
         // Résolution de la catégorie pour formation
         const selVal = catSelect ? catSelect.value : '';
         if (selVal === '__NEW__') {
@@ -7159,6 +7184,36 @@
           ]);
           exportTableToCsv(`formations_${new Date().toISOString().slice(0, 10)}.csv`, headers, rows);
           showToast('Export CSV des formations téléchargé', 'success');
+        }
+      });
+
+      document.querySelectorAll('.btn-formation-toggle-registration').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const wasOpen = btn.getAttribute('data-open') === 'true';
+          btn.disabled = true;
+          try {
+            await window.AdminApi.formations.setRegistrationOpen(btn.getAttribute('data-formation-id'), !wasOpen);
+            showToast(wasOpen ? 'Inscriptions fermées pour cette formation' : 'Inscriptions rouvertes pour cette formation', 'success');
+            loadPage(reloadPage);
+          } catch (err) {
+            btn.disabled = false;
+            showToast(err.message || 'Action impossible', 'error');
+          }
+        });
+      });
+
+      document.getElementById('btn-formations-global-registration')?.addEventListener('click', async (e) => {
+        const wasOpen = e.currentTarget.getAttribute('data-open') === 'true';
+        const ok = window.confirm(wasOpen
+          ? 'Fermer les inscriptions à TOUTES les formations ? Les personnes ne pourront plus s\'inscrire tant que tu ne les rouvres pas.'
+          : 'Rouvrir les inscriptions aux formations (celles fermées une par une le restent) ?');
+        if (!ok) return;
+        try {
+          await window.AdminApi.formations.setGlobalRegistrationsOpen(!wasOpen);
+          showToast(wasOpen ? 'Inscriptions fermées pour toutes les formations' : 'Inscriptions rouvertes', 'success');
+          loadPage(reloadPage);
+        } catch (err) {
+          showToast(err.message || 'Action impossible', 'error');
         }
       });
 

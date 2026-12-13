@@ -420,6 +420,15 @@
       publish: (id) => apiRequestWithRefresh(`/formations/${id}/publish`, { method: 'POST' }),
       unpublish: (id) => apiRequestWithRefresh(`/formations/${id}/unpublish`, { method: 'POST' }),
       archive: (id) => apiRequestWithRefresh(`/formations/${id}/archive`, { method: 'POST' }),
+      publicSettings: () => apiRequestWithRefresh('/settings/public'),
+      setRegistrationOpen: (id, open) => apiRequestWithRefresh(`/formations/${id}/registration-open`, {
+        method: 'PATCH',
+        body: JSON.stringify({ open }),
+      }),
+      setGlobalRegistrationsOpen: (open) => apiRequestWithRefresh('/formations/registrations-open', {
+        method: 'PUT',
+        body: JSON.stringify({ open }),
+      }),
       getRegistrations: (id, params = {}) => {
         const q = new URLSearchParams();
         if (params.status) q.set('status', params.status);

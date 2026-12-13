@@ -1,4 +1,5 @@
 const formationService = require('../services/formationService');
+const SettingsService = require('../services/settingsService');
 const AuditService = require('../services/auditService');
 const ApprovalService = require('../services/approvalService');
 const RbacService = require('../services/rbacService');
@@ -309,6 +310,46 @@ class FormationController {
   }
 
   // Mise à jour du statut d'une inscription (Espace Admin)
+  // Ouvre ou ferme les inscriptions d'une formation
+  static async setRegistrationOpen(req, res, next) {
+    try {
+      const result = await formationService.setRegistrationOpen(req.params.id, req.body.open);
+      await AuditService.log({
+        userId: req.user.id,
+        action: result.registrationOpen ? 'formation.registrations_opened' : 'formation.registrations_closed',
+        module: 'formation',
+        resource: 'Formation',
+        resourceId: result.id,
+        ipAddress: req.ip,
+        userAgent: req.get('user-agent'),
+        metadata: { title: result.title },
+      });
+      res.json({ success: true, message: result.registrationOpen ? 'Inscriptions ouvertes' : 'Inscriptions fermées', data: result });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  // Interrupteur général des inscriptions aux formations
+  static async setGlobalRegistrationsOpen(req, res, next) {
+    try {
+      const open = await SettingsService.setFormationRegistrationsOpen(req.body.open);
+      await AuditService.log({
+        userId: req.user.id,
+        action: open ? 'formation.registrations_all_opened' : 'formation.registrations_all_closed',
+        module: 'formation',
+        resource: 'Setting',
+        resourceId: 'formations.registrationsOpen',
+        ipAddress: req.ip,
+        userAgent: req.get('user-agent'),
+        metadata: { open },
+      });
+      res.json({ success: true, message: open ? 'Inscriptions aux formations ouvertes' : 'Inscriptions aux formations fermées', data: { open } });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   static async updateRegistrationStatus(req, res, next) {
     try {
       const { status } = req.body;

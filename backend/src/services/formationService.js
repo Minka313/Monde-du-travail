@@ -1,9 +1,10 @@
 const prisma = require('../config/database');
-const { NotFoundError, BadRequestError, ConflictError } = require('../utils/errors');
+const { NotFoundError, BadRequestError, ConflictError, ForbiddenError } = require('../utils/errors');
 const logger = require('../utils/logger');
 const crypto = require('crypto');
 const RbacService = require('./rbacService');
 const JaasService = require('./jaasService');
+const SettingsService = require('./settingsService');
 
 // Visio : JaaS (réunion intégrée au site) quand la clé est configurée, sinon service public
 // meet.jit.si ouvert dans un nouvel onglet (l'intégration au site n'y est plus permise)
@@ -105,7 +106,7 @@ class FormationService {
     const {
       title, description, content, icon, image, category,
       startDate, endDate, duration, location, objectives,
-      prerequisites, targetAudience, syllabus, certification, videoUrl
+      prerequisites, targetAudience, syllabus, certification, videoUrl, registrationOpen
     } = data;
     const parsedStartDate = startDate && typeof startDate === 'string' && startDate.trim() ? new Date(startDate) : null;
     const parsedEndDate = endDate && typeof endDate === 'string' && endDate.trim() ? new Date(endDate) : null;
@@ -128,6 +129,7 @@ class FormationService {
         syllabus: syllabus ? (typeof syllabus === 'string' ? JSON.parse(syllabus) : syllabus) : null,
         certification: certification || null,
         videoUrl: videoUrl || null,
+        registrationOpen: registrationOpen !== false,
         status: 'DRAFT',
         createdById: userId,
       },
@@ -142,7 +144,7 @@ class FormationService {
     const {
       title, description, content, icon, image, category,
       startDate, endDate, duration, location, objectives,
-      prerequisites, targetAudience, syllabus, certification, videoUrl
+      prerequisites, targetAudience, syllabus, certification, videoUrl, registrationOpen
     } = data;
 
     const updateData = {};
@@ -168,6 +170,7 @@ class FormationService {
     }
     if (certification !== undefined) updateData.certification = certification || null;
     if (videoUrl !== undefined) updateData.videoUrl = videoUrl || null;
+    if (typeof registrationOpen === 'boolean') updateData.registrationOpen = registrationOpen;
 
     return prisma.formation.update({
       where: { id },
@@ -304,8 +307,21 @@ class FormationService {
   }
 
   // 1. Inscription d'un apprenant à une formation avec notification email
+  // Ouvre ou ferme les inscriptions d'une formation
+  static async setRegistrationOpen(id, open) {
+    await this.getFormationOrThrow(id);
+    return prisma.formation.update({
+      where: { id },
+      data: { registrationOpen: Boolean(open) },
+      select: { id: true, title: true, registrationOpen: true },
+    });
+  }
+
   static async registerCandidate({ formationId, name, email, phone, motivation, userId }) {
     const formation = await this.getFormationOrThrow(formationId);
+    if (!(await SettingsService.formationRegistrationsOpen()) || formation.registrationOpen === false) {
+      throw new ForbiddenError('Les inscriptions à cette formation sont fermées pour le moment.');
+    }
 
     let registration = null;
     const regId = 'freg_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);

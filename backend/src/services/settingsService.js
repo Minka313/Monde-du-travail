@@ -9,6 +9,7 @@ const DEFAULT_SETTINGS = [
   { key: 'platform.maintenanceMessage', value: 'Notre équipe effectue actuellement une mise à niveau technique programmée pour optimiser la plateforme. Nous serons de retour très rapidement !', category: 'plateforme', label: 'Message public de maintenance', isSensitive: false },
   { key: 'platform.maintenanceEstimatedReturn', value: 'Bientôt de retour', category: 'plateforme', label: 'Heure de retour estimée (ex: Aujourd\'hui à 15h00 GMT)', isSensitive: false },
   { key: 'platform.allowRegistrations', value: 'true', category: 'membres', label: 'Inscriptions ouvertes (demandes d\'adhésion depuis le site)', isSensitive: true },
+  { key: 'formations.registrationsOpen', value: 'true', category: 'membres', label: 'Inscriptions aux formations ouvertes (interrupteur général ; chaque formation a aussi le sien)', isSensitive: false },
   {
     key: 'home.featured_monthly',
     value: JSON.stringify({
@@ -174,6 +175,25 @@ class SettingsService {
     });
   }
 
+  // Inscriptions aux formations : ouvertes sauf si l'admin les a explicitement fermées
+  static async formationRegistrationsOpen() {
+    const setting = await prisma.setting.findUnique({
+      where: { key: 'formations.registrationsOpen' },
+      select: { value: true },
+    });
+    return setting?.value !== 'false';
+  }
+
+  static async setFormationRegistrationsOpen(open) {
+    await this.ensureDefaults();
+    await prisma.setting.update({
+      where: { key: 'formations.registrationsOpen' },
+      data: { value: open ? 'true' : 'false' },
+    });
+    this.invalidatePublicCache();
+    return Boolean(open);
+  }
+
   // Les inscriptions sont ouvertes sauf si l'admin les a explicitement fermées
   static async registrationsOpen() {
     const setting = await prisma.setting.findUnique({
@@ -217,6 +237,7 @@ class SettingsService {
     });
     result['platform.maintenanceMode'] = maintSetting?.value === 'true';
     result['platform.allowRegistrations'] = await this.registrationsOpen();
+    result['formations.registrationsOpen'] = await this.formationRegistrationsOpen();
     for (const key of DEPRECATED_KEYS) delete result[key];
     if (!result['platform.maintenanceMessage']) {
       result['platform.maintenanceMessage'] = 'Notre équipe effectue actuellement une mise à niveau technique programmée pour optimiser la plateforme. Nous serons de retour très rapidement !';

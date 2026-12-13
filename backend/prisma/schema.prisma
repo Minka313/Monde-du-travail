@@ -87,6 +87,8 @@ model Formation {
   syllabus       Json?
   certification  String?
   videoUrl       String?
+  // Inscriptions ouvertes ? (interrupteur par formation ; un réglage global existe aussi)
+  registrationOpen Boolean     @default(true)
   status         ContentStatus @default(DRAFT)
   createdById    String?
   createdBy      User?         @relation("FormationCreator", fields: [createdById], references: [id])
