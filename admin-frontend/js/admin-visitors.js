@@ -126,10 +126,41 @@
       </div>`;
   }
 
+  // Mesure d'impact : combien de jeunes le club a réellement accompagnés (définition stricte, une personne = une fois)
+  function impactSection(i) {
+    if (!i) return '<div class="card"><p style="margin:0;color:#64748b;">Les chiffres d\'impact sont momentanément indisponibles.</p></div>';
+    const f = i.funnel;
+    const monthLabel = (m) => new Date(`${m}-01T00:00:00Z`).toLocaleDateString('fr-FR', { month: 'short', year: '2-digit', timeZone: 'UTC' });
+    return `
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <h3 style="margin:0;">🎯 Impact : jeunes accompagnés</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="vz-impact-export">⬇️ Export de l'impact (CSV)</button>
+        </div>
+        <p style="margin:0 0 0.75rem;font-size:0.85rem;color:#64748b;">Une personne est « accompagnée » lorsqu'elle a bénéficié d'au moins une action concrète du club : ${i.definition.map((x) => esc(x.charAt(0).toLowerCase() + x.slice(1))).join(' ; ')}. Chaque personne n'est comptée qu'une fois ; les comptes de l'équipe sont exclus.</p>
+        <div class="vz-tiles">
+          ${tile('Jeunes accompagnés', nf.format(f.accompanied.total), 'depuis le début')}
+          ${tile('Nouveaux sur la période', nf.format(f.accompanied.new), `${esc(String(i.days))} derniers jours`)}
+          ${tile('Part des inscrits', pct(f.accompaniedRate), `${nf.format(f.accompanied.total)} sur ${nf.format(f.accounts.total)} comptes`)}
+          ${tile('Visiteurs', nf.format(f.visitors), 'sur la période')}
+          ${tile('Nouveaux comptes', nf.format(f.accounts.new), 'sur la période')}
+        </div>
+      </div>
+      <div class="vz-grid">
+        ${bars('Type d\'accompagnement', i.byAction, { labelOf: (r) => r.short || r.label, total: f.accompanied.total, empty: 'Aucun accompagnement enregistré pour le moment.' })}
+        ${bars('Situation des jeunes accompagnés', i.byProfile, { total: f.accompanied.total, empty: 'Aucun jeune accompagné pour le moment.' })}
+        ${bars('Nouveaux jeunes accompagnés par mois', i.monthly.map((m) => ({ label: monthLabel(m.month), count: m.count })), { total: i.monthly.reduce((n, m) => n + m.count, 0) || 1 })}
+      </div>`;
+  }
+
   async function render() {
-    const res = await window.AdminApi.request(`/analytics/profiles?days=${state.days}`);
+    const [res, impactRes] = await Promise.all([
+      window.AdminApi.request(`/analytics/profiles?days=${state.days}`),
+      window.AdminApi.request(`/analytics/impact?days=${state.days}`).catch(() => null),
+    ]);
     const d = res.data;
     state.data = d;
+    state.impact = impactRes ? impactRes.data : null;
     const k = d.kpis;
     return `
       <div class="vz-root">
@@ -143,6 +174,8 @@
             <button type="button" class="btn btn-secondary btn-sm" id="vz-export">⬇️ Export CSV</button>
           </div>
         </div>
+
+        ${impactSection(state.impact)}
 
         <div class="vz-tiles">
           ${tile('Visiteurs uniques', nf.format(k.visitors), `${nf.format(k.newVisitors)} nouveaux`)}
@@ -209,6 +242,14 @@
       window.AdminPages.loadPage('visiteurs', true);
     }));
     document.getElementById('vz-export')?.addEventListener('click', exportCsv);
+    document.getElementById('vz-impact-export')?.addEventListener('click', () => {
+      if (!state.impact?.csv) { toast('Export indisponible', 'error'); return; }
+      const url = URL.createObjectURL(new Blob([`\uFEFF${state.impact.csv}`], { type: 'text/csv;charset=utf-8' }));
+      const a = Object.assign(document.createElement('a'), { href: url, download: `impact-${state.impact.days}j.csv` });
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('Export de l\'impact téléchargé', 'success');
+    });
 
     // Info-bulle au survol ou au focus d'une barre (cible : toute la ligne)
     const tip = root.querySelector('.vz-tooltip');

@@ -23,6 +23,23 @@ router.post('/engagement', express.text({ type: ['text/plain', 'application/json
 
 // Endpoints sécurisés réservés aux administrateurs autorisés (Ultra Admin / analytics.read)
 router.get('/visitors', authenticate, authorizeAdmin, authorize(['analytics.read', '*']), AnalyticsController.getVisitorOverview);
+
+// Mesure d'impact : jeunes réellement accompagnés (JSON, ou CSV avec ?format=csv)
+router.get('/impact', authenticate, authorizeAdmin, authorize(['analytics.read', '*']), async (req, res, next) => {
+  try {
+    const ImpactService = require('../services/impactService');
+    const days = Math.min(Math.max(parseInt(req.query.days, 10) || 30, 1), 730);
+    const impact = await ImpactService.get(new Date(Date.now() - days * 86400000));
+    if (req.query.format === 'csv') {
+      res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="impact-${days}j.csv"` });
+      return res.send(`﻿${ImpactService.toCsv(impact)}`);
+    }
+    // Le CSV est inclus : l'écran d'administration le télécharge sans second appel (une seule définition des chiffres)
+    return res.json({ success: true, data: { days, ...impact, csv: ImpactService.toCsv(impact) } });
+  } catch (error) {
+    return next(error);
+  }
+});
 router.get('/overview', authenticate, authorizeAdmin, authorize(['analytics.read', '*']), AnalyticsController.getVisitorOverview);
 router.get('/presence', authenticate, authorizeAdmin, authorize(['analytics.read', '*']), AnalyticsController.getMostActiveMembers);
 router.get('/profiles', authenticate, authorizeAdmin, authorize(['analytics.read', '*']), AnalyticsController.getVisitorDashboard);
