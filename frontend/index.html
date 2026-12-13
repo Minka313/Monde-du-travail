@@ -83,6 +83,24 @@
 }
     </script>
     <link rel="stylesheet" href="css/home-film.css?v=20261029-1">
+    <style>
+        .for-you-section { padding-block: 2.5rem 1.5rem; }
+        .fy-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0 0 1.5rem; }
+        .fy-chip { font: inherit; font-size: 0.92rem; font-weight: 600; padding: 0.5rem 0.95rem; border-radius: 999px; cursor: pointer; border: 1px solid #cbd5e1; background: transparent; color: inherit; min-height: 44px; }
+        .fy-chip[aria-pressed="true"] { background: #0f2b46; border-color: #0f2b46; color: #fff; }
+        .fy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1rem; }
+        .fy-card { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.15rem; border-radius: 16px; text-decoration: none; color: inherit; border: 1px solid var(--color-gray-200, #e2e8f0); background: var(--color-gray-50, #f8fafc); transition: transform .15s ease, box-shadow .15s ease; }
+        .fy-card:hover, .fy-card:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(15, 43, 70, 0.12); }
+        .fy-icon { font-size: 1.6rem; }
+        .fy-text { font-size: 0.9rem; line-height: 1.5; color: var(--color-gray-700, #475569); }
+        .fy-cta { margin-top: auto; font-weight: 700; font-size: 0.9rem; color: #0f2b46; }
+        [data-theme="dark"] .fy-card { background: #14202e; border-color: #26364a; }
+        [data-theme="dark"] .fy-text { color: #b6c4d4; }
+        [data-theme="dark"] .fy-cta { color: #f5a623; }
+        [data-theme="dark"] .fy-chip { border-color: #3a4d63; }
+        [data-theme="dark"] .fy-chip[aria-pressed="true"] { background: #f5a623; border-color: #f5a623; color: #0f2b46; }
+        @media (prefers-reduced-motion: reduce) { .fy-card { transition: none; } }
+    </style>
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
@@ -170,6 +188,19 @@
                 </div>
             </div>
             <div class="scene-divider" aria-hidden="true"></div>
+        </section>
+
+        <!-- Pour toi : pistes adaptées à la situation du visiteur (js/home-for-you.js) -->
+        <section class="section for-you-section" id="for-you" aria-labelledby="fyTitle">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Pour toi</span>
+                    <h2 id="fyTitle">Par où commencer ?</h2>
+                    <p id="fyIntro" role="status" aria-live="polite">Choisis ta situation pour voir des pistes adaptées.</p>
+                </div>
+                <div id="fyChips" class="fy-chips" role="group" aria-label="Ta situation"></div>
+                <div id="fyGrid" class="fy-grid"></div>
+            </div>
         </section>
 
         <!-- Bandeau d'Impact Chiffré & Compteurs Animés (Données Véridiques Synchronisées) -->
@@ -564,6 +595,7 @@
     <script defer src="js/analytics-tracker.js"></script>
     <script defer src="js/layout.js"></script>
     <script defer src="js/main.js?v=20261107-2"></script>
+    <script defer src="js/home-for-you.js?v=20261213-1"></script>
     <script defer src="js/notifications.js?v=2.3.2"></script>
 <script defer src="js/pwa.js?v=20261028-1"></script>
 <script defer src="js/guide-hint.js?v=20261029-4"></script>
