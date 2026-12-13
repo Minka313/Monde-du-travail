@@ -4,6 +4,7 @@ const { z } = require('zod');
 const { authenticate } = require('../middleware/auth');
 const validate = require('../middleware/validate');
 const UserDataService = require('../services/userDataService');
+const OutcomeService = require('../services/outcomeService');
 const prisma = require('../config/database');
 
 const PROFILE_TYPES = ['LYCEEN', 'ETUDIANT', 'DIPLOME', 'EMPLOI', 'ENTREPRENEUR', 'AUTRE'];
@@ -51,6 +52,39 @@ router.put('/profile', validate(profileSchema), async (req, res, next) => {
   try {
     const user = await prisma.user.update({ where: { id: req.user.id }, data: { profileType: req.body.profileType }, select: { profileType: true } });
     res.json({ success: true, data: { profileType: user.profileType } });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Suivi de résultats (déclaratif et privé) : où en est le jeune pour une annonce
+const outcomeSchema = z.object({
+  body: z.object({
+    status: z.enum(['APPLIED', 'SUCCEEDED', 'NOT_SELECTED', 'DID_NOT_APPLY']),
+    clubHelped: z.enum(['YES', 'PARTLY', 'NO']).nullable().optional(),
+  }).strict(),
+});
+
+router.get('/outcomes', async (req, res, next) => {
+  try {
+    res.json({ success: true, data: await OutcomeService.list(req.user.id) });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.put('/outcomes/:opportunityId', validate(outcomeSchema), async (req, res, next) => {
+  try {
+    res.json({ success: true, data: await OutcomeService.set(req.user.id, req.params.opportunityId, req.body) });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.delete('/outcomes/:opportunityId', async (req, res, next) => {
+  try {
+    await OutcomeService.remove(req.user.id, req.params.opportunityId);
+    res.json({ success: true, data: null });
   } catch (error) {
     next(error);
   }

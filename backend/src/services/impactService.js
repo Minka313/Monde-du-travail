@@ -1,3 +1,4 @@
+const { Prisma } = require('@prisma/client');
 const prisma = require('../config/database');
 
 /**
@@ -22,6 +23,45 @@ const PROFILE_LABELS = {
   ENTREPRENEUR: 'Entrepreneurs', AUTRE: 'Autre', null: 'Situation non précisée',
 };
 
+// Comptes de l'équipe exclus : on mesure les jeunes, pas ceux qui les accompagnent
+const NOT_STAFF = Prisma.sql`u."isActive" = true
+  AND u.role NOT IN ('ADMIN', 'ULTRA_ADMIN')
+  AND NOT EXISTS (
+    SELECT 1 FROM user_admin_roles r JOIN admin_roles ar ON ar.id = r."adminRoleId"
+    WHERE r."userId" = u.id AND r."isActive" = true AND ar.name = 'MENTOR_EXPERT'
+  )`;
+
+// Résultats déclarés par les jeunes (candidatures) : cumul, jamais présentés comme vérifiés
+async function outcomeStats() {
+  const [rows, people, byCategory] = await Promise.all([
+    prisma.$queryRaw`SELECT o.status, o."clubHelped" AS help, COUNT(*)::int AS count FROM opportunity_outcomes o
+      JOIN users u ON u.id = o."userId" WHERE ${NOT_STAFF} GROUP BY 1, 2`,
+    prisma.$queryRaw`SELECT COUNT(DISTINCT o."userId")::int AS count FROM opportunity_outcomes o
+      JOIN users u ON u.id = o."userId" WHERE o.status = 'SUCCEEDED' AND ${NOT_STAFF}`,
+    prisma.$queryRaw`SELECT p.category, COUNT(*)::int AS count FROM opportunity_outcomes o
+      JOIN users u ON u.id = o."userId" JOIN opportunities p ON p.id = o."opportunityId"
+      WHERE o.status = 'SUCCEEDED' AND ${NOT_STAFF} GROUP BY 1 ORDER BY count DESC`,
+  ]);
+  const total = (status) => rows.filter((r) => r.status === status).reduce((n, r) => n + r.count, 0);
+  const club = (help) => rows.filter((r) => r.status === 'SUCCEEDED' && (r.help || null) === help).reduce((n, r) => n + r.count, 0);
+  const succeeded = total('SUCCEEDED');
+  const notSelected = total('NOT_SELECTED');
+  const waiting = total('APPLIED');
+  const decided = succeeded + notSelected;
+  return {
+    applied: succeeded + notSelected + waiting,
+    waiting,
+    succeeded,
+    notSelected,
+    didNotApply: total('DID_NOT_APPLY'),
+    peopleSucceeded: people[0]?.count || 0,
+    // Taux parmi ceux qui ont reçu une réponse : à lire avec prudence (échantillon déclaratif)
+    successRate: decided ? succeeded / decided : null,
+    clubHelpedSuccess: { yes: club('YES'), partly: club('PARTLY'), no: club('NO'), unspecified: club(null) },
+    successByCategory: byCategory.map((r) => ({ category: r.category, count: r.count })),
+  };
+}
+
 // Une ligne par personne accompagnée : première date, actions concernées, situation
 async function accompaniedRows() {
   return prisma.$queryRaw`
@@ -41,12 +81,7 @@ async function accompaniedRows() {
     SELECT a.user_id AS "userId", MIN(a.at) AS "firstAt", array_agg(DISTINCT a.kind) AS kinds, u."profileType" AS "profileType"
     FROM actions a
     JOIN users u ON u.id = a.user_id
-    WHERE u."isActive" = true
-      AND u.role NOT IN ('ADMIN', 'ULTRA_ADMIN')
-      AND NOT EXISTS (
-        SELECT 1 FROM user_admin_roles r JOIN admin_roles ar ON ar.id = r."adminRoleId"
-        WHERE r."userId" = u.id AND r."isActive" = true AND ar.name = 'MENTOR_EXPERT'
-      )
+    WHERE ${NOT_STAFF}
     GROUP BY a.user_id, u."profileType"`;
 }
 
@@ -57,13 +92,14 @@ class ImpactService {
 
   /** @param {Date} since début de la période pour « nouveaux » et pour les visiteurs */
   static async get(since, now = new Date()) {
-    const [rows, visitors, newAccounts, totalAccounts, resourceViews, favoriteUsers] = await Promise.all([
+    const [rows, visitors, newAccounts, totalAccounts, resourceViews, favoriteUsers, outcomes] = await Promise.all([
       accompaniedRows(),
       prisma.visitorProfile.count({ where: { lastSeenAt: { gte: since } } }),
       prisma.user.count({ where: { createdAt: { gte: since }, isActive: true } }),
       prisma.user.count({ where: { isActive: true } }),
       prisma.analyticsEvent.count({ where: { eventType: 'opportunity_view', createdAt: { gte: since } } }),
       prisma.userSavedData.count({ where: { key: 'opp:favorites', updatedAt: { gte: since } } }),
+      outcomeStats(),
     ]);
 
     const byAction = Object.fromEntries(ACTIONS.map((a) => [a.key, 0]));
@@ -103,6 +139,7 @@ class ImpactService {
         .sort((a, b) => b.count - a.count),
       monthly,
       resources: { views: resourceViews, usersWithFavorites: favoriteUsers },
+      outcomes,
     };
   }
 
@@ -125,6 +162,17 @@ class ImpactService {
       '',
       line('Mois', 'Nouveaux jeunes accompagnés'),
       ...impact.monthly.map((m) => line(m.month, m.count)),
+      '',
+      line('Résultats déclarés par les jeunes (non vérifiés)', 'Valeur'),
+      line('Candidatures déclarées', impact.outcomes.applied),
+      line('Candidatures retenues', impact.outcomes.succeeded),
+      line('Non retenues', impact.outcomes.notSelected),
+      line('En attente de réponse', impact.outcomes.waiting),
+      line('Personnes retenues (au moins une fois)', impact.outcomes.peopleSucceeded),
+      line('Retenus : le club les a aidés (oui)', impact.outcomes.clubHelpedSuccess.yes),
+      line('Retenus : le club les a aidés (un peu)', impact.outcomes.clubHelpedSuccess.partly),
+      line('Retenus : le club ne les a pas aidés', impact.outcomes.clubHelpedSuccess.no),
+      line('Retenus : réponse non donnée', impact.outcomes.clubHelpedSuccess.unspecified),
     ].join('\r\n');
   }
 }

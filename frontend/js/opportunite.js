@@ -241,6 +241,73 @@
     return `<nav class="opp-toc" aria-label="Sommaire de la fiche">${nav}</nav>${sections.join('')}`;
   }
 
+  // ---------- Suivi de résultats : « Où en es-tu ? » (déclaratif, privé) ----------
+  const OUTCOME_STATUS = [
+    ['APPLIED', '📨 J\'ai candidaté'],
+    ['SUCCEEDED', '🎉 J\'ai été retenu·e'],
+    ['NOT_SELECTED', '😕 Je n\'ai pas été retenu·e'],
+    ['DID_NOT_APPLY', '⏭️ Je ne candidate pas'],
+  ];
+  const CLUB_HELP = [['YES', 'Oui'], ['PARTLY', 'Un peu'], ['NO', 'Non']];
+
+  async function mountOutcome(o) {
+    if (O.isReference(o)) return;
+    // En tête de la fiche (la colonne latérale est « collante » : une carte de plus déborderait des petits écrans)
+    const host = document.getElementById('oppMain');
+    if (!host) return;
+    const box = document.createElement('section');
+    box.className = 'opp-outcome';
+    box.id = 'outcome';
+    box.setAttribute('aria-label', 'Suivi de ta candidature');
+    host.prepend(box);
+    if (!window.Api?.isLoggedIn?.()) {
+      const back = encodeURIComponent(`ressource.html${location.search}`);
+      box.innerHTML = `<h3>Où en es-tu ?</h3><p class="opp-muted">Connecte-toi pour noter où tu en es : tu suis ton parcours et tu nous aides à mesurer ce que le club t'apporte.</p><a class="btn btn-outline btn-sm" href="login.html?redirect=${back}">Se connecter</a>`;
+      return;
+    }
+    let current = null;
+    try {
+      const res = await window.Api.request('/me/outcomes');
+      current = ((res && res.data) || []).find((x) => x.opportunityId === o.id) || null;
+    } catch (_) { box.remove(); return; }
+    let note = '';
+
+    const draw = () => {
+      const asksHelp = current && ['APPLIED', 'SUCCEEDED', 'NOT_SELECTED'].includes(current.status);
+      box.innerHTML = `
+        <h3>Où en es-tu ?</h3>
+        <p class="opp-muted">Ta réponse reste privée : seuls des chiffres anonymes sont utilisés pour mesurer ce que le club apporte.</p>
+        <div class="opp-outcome-list" role="group" aria-label="Où en es-tu pour cette annonce ?">
+          ${OUTCOME_STATUS.map(([v, l]) => `<button type="button" class="opp-outcome-btn" data-outcome="${v}" aria-pressed="${current ? current.status === v : false}">${esc(l)}</button>`).join('')}
+        </div>
+        ${asksHelp ? `<p class="opp-muted" style="margin:0.7rem 0 0.3rem;"><strong>Le club t'a-t-il aidé·e ?</strong></p>
+          <div class="opp-outcome-list is-row" role="group" aria-label="Le club t'a-t-il aidé ?">${CLUB_HELP.map(([v, l]) => `<button type="button" class="opp-outcome-btn" data-help="${v}" aria-pressed="${current.clubHelped === v}">${esc(l)}</button>`).join('')}</div>` : ''}
+        <p class="opp-outcome-note" role="status" aria-live="polite">${esc(note)}</p>
+        ${current ? '<button type="button" class="btn btn-ghost btn-sm" data-outcome-clear>Effacer ma réponse</button>' : ''}`;
+    };
+    const save = async (body) => {
+      note = 'Enregistrement…'; draw();
+      try {
+        const res = await window.Api.request(`/me/outcomes/${encodeURIComponent(o.id)}`, { method: 'PUT', body: JSON.stringify(body) });
+        current = res.data;
+        note = 'Merci ! C\'est enregistré.';
+        track('opportunity_outcome', o.id, { status: body.status });
+      } catch (error) { note = error.message || 'Impossible d\'enregistrer pour le moment.'; }
+      draw();
+    };
+    box.addEventListener('click', async (e) => {
+      const status = e.target.closest('[data-outcome]');
+      const help = e.target.closest('[data-help]');
+      if (status) save({ status: status.dataset.outcome, clubHelped: current?.clubHelped || null });
+      else if (help && current) save({ status: current.status, clubHelped: current.clubHelped === help.dataset.help ? null : help.dataset.help });
+      else if (e.target.closest('[data-outcome-clear]')) {
+        try { await window.Api.request(`/me/outcomes/${encodeURIComponent(o.id)}`, { method: 'DELETE' }); current = null; note = 'Réponse effacée.'; } catch (_) { note = 'Impossible d\'effacer pour le moment.'; }
+        draw();
+      }
+    });
+    draw();
+  }
+
   // ---------- Dossier : liste à cocher mémorisée sur l'appareil ----------
   const docKey = (o) => `opp:docs:${o.id}`;
   function docState(o) {
@@ -472,6 +539,7 @@
     bind(o);
     bindReport(o);
     bindAlert();
+    mountOutcome(o);
     track('opportunity_view', o.id, { category: o.category });
     window.ForumLinked?.mount(document.getElementById('oppForum'), { type: 'opportunity', id: o.id, title: o.title });
 

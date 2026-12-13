@@ -413,3 +413,14 @@
 .opp-phase--REFERENCE { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
 [data-theme="dark"] .opp-badge--GUIDE { color: #93c5fd; }
 [data-theme="dark"] .opp-badge--DOCUMENT { color: #cbd5e1; }
+
+/* Suivi de résultats : « Où en es-tu ? » */
+.opp-outcome { padding: 1rem 1.1rem; margin: 0 0 1.5rem; border: 1px solid var(--border-subtle, #e2e8f0); border-radius: var(--radius-xl, 16px); background: var(--surface-raised, #f8fafc); }
+.opp-outcome h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+.opp-outcome-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 0.4rem; }
+.opp-outcome-list.is-row { grid-template-columns: repeat(3, 1fr); max-width: 360px; }
+.opp-outcome-btn { font: inherit; font-size: 0.88rem; font-weight: 600; text-align: left; padding: 0.55rem 0.75rem; border-radius: 10px; cursor: pointer; border: 1px solid var(--color-gray-200, #cbd5e1); background: transparent; color: inherit; min-height: 44px; }
+.opp-outcome-list.is-row .opp-outcome-btn { text-align: center; }
+.opp-outcome-btn[aria-pressed="true"] { background: #0f2b46; border-color: #0f2b46; color: #fff; }
+[data-theme="dark"] .opp-outcome-btn[aria-pressed="true"] { background: #f5a623; border-color: #f5a623; color: #0f2b46; }
+.opp-outcome-note { min-height: 1.2em; margin: 0.5rem 0 0; font-size: 0.85rem; }

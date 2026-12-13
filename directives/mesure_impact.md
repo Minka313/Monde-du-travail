@@ -20,7 +20,7 @@ Règles : chaque personne n'est comptée **qu'une fois**, même avec plusieurs a
 
 ## Ce que ça ne mesure pas (volontairement)
 - Les visites, pages vues, fiches consultées : utiles, mais ne prouvent pas qu'un jeune a été aidé.
-- Les résultats finaux (admission, bourse obtenue, emploi) : ils demanderont un suivi déclaratif auprès des jeunes (à concevoir, voir le cahier des charges).
+- Les résultats finaux (admission, bourse obtenue, emploi) : ils sont recueillis séparément par le **suivi de résultats** (ci-dessous), car ils sont déclarés et non vérifiés.
 - Les tests faits sans compte : invisibles ici (ils apparaissent dans les indicateurs clés, côté visiteurs).
 
 ## Utilisation dans les rapports
@@ -28,3 +28,10 @@ Citer le chiffre avec sa définition et sa date. Ne jamais afficher publiquement
 
 ## Évolutions possibles
 Ajouter d'autres actions (candidature accompagnée à une bourse, atelier suivi, participation à une séance de groupe) en ajoutant une ligne dans la requête `actions` et dans `ACTIONS` : le total, la répartition et l'export suivent automatiquement.
+
+## Suivi de résultats (déclaratif)
+Sur chaque fiche de bourse, concours, admission, stage ou programme (pas les guides ni les documents), un jeune connecté répond à « Où en es-tu ? » : j'ai candidaté, j'ai été retenu·e, je n'ai pas été retenu·e, ou je ne candidate pas. Quand il a candidaté, il peut dire si le club l'a aidé (oui, un peu, non).
+- **Privé** : la réponse n'est visible que de la personne ; l'administration ne voit que des chiffres agrégés et anonymes (bloc « Résultats déclarés par les jeunes »). Aucun témoignage ni commentaire n'est collecté.
+- **Relance** : 3 jours après la date limite d'une annonce suivie en favori (jusqu'à 21 jours), le jeune reçoit une seule notification « Alors, ta candidature ? », via le passage horaire existant (`/api/opportunities/reminders/run`).
+- **À présenter avec prudence** : chiffres déclarés, non vérifiés ; le taux de réussite ne s'affiche qu'à partir de 10 réponses ; les comptes de l'équipe sont exclus.
+- API : `GET /api/me/outcomes`, `PUT` et `DELETE /api/me/outcomes/:opportunityId`. Table : `opportunity_outcomes` (migration `20261213170000_suivi_resultats`).

@@ -126,6 +126,26 @@
       </div>`;
   }
 
+  // Résultats déclarés par les jeunes (candidatures) : jamais présentés comme vérifiés
+  function outcomesSection(o) {
+    if (!o) return '';
+    const club = o.clubHelpedSuccess;
+    const helped = club.yes + club.partly;
+    const known = club.yes + club.partly + club.no;
+    return `
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-header"><h3 style="margin:0;">📬 Résultats déclarés par les jeunes</h3></div>
+        <p style="margin:0 0 0.75rem;font-size:0.85rem;color:#64748b;">Chiffres <strong>déclarés</strong> par les jeunes depuis les fiches de ressources, non vérifiés. À présenter comme tels, avec prudence tant que le nombre de réponses est faible.</p>
+        <div class="vz-tiles">
+          ${tile('Candidatures déclarées', nf.format(o.applied), `${nf.format(o.waiting)} en attente de réponse`)}
+          ${tile('Retenu·e·s', nf.format(o.succeeded), `${nf.format(o.peopleSucceeded)} personne${o.peopleSucceeded > 1 ? 's' : ''}`)}
+          ${tile('Non retenu·e·s', nf.format(o.notSelected), (o.succeeded + o.notSelected) < 10 ? `${nf.format(o.succeeded + o.notSelected)} réponse${o.succeeded + o.notSelected > 1 ? 's' : ''} : trop peu pour un taux` : `${pct(o.successRate)} retenus parmi les réponses`)}
+          ${tile('Le club les a aidés', known ? `${nf.format(helped)} / ${nf.format(known)}` : '—', known ? 'parmi les retenus ayant répondu' : 'pas encore de réponse')}
+          ${tile('Ne candidatent pas', nf.format(o.didNotApply), 'ont suivi une annonce sans candidater')}
+        </div>
+      </div>`;
+  }
+
   // Mesure d'impact : combien de jeunes le club a réellement accompagnés (définition stricte, une personne = une fois)
   function impactSection(i) {
     if (!i) return '<div class="card"><p style="margin:0;color:#64748b;">Les chiffres d\'impact sont momentanément indisponibles.</p></div>';
@@ -146,6 +166,7 @@
           ${tile('Nouveaux comptes', nf.format(f.accounts.new), 'sur la période')}
         </div>
       </div>
+      ${outcomesSection(i.outcomes)}
       <div class="vz-grid">
         ${bars('Type d\'accompagnement', i.byAction, { labelOf: (r) => r.short || r.label, total: f.accompanied.total, empty: 'Aucun accompagnement enregistré pour le moment.' })}
         ${bars('Situation des jeunes accompagnés', i.byProfile, { total: f.accompanied.total, empty: 'Aucun jeune accompagné pour le moment.' })}
