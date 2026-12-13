@@ -42,7 +42,13 @@ async function createTestUser({ email, role = 'MEMBER', adminRole, firstName = '
   });
 
   if (adminRole) {
-    const roleRecord = await prisma.adminRole.findUnique({ where: { name: adminRole } });
+    // Le rôle est créé s'il manque (ex. MENTOR_EXPERT n'est pas dans le seed de base) : un test ne doit jamais
+    // dépendre d'une autre suite qui l'aurait créé avant lui (l'ordre d'exécution change entre la CI et un poste local).
+    const roleRecord = await prisma.adminRole.upsert({
+      where: { name: adminRole },
+      update: {},
+      create: { name: adminRole, description: adminRole, isSystem: true, requiresApproval: false },
+    });
     await prisma.userAdminRole.create({
       data: {
         userId: user.id,
