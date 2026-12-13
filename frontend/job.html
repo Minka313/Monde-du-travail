@@ -120,7 +120,7 @@
                     </button>
                     <button type="button" id="btnDiscoverInterests" class="btn-quick-nav">
                         <span>🌟</span>
-                        <span>Je ne sais pas encore quoi choisir</span>
+                        <span>Test RIASEC : trouver ma voie</span>
                     </button>
                     <button type="button" id="btnViewAllJobs" class="btn-quick-nav">
                         <span>📁</span>
@@ -130,6 +130,81 @@
             </div>
         </div>
         <div class="scene-divider" aria-hidden="true"></div>
+    </section>
+
+    <!-- PAR OÙ COMMENCER ? Trois portes d'entrée visibles dès l'arrivée : se découvrir (test RIASEC), chercher un métier, explorer -->
+    <section class="od-start" id="orientationStart" aria-labelledby="odStartTitle">
+        <style>
+            .od-start { background: #f8fafc; padding: 2.5rem 1.5rem 0.5rem; }
+            .od-start-inner { max-width: 1100px; margin: 0 auto; }
+            .od-start .od-start-head, .od-start .od-start-head h2, .od-start .od-start-head p { text-align: center; }
+            .od-start-head { margin-bottom: 1.5rem; }
+            .od-start-head h2 { margin: 0.2rem 0 0.35rem; font-size: clamp(1.4rem, 3vw, 1.9rem); color: #0f172a; }
+            .od-start-head p { margin: 0 auto; max-width: 620px; color: #475569; }
+            .od-doors { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 1rem; align-items: stretch; }
+            .od-door { position: relative; display: flex; flex-direction: column; gap: 0.5rem; padding: 1.3rem 1.3rem 1.2rem; border-radius: 18px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(15, 43, 70, 0.06); }
+            .od-door h3 { margin: 0; font-size: 1.1rem; color: #0f172a; }
+            .od-door p { margin: 0; color: #475569; font-size: 0.92rem; line-height: 1.55; flex: 1; }
+            .od-door-icon { font-size: 1.8rem; line-height: 1; }
+            .od-door .btn { align-self: flex-start; margin-top: 0.35rem; }
+            .od-door .od-btn { align-self: flex-start; margin-top: 0.35rem; display: inline-flex; align-items: center; padding: 0.6rem 1.1rem; border-radius: 999px; border: 2px solid #0f2b46; background: transparent; color: #0f2b46; font: inherit; font-weight: 700; cursor: pointer; }
+            .od-door .od-btn:hover, .od-door .od-btn:focus-visible { background: #0f2b46; color: #fff; }
+            .od-door-main { background: linear-gradient(135deg, #0f2b46, #1a3f5f); border-color: transparent; color: #f8fafc; box-shadow: 0 10px 28px rgba(15, 43, 70, 0.28); }
+            .od-door-main h3 { color: #fff; font-size: 1.3rem; }
+            .od-door-main p { color: #dbe7f3; }
+            .od-door-badge { align-self: flex-start; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 999px; background: #f5a623; color: #0f172a; }
+            .od-letters { display: flex; gap: 0.3rem; margin-bottom: 0.2rem; }
+            .od-letters span { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 8px; background: rgba(255, 255, 255, 0.12); font-weight: 800; color: #f5a623; font-family: var(--font-display, serif); }
+            .od-facts { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin: 0.1rem 0 0; padding: 0; list-style: none; font-size: 0.82rem; color: #bcd0e4; }
+            .od-door-main .btn-primary { background: #f5a623; color: #0f172a; border-color: #f5a623; font-weight: 700; }
+            .od-last { margin: 0; font-size: 0.9rem; color: #f5d08a; font-weight: 600; }
+            .od-next { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.1rem; margin: 1.4rem 0 0; font-size: 0.9rem; color: #475569; }
+            .od-next a { color: #0f2b46; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+            @media (max-width: 860px) { .od-doors { grid-template-columns: 1fr; } .od-start { padding: 2rem 1rem 0.25rem; } }
+        </style>
+        <div class="od-start-inner">
+            <div class="od-start-head">
+                <span class="section-label">Par où commencer ?</span>
+                <h2 id="odStartTitle">Dis-nous où tu en es, on t'oriente</h2>
+                <p>Chacun avance à son rythme. Choisis la porte qui te ressemble aujourd'hui : tu pourras toujours en changer.</p>
+            </div>
+            <div class="od-doors">
+                <article class="od-door od-door-main" id="odDoorTest">
+                    <span class="od-door-badge">Le meilleur point de départ</span>
+                    <div class="od-letters" aria-hidden="true"><span>R</span><span>I</span><span>A</span><span>S</span><span>E</span><span>C</span></div>
+                    <h3>Je ne sais pas encore quoi choisir</h3>
+                    <p id="odTestText">Passe le test d'orientation RIASEC : en quelques minutes, tu découvres tes centres d'intérêt dominants et les métiers du catalogue qui te correspondent le mieux.</p>
+                    <ul class="od-facts" id="odTestFacts">
+                        <li>⏱️ 5 min (express) ou 10 min (complet)</li>
+                        <li>🔒 Sans inscription</li>
+                        <li>🎯 Métiers classés pour toi</li>
+                    </ul>
+                    <p class="od-last" id="odLastResult" hidden></p>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+                        <a href="test-riasec.html" class="btn btn-primary" id="odTestBtn" data-door="riasec">Passer le test →</a>
+                        <a href="test-riasec.html" class="od-redo" id="odRedoBtn" hidden style="color:#dbe7f3;font-size:0.88rem;text-decoration:underline;">Refaire le test</a>
+                    </div>
+                </article>
+                <article class="od-door" id="odDoorSearch">
+                    <span class="od-door-icon" aria-hidden="true">🔎</span>
+                    <h3>J'ai une idée de métier</h3>
+                    <p>Tape un métier, une compétence ou un secteur : fiche détaillée, études, salaires, débouchés et formations liées.</p>
+                    <button type="button" class="od-btn" id="odSearchBtn" data-door="search">Chercher un métier →</button>
+                </article>
+                <article class="od-door" id="odDoorExplore">
+                    <span class="od-door-icon" aria-hidden="true">🗺️</span>
+                    <h3>Je veux explorer</h3>
+                    <p>Parcours les 21 grandes familles professionnelles, leurs sous-domaines et leurs métiers, à ton rythme.</p>
+                    <button type="button" class="od-btn" id="odExploreBtn" data-door="explore">Voir les 21 familles →</button>
+                </article>
+            </div>
+            <p class="od-next">
+                <span>Et ensuite ?</span>
+                <a href="mentors.html">Parler à un mentor</a>
+                <a href="formations.html">Se former</a>
+                <a href="ressources.html">Trouver concours et bourses</a>
+            </p>
+        </div>
     </section>
 
     <!-- SECTION PRINCIPALE D'EXPLORATION -->
@@ -606,6 +681,39 @@
       a.href = 'test-riasec.html?resultat';
       a.firstElementChild.textContent = 'Voir mon profil et mes métiers';
     } catch (e) { /* stockage indisponible */ }
+  })();
+
+  // « Par où commencer ? » : trois portes d'entrée
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function track(door) { try { window.AnalyticsTracker && window.AnalyticsTracker.track('orientation_door_click', 'orientation', door); } catch (e) { /* mesure indisponible */ } }
+    try {
+      var r = JSON.parse(localStorage.getItem('lmdt_riasec_result') || 'null');
+      if (r && /^[RIASEC]{3}$/.test(r.code)) {
+        $('odLastResult').textContent = 'Ton profil : ' + r.code + ' (test du ' + new Date(r.date).toLocaleDateString('fr-FR') + ')';
+        $('odLastResult').hidden = false;
+        $('odTestText').textContent = 'Tu as déjà passé le test. Retrouve ton profil, les métiers qui te correspondent et des pistes pour la suite.';
+        $('odTestFacts').hidden = true;
+        $('odTestBtn').href = 'test-riasec.html?resultat';
+        $('odTestBtn').textContent = 'Voir mon profil et mes métiers →';
+        $('odRedoBtn').hidden = false;
+      }
+    } catch (e) { /* stockage indisponible */ }
+    $('odTestBtn').addEventListener('click', function () { track('riasec'); });
+    $('odSearchBtn').addEventListener('click', function () {
+      track('search');
+      var input = $('orientationSearchInput');
+      var box = $('unifiedSearchContainer');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (input) setTimeout(function () { input.focus(); }, 350);
+    });
+    $('odExploreBtn').addEventListener('click', function () {
+      track('explore');
+      var b = $('btnExploreFamilies');
+      if (b) b.click();
+      var target = $('explorerSection');
+      if (target) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    });
   })();
 </script>
 <script defer src="js/pwa.js?v=20261028-1"></script>
