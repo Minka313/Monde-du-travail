@@ -7,7 +7,7 @@ const { createTestUser, cleanupTestUsers, prisma } = require('./helpers/fixtures
 const EMAILS = ['auteur@feed.test.com', 'membre@feed.test.com', 'visiteur@feed.test.com'];
 
 describe('Fil d\'activité de la Communauté', () => {
-  let author; let tokens = {}; let topic; let meeting; let group; let channel; let message;
+  let author; let tokens = {}; let topic; let meeting; let group; let channel; let message; let channelCreated = false;
   const feed = (who) => request(app).get('/api/community/feed').set(who ? { Authorization: `Bearer ${tokens[who]}` } : {});
 
   beforeAll(async () => {
@@ -19,12 +19,15 @@ describe('Fil d\'activité de la Communauté', () => {
     topic = await prisma.topic.create({ data: { title: 'Comment choisir ma filière après le bac ?', content: 'Je suis en terminale et j\'hésite entre plusieurs voies.', category: 'Orientation & métiers', authorId: author.id } });
     meeting = await prisma.meeting.create({ data: { title: 'Réunion générale du samedi', startsAt: new Date(Date.now() + 2 * 86400000), audiences: ['MEMBERS'], createdById: author.id } });
     group = await prisma.mentorGroup.create({ data: { title: 'Préparer le concours de l\'ENA', domain: 'Concours', mentorId: author.id, createdById: author.id, capacity: 8, status: 'OPEN' } });
-    channel = await prisma.chatChannel.upsert({ where: { slug: 'annonces' }, update: {}, create: { slug: 'annonces', name: 'Annonces', staffOnlyPost: true } });
+    channel = await prisma.chatChannel.findUnique({ where: { slug: 'annonces' } });
+    if (!channel) { channel = await prisma.chatChannel.create({ data: { slug: 'annonces', name: 'Annonces', staffOnlyPost: true } }); channelCreated = true; }
     message = await prisma.chatMessage.create({ data: { channelId: channel.id, authorId: author.id, body: 'Rappel : la réunion générale a lieu samedi à 21 h.' } });
   });
 
   afterAll(async () => {
     await prisma.chatMessage.deleteMany({ where: { id: message.id } });
+    // Le salon ne crée ses salons de départ que si la table est vide : on ne laisse pas un salon orphelin
+    if (channelCreated) await prisma.chatChannel.deleteMany({ where: { id: channel.id } });
     await prisma.mentorGroup.deleteMany({ where: { id: group.id } });
     await prisma.meeting.deleteMany({ where: { id: meeting.id } });
     await prisma.topic.deleteMany({ where: { id: topic.id } });
@@ -61,5 +64,61 @@ describe('Fil d\'activité de la Communauté', () => {
     const bad = await request(app).get('/api/community/feed').set({ Authorization: 'Bearer nimporte.quoi' });
     expect(bad.status).toBe(200);
     expect(bad.body.data.audience).toBe('public');
+  });
+
+  describe('Mon activité et résumé hebdomadaire', () => {
+    const me = (who) => request(app).get('/api/community/me').set(who ? { Authorization: `Bearer ${tokens[who]}` } : {});
+    let authorToken;
+    beforeAll(() => { authorToken = signAccessToken(author); });
+
+    it('exige un compte connecté', async () => {
+      expect((await me()).status).toBe(401);
+    });
+
+    it("montre à l'auteur sa question en attente, et à l'animateur son groupe", async () => {
+      const res = await request(app).get('/api/community/me').set({ Authorization: `Bearer ${authorToken}` });
+      expect(res.status).toBe(200);
+      expect(res.body.data.topics.find((t) => t.title === topic.title)).toMatchObject({ status: 'waiting', url: `forum-topic.html?id=${topic.id}` });
+      expect(res.body.data.groups.find((g) => g.title === group.title)).toMatchObject({ role: 'mentor' });
+      expect(res.body.data.digestOptIn).toBe(false);
+    });
+
+    it("ne montre pas la question d'un autre, ni de rencontres à un compte gratuit", async () => {
+      const mem = await me('member');
+      expect(mem.body.data.topics).toEqual([]);
+      const vis = await me('visitor');
+      expect(vis.body.data).toMatchObject({ audience: 'visitor', meetings: [], groups: [] });
+    });
+
+    it('prépare pour un adhérent les rencontres de la semaine et les groupes ouverts, rien pour un compte gratuit', async () => {
+      const CommunityFeedService = require('../src/services/communityFeedService');
+      const memberRow = await prisma.user.findUnique({ where: { email: EMAILS[1] } });
+      const visitorRow = await prisma.user.findUnique({ where: { email: EMAILS[2] } });
+      const mine = await CommunityFeedService.weeklyForMember(memberRow, new Date());
+      expect(mine.meetings.map((m) => m.title)).toContain(meeting.title);
+      expect(mine.groups.map((g) => g.title)).toContain(group.title);
+      expect(await CommunityFeedService.weeklyForMember(visitorRow, new Date())).toEqual({ meetings: [], groups: [] });
+    });
+
+    it("rassemble forum, articles et rencontres dans un seul e-mail, sans injecter de HTML", async () => {
+      const EmailService = require('../src/services/emailService');
+      const spy = jest.spyOn(EmailService, 'sendMail').mockResolvedValue({ success: true });
+      try {
+        await EmailService.notifyForumDigest({
+          to: 'x@y.z', firstName: '<b>Aïcha</b>', unanswered: 2,
+          topics: [{ id: 't1', title: 'Quel BTS choisir ?', replyCount: 3 }],
+          posts: [{ slug: 'cv-parfait', title: 'Réussir son CV' }],
+          meetings: [{ title: 'Réunion du samedi', at: new Date(Date.now() + 86400000) }],
+          groups: [{ title: 'Groupe concours' }],
+        });
+        const html = spy.mock.calls[0][0].html;
+        expect(html).toEqual(expect.stringContaining('Quel BTS choisir ?'));
+        expect(html).toEqual(expect.stringContaining('Réussir son CV'));
+        expect(html).toEqual(expect.stringContaining('Réunion du samedi'));
+        expect(html).toEqual(expect.stringContaining('Groupe concours'));
+        expect(html).not.toContain('<b>Aïcha</b>');
+        expect(spy.mock.calls[0][0].subject).toMatch(/résumé de la semaine/);
+      } finally { spy.mockRestore(); }
+    });
   });
 });

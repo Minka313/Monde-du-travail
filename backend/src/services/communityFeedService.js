@@ -77,6 +77,72 @@ class CommunityFeedService {
       stats: { topics: counts[0], unanswered: counts[1] },
     };
   }
+
+  /**
+   * « Mon activité » : ce qui me concerne dans la communauté (mes questions, mes groupes, mes rencontres).
+   * Compte connecté uniquement ; les rencontres et groupes ne concernent que les adhérents.
+   */
+  static async activity(user) {
+    const member = isAdherent(user);
+    const [topics, meetings, groups, profile] = await Promise.all([
+      safely('mes questions', prisma.topic.findMany({
+        where: { authorId: user.id },
+        orderBy: { lastActivityAt: 'desc' },
+        take: 6,
+        select: { id: true, title: true, replyCount: true, isResolved: true, bestReplyId: true, lastActivityAt: true },
+      }), []),
+      member ? safely('mes rencontres', require('./meetingService').list(user), []) : [],
+      member ? safely('mes groupes', require('./mentorGroupService').list(user).then((r) => r.groups), []) : [],
+      safely('préférences', prisma.user.findUnique({ where: { id: user.id }, select: { forumDigestOptIn: true } }), null),
+    ]);
+    return {
+      audience: member ? 'member' : 'visitor',
+      topics: topics.map((t) => {
+        const solved = t.isResolved || Boolean(t.bestReplyId);
+        return {
+          title: t.title,
+          replyCount: t.replyCount,
+          // Des réponses sont arrivées mais la question n'est pas encore marquée comme résolue : à toi de choisir la meilleure
+          status: solved ? 'solved' : (t.replyCount > 0 ? 'to-close' : 'waiting'),
+          at: t.lastActivityAt,
+          url: `forum-topic.html?id=${encodeURIComponent(t.id)}`,
+        };
+      }),
+      meetings: (meetings || []).filter((m) => m.status === 'LIVE' || m.status === 'UPCOMING').slice(0, 4)
+        .map((m) => ({ title: m.title, live: m.status === 'LIVE', at: m.startsAt, url: 'reunions.html' })),
+      groups: (groups || []).filter((g) => g.myStatus === 'ACTIVE' || g.myStatus === 'PENDING' || (g.canManage && g.mentor?.id === user.id)).slice(0, 4)
+        .map((g) => ({ title: g.title, role: g.canManage && g.mentor?.id === user.id ? 'mentor' : 'member', pending: g.myStatus === 'PENDING', pendingCount: g.pendingCount || 0, url: 'groupes.html' })),
+      digestOptIn: Boolean(profile?.forumDigestOptIn),
+    };
+  }
+
+  /**
+   * Contenu commun du résumé hebdomadaire : le public (articles de la semaine) est calculé une fois ;
+   * la partie adhérent (rencontres des 7 prochains jours, groupes ouverts) l'est pour chaque destinataire.
+   */
+  static async weeklyPublic(since) {
+    return safely('articles de la semaine', prisma.post.findMany({
+      where: { status: 'PUBLISHED', publishedAt: { gte: since } },
+      orderBy: { publishedAt: 'desc' },
+      take: 3,
+      select: { slug: true, title: true },
+    }), []);
+  }
+
+  static async weeklyForMember(user, now) {
+    if (!isAdherent(user)) return { meetings: [], groups: [] };
+    const horizon = now.getTime() + 7 * 86400000;
+    const [meetings, groups] = await Promise.all([
+      safely('rencontres de la semaine', require('./meetingService').list(user), []),
+      safely('groupes ouverts', require('./mentorGroupService').list(user).then((r) => r.groups), []),
+    ]);
+    return {
+      meetings: (meetings || [])
+        .filter((m) => m.status === 'UPCOMING' && new Date(m.startsAt).getTime() <= horizon)
+        .slice(0, 3).map((m) => ({ title: m.title, at: m.startsAt })),
+      groups: (groups || []).filter((g) => g.status === 'OPEN' && !g.myStatus && g.placesLeft > 0).slice(0, 2).map((g) => ({ title: g.title })),
+    };
+  }
 }
 
 module.exports = CommunityFeedService;

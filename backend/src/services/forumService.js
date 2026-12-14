@@ -519,7 +519,7 @@ class ForumService {
         forumDigestOptIn: true,
         isActive: true,
       },
-      select: { id: true, email: true, firstName: true, lastName: true, forumDisplayName: true },
+      select: { id: true, email: true, firstName: true, lastName: true, forumDisplayName: true, role: true },
     });
     return users;
   }
@@ -538,9 +538,11 @@ class ForumService {
       take: 5,
       select: { id: true, title: true, replyCount: true, isResolved: true, bestReplyId: true, category: true },
     });
-    // Semaine sans activité : pas d'e-mail vide
-    if (!topics.length) return { due: 0, sent: 0 };
+    const CommunityFeedService = require('./communityFeedService');
+    const posts = await CommunityFeedService.weeklyPublic(since);
     const unanswered = await prisma.topic.count({ where: { replyCount: 0, isLocked: false, createdAt: { gte: new Date(now.getTime() - 14 * 86400000) } } });
+    // Rien à raconter côté public : on n'envoie que si une rencontre ou un groupe concerne l'adhérent (vérifié par destinataire plus bas)
+    const publicEmpty = !topics.length && !posts.length;
 
     // Identifiant de la semaine : date du lundi
     const week = now.toISOString().slice(0, 10);
@@ -555,16 +557,18 @@ class ForumService {
     const EmailService = require('./emailService');
     let sent = 0;
     for (const user of pending.slice(0, maxPerRun)) {
-      const result = await EmailService.notifyForumDigest({ to: user.email, firstName: user.forumDisplayName || user.firstName, topics, unanswered });
+      const mine = await CommunityFeedService.weeklyForMember(user, now);
+      if (publicEmpty && !mine.meetings.length) continue; // pas d'e-mail vide
+      const result = await EmailService.notifyForumDigest({ to: user.email, firstName: user.forumDisplayName || user.firstName, topics, unanswered, posts, meetings: mine.meetings, groups: mine.groups });
       if (!result?.success) continue;
       // Trace dans le site (sans push) : sert aussi à ne pas renvoyer le résumé de la semaine
       await prisma.notification.create({
         data: {
           userId: user.id,
           type: 'FORUM',
-          title: '📬 Résumé de la semaine du forum',
+          title: '📬 Résumé de la semaine de la communauté',
           message: `${topics.length} discussion${topics.length > 1 ? 's' : ''} active${topics.length > 1 ? 's' : ''} cette semaine${unanswered ? `, ${unanswered} question${unanswered > 1 ? 's' : ''} attend${unanswered > 1 ? 'ent' : ''} une réponse` : ''}.`,
-          url: '/frontend/forum.html',
+          url: '/frontend/communaute.html',
           dedupeKey: keyOf(user.id),
         },
       }).catch(() => {});

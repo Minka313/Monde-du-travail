@@ -650,24 +650,43 @@ class EmailService {
     return this.sendMail({ to, subject: 'Les inscriptions aux formations sont ouvertes', html });
   }
 
-  static async notifyForumDigest({ to, firstName, topics, unanswered }) {
+  static async notifyForumDigest({ to, firstName, topics = [], unanswered = 0, posts = [], meetings = [], groups = [] }) {
     const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const base = (process.env.FRONTEND_URL || 'https://lemondedutravail.org').replace(/\/$/, '');
-    const rows = topics.map((t) => {
-      const n = t.replyCount || 0;
-      const state = t.isResolved || t.bestReplyId ? '✓ résolue' : `${n} réponse${n > 1 ? 's' : ''}`;
-      return `<li style="margin:0 0 10px;"><a href="${base}/forum-topic?id=${encodeURIComponent(t.id)}" style="color:#0f2b46;font-weight:700;text-decoration:none;">${esc(t.title)}</a><br><span style="color:#64748b;font-size:0.85rem;">${esc(state)}</span></li>`;
-    }).join('');
+    const h = (t) => `<p style="color:#0f2b46;font-size:0.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 8px;">${t}</p>`;
+    const link = (href, label, sub) => `<li style="margin:0 0 10px;"><a href="${href}" style="color:#0f2b46;font-weight:700;text-decoration:none;">${esc(label)}</a>${sub ? `<br><span style="color:#64748b;font-size:0.85rem;">${esc(sub)}</span>` : ''}</li>`;
+    const list = (items) => `<ul style="margin:0;padding-left:18px;">${items.join('')}</ul>`;
+    const when = (d) => new Date(d).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Dakar' });
+
+    const sections = [];
+    if (meetings.length || groups.length) {
+      sections.push(h('À venir')
+        + list([
+          ...meetings.map((m) => link(`${base}/reunions`, m.title, when(m.at))),
+          ...groups.map((g) => link(`${base}/groupes`, g.title, 'Groupe ouvert : des places sont disponibles')),
+        ]));
+    }
+    if (topics.length) {
+      sections.push(h('Au forum')
+        + list(topics.map((t) => {
+          const n = t.replyCount || 0;
+          return link(`${base}/forum-topic?id=${encodeURIComponent(t.id)}`, t.title, t.isResolved || t.bestReplyId ? '✓ résolue' : `${n} réponse${n > 1 ? 's' : ''}`);
+        })));
+    }
+    if (posts.length) {
+      sections.push(h('Nouveaux articles') + list(posts.map((p) => link(`${base}/blog-post?slug=${encodeURIComponent(p.slug)}`, p.title))));
+    }
+    const help = unanswered
+      ? `<p style="color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 12px;font-size:0.9rem;margin:16px 0 0;">🙋 ${unanswered} question${unanswered > 1 ? 's attendent' : ' attend'} encore une réponse : un coup de main ?</p>`
+      : '';
     const html = this.opportunityMail({
-      heading: `Bonjour ${esc(firstName || '')}, voici la semaine du forum 💬`,
-      body: `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 14px;">Les discussions les plus actives des 7 derniers jours :</p>
-        <ul style="margin:0;padding-left:18px;">${rows}</ul>
-        ${unanswered ? `<p style="color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 12px;font-size:0.9rem;margin:14px 0 0;">🙋 ${unanswered} question${unanswered > 1 ? 's attendent' : ' attend'} encore une réponse : un coup de main ?</p>` : ''}`,
-      ctaLabel: 'Ouvrir le forum',
-      ctaUrl: `${base}/forum`,
-      footer: `Tu reçois ce résumé car tu l'as demandé sur le forum. Pour l'arrêter, décoche « Recevoir un résumé hebdomadaire » sur <a href="${base}/forum-create" style="color:#64748b;">la page Nouvelle discussion</a>.`,
+      heading: `Bonjour ${esc(firstName || '')}, voici la semaine de la communauté 💬`,
+      body: `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0;">Ce qui s'est passé et ce qui arrive, en un seul message.</p>${sections.join('')}${help}`,
+      ctaLabel: 'Ouvrir la communauté',
+      ctaUrl: `${base}/communaute`,
+      footer: `Tu reçois ce résumé car tu l'as demandé. Pour l'arrêter, décoche « Recevoir le résumé de la semaine » dans <a href="${base}/profile#communaute" style="color:#64748b;">Mon espace › Mon activité</a>.`,
     });
-    return this.sendMail({ to, subject: 'Le résumé de la semaine du forum · Le Monde du Travail', html });
+    return this.sendMail({ to, subject: 'Le résumé de la semaine · Le Monde du Travail', html });
   }
 
   static async notifyVisitorVerification({ to, firstName, url }) {

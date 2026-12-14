@@ -86,7 +86,7 @@
 
   const state = {
     user: null, isVisitor: true, profileType: null, riasec: null, favJobs: [], formations: [], oppFavs: [],
-    mentoring: null, meetings: [], outcomes: [], notifs: [], unread: 0, loaded: {}, listen: { threads: [], topics: {}, unread: 0 }, openThread: null,
+    mentoring: null, meetings: [], outcomes: [], notifs: [], unread: 0, loaded: {}, activity: null, listen: { threads: [], topics: {}, unread: 0 }, openThread: null,
   };
   let currentPanel = 'accueil';
 
@@ -365,7 +365,7 @@
     slot('ecoute').innerHTML = '<div id="msEcoute"></div>';
     // Communauté
     const c = slot('communaute');
-    c.innerHTML = `<div class="ms-tiles">
+    c.innerHTML = `<div id="msActivity"></div><div class="ms-tiles">
       <a class="ms-tile" href="communaute.html"><span class="ms-tile-icon" aria-hidden="true">🏠</span><strong>Le fil de la communauté</strong><small>Tout ce qui se passe, au même endroit.</small></a>
       <a class="ms-tile" href="forum-create.html"><span class="ms-tile-icon" aria-hidden="true">✍️</span><strong>Poser une question</strong><small>La communauté te répond.</small></a>
       <a class="ms-tile" href="forum.html"><span class="ms-tile-icon" aria-hidden="true">💬</span><strong>Discussions actives</strong><small>Lis et participe.</small></a>
@@ -378,6 +378,34 @@
     slot('espaces').insertAdjacentHTML('beforeend', '<div id="msAdminTile"></div>');
     // Compte
     move('profileAccountBox', 'compte');
+  }
+
+  // ---------- Mon activité (communauté) ----------
+  function renderActivity() {
+    const box = $('msActivity');
+    if (!box) return;
+    const a = state.activity;
+    if (!state.loaded.activity) { box.innerHTML = '<div class="ms-card"><h3>Mon activité</h3><p class="ms-empty">Chargement…</p></div>'; return; }
+    if (!a) { box.innerHTML = ''; return; }
+    const stateLabel = { solved: ['✓ Résolue', 'ok'], 'to-close': ['Des réponses : choisis la meilleure', 'todo'], waiting: ['En attente de réponse', ''] };
+    const rows = [];
+    a.meetings.forEach((m) => rows.push(`<a class="ms-act-row" href="${esc(m.url)}"><span aria-hidden="true">📅</span><span><strong>${esc(m.title)}${m.live ? '<span class="ms-live">EN DIRECT</span>' : ''}</strong><small>${esc(fmtDay(m.at))} à ${esc(fmtHour(m.at))}</small></span></a>`));
+    a.groups.forEach((g) => rows.push(`<a class="ms-act-row" href="${esc(g.url)}"><span aria-hidden="true">👥</span><span><strong>${esc(g.title)}</strong><small>${g.role === 'mentor' ? `Tu animes ce groupe${g.pendingCount ? ` · ${g.pendingCount} demande${g.pendingCount > 1 ? 's' : ''} à traiter` : ''}` : (g.pending ? 'Demande envoyée, en attente de validation' : 'Tu es membre de ce groupe')}</small></span></a>`));
+    a.topics.forEach((t) => { const l = stateLabel[t.status] || ['', '']; rows.push(`<a class="ms-act-row" href="${esc(t.url)}"><span aria-hidden="true">💬</span><span><strong>${esc(t.title)}</strong><small class="${l[1] ? 'ms-act-' + l[1] : ''}">${esc(l[0])}${t.replyCount ? ` · ${t.replyCount} réponse${t.replyCount > 1 ? 's' : ''}` : ''}</small></span></a>`); });
+    box.innerHTML = `<div class="ms-card ms-act">
+      <div class="ms-card-head"><h3>Mon activité</h3><a class="ms-link" href="communaute.html">Le fil du club →</a></div>
+      ${rows.length ? `<div class="ms-act-list">${rows.join('')}</div>` : '<p class="ms-empty">Rien pour le moment. Pose une question, rejoins un groupe ou inscris-toi à une rencontre : tout ce qui te concerne apparaîtra ici.</p>'}
+      <label class="ms-act-digest"><input type="checkbox" id="msDigest"${a.digestOptIn ? ' checked' : ''}> <span><strong>Recevoir le résumé de la semaine</strong><small>Un seul e-mail le lundi : discussions, nouveaux articles et rencontres à venir. Tu peux l'arrêter à tout moment.</small></span></label>
+      <p class="ms-hint" id="msDigestStatus" role="status" aria-live="polite"></p>
+    </div>`;
+    $('msDigest').addEventListener('change', async (e) => {
+      const st = $('msDigestStatus'); const want = e.target.checked; e.target.disabled = true;
+      try {
+        await window.Api.request('/forum/profile', { method: 'PUT', body: JSON.stringify({ forumDigestOptIn: want }) });
+        a.digestOptIn = want; st.textContent = want ? 'C\'est noté : tu recevras le résumé chaque lundi.' : 'Résumé désactivé.';
+      } catch (err) { e.target.checked = !want; st.textContent = (err && err.message) || 'Enregistrement impossible, réessaie.'; }
+      e.target.disabled = false;
+    });
   }
 
   function renderParcours() { renderProgress(); }
@@ -562,6 +590,7 @@
     const safe = (p) => p.catch(() => null);
     const jobs = [
       reloadEcoute(),
+      safe(A.request('/community/me')).then((r) => { state.activity = (r && r.data) || null; state.loaded.activity = true; renderActivity(); }),
       safe(A.request('/me/profile')).then((r) => { if (r && r.data) { state.profileType = r.data.profileType || state.profileType; if (r.data.profileType) { try { localStorage.setItem('mdt_profile_type', r.data.profileType); } catch (_) { /* stockage */ } } } state.loaded.profile = true; renderHome(); }),
       safe(A.request('/me/outcomes')).then((r) => { state.outcomes = (r && r.data) || []; state.loaded.outcomes = true; renderHome(); }),
       safe(A.request('/notifications?limit=30')).then((r) => { state.notifs = (r && r.data) || []; state.unread = (r && r.pagination && r.pagination.unreadCount) != null ? r.pagination.unreadCount : state.notifs.filter((n) => !n.isRead).length; state.loaded.notifs = true; renderNotifs(); renderAlerts(); }),
@@ -587,6 +616,7 @@
     renderRoles();
     renderNotifs();
     renderEcoute();
+    renderActivity();
     $('msLegacy').hidden = true; // toutes les boîtes ont été rangées dans leurs panneaux
     const legacyMentor = $('profileMentorshipBox');
     if (legacyMentor && window.MutationObserver) new MutationObserver(renderMentorFallback).observe(legacyMentor, { attributes: true, attributeFilter: ['hidden'] });
