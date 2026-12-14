@@ -29,7 +29,7 @@
     <script src="js/theme-engine.js"></script>
     <script src="js/wow-brand.js?v=20261024-1"></script>
 <style>
-        .opp-hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.2rem; margin: 1.1rem 0 0; font-size: 0.92rem; }
+        .opp-hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.2rem; margin: 1.6rem 0 0; font-size: 0.92rem; }
         .opp-hero-links a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
         .opp-profile-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1rem; margin: 1.1rem auto 0; max-width: 760px; padding: 0.8rem 1.1rem; border-radius: 14px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); color: #fff; font-size: 0.93rem; }
         .opp-profile-banner[hidden] { display: none; }
@@ -110,7 +110,7 @@
                 <p class="opp-hero-links">
                     <a href="ressources.html?fav=1">★ Mes favoris</a>
                     <a href="profile.html#favoris">📋 Suivre mes candidatures</a>
-                    <a href="test-riasec.html">🧭 Quel concours pour mon profil ?</a>
+                    <a href="test-riasec.html">🧭 Quel concours pour moi ?</a>
                 </p>
                 <div class="opp-profile-banner" id="oppProfileBanner" hidden role="region" aria-label="Adapter à ta situation"></div>
             </div>
@@ -338,7 +338,7 @@
       var option = Array.prototype.find.call(select.options, function (o) { return o.value === LEVEL[type]; });
       if (!option) return;
       var banner = document.getElementById('oppProfileBanner');
-      banner.innerHTML = '<span>Tu es <strong>' + NAME[type] + '</strong> ? Affiche seulement les annonces de ton niveau (' + option.textContent.trim() + ').</span><button type="button" class="opp-pb-go">Afficher</button><button type="button" class="opp-pb-no">Non merci</button>';
+      banner.innerHTML = '<span>Tu es <strong>' + NAME[type] + '</strong> ? Affiche seulement les annonces de ton niveau (' + option.textContent.trim().replace(/^(.*) \((\d+)\)$/, '$1 : $2 annonces') + ').</span><button type="button" class="opp-pb-go">Afficher</button><button type="button" class="opp-pb-no">Non merci</button>';
       banner.hidden = false;
       banner.querySelector('.opp-pb-go').addEventListener('click', function () {
         select.value = LEVEL[type];
