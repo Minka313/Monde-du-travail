@@ -101,6 +101,9 @@
         [data-theme="dark"] .fy-chip[aria-pressed="true"] { background: #f5a623; border-color: #f5a623; color: #0f2b46; }
         @media (prefers-reduced-motion: reduce) { .fy-card { transition: none; } }
     </style>
+<style>
+        #scrolly-journey-section > .container, #scene-forum > .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+    </style>
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
@@ -180,10 +183,10 @@
                     </fade-in-up>
                     <fade-in-up delay="0.35" duration="0.9">
                         <div class="hero-actions">
-                            <a href="formations.html" class="btn btn-primary btn-lg">Découvrir nos formations <span class="btn-arrow">&rarr;</span></a>
-                            <a href="about.html" class="btn btn-outline btn-lg">En savoir plus</a>
+                            <a href="test-riasec.html" class="btn btn-primary btn-lg" id="heroPrimaryCta">Trouver ma voie : test gratuit <span class="btn-arrow">&rarr;</span></a>
+                            <a href="formations.html" class="btn btn-outline btn-lg">Découvrir nos formations</a>
                         </div>
-                        <p class="hero-guide-link"><a href="guide.html#par-ou-commencer">📘 Nouveau ici ? Découvre comment utiliser le site</a></p>
+                        <p class="hero-guide-link" id="heroGuideLink"><a href="guide.html#par-ou-commencer">📘 Nouveau ici ? Découvre comment utiliser le site</a> · <a href="about.html">En savoir plus sur le club</a></p>
                     </fade-in-up>
                 </div>
             </div>
@@ -197,34 +200,34 @@
                     <div class="impact-item">
                         <div class="impact-num-wrapper">
                             <span class="impact-prefix">+</span>
-                            <span class="impact-number" data-stat-key="totalTraining" data-count-to="12">12</span>
+                            <span class="impact-number" data-stat-key="totalTraining" data-count-to="18">18</span>
                         </div>
                         <div class="impact-label">Formations & Ateliers Pratiques</div>
                     </div>
                     <div class="impact-item">
                         <div class="impact-num-wrapper">
-                            <span class="impact-number" data-stat-key="totalOrientationGuides" data-count-to="535">535</span>
+                            <span class="impact-number" data-stat-key="totalOrientationGuides" data-count-to="541">541</span>
                             <span class="impact-suffix">+</span>
                         </div>
                         <div class="impact-label">Fiches Métiers & Guides Référencés</div>
                     </div>
                     <div class="impact-item">
                         <div class="impact-num-wrapper">
-                            <span class="impact-number" data-stat-key="totalInteractions" data-count-to="5">5</span>
+                            <span class="impact-number" data-stat-key="totalInteractions" data-count-to="6">6</span>
                             <span class="impact-suffix">+</span>
                         </div>
                         <div class="impact-label">Discussions & Retours d'Expérience</div>
                     </div>
                     <div class="impact-item">
                         <div class="impact-num-wrapper">
-                            <span class="impact-number" data-stat-key="community" data-count-to="1">1</span>
+                            <span class="impact-number" data-stat-key="community" data-count-to="52">52</span>
                             <span class="impact-suffix">+</span>
                         </div>
                         <div class="impact-label">Membres de la communauté</div>
                     </div>
                     <div class="impact-item">
                         <div class="impact-num-wrapper">
-                            <span class="impact-number" data-stat-key="mentors" data-count-to="0">0</span>
+                            <span class="impact-number" data-stat-key="mentors" data-count-to="8">8</span>
                             <span class="impact-suffix">+</span>
                         </div>
                         <div class="impact-label">Mentors & Experts Partenaires</div>
@@ -467,7 +470,7 @@
             <div class="container">
                 <div class="home-forum-header reveal-up">
                     <span class="section-label">Communauté</span>
-                    <h2>Discussions & Entraide en Direct</h2>
+                    <h2>Pose ta question à la communauté</h2>
                     <p>Pose tes questions, échange des astuces et partage tes retours d'expérience.</p>
                     <a href="forum.html" class="btn btn-secondary">Explorer le forum <span class="btn-arrow">&rarr;</span></a>
                 </div>
@@ -598,9 +601,26 @@
     <script defer src="js/frontend-api.js?v=20261029-2"></script>
     <script defer src="js/analytics-tracker.js"></script>
     <script defer src="js/layout.js"></script>
-    <script defer src="js/main.js?v=20261107-2"></script>
+    <script defer src="js/main.js?v=20261214-1"></script>
     <script defer src="js/home-for-you.js?v=20261213-1"></script>
     <script defer src="js/notifications.js?v=2.3.2"></script>
+<script>
+  // Membre connecté : l'accueil mène à son espace personnel
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      var logged = window.Api && window.Api.isLoggedIn && window.Api.isLoggedIn();
+      var user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+      if (!logged || !user) return;
+      var cta = document.getElementById('heroPrimaryCta');
+      if (cta) { cta.href = 'profile.html'; cta.innerHTML = 'Ouvrir mon espace <span class="btn-arrow">&rarr;</span>'; }
+      var link = document.getElementById('heroGuideLink');
+      if (link) {
+        var name = String(user.firstName || '').replace(/[<>&"]/g, '');
+        link.innerHTML = '👋 Bon retour' + (name ? ', ' + name : '') + ' ! Ton espace te montre ta prochaine étape.';
+      }
+    } catch (e) { /* stockage indisponible */ }
+  });
+</script>
 <script defer src="js/pwa.js?v=20261028-1"></script>
 <script defer src="js/guide-hint.js?v=20261029-4"></script>
 <script defer src="js/account-sync.js?v=20261029-1"></script>

@@ -1066,7 +1066,15 @@
                   <span class="home-topic-replies">💬 ${replies} réponse${replies > 1 ? 's' : ''}</span>
                 </div>
               </a>`;
-        }).join('')
+        }).join('') + (topics.length < 3 ? `
+              <a href="forum-create.html" class="home-topic-card" style="align-items:center;justify-content:center;text-align:center;border-style:dashed;">
+                <div class="home-topic-top">
+                  <span class="home-topic-badge">À toi de jouer</span>
+                  <h4 class="home-topic-title">Pose la première question</h4>
+                  <p class="home-topic-snippet">Orientation, concours, premier emploi : la communauté te répond, et ta question aidera aussi ceux qui se la posent.</p>
+                </div>
+                <div class="home-topic-footer"><span class="home-topic-replies">Poser une question →</span></div>
+              </a>` : '')
         : `
               <div class="home-topic-card" style="grid-column:1/-1;text-align:center;align-items:center;">
                 <div class="home-topic-top">
