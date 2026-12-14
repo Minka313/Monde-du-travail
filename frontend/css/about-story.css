@@ -57,7 +57,7 @@
 .as-meter-label { margin: 0; color: var(--as-muted); font-weight: 700; font-size: .98rem; }
 .as-meter-num { display: flex; align-items: baseline; gap: .4rem; margin: .2rem 0 0; font-family: var(--font-display, serif); line-height: .95; color: var(--as-navy); }
 .as-meter-num b { font-size: clamp(4rem, 8vw, 6.2rem); font-weight: 700; transition: color .3s; }
-.as-meter-num span { font-size: 1.7rem; color: #94a3b8; font-weight: 600; }
+.as-meter-num span { font-size: 1.7rem; color: #64748b; font-weight: 600; }
 .as-meter-status { display: inline-block; padding: .35rem .85rem; border-radius: 999px; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: #e6f4ea; color: #166534; }
 .as-meter-status[data-s="current"] { background: #fff1d6; color: #9a5b00; }
 .as-meter-status[data-s="next"] { background: #e8eef6; color: #475569; }

@@ -64,3 +64,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .logo-link { flex: 1 1 auto; min-width: 0; }
 }
 @media (max-width: 340px) { .site-title { overflow: hidden !important; text-overflow: ellipsis !important; } }
+
+/* 9. Compléments (deuxième passe) */
+.hamburger { min-width: 40px !important; min-height: 40px !important; }
+.domain-pill, .affinity-pill, .format-pill, .fm-chip, .ms-chip, .btn-quick-nav { min-height: 40px; }
+.opp-hero-links a, .hm-soon-head a { display: inline-flex; align-items: center; min-height: 40px; }
+:root:not([data-theme="dark"]) .opp-verified:not(.is-stale) { color: #15803d; }
+:root:not([data-theme="dark"]) .as-meter-num span { color: #64748b; }
