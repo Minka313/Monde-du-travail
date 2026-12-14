@@ -1,0 +1,66 @@
+/* Accessibilité et confort mobile : appliqué à toutes les pages (après la feuille principale) */
+
+/* 1. Focus clavier toujours visible */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #f5a623 !important;
+  outline-offset: 2px !important;
+  border-radius: 6px;
+}
+
+/* 2. Mouvement réduit : on coupe animations et défilement animé */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* 3. Cibles tactiles d'au moins 44 px pour les commandes de l'en-tête et des messages */
+.logo-link { display: inline-flex; align-items: center; min-height: 44px; }
+.theme-toggle-btn, .hamburger, #notificationBellBtn, .guide-help-btn { min-width: 44px; min-height: 44px; }
+.theme-toggle-btn-mobile { min-height: 44px; }
+.guide-welcome > button { position: relative; min-width: 44px; min-height: 44px; }
+.guide-welcome-go { display: inline-flex; align-items: center; min-height: 44px; }
+.toggle-password-btn { min-width: 44px; min-height: 44px; }
+.btn-link-forgot { padding: 12px 0; min-height: 44px; }
+.breadcrumb-item a, .breadcrumb-btn, .footer-link, .card-link { display: inline-block; padding-block: 0.6rem; }
+.hm-card-btn, .card-link { min-height: 44px; }
+
+/* 4. Contrastes : le bleu clair #0284c7 passe à un bleu plus foncé sur fond clair (ratio 4,1 → 5,9) */
+:root:not([data-theme="dark"]) .btn-link-forgot,
+:root:not([data-theme="dark"]) .breadcrumb-item a,
+:root:not([data-theme="dark"]) .breadcrumb-btn,
+:root:not([data-theme="dark"]) .timeline-time,
+:root:not([data-theme="dark"]) .rel-sub,
+:root:not([data-theme="dark"]) .btn-goto-rel,
+:root:not([data-theme="dark"]) .resource-arrow,
+:root:not([data-theme="dark"]) .local-filter-count,
+:root:not([data-theme="dark"]) .pagination-counter-text strong,
+:root:not([data-theme="dark"]) .btn-clear-filters-animated,
+:root:not([data-theme="dark"]) .blog-reading-time,
+:root:not([data-theme="dark"]) .opp-card-more,
+:root:not([data-theme="dark"]) .guide-page p a,
+:root:not([data-theme="dark"]) .guide-page li a,
+:root:not([data-theme="dark"]) .legal-page p a { color: #0369a1; }
+/* Programme chiffré des cartes de formation (3,6 → 5,6) */
+:root:not([data-theme="dark"]) .formation-card-program { color: #8a5a12 !important; }
+
+/* 5. Texte trop petit : jamais sous 12 px */
+.fd-fact-source, .role-badge, .guide-toc-title, .opp-chip, .opp-card-facts dt, .metric-label, .vp-note, .prog-profile-badge, .guide-welcome small { font-size: max(0.75rem, 12px); }
+
+/* 6. Téléphone : champs en 16 px (évite le zoom automatique de iOS) et texte non agrandi à la rotation */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px; }
+}
+
+/* 7. Petits écrans (320 px) : les onglets de connexion ne débordent plus */
+.auth-tab-btn { min-width: 0; }
+@media (max-width: 360px) { .auth-tab-btn { padding-inline: 0.6rem; font-size: 0.85rem; } }
+
+/* 8. Téléphone : le thème se change depuis le menu, ce qui laisse la place au nom du site dans l'en-tête */
+@media (max-width: 480px) { #headerThemeToggleBtn { display: none !important; } }
+@media (max-width: 400px) {
+  .header-inner { gap: 6px !important; }
+  .header-actions { gap: 2px !important; }
+  .site-title { font-size: 0.9rem; max-width: none !important; overflow: visible !important; text-overflow: clip !important; white-space: nowrap; }
+  .logo-link { flex: 1 1 auto; min-width: 0; }
+}
+@media (max-width: 340px) { .site-title { overflow: hidden !important; text-overflow: ellipsis !important; } }

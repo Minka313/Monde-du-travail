@@ -5,7 +5,7 @@
  * 3. Gestionnaire des notifications Push natives (W3C Push API)
  */
 
-const CACHE_NAME = 'lmt-static-v2.6.0';
+const CACHE_NAME = 'lmt-static-v2.7.0';
 // Pages et réponses de l'API publique déjà consultées (réseau d'abord, copie en secours)
 const PAGES_CACHE = 'lmt-pages-v1';
 const MAX_PAGES = 60;
@@ -18,6 +18,7 @@ const PRECACHE_ASSETS = [
   '/logo.webp',
   '/logo.png',
   '/css/styles.min.css',
+  '/css/a11y.css',
   '/js/theme-engine.js',
   '/js/layout.js',
   '/js/main.js',

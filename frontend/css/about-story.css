@@ -234,3 +234,10 @@ a.as-domain:hover, a.as-domain:focus-visible { transform: translateY(-4px); box-
 [data-theme="dark"] .as-skill, [data-theme="dark"] .as-chip, [data-theme="dark"] .as-meter, [data-theme="dark"] .as-card, [data-theme="dark"] .as-domain, [data-theme="dark"] .as-value, [data-theme="dark"] .as-panel, [data-theme="dark"] .as-join-card, [data-theme="dark"] .as-tab { background: #14202e; }
 [data-theme="dark"] .as-statement, [data-theme="dark"] .as-meter-num, [data-theme="dark"] .as-year, [data-theme="dark"] .as-chip, [data-theme="dark"] .as-tab { color: #f1f5f9; }
 [data-theme="dark"] .as-card > p, [data-theme="dark"] .as-panel li { color: #cbd5e1; }
+
+@media (max-width: 620px) {
+  .as-trail-grid > *, .as-steps, .as-step, .as-card { min-width: 0; }
+  .as-card, .as-card h3, .as-card p, .as-meter-title { overflow-wrap: anywhere; }
+  .as-meter { width: 100%; box-sizing: border-box; }
+  .as-hero h1 { overflow-wrap: anywhere; }
+}
