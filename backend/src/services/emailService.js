@@ -736,6 +736,22 @@ class EmailService {
     return this.sendMail({ to, subject: 'Invitation à devenir mentor du club Le Monde du Travail', html });
   }
 
+  static async notifyMentorDirectoryInvite({ to, firstName }) {
+    const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const base = (process.env.FRONTEND_URL || 'https://lemondedutravail.org').replace(/\/$/, '');
+    const html = this.opportunityMail({
+      kicker: 'Mentorat',
+      heading: `${esc(firstName)}, veux-tu apparaître dans l'annuaire des mentors ?`,
+      body: `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 10px;">Les jeunes peuvent découvrir les mentors du club dans un annuaire public. <strong>Tu y apparais uniquement si tu l'acceptes</strong> : rien n'est publié sans ton accord.</p>
+        <p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 10px;">Dans ton espace mentor, onglet « Mon profil », tu peux vérifier et compléter ton métier, tes domaines et ta présentation, puis cocher (ou non) la case de l'annuaire. Seuls ton nom, ta photo, ton métier, tes domaines, ta présentation, ta ville et tes langues seraient visibles : jamais ton e-mail, ton téléphone ni ton profil en ligne.</p>
+        <p style="color:#64748b;font-size:0.85rem;line-height:1.5;margin:0;">Tu peux changer d'avis à tout moment : décocher la case te retire aussitôt de l'annuaire.</p>`,
+      ctaLabel: 'Voir mon profil de mentor',
+      ctaUrl: `${base}/mentor`,
+      footer: 'Tu reçois ce message car tu es mentor du club. Une question ? Écris à lemondedutravailsen@gmail.com.',
+    });
+    return this.sendMail({ to, subject: "Annuaire des mentors : à toi de choisir", html });
+  }
+
   static async notifyMentorApplicationDecision({ to, fullName, accepted, response, hasAccount, setupUrl = null }) {
     const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const base = (process.env.FRONTEND_URL || 'https://lemondedutravail.org').replace(/\/$/, '');

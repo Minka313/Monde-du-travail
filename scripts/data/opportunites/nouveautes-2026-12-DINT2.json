@@ -1,0 +1,650 @@
+{
+  "_source": "Mission DINT2 (Asie, Moyen-Orient, Afrique hors Sénégal, organisations panafricaines et internationales). Pages officielles ouvertes et lues le 14 décembre 2026 : African Leadership Academy, Mandela Rhodes Foundation, Ministère malaisien de l'Enseignement supérieur (MIS), Union africaine, OMS, FAO, UNESCO, Anzisha, CMU-Africa, Ashesi, Université de Hong Kong (HKPFS), Hult Prize, gov.kz, JICA Sénégal.",
+  "defaultSourceNote": "Source officielle consultée le 14 décembre 2026.",
+  "items": [
+    {
+      "slug": "admission-african-leadership-academy-diplome-2027",
+      "title": "African Leadership Academy (Afrique du Sud) — admission au diplôme de deux ans, promotion 2027",
+      "organization": "African Leadership Academy (ALA)",
+      "category": "ADMISSION",
+      "summary": "ALA est un lycée panafricain de leadership près de Johannesburg, qui propose un diplôme de deux ans. Les candidatures pour la promotion 2027 sont ouvertes jusqu'au 15 janvier 2027. Les frais sont affichés à 30 900 dollars par an, mais 97 % des élèves reçoivent une aide selon les moyens de leur famille.",
+      "details": "African Leadership Academy est un établissement résidentiel situé à Honeydew, dans la région de Johannesburg (Afrique du Sud). Il propose un diplôme de deux ans destiné à de jeunes Africains. Le site indique que l'ALA accepte des élèves de toutes nationalités et qu'il n'y a pas de discrimination sur ce point. Pour la promotion 2027, les candidatures ont ouvert le 15 juillet 2026. La date limite d'« Early Decision » était le 15 octobre 2026 (elle est passée) ; la date limite normale (« Regular Decision ») est le 15 janvier 2027. Les réponses de l'Early Decision arrivent en janvier 2027 et celles de la Regular Decision en avril 2027. Choisir l'Early Decision ne donne qu'une réponse plus tôt, pas plus de chances. L'école annonce un examen global du dossier autour de quatre qualités : préparation intellectuelle, courage et persévérance, sens de la responsabilité, esprit d'interdépendance. Les frais sont de 30 900 dollars par an, tout compris (scolarité, logement, repas, uniformes). L'ALA précise que 97 % de ses élèves reçoivent une aide financière ; elle est décidée après l'admission, d'après les moyens financiers de la famille. Une personne peut aussi te recommander via le formulaire de nomination du site.",
+      "eligibility": "Être né le 1er septembre 2007 ou après. Aucune restriction de nationalité n'est indiquée par l'école. Tu remplis le formulaire en ligne « Apply Now » (nom, e-mail, pays de résidence, établissement actuel) puis tu suis le guide de candidature téléchargeable sur le site. La page ne précise pas le niveau de classe exigé ni le mois de la rentrée : vérifie-le dans le guide.",
+      "levels": ["LYCEE", "BACHELIER"],
+      "destination": "AFRIQUE",
+      "country": "Afrique du Sud",
+      "location": "Honeydew, région de Johannesburg",
+      "domains": ["PLURIDISCIPLINAIRE"],
+      "funding": "PARTIAL",
+      "openingDate": "2026-07-15",
+      "deadline": "2027-01-15",
+      "keyDates": [
+        {"date": "2026-10-15", "label": "Date limite Early Decision (passée)"},
+        {"date": "2027-01-15", "label": "Date limite Regular Decision"}
+      ],
+      "documents": [
+        "Formulaire de candidature en ligne (Apply Now)",
+        "Éléments demandés dans le guide de candidature 2026 (à télécharger sur le site de l'ALA)"
+      ],
+      "benefits": "Diplôme de deux ans dans un cadre résidentiel panafricain. Aide financière attribuée après l'admission selon les moyens de la famille : l'école indique que 97 % des élèves en reçoivent une, sans en préciser le montant moyen.",
+      "fees": "30 900 dollars par an, tout compris (scolarité, logement, repas, uniformes), réduits par l'aide financière. Aucun frais de dossier n'est mentionné sur la page consultée.",
+      "applyMode": "Ouvre le formulaire « Apply Now » sur le site de l'ALA, choisis ta date limite (Early ou Regular Decision), puis complète ton dossier en suivant le guide de candidature. Tu peux aussi être recommandé(e) par quelqu'un grâce au formulaire de nomination.",
+      "recurring": true,
+      "sessionLabel": "Promotion 2027",
+      "usualPeriod": "Candidatures ouvertes de juillet à janvier, d'après le calendrier de la promotion 2027",
+      "selectionSteps": [
+        {"title": "Dépôt du dossier en ligne", "detail": "Formulaire « Apply Now » puis pièces demandées dans le guide, avant le 15 janvier 2027."},
+        {"title": "Examen global du dossier", "detail": "L'école regarde quatre qualités : préparation intellectuelle, courage et persévérance, sens de la responsabilité, interdépendance."},
+        {"title": "Décision d'admission", "detail": "Réponses Regular Decision en avril 2027."},
+        {"title": "Décision d'aide financière", "detail": "L'aide est fixée après l'admission, selon les moyens de ta famille."}
+      ],
+      "resources": [
+        {"label": "Page de candidature de l'ALA", "url": "https://www.africanleadershipacademy.org/apply/"}
+      ],
+      "faq": [
+        {"question": "Faut-il demander l'aide financière avant d'être admis ?", "answer": "Selon le site, l'aide est décidée après les décisions d'admission, d'après les moyens financiers de la famille. Lis le guide de candidature pour savoir quelles pièces préparer."},
+        {"question": "Y a-t-il une limite d'âge ?", "answer": "Oui : il faut être né le 1er septembre 2007 ou après pour la promotion 2027."},
+        {"question": "L'Early Decision augmente-t-elle mes chances ?", "answer": "Non. L'école précise qu'elle donne seulement une réponse plus tôt. La date de l'Early Decision (15 octobre 2026) est de toute façon passée."}
+      ],
+      "tips": "Lis le guide de candidature en entier avant de commencer. Prépare tes réponses avec un professeur ou un conseiller, en pensant aux quatre qualités que l'école recherche. Ne paie jamais une personne qui te promet une place : les candidatures passent uniquement par le site officiel.",
+      "officialUrl": "https://www.africanleadershipacademy.org/apply/",
+      "linkChecked": true
+    },
+    {
+      "slug": "bourse-mandela-rhodes-afrique-du-sud-2028",
+      "title": "Mandela Rhodes Scholarship — master ou honours en Afrique du Sud (promotion 2028)",
+      "organization": "Mandela Rhodes Foundation",
+      "category": "BOURSE",
+      "summary": "Bourse complète pour des jeunes citoyens africains de 19 à 29 ans qui veulent faire un honours ou un master en Afrique du Sud, avec un programme de leadership. Les candidatures pour la promotion 2028 ouvrent le 9 mars 2027 et ferment le 14 avril 2027.",
+      "details": "La Mandela Rhodes Foundation finance des études de troisième cycle (honours ou master) dans un établissement d'enseignement supérieur sud-africain, dans n'importe quelle discipline. Sont exclus : les MBA, les cours en bloc et les formations surtout en ligne. Tu ne peux pas étudier dans ton pays d'origine. Le financement dure au maximum deux ans : un an pour un honours, un ou deux ans pour un master. Pour la promotion 2028, les candidatures ouvrent le 9 mars 2027 et ferment le 14 avril 2027 à 23 h 59 (heure GMT+2) ; les dossiers en retard ou incomplets ne sont pas acceptés. Les résultats du deuxième tour arrivent à la mi-juillet 2027, ceux du troisième tour fin juillet, l'invitation à l'entretien final en août, les entretiens en Afrique du Sud en octobre 2027, avec des résultats avant la fin octobre. Entre octobre et décembre 2027, les boursiers obtiennent leur admission universitaire et leur visa pour janvier 2028. La sélection porte sur le leadership, la réconciliation, l'éducation et l'esprit d'entreprise.",
+      "eligibility": "Être citoyen d'un pays africain, où que tu vives ou étudies. Avoir entre 19 et 29 ans pendant l'année de candidature et moins de 30 ans à la prise de la bourse. Détenir au 1er janvier 2028 un diplôme de premier cycle avec de bons résultats (plus de 70 % ou mention équivalente à « upper second » en honours). Si tu termines ta licence en 2027, tu peux candidater à condition de l'avoir finie avant le 1er janvier 2028. Pouvoir suivre des études supérieures en anglais.",
+      "levels": ["ETUDIANT", "DIPLOME"],
+      "destination": "AFRIQUE",
+      "country": "Afrique du Sud",
+      "location": "Universités sud-africaines",
+      "domains": ["PLURIDISCIPLINAIRE"],
+      "funding": "FULL",
+      "openingDate": "2027-03-09",
+      "deadline": "2027-04-14",
+      "keyDates": [
+        {"date": "2027-03-09", "label": "Ouverture des candidatures"},
+        {"date": "2027-04-14", "label": "Date limite de candidature (23 h 59, GMT+2)"},
+        {"date": "2027-10-31", "label": "Résultats de la sélection (avant la fin octobre)"}
+      ],
+      "documents": [
+        "Trois lettres de recommandation en anglais, déposées directement par les recommandeurs sur la plateforme",
+        "Diplômes et relevés de notes en anglais",
+        "Copie de ta pièce d'identité et de ton passeport",
+        "Deux courts essais : ton parcours personnel et une question sur les principes de la bourse",
+        "Ton projet d'études (la preuve d'une demande d'admission n'est pas exigée pour candidater)"
+      ],
+      "benefits": "Frais de scolarité et d'inscription payés à l'université ; allocations pour le matériel d'études, le logement et les repas, l'assurance maladie et les dépenses personnelles ; voyage en classe économique entre ton pays et l'Afrique du Sud (début et fin des études) ; subventions de recherche et de conférences sur demande ; programme de développement du leadership.",
+      "fees": "Aucun frais d'inscription à la bourse n'est mentionné. Les frais de vérification SAQA, de visa et de documents de voyage ne sont pas couverts.",
+      "applyMode": "Candidate en ligne sur la page officielle de la fondation entre le 9 mars et le 14 avril 2027. Les recommandeurs doivent déposer leurs lettres eux-mêmes sur la plateforme : sans elles, tu ne peux pas soumettre.",
+      "recurring": true,
+      "sessionLabel": "Promotion 2028",
+      "usualPeriod": "Candidatures de mars à avril, d'après le calendrier de la promotion 2028",
+      "selectionSteps": [
+        {"title": "Candidature en ligne", "detail": "Recommandations, essais, relevés de notes et pièces d'identité, entre le 9 mars et le 14 avril 2027."},
+        {"title": "Deuxième puis troisième tour", "detail": "Examen des dossiers : résultats à la mi-juillet puis fin juillet 2027."},
+        {"title": "Entretien final", "detail": "Entretien avec le comité en Afrique du Sud en octobre 2027 ; les candidats vivant hors d'Afrique du Sud sont invités sur place."},
+        {"title": "Admission et visa", "detail": "D'octobre à décembre 2027, les boursiers obtiennent leur admission universitaire et leur visa pour janvier 2028."}
+      ],
+      "resources": [
+        {"label": "Page de candidature de la Mandela Rhodes Foundation", "url": "https://www.mandelarhodes.org/scholarship/apply/"}
+      ],
+      "faq": [
+        {"question": "Puis-je candidater si je finis ma licence en 2027 ?", "answer": "Oui, à condition de l'avoir terminée avant le 1er janvier 2028 et d'avoir de bons résultats (plus de 70 % ou l'équivalent)."},
+        {"question": "Puis-je faire mes études dans mon pays ?", "answer": "Non. La bourse finance uniquement des études de troisième cycle dans un établissement sud-africain, jamais dans ton pays d'origine."},
+        {"question": "La vérification SAQA est-elle obligatoire pour candidater ?", "answer": "Non, mais elle est conseillée si tu atteins les tours suivants, car elle peut prendre de 4 à 8 semaines."}
+      ],
+      "tips": "Contacte tes recommandeurs dès janvier : leurs lettres sont indispensables pour soumettre. Candidate à plusieurs universités sud-africaines tôt, même si ce n'est pas exigé pour postuler. Prépare des essais qui montrent des actions concrètes de leadership et de service dans ta communauté.",
+      "officialUrl": "https://www.mandelarhodes.org/scholarship/apply/",
+      "linkChecked": true
+    },
+    {
+      "slug": "bourse-malaysia-international-scholarship-mis",
+      "title": "Malaysia International Scholarship (MIS) — master ou doctorat en Malaisie",
+      "organization": "Ministère malaisien de l'Enseignement supérieur (MOHE)",
+      "category": "BOURSE",
+      "summary": "Bourse du gouvernement malaisien pour faire un master ou un doctorat à plein temps dans une université malaisienne : frais de scolarité payés et allocation mensuelle de 1 500 ringgit. Le Sénégal figure sur la liste des pays bénéficiaires. L'appel 2026/2027 est clos ; le prochain n'est pas encore annoncé.",
+      "details": "Les lignes directrices 2026 du ministère malaisien de l'Enseignement supérieur citent le Sénégal parmi les pays dont les diplômés peuvent candidater. La bourse finance un master ou un doctorat à plein temps dans l'une des 20 universités publiques ou 4 universités privées listées (dont Universiti Malaya, Universiti Sains Malaysia, Universiti Putra Malaysia, Universiti Teknologi Malaysia, UTP). Les domaines prioritaires sont l'éducation, les arts et sciences humaines, les sciences sociales, le commerce et le droit, les sciences, les TIC, l'ingénierie, l'agriculture, et la santé hors médecine, soins infirmiers et pharmacie. Sur le portail officiel, la candidature 2026/2027 est indiquée comme close et la période de consultation des résultats va du 8 octobre au 31 décembre 2026. Aucune date n'est annoncée pour l'année suivante : surveille le portail. Les critères de sélection sont la réussite académique et extra-scolaire, la qualité du projet de recherche (avec une préférence pour des sujets liés à la Malaisie) et la maîtrise de l'anglais.",
+      "eligibility": "Être citoyen d'un pays bénéficiaire (le Sénégal y figure). Avoir au plus 40 ans pour un master et 45 ans pour un doctorat. Master : licence avec au moins 3,00 de moyenne générale ou mention « 2nd Class Upper ». Doctorat : bons résultats en master dans un domaine lié. Anglais : IELTS 6,0 minimum, ou TOEFL papier 550, ou lettre de l'université attestant que tes diplômes ont été suivis en anglais. Projet de recherche de 1 000 mots minimum pour un master par la recherche ou un doctorat. Études à plein temps uniquement.",
+      "levels": ["DIPLOME", "ETUDIANT"],
+      "destination": "INTERNATIONAL",
+      "country": "Malaisie",
+      "location": "Universités publiques et privées malaisiennes agréées",
+      "domains": ["PLURIDISCIPLINAIRE"],
+      "funding": "FULL",
+      "documents": [
+        "Copie certifiée du passeport (valable au moins 6 mois)",
+        "Copie certifiée des relevés de notes de licence (et de master pour un doctorat)",
+        "Document de l'université expliquant son système de notation, si les relevés n'indiquent pas la moyenne",
+        "Résultat IELTS ou TOEFL, ou lettre attestant que l'anglais était la langue d'enseignement",
+        "Deux lettres de recommandation",
+        "Lettre d'admission d'une université malaisienne, si tu l'as déjà",
+        "Curriculum vitae",
+        "Projet de recherche (master par la recherche et doctorat)"
+      ],
+      "benefits": "Frais de scolarité payés directement à l'université pendant toute la durée de la bourse, et allocation de subsistance de 1 500 ringgit malaisiens par mois, versée tous les quatre mois sur remise d'un rapport d'avancement.",
+      "fees": "Aucun frais de candidature n'est mentionné dans les lignes directrices. Les frais de visa et de visite médicale restent à ta charge.",
+      "applyMode": "Candidature en ligne sur le portail officiel du ministère malaisien (biasiswa.mohe.gov.my), avec les documents scannés en PDF et traduits en anglais si nécessaire. Reste attentif(ve) à l'ouverture de l'appel 2027/2028 : sa date n'est pas encore publiée.",
+      "recurring": true,
+      "sessionLabel": "Appel 2027/2028 à venir",
+      "selectionSteps": [
+        {"title": "Vérifier ton éligibilité", "detail": "Pays bénéficiaire, âge, moyenne, anglais : toutes les conditions doivent être remplies pour que le dossier soit examiné."},
+        {"title": "Déposer le dossier en ligne", "detail": "Formulaire du portail et documents en PDF, dont deux recommandations et, si besoin, le projet de recherche."},
+        {"title": "Évaluation", "detail": "Le ministère examine les résultats académiques, la qualité du projet de recherche et l'anglais."},
+        {"title": "Consulter le résultat sur le portail", "detail": "Pour l'appel 2026/2027, la consultation allait du 8 octobre au 31 décembre 2026."}
+      ],
+      "resources": [
+        {"label": "Portail officiel de candidature MIS", "url": "https://biasiswa.mohe.gov.my/INTER/index.php"},
+        {"label": "Lignes directrices MIS 2026 (PDF)", "url": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf"}
+      ],
+      "faq": [
+        {"question": "La bourse finance-t-elle une licence ?", "answer": "Non. Elle concerne uniquement le master et le doctorat, à plein temps, en Malaisie."},
+        {"question": "Faut-il déjà être admis dans une université malaisienne ?", "answer": "Pas obligatoirement : la lettre d'admission est demandée seulement si tu l'as déjà ou si tu étudies déjà en Malaisie. Mais tu dois ensuite confirmer ton admission toi-même."},
+        {"question": "Quand ouvrira le prochain appel ?", "answer": "Le portail n'a pas encore annoncé les dates de l'appel suivant. Consulte-le régulièrement et prépare tes documents dès maintenant."}
+      ],
+      "tips": "Prépare ton test d'anglais ou la lettre de ton université dès aujourd'hui, ainsi que la certification des documents. Contacte tôt deux enseignants pour tes recommandations. Pour un master par la recherche, choisis un sujet précis, de préférence en lien avec la Malaisie.",
+      "officialUrl": "https://biasiswa.mohe.gov.my/INTER/index.php",
+      "linkChecked": true
+    },
+    {
+      "slug": "programme-union-africaine-corps-volontaires-jeunes-au-yvc",
+      "title": "Corps des jeunes volontaires de l'Union africaine (AU-YVC) — 12 mois de volontariat professionnel",
+      "organization": "Commission de l'Union africaine — Direction Femmes, Genre et Jeunesse",
+      "category": "PROGRAMME",
+      "summary": "Programme continental de volontariat de 12 mois pour de jeunes Africains de 18 à 35 ans diplômés du supérieur ou d'une formation technique. Les volontaires sont déployés dans un autre État membre de l'Union africaine avec une allocation mensuelle. L'appel de la 13e cohorte (26 mars au 26 avril 2026) est clos.",
+      "details": "L'Union africaine recrute et déploie de jeunes professionnels africains comme volontaires pendant 12 mois. L'appel de la 13e cohorte a été ouvert du 26 mars au 26 avril 2026 (date limite : 26 avril 2026 à 23 h 59, heure d'Afrique de l'Est). Il était ouvert aux jeunes Africains du continent et de la diaspora. Les profils recherchés relevaient de quatre grands champs : gouvernance et droit (relations internationales, droits humains, sciences politiques), numérique et systèmes (développeurs, archivistes, multimédia), opérations et finances (comptabilité, ressources humaines, gestion de projet) et développement socio-économique (économie, agriculture, environnement durable, communication, traduction et interprétation). Les volontaires doivent accepter de vivre dans un autre État membre de l'UA. Le communiqué de l'UA ne dit pas si l'appel revient chaque année et ne donne pas le détail des étapes de sélection : surveille le portail des emplois de l'UA et les communiqués de la Direction Femmes, Genre et Jeunesse.",
+      "eligibility": "Avoir entre 18 et 35 ans, et moins de 35 ans à la fin du service. Détenir une qualification post-secondaire certifiée (formation technique et professionnelle, licence ou master). Avoir une expérience professionnelle pertinente et une expérience de volontariat vérifiable. Être disponible pour l'année de service et accepter de vivre dans un autre État membre de l'UA. L'appel s'adressait aux jeunes Africains qualifiés ; le communiqué ne fixe pas d'autre condition de nationalité.",
+      "levels": ["DIPLOME", "PROFESSIONNEL"],
+      "destination": "AFRIQUE",
+      "country": "États membres de l'Union africaine",
+      "location": "Siège de l'Union africaine à Addis-Abeba et autres États membres",
+      "domains": ["ADMINISTRATION", "NUMERIQUE", "ECONOMIE"],
+      "funding": "PARTIAL",
+      "documents": [
+        "CV à jour, sur le modèle officiel de l'Union africaine",
+        "Page d'identité de ton passeport ou de ta carte d'identité",
+        "Certificat de ton diplôme le plus élevé",
+        "Lettre de recommandation datée de moins de deux ans"
+      ],
+      "benefits": "Allocation mensuelle pour les frais de subsistance (montant non précisé), indemnité de séparation à la fin réussie du service, passeport de service de l'UA, billet d'avion aller-retour en classe économique vers le lieu de déploiement, mentorat et immersion dans le travail politique continental.",
+      "fees": "Aucun frais de candidature : l'Union africaine indique ne jamais en demander.",
+      "applyMode": "Les candidatures se déposent sur le portail des emplois de l'Union africaine (jobs.au.int), avec les pièces demandées. Aucune date n'est annoncée pour la 14e cohorte : surveille les annonces de la Direction Femmes, Genre et Jeunesse.",
+      "recurring": true,
+      "sessionLabel": "14e cohorte : appel à venir",
+      "usualPeriod": "Le dernier appel connu (13e cohorte) a couru du 26 mars au 26 avril 2026",
+      "selectionSteps": [
+        {"title": "Candidature en ligne", "detail": "CV au modèle de l'UA, pièce d'identité, diplôme et lettre de recommandation sur le portail des emplois de l'UA."},
+        {"title": "Examen des profils", "detail": "Le communiqué ne décrit pas les étapes de sélection ; l'UA recherche des profils dans quatre grands champs."},
+        {"title": "Déploiement", "detail": "Les volontaires retenus servent 12 mois dans un autre État membre de l'UA."}
+      ],
+      "resources": [
+        {"label": "Communiqué de l'UA : appel de la 13e cohorte", "url": "https://www.au.int/en/pressreleases/20260326/au-launches-call-applications-13th-cohort-au-youth-volunteer-corps"}
+      ],
+      "faq": [
+        {"question": "Faut-il être diplômé d'université ?", "answer": "Il faut une qualification post-secondaire certifiée : une formation technique et professionnelle, une licence ou un master."},
+        {"question": "Le volontariat est-il payé ?", "answer": "Les volontaires reçoivent une allocation mensuelle et une indemnité de fin de service, ainsi qu'un billet aller-retour. Le montant n'est pas précisé dans le communiqué."},
+        {"question": "Peut-on candidater maintenant ?", "answer": "Non : l'appel de la 13e cohorte est clos. Le prochain doit être annoncé par l'Union africaine."}
+      ],
+      "tips": "Prépare ton CV au modèle officiel de l'UA et fais écrire ta lettre de recommandation à l'avance (elle doit dater de moins de deux ans). Documente tes expériences de volontariat avec des attestations, car l'UA demande qu'elles soient vérifiables. Ne paie jamais pour candidater : l'UA ne demande aucun frais.",
+      "officialUrl": "https://www.au.int/en/pressreleases/20260326/au-launches-call-applications-13th-cohort-au-youth-volunteer-corps",
+      "linkChecked": true
+    },
+    {
+      "slug": "stage-organisation-mondiale-de-la-sante-oms",
+      "title": "Stage à l'Organisation mondiale de la Santé (OMS) — programme de stagiaires",
+      "organization": "Organisation mondiale de la Santé (OMS)",
+      "category": "STAGE",
+      "summary": "L'OMS accueille des étudiants et jeunes diplômés pour des stages de 6 à 24 semaines, à plein temps, dans ses bureaux. Les offres sont publiées en continu sur le site des carrières de l'OMS. Une allocation de subsistance peut être accordée aux stagiaires qui en ont besoin.",
+      "details": "Le programme de stages de l'OMS s'adresse aux étudiants en santé publique, médecine, sciences sociales, gestion, administration, communication ou relations extérieures. Les stages durent de 6 à 24 semaines selon les besoins du service. Les postes sont publiés au fil de l'eau sur le site des carrières de l'OMS : chacun a ses propres conditions et sa propre date limite. Le programme est très compétitif et seuls les candidats retenus sont contactés. Avant une offre, l'OMS demande une preuve d'inscription ou de fin d'études, une déclaration d'intérêts et un certificat médical d'aptitude. Les études supérieures doivent avoir été suivies dans un établissement figurant dans la base mondiale WHED. L'OMS fournit une assurance médicale et accident pendant le stage ; les voyages et la couverture avant et après le stage sont à ta charge. Vivre à Genève est cher.",
+      "eligibility": "Avoir au moins 20 ans à la date de candidature. Être inscrit dans une formation universitaire (ou équivalente) en santé publique, médecine, sciences sociales, gestion, administration, communication ou relations extérieures, ou avoir terminé un diplôme depuis moins de 18 mois. Avoir fait trois années d'études à plein temps avant le stage. Parler couramment au moins une langue de travail du bureau d'affectation. Avoir un passeport valide d'un État membre de l'OMS (le Sénégal en est un). Ne pas être lié à un membre du personnel de l'OMS et n'avoir jamais fait partie du programme.",
+      "levels": ["ETUDIANT", "DIPLOME"],
+      "destination": "INTERNATIONAL",
+      "country": "Suisse et bureaux de l'OMS dans le monde",
+      "location": "Genève et autres bureaux de l'OMS",
+      "domains": ["SANTE", "ADMINISTRATION", "COMMUNICATION"],
+      "funding": "PARTIAL",
+      "documents": [
+        "Candidature en ligne via le système Stellis du site des carrières de l'OMS",
+        "Preuve d'inscription ou de fin d'études (demandée seulement avant une offre)",
+        "Déclaration d'intérêts (demandée seulement avant une offre)",
+        "Certificat médical d'aptitude (demandé seulement avant une offre)"
+      ],
+      "benefits": "Expérience de 6 à 24 semaines dans une organisation internationale. Les stagiaires qui ont besoin d'un soutien financier peuvent recevoir une allocation de subsistance (le montant est indiqué dans les avis de poste). Assurance médicale et accident pendant le stage.",
+      "fees": "Aucun frais de candidature n'est mentionné. Voyage, logement et couverture avant et après le stage restent à ta charge.",
+      "applyMode": "Réponds uniquement aux avis de stage publiés sur le site des carrières de l'OMS, via le système Stellis. L'OMS précise qu'il n'existe aucun autre moyen de postuler. N'envoie les documents que lorsqu'on te les demande.",
+      "recurring": true,
+      "usualPeriod": "Postes publiés en continu, avec une date limite propre à chaque avis",
+      "selectionSteps": [
+        {"title": "Repérer un avis de stage", "detail": "Consulte régulièrement les avis sur le site des carrières de l'OMS et choisis ceux qui correspondent à ta formation."},
+        {"title": "Candidater sur Stellis", "detail": "Dépose ta candidature en ligne avant la date limite de l'avis."},
+        {"title": "Sélection", "detail": "Le programme est très compétitif ; seuls les candidats retenus sont contactés."},
+        {"title": "Pièces avant l'offre", "detail": "Preuve d'inscription ou de diplôme, déclaration d'intérêts et certificat médical, uniquement sur demande."}
+      ],
+      "resources": [
+        {"label": "Programme de stages de l'OMS", "url": "https://www.who.int/careers/internship-programme"}
+      ],
+      "faq": [
+        {"question": "Le stage est-il rémunéré ?", "answer": "Pas systématiquement : une allocation de subsistance peut être accordée si tu en as besoin, selon une déclaration d'intérêts. Le montant figure dans l'avis de poste."},
+        {"question": "Puis-je faire un stage après mon diplôme ?", "answer": "Oui, si tu postules dans les 18 mois suivant la fin de ton diplôme."},
+        {"question": "Puis-je refaire un stage à l'OMS ?", "answer": "Non, il faut ne jamais avoir participé au programme. En cas de refus, tu peux en revanche postuler à d'autres avis."}
+      ],
+      "tips": "Lis chaque avis en entier : les conditions et les langues varient selon le bureau. Prépare un CV et une lettre de motivation ciblés sur le sujet du poste. Vérifie que ton université figure bien dans la base mondiale WHED avant de postuler.",
+      "officialUrl": "https://www.who.int/careers/internship-programme",
+      "linkChecked": true
+    },
+    {
+      "slug": "stage-fao-programme-de-stagiaires",
+      "title": "Stage à la FAO (Organisation des Nations unies pour l'alimentation et l'agriculture)",
+      "organization": "Organisation des Nations unies pour l'alimentation et l'agriculture (FAO)",
+      "category": "STAGE",
+      "summary": "La FAO accueille des étudiants et jeunes diplômés de 21 à 30 ans, ressortissants de ses États membres, pour des stages de 3 à 11 mois. Les candidatures se font lors des appels à manifestation d'intérêt publiés sur son portail carrières. Une allocation plafonnée à 700 dollars par mois est prévue.",
+      "details": "Le programme de stages de la FAO s'adresse à des étudiants (licence ou master) et à des jeunes diplômés. Les stages durent de 3 à 11 mois. La FAO publie des « appels à manifestation d'intérêt » sur son portail carrières ; tu postules en ligne avec une lettre de motivation et la preuve que tu étudies dans un établissement reconnu. La FAO ne garde pas de vivier de candidats : si tu n'es pas retenu(e), tu dois répondre à un nouvel appel. Seuls les candidats présélectionnés pour un entretien sont contactés, directement par le service concerné. D'après la FAQ, l'allocation est versée en monnaie locale et plafonnée à 700 dollars par mois ; les stagiaires parrainés par une institution la reçoivent de celle-ci. Le logement est à ta charge. La FAO paie la couverture médicale liée au service ; pour le reste, tu dois être assuré(e) toi-même.",
+      "eligibility": "Être ressortissant d'un État membre de la FAO (le Sénégal en est un). Avoir entre 21 et 30 ans au début du stage (le stage doit commencer avant ton 31e anniversaire). Être inscrit(e) en licence ou en master dans un établissement reconnu, ou être jeune diplômé(e). Avoir une bonne connaissance d'au moins une langue officielle de la FAO (anglais, français, espagnol, arabe, chinois, russe). Disposer du statut de résidence nécessaire dans le pays d'affectation avant le début. Ne pas avoir de frère, sœur, mère ou père employé par la FAO.",
+      "levels": ["ETUDIANT", "DIPLOME"],
+      "destination": "INTERNATIONAL",
+      "country": "Italie et bureaux de la FAO dans le monde",
+      "location": "Rome et bureaux décentralisés de la FAO",
+      "domains": ["AGRICULTURE", "ECONOMIE", "PLURIDISCIPLINAIRE"],
+      "funding": "PARTIAL",
+      "documents": [
+        "Formulaire de candidature en ligne",
+        "Lettre de motivation",
+        "Preuve d'inscription dans un établissement reconnu ou diplôme récent"
+      ],
+      "benefits": "Expérience de 3 à 11 mois dans une agence des Nations unies. Allocation en monnaie locale plafonnée à 700 dollars par mois (selon la FAQ de la FAO), et couverture médicale liée au service payée par la FAO.",
+      "fees": "Aucun frais de candidature n'est mentionné. Logement et assurance hors service à ta charge.",
+      "applyMode": "Réponds à l'« appel à manifestation d'intérêt » publié sur le portail carrières de la FAO, avec ta lettre de motivation et la preuve de ton inscription. Il n'existe pas de dates fixes : de nouveaux appels sont publiés régulièrement.",
+      "recurring": true,
+      "usualPeriod": "Appels publiés régulièrement sur le portail carrières, sans calendrier fixe",
+      "selectionSteps": [
+        {"title": "Repérer un appel ouvert", "detail": "Consulte le portail carrières de la FAO pour les appels à manifestation d'intérêt en cours."},
+        {"title": "Candidater en ligne", "detail": "Formulaire, lettre de motivation et preuve d'inscription avant la date de clôture de l'appel."},
+        {"title": "Présélection et entretien", "detail": "Seuls les candidats retenus pour un entretien sont contactés, directement par le service concerné."},
+        {"title": "Nouvel appel si nécessaire", "detail": "La FAO ne conserve pas de vivier : réponds à chaque nouvel appel pour rester dans la course."}
+      ],
+      "resources": [
+        {"label": "Programme de stages de la FAO", "url": "https://www.fao.org/employment/young-talent-programme/internship-programme/en"},
+        {"label": "FAQ du programme de stages", "url": "https://www.fao.org/employment/young-talent-programme/internship-programme/faqs/en"}
+      ],
+      "faq": [
+        {"question": "Mon dossier reste-t-il en réserve si je ne suis pas retenu(e) ?", "answer": "Non. La FAO ne garde pas de liste de candidats : il faut recandidater à chaque nouvel appel."},
+        {"question": "Le stage est-il payé ?", "answer": "La FAQ prévoit une allocation en monnaie locale plafonnée à 700 dollars par mois. Le logement reste à ta charge."},
+        {"question": "Faut-il parler anglais ?", "answer": "Il faut connaître au moins une langue officielle de la FAO : le français convient. Une deuxième langue officielle est un atout."}
+      ],
+      "tips": "Écris une lettre de motivation propre à chaque appel, en reliant ta formation au sujet du service. Prépare à l'avance la preuve de ton inscription universitaire. Anticipe le coût du logement dans la ville d'affectation avant d'accepter.",
+      "officialUrl": "https://www.fao.org/employment/young-talent-programme/internship-programme/en",
+      "linkChecked": true
+    },
+    {
+      "slug": "stage-unesco-programme-de-stagiaires",
+      "title": "Stage à l'UNESCO — programme de stagiaires (1 à 6 mois, non rémunéré)",
+      "organization": "UNESCO",
+      "category": "STAGE",
+      "summary": "L'UNESCO accueille des étudiants de troisième année de licence, de master ou de doctorat, et des jeunes diplômés de moins de 12 mois, pour des stages d'un à six mois. Le stage n'est pas rémunéré. La candidature rejoint un vivier conservé six mois sur le site des carrières.",
+      "details": "Le programme de stages de l'UNESCO dure de un à six mois. Tu postules sur le portail carrières aux avis qui correspondent à ton domaine ; tu peux postuler à plusieurs. Tu rejoins un vivier de candidats, pas un poste précis, et ta candidature y reste six mois : si tu n'as aucune nouvelle dans ce délai, elle n'a pas été retenue. Il faut avoir CV et lettre de motivation prêts, car tu n'as qu'une heure pour terminer le dépôt. La candidature se rédige en anglais ou en français. L'UNESCO ne rémunère pas les stagiaires. Les visas, les voyages et une assurance santé complète valable pendant tout le stage sont à ta charge ; l'UNESCO ne couvre que les accidents ou maladies directement liés au stage. Le placement n'est pas garanti.",
+      "eligibility": "Avoir au moins 20 ans. Être inscrit(e) en troisième année ou dernière année de licence, ou en deuxième diplôme, master ou doctorat, ou avoir fini l'un de ces diplômes depuis moins de 12 mois. Pour une formation technique, être en dernière année dans un établissement spécialisé ou diplômé(e) depuis moins de 12 mois. Avoir un excellent niveau écrit et oral en anglais ou en français, et de bonnes compétences informatiques.",
+      "levels": ["ETUDIANT", "DIPLOME"],
+      "destination": "INTERNATIONAL",
+      "country": "France et bureaux de l'UNESCO dans le monde",
+      "location": "Paris (siège), instituts et bureaux hors siège",
+      "domains": ["ENSEIGNEMENT", "SCIENCES", "COMMUNICATION", "PLURIDISCIPLINAIRE"],
+      "funding": "NONE",
+      "documents": [
+        "CV",
+        "Lettre de motivation",
+        "Pièce d'identité",
+        "Certificat d'inscription ou diplôme si tu viens de finir tes études",
+        "Traduction non officielle en anglais ou en français des documents rédigés dans une autre langue"
+      ],
+      "benefits": "Expérience de un à six mois dans une organisation internationale, avec des jours de congé. Aucune rémunération ni indemnité.",
+      "fees": "Aucun frais de candidature n'est mentionné. Visa, voyage, logement et assurance santé complète sont à ta charge.",
+      "applyMode": "Postule sur le portail carrières de l'UNESCO aux avis de stage correspondant à ton domaine. Prépare tout avant de commencer : tu as une heure pour finaliser la candidature. Ton dossier reste dans le vivier six mois.",
+      "recurring": true,
+      "usualPeriod": "Candidatures reçues en continu dans un vivier",
+      "selectionSteps": [
+        {"title": "Choisir les avis adaptés", "detail": "Sur le portail carrières, repère les avis de stage proches de ta formation ; tu peux candidater à plusieurs."},
+        {"title": "Déposer la candidature en une heure", "detail": "CV et lettre de motivation prêts, en anglais ou en français."},
+        {"title": "Examen par les responsables", "detail": "Les responsables piochent dans le vivier et contactent directement les personnes retenues."},
+        {"title": "Délai de six mois", "detail": "Sans nouvelle dans les six mois, ta candidature n'a pas été retenue ; tu peux en redéposer une."}
+      ],
+      "resources": [
+        {"label": "Programme de stages de l'UNESCO", "url": "https://careers.unesco.org/content/Internship-Programme/?locale=en_GB"}
+      ],
+      "faq": [
+        {"question": "Le stage est-il payé ?", "answer": "Non. L'UNESCO ne verse ni salaire ni indemnité aux stagiaires, et les frais de visa, de voyage et d'assurance santé sont à ta charge."},
+        {"question": "Combien de temps reste ma candidature dans le vivier ?", "answer": "Six mois. Sans réponse dans ce délai, ta candidature n'a pas été retenue."},
+        {"question": "Puis-je postuler si j'ai fini ma licence il y a deux ans ?", "answer": "Non, sauf si tu es de nouveau inscrit(e) en master ou doctorat : l'UNESCO demande d'être étudiant(e) ou diplômé(e) depuis moins de 12 mois."}
+      ],
+      "tips": "Prévois le financement de ton séjour avant de postuler, car le stage n'est pas payé. Prépare CV et lettre de motivation à l'avance pour tenir dans l'heure de dépôt. Cible les avis de stage liés à ta spécialité plutôt que de postuler partout.",
+      "officialUrl": "https://careers.unesco.org/content/Internship-Programme/?locale=en_GB",
+      "linkChecked": true
+    },
+    {
+      "slug": "concours-anzisha-fellowship-jeunes-entrepreneurs-africains",
+      "title": "Anzisha Fellowship — programme pour jeunes entrepreneurs africains de 15 à 22 ans",
+      "organization": "Anzisha (African Leadership Academy et Fondation Mastercard)",
+      "category": "PROGRAMME",
+      "summary": "Programme d'accompagnement multi-annuel pour de jeunes entrepreneurs africains de 15 à 22 ans qui dirigent déjà une activité réelle. Le cycle 2027 était ouvert du 29 septembre au 17 novembre 2026 (clos). Les boursiers sont annoncés en mai 2027.",
+      "details": "Anzisha s'adresse aux jeunes fondateurs africains dont l'activité fonctionne déjà : il faut des clients, des ventes ou des bénéficiaires, une simple idée ne suffit pas. L'activité n'a pas besoin d'être enregistrée officiellement et peut relever de n'importe quel domaine, mais elle doit opérer en Afrique et servir des clients ou bénéficiaires africains. Pour le cycle 2027, les candidatures ont ouvert le 29 septembre 2026 et fermé le 17 novembre 2026 ; l'évaluation court de novembre 2026 à mars 2027 et les boursiers seront annoncés en mai 2027. Le guide de candidature existe en anglais, arabe, français et portugais, et il n'y a pas de frais de candidature. Les boursiers accèdent à un programme pluriannuel pour renforcer leur activité, accélérer sa croissance et créer des emplois. Le site n'indique pas de montant de prix pour ce cycle. Aucune date n'est encore annoncée pour le cycle suivant.",
+      "eligibility": "Avoir entre 15 et 22 ans. Être citoyen d'un pays africain, avec une pièce d'identité ou un passeport valide. Être fondateur ou membre fondateur de l'entreprise présentée. L'activité doit déjà tourner, avec des clients, des ventes ou des bénéficiaires, et servir des clients africains.",
+      "levels": ["LYCEE", "BACHELIER", "ETUDIANT"],
+      "destination": "AFRIQUE",
+      "country": "Afrique (pays africains)",
+      "location": "Programme panafricain, hébergé par l'ALA en Afrique du Sud",
+      "domains": ["ECONOMIE", "PLURIDISCIPLINAIRE"],
+      "funding": "PARTIAL",
+      "openingDate": "2026-09-29",
+      "deadline": "2026-11-17",
+      "keyDates": [
+        {"date": "2026-09-29", "label": "Ouverture des candidatures du cycle 2027"},
+        {"date": "2026-11-17", "label": "Clôture des candidatures du cycle 2027"}
+      ],
+      "documents": [
+        "Guide de candidature (disponible en anglais, arabe, français et portugais)",
+        "Pièce d'identité ou passeport valide",
+        "Formulaire de candidature décrivant ton activité et ses résultats"
+      ],
+      "benefits": "Accès à un programme pluriannuel destiné à renforcer ton activité, accélérer sa croissance et créer des emplois. Le site ne détaille pas les montants de soutien pour ce cycle.",
+      "fees": "Aucun frais de candidature.",
+      "applyMode": "Télécharge le guide de candidature sur anzisha.org, puis dépose ton dossier pendant la fenêtre d'ouverture. Le cycle 2027 est clos : prépare ta candidature pour le prochain cycle en surveillant le site.",
+      "recurring": true,
+      "sessionLabel": "Cycle 2027 (clos)",
+      "usualPeriod": "Cycle 2027 ouvert du 29 septembre au 17 novembre 2026",
+      "selectionSteps": [
+        {"title": "Candidature", "detail": "Dossier en ligne décrivant ton activité, avec le guide de candidature."},
+        {"title": "Évaluation", "detail": "Évaluation de novembre 2026 à mars 2027 pour le cycle 2027."},
+        {"title": "Annonce des boursiers", "detail": "Les fellows du cycle 2027 sont annoncés en mai 2027."},
+        {"title": "Programme pluriannuel", "detail": "Les boursiers suivent un accompagnement pour développer leur activité."}
+      ],
+      "resources": [
+        {"label": "Page de candidature Anzisha", "url": "https://anzisha.org/apply"}
+      ],
+      "faq": [
+        {"question": "Puis-je candidater avec une simple idée de projet ?", "answer": "Non. L'activité doit déjà exister et montrer des résultats, comme des clients, des ventes ou des bénéficiaires."},
+        {"question": "Mon entreprise doit-elle être officiellement enregistrée ?", "answer": "Non, l'enregistrement officiel n'est pas exigé."},
+        {"question": "Puis-je candidater maintenant ?", "answer": "Non, le cycle 2027 est clos. Surveille anzisha.org pour la prochaine ouverture."}
+      ],
+      "tips": "Commence dès maintenant à noter tes chiffres (clients, ventes, personnes touchées) : ils feront la force de ton dossier. Lis le guide en français dès sa parution. Si tu as presque 23 ans, ne tarde pas : la limite d'âge est de 22 ans.",
+      "officialUrl": "https://anzisha.org/apply",
+      "linkChecked": true
+    },
+    {
+      "slug": "admission-cmu-africa-kigali-master",
+      "title": "Carnegie Mellon University Africa (Kigali) — admission en master d'ingénierie et d'informatique",
+      "organization": "Carnegie Mellon University Africa",
+      "category": "ADMISSION",
+      "summary": "Master de l'université américaine Carnegie Mellon, enseigné à Kigali (Rwanda) : MSIT, MS en intelligence artificielle appliquée et MS en génie électrique et informatique. La scolarité affichée est de 16 000 dollars pour les étudiants africains, qui peuvent aussi demander une aide financière après admission.",
+      "details": "CMU-Africa propose trois masters à plein temps et en présentiel, avec une entrée uniquement à l'automne : MSIT, MS EAI et MS ECE. La page officielle indique que les candidatures sont ouvertes, avec une date limite anticipée au 15 décembre (CMU-Africa prend alors en charge les frais du test d'anglais Duolingo) et une date limite finale au 15 janvier ; les candidatures ouvrent le 1er octobre. L'année exacte de ces dates n'est pas écrite sur la page : elles correspondent au cycle en cours de la rentrée de l'automne 2027, à confirmer sur le portail. Il n'y a pas de frais de candidature. Après dépôt, tu passes un test technique en ligne d'une heure, dont CMU-Africa paie les frais. Il n'y a pas de note minimale exigée, mais un fort niveau en programmation et en anglais est attendu. Seuls les candidats admis de nationalité africaine peuvent demander une aide financière, via un formulaire séparé. La FAQ affiche une scolarité de 16 000 dollars pour les étudiants africains contre 60 300 dollars pour les internationaux ; elle ne précise pas la période couverte par ce montant.",
+      "eligibility": "Avoir une licence ou être en dernière année (au moins trois quarts du cursus validés, relevé de notes à l'appui). Avoir de solides compétences en programmation et un bon anglais. Fournir au moins un score IELTS, TOEFL ou Duolingo (minimums recommandés : TOEFL 81, IELTS 6,5, DET 120), sauf exemption. Montrer des qualités de leadership et l'envie de résoudre des problèmes africains. Candidater à un seul programme. Le GRE n'est pas pris en compte.",
+      "levels": ["ETUDIANT", "DIPLOME"],
+      "destination": "AFRIQUE",
+      "country": "Rwanda",
+      "location": "Kigali",
+      "domains": ["INGENIERIE", "NUMERIQUE", "SCIENCES"],
+      "funding": "PARTIAL",
+      "openingDate": "2026-10-01",
+      "deadline": "2027-01-15",
+      "keyDates": [
+        {"date": "2026-12-15", "label": "Date limite anticipée (frais du test Duolingo pris en charge)"},
+        {"date": "2027-01-15", "label": "Date limite finale (année à confirmer sur le portail)"}
+      ],
+      "documents": [
+        "Candidature en ligne avec essais et vidéo de présentation",
+        "CV de deux pages maximum",
+        "Trois recommandations",
+        "Relevés de notes non officiels",
+        "Score IELTS, TOEFL ou Duolingo envoyé directement par l'organisme de test",
+        "Formulaire d'évaluation financière (après admission, pour les Africains)"
+      ],
+      "benefits": "Master de Carnegie Mellon à Kigali. Aide financière possible pour les admis de nationalité africaine, après évaluation de leur situation. Scolarité affichée de 16 000 dollars pour les étudiants africains.",
+      "fees": "Aucun frais de candidature. Scolarité de 16 000 dollars pour les étudiants africains (période non précisée par la FAQ), avant aide financière.",
+      "applyMode": "Dépose ton dossier en ligne sur le portail de CMU-Africa entre le 1er octobre et la date limite finale. Après l'envoi, passe le test technique d'une heure. Si tu es admis(e) et africain(e), remplis le formulaire d'évaluation financière.",
+      "recurring": true,
+      "sessionLabel": "Rentrée d'automne 2027",
+      "usualPeriod": "Candidatures du 1er octobre au 15 janvier pour la rentrée d'automne",
+      "selectionSteps": [
+        {"title": "Dossier en ligne", "detail": "Essais, vidéo, CV, trois recommandeurs et relevés de notes, avant le 15 janvier."},
+        {"title": "Score d'anglais", "detail": "IELTS, TOEFL ou Duolingo envoyé par l'organisme de test, sauf exemption."},
+        {"title": "Test technique en ligne", "detail": "Test d'une heure déclenché une fois ton dossier complet, frais payés par CMU-Africa."},
+        {"title": "Examen global", "detail": "Le comité étudie l'ensemble : résultats, expérience, leadership et motivation."}
+      ],
+      "resources": [
+        {"label": "Admissions CMU-Africa", "url": "https://www.africa.engineering.cmu.edu/admissions/index.html"},
+        {"label": "FAQ des admissions", "url": "https://www.africa.engineering.cmu.edu/admissions/faq.html"}
+      ],
+      "faq": [
+        {"question": "Y a-t-il des frais de candidature ?", "answer": "Non, la FAQ indique qu'il n'y a pas de frais de candidature."},
+        {"question": "Qui peut obtenir une aide financière ?", "answer": "Seuls les candidats admis de nationalité africaine, après avoir rempli un formulaire d'évaluation financière séparé."},
+        {"question": "Peut-on postuler à plusieurs programmes ?", "answer": "Non. Tu ne peux candidater qu'à un seul des trois masters."}
+      ],
+      "tips": "Vise la date limite anticipée du 15 décembre si possible : CMU-Africa prend alors en charge le test d'anglais Duolingo. Prépare tes trois recommandeurs tôt. Mets en avant tes projets de programmation et ce que tu veux changer en Afrique.",
+      "officialUrl": "https://www.africa.engineering.cmu.edu/admissions/index.html",
+      "linkChecked": true
+    },
+    {
+      "slug": "admission-ashesi-university-ghana-licence",
+      "title": "Ashesi University (Ghana) — admission en licence, avec aide financière selon les besoins",
+      "organization": "Ashesi University",
+      "category": "ADMISSION",
+      "summary": "Université privée d'arts libéraux au Ghana, ouverte aux candidats internationaux. L'admission se fait en quatre tours (juin, août, octobre, décembre) pour une rentrée en septembre ou janvier. L'aide financière est attribuée uniquement sur critères de besoin, jamais au mérite.",
+      "details": "Ashesi propose deux entrées par an, en septembre et en janvier. Les tours de candidature ont lieu en juin, août, octobre et décembre ; les deux premiers permettent d'entrer en septembre ou en janvier, les deux derniers en janvier. Sur la page de programme officielle, le dernier tour pour la rentrée de janvier 2027 se terminait le 14 décembre 2026 ; ensuite la rentrée de janvier commence le 11 janvier 2027. Les candidats peuvent postuler avant d'avoir leurs résultats d'examen et les envoyer ensuite. L'inscription se fait sur le portail en ligne ; des candidatures papier, de préférence scannées par e-mail, sont aussi acceptées. Les candidats présélectionnés passent un entretien, et la décision s'appuie sur le dossier et l'entretien. Ashesi précise ne pas accorder de bourses au mérite en licence : les aides sont accordées uniquement aux étudiants qui en ont besoin, au vu des preuves fournies et selon les fonds disponibles.",
+      "eligibility": "Avoir un diplôme de fin de secondaire accepté : WASSCE (six matières, minimum C6 dans chacune), IGCSE avec A-Level, IB, diplôme américain ou canadien, ou baccalauréat français. Pour l'ingénierie, avoir étudié la physique et les mathématiques approfondies ou optionnelles. Les résultats d'examens non ghanéens doivent être validés par l'autorité d'accréditation ghanéenne avant d'être envoyés. Les documents non rédigés en anglais doivent être traduits et certifiés ; si l'enseignement du secondaire n'était pas en anglais, il faut un test d'anglais (TOEFL ou IELTS).",
+      "levels": ["BACHELIER"],
+      "destination": "AFRIQUE",
+      "country": "Ghana",
+      "location": "Berekuso, près d'Accra",
+      "domains": ["PLURIDISCIPLINAIRE", "INGENIERIE", "NUMERIQUE", "ECONOMIE"],
+      "funding": "PARTIAL",
+      "keyDates": [
+        {"date": "2027-01-11", "label": "Début des cours de la rentrée de janvier 2027"}
+      ],
+      "documents": [
+        "Formulaire de candidature en ligne",
+        "Relevés de notes d'au moins six trimestres",
+        "Résultat d'un examen accepté (WASSCE, IGCSE/A-Level, IB, diplôme américain ou canadien, baccalauréat français)",
+        "Traductions certifiées en anglais si nécessaire",
+        "Test d'anglais (TOEFL ou IELTS) si l'enseignement n'était pas en anglais",
+        "Formulaire d'aide financière avec le montant demandé"
+      ],
+      "benefits": "Aide financière sur critères de besoin pour les étudiants qui en font la demande, selon les preuves fournies et les fonds disponibles. Possibilité de demander une dispense des frais de dossier.",
+      "fees": "Frais de dossier de 25 dollars pour les candidats internationaux (page de programme). Scolarité internationale affichée à 4 553 dollars par trimestre, plus logement, santé et cotisations.",
+      "applyMode": "Crée ton compte sur le portail de candidature d'Ashesi, choisis la candidature en licence, remplis le formulaire et envoie les pièces, puis appuie sur « submit » : le comité n'évalue pas avant cela. Si tu veux une aide, remplis aussi le formulaire d'aide financière.",
+      "recurring": true,
+      "usualPeriod": "Quatre tours par an : juin, août, octobre et décembre",
+      "selectionSteps": [
+        {"title": "Dépôt du dossier", "detail": "Portail en ligne : formulaire, relevés de notes et résultat d'examen accepté."},
+        {"title": "Présélection", "detail": "Le comité d'admission examine ton dossier une fois que tu as cliqué sur « submit »."},
+        {"title": "Entretien", "detail": "Les candidats présélectionnés sont invités à un entretien."},
+        {"title": "Décision", "detail": "La décision s'appuie sur le dossier et l'entretien ; l'aide financière est décidée selon tes preuves de besoin."}
+      ],
+      "resources": [
+        {"label": "Comment candidater à Ashesi", "url": "https://ashesi.edu.gh/how-to-apply/"}
+      ],
+      "faq": [
+        {"question": "Ashesi donne-t-elle des bourses au mérite ?", "answer": "Non, pas en licence : l'université précise que ses aides sont accordées uniquement sur critères de besoin."},
+        {"question": "Puis-je postuler avant d'avoir mes résultats d'examen ?", "answer": "Oui, tu peux candidater puis envoyer tes résultats dès qu'ils sont disponibles."},
+        {"question": "Quel est le prochain tour ?", "answer": "Le tour de décembre pour janvier 2027 vient de se terminer. Vérifie sur le portail les dates du tour de juin ou août pour la rentrée de septembre 2027."}
+      ],
+      "tips": "Prépare tes traductions certifiées et la validation de tes résultats par l'autorité ghanéenne avant le tour visé. Demande l'aide financière dans le même temps que ta candidature, avec des justificatifs précis. Pour les frais de dossier, écris à l'équipe d'admission si tu as besoin d'une dispense.",
+      "officialUrl": "https://ashesi.edu.gh/how-to-apply/",
+      "linkChecked": true
+    },
+    {
+      "slug": "bourse-hong-kong-phd-fellowship-scheme-hkpfs",
+      "title": "Hong Kong PhD Fellowship Scheme (HKPFS) — doctorat à Hong Kong avec bourse mensuelle",
+      "organization": "Research Grants Council de Hong Kong, via les universités financées par l'État",
+      "category": "BOURSE",
+      "summary": "Bourse de doctorat à plein temps dans une université publique de Hong Kong, ouverte quel que soit le pays d'origine. À l'Université de Hong Kong, elle comprend 28 700 dollars de Hong Kong par mois et une allocation de voyage annuelle. Le cycle 2027/28 a fermé le 1er décembre 2026.",
+      "details": "Créé en 2009 par le Research Grants Council, le HKPFS attire de bons candidats au doctorat du monde entier. L'Université de Hong Kong (HKU) indique accorder environ 300 bourses par an sur l'ensemble du dispositif et accepter les candidatures « quel que soit le pays d'origine ». Pour l'admission 2027/28, la bourse mensuelle est de 28 700 dollars de Hong Kong et l'allocation de voyage de 14 400 dollars de Hong Kong par an pour des conférences et de la recherche. À HKU, s'ajoute une bourse présidentielle qui apporte une somme en espèces, l'exonération de frais et une chambre garantie en résidence la première année. Le soutien dure jusqu'à trois ans, et HKU finance une quatrième année pour un doctorat de quatre ans. La procédure se fait en deux temps : une candidature initiale sur le système électronique du Research Grants Council (qui donne un numéro de référence), puis une candidature complète auprès de l'université en citant ce numéro. Tu peux choisir jusqu'à deux programmes, sans changement possible après la clôture. Pour 2027/28, la clôture était le 1er décembre 2026 à midi, heure de Hong Kong.",
+      "eligibility": "Être nouveau candidat à un doctorat à plein temps dans une université de Hong Kong financée par l'État, quelle que soit ta nationalité. Remplir les conditions d'admission du programme visé (en général un master ou un très bon diplôme de premier cycle). La sélection porte sur les résultats académiques, la capacité ou le potentiel de recherche, la communication et le leadership.",
+      "levels": ["DIPLOME", "ETUDIANT"],
+      "destination": "INTERNATIONAL",
+      "country": "Chine (Hong Kong)",
+      "location": "Hong Kong",
+      "domains": ["SCIENCES", "INGENIERIE", "PLURIDISCIPLINAIRE"],
+      "funding": "FULL",
+      "openingDate": "2026-09-01",
+      "deadline": "2026-12-01",
+      "keyDates": [
+        {"date": "2026-12-01", "label": "Clôture des candidatures 2027/28 (midi, heure de Hong Kong)"}
+      ],
+      "documents": [
+        "Candidature initiale sur le système électronique du Research Grants Council",
+        "Candidature complète auprès de l'université choisie, avec le numéro de référence",
+        "Pièces exigées par chaque programme de doctorat"
+      ],
+      "benefits": "Bourse mensuelle de 28 700 dollars de Hong Kong, allocation de voyage de 14 400 dollars de Hong Kong par an, jusqu'à trois ans de soutien (quatre à HKU pour un doctorat de quatre ans). À HKU : prime en espèces, exonération de frais et place en résidence la première année.",
+      "fees": "Aucun frais de bourse n'est mentionné sur la page consultée ; les universités peuvent demander des frais de dossier : vérifie chaque programme.",
+      "applyMode": "Fais d'abord une candidature initiale sur le système électronique du Research Grants Council pour obtenir un numéro de référence, puis dépose ta candidature complète à l'université en indiquant que tu postules au HKPFS. Une seule candidature initiale est permise : plusieurs entraînent la disqualification.",
+      "recurring": true,
+      "sessionLabel": "Admission 2027/28 (clos)",
+      "usualPeriod": "Candidatures en général du 1er septembre à début décembre, selon HKU",
+      "selectionSteps": [
+        {"title": "Candidature initiale", "detail": "Dépôt sur le système électronique du Research Grants Council et obtention du numéro de référence."},
+        {"title": "Candidature à l'université", "detail": "Dossier complet à l'université en citant le numéro de référence, avant la clôture."},
+        {"title": "Évaluation", "detail": "Résultats académiques, potentiel de recherche, communication et leadership."},
+        {"title": "Choix de l'offre", "detail": "Un seul prix est accordé : refuser une offre de premier choix ne la transfère pas au deuxième choix."}
+      ],
+      "resources": [
+        {"label": "HKPFS à l'Université de Hong Kong", "url": "https://gradsch.hku.hk/hkpfs"}
+      ],
+      "faq": [
+        {"question": "Faut-il être étudiant en master pour candidater ?", "answer": "Il faut remplir les conditions d'admission du doctorat visé, qui exigent en général un master ou un très bon niveau en licence. Vérifie le programme choisi."},
+        {"question": "Puis-je encore candidater pour 2027/28 ?", "answer": "Non, la clôture a eu lieu le 1er décembre 2026. Prépare le cycle suivant dès maintenant."},
+        {"question": "Combien de programmes puis-je viser ?", "answer": "Jusqu'à deux, et tu ne peux pas les changer après la clôture."}
+      ],
+      "tips": "Contacte un directeur de recherche potentiel avant de candidater. Prépare ton projet de recherche, tes recommandations et ton test d'anglais plusieurs mois à l'avance. Mets l'université qui te plaît le plus en premier choix.",
+      "officialUrl": "https://gradsch.hku.hk/hkpfs",
+      "linkChecked": true
+    },
+    {
+      "slug": "concours-hult-prize-2027-etudiants-entrepreneurs",
+      "title": "Hult Prize 2027 — concours mondial d'entrepreneuriat pour étudiants",
+      "organization": "EF Hult Prize Foundation",
+      "category": "CONCOURS",
+      "summary": "Concours d'entrepreneuriat à impact pour équipes de 2 à 4 étudiants, avec jusqu'à un million de dollars de financement pour l'équipe gagnante. Il commence par des qualifications dans ton université ou une candidature ouverte. Les dates de la saison 2027 ne sont pas affichées sur les pages lues.",
+      "details": "Le Hult Prize propose cinq étapes : qualifications, nationales, incubateur numérique, accélérateur mondial et finale mondiale. La compétition s'étale de septembre à septembre de l'année suivante. Ton équipe doit présenter une entreprise à but lucratif qui soutient au moins un Objectif de développement durable de l'ONU. Si ton université organise un événement local, tu dois t'inscrire par ce canal ; sinon tu passes par la candidature ouverte (« Open Application »). Les participants prennent en charge leurs frais de transport, de repas et de logement. Les dates exactes de la saison 2027 et la date limite d'inscription ne figurent pas sur les pages lues : elles sont à confirmer sur le formulaire d'inscription ou auprès de l'organisation.",
+      "eligibility": "Former une équipe de 2 à 4 étudiants inscrits dans un programme diplômant (à temps plein ou partiel, d'au moins deux ans) dans une université ou un collège, tous âgés d'au moins 18 ans au 28 février 2027. Chaque équipe représente une université et a un PDG. Les étudiants éligibles doivent détenir au moins 51 % du capital. Les organisations à but non lucratif ne peuvent pas participer. Les dossiers sont rédigés en anglais, et tous les membres doivent assister aux phases en présentiel.",
+      "levels": ["ETUDIANT"],
+      "destination": "INTERNATIONAL",
+      "country": "International",
+      "location": "Campus locaux, finales nationales et mondiale",
+      "domains": ["ECONOMIE", "PLURIDISCIPLINAIRE"],
+      "funding": "PARTIAL",
+      "documents": [
+        "Nom d'équipe et coordonnées de chaque membre",
+        "Description de la startup et de l'Objectif de développement durable visé"
+      ],
+      "benefits": "Pour l'équipe gagnante, jusqu'à un million de dollars de financement ; la fondation prend habituellement une participation de 10 % dans la startup lauréate. Les finalistes bénéficient d'incubation et d'accélération.",
+      "fees": "Aucun frais d'inscription ; déplacements, repas et logement à ta charge.",
+      "applyMode": "Inscris ton équipe via le formulaire d'inscription du Hult Prize ou, si ton université organise un événement local, par ce canal. Vérifie les dates de la saison 2027 sur le site officiel avant de commencer.",
+      "recurring": true,
+      "sessionLabel": "Saison 2027",
+      "selectionSteps": [
+        {"title": "Constituer une équipe", "detail": "De 2 à 4 étudiants inscrits dans un diplôme, avec un PDG."},
+        {"title": "Inscription ou qualification locale", "detail": "Via l'événement de ton université s'il existe, sinon via la candidature ouverte."},
+        {"title": "Nationales et incubateur numérique", "detail": "Les équipes retenues avancent vers les phases suivantes."},
+        {"title": "Accélérateur et finale mondiale", "detail": "Les meilleures équipes présentent leur projet à la finale mondiale."}
+      ],
+      "resources": [
+        {"label": "Inscription au Hult Prize", "url": "https://www.hultprize.org/register"},
+        {"label": "Règlement du concours", "url": "https://www.hultprize.org/terms-and-conditions"}
+      ],
+      "faq": [
+        {"question": "Faut-il payer pour participer ?", "answer": "Non, il n'y a pas de frais d'inscription, mais tu paies tes propres déplacements, repas et logement."},
+        {"question": "Mon université doit-elle organiser un événement ?", "answer": "Non : sans événement local, tu candidates via la candidature ouverte."}
+      ],
+      "tips": "Constitue une équipe complémentaire (technique, gestion, terrain) et choisis un problème local que tu connais. Vérifie que ton projet est une entreprise à but lucratif à impact, pas une association. Parle à ton université pour savoir si un événement local est prévu.",
+      "officialUrl": "https://www.hultprize.org/register",
+      "linkChecked": false,
+      "sourceNote": "Éligibilité, prix et règlement lus sur hultprize.org le 14 décembre 2026. À vérifier avant publication : dates de la saison 2027 et date limite d'inscription non affichées."
+    },
+    {
+      "slug": "bourse-kazakhstan-study-in-kazakhstan-etrangers",
+      "title": "Study in Kazakhstan — bourse d'État du Kazakhstan pour étudiants étrangers (licence, master, doctorat)",
+      "organization": "Ministère de la Science et de l'Enseignement supérieur du Kazakhstan, opérateur Center for International Programs",
+      "category": "BOURSE",
+      "summary": "Programme de bourses d'État du Kazakhstan pour des étrangers : 550 places par an (490 en licence, 50 en master, 10 en doctorat). Les candidatures peuvent être déposées en kazakh, russe ou anglais. Les dates de la prochaine session et la liste des pays ne sont pas affichées sur la page lue.",
+      "details": "La page officielle de l'agence KazAid décrit le programme « Study in Kazakhstan », réservé aux citoyens étrangers et aux personnes de nationalité kazakhe sans citoyenneté kazakhe. Les candidats doivent entrer pour la première fois à chaque niveau d'études. Les 550 places se répartissent en 490 pour la licence, 50 pour le master et 10 pour le doctorat. La licence demande une preuve de diplôme secondaire avec traduction notariée, une moyenne au moins « bien », une pièce d'identité, une lettre de motivation, une recommandation et des certificats médicaux. Le master demande une licence avec au moins 3,0 sur 4, deux recommandations et un certificat de langue. Le doctorat demande en plus une justification du sujet de thèse. Les dates des sessions, le portail de dépôt, le détail des avantages et les pays éligibles ne figurent pas sur cette page : la liste des universités et programmes est sur bolashak.gov.kz, et la question du Sénégal reste à confirmer auprès de l'opérateur.",
+      "eligibility": "Être citoyen étranger (ou d'origine kazakhe sans citoyenneté). Candidater à un niveau d'études que tu entames pour la première fois. Licence : diplôme secondaire avec moyenne au moins « bien ». Master : licence avec 3,0 sur 4 minimum. Doctorat : mêmes conditions que le master, avec justification du sujet de thèse. Pour le master et le doctorat, un test de langue (TOEFL iBT 46 minimum, IELTS Académique 5,5 minimum, ou autres langues acceptées) sauf exemption.",
+      "levels": ["BACHELIER", "ETUDIANT", "DIPLOME"],
+      "destination": "INTERNATIONAL",
+      "country": "Kazakhstan",
+      "location": "Universités du Kazakhstan",
+      "domains": ["PLURIDISCIPLINAIRE"],
+      "documents": [
+        "Preuve du diplôme précédent avec traduction notariée",
+        "Pièce d'identité",
+        "Lettre de motivation",
+        "Une recommandation (licence) ou deux (master, doctorat)",
+        "Certificats médicaux, dont un certificat VIH/sida négatif",
+        "Certificat de langue pour le master et le doctorat, sauf exemption"
+      ],
+      "benefits": "La page lue ne détaille pas les avantages ; à confirmer auprès de l'opérateur avant publication.",
+      "fees": "Non précisé sur la page lue.",
+      "applyMode": "Contacte l'opérateur du programme (info@bolashak.gov.kz) et consulte bolashak.gov.kz pour connaître le portail, les dates de la prochaine session et les universités participantes.",
+      "recurring": true,
+      "selectionSteps": [
+        {"title": "Préparer les pièces", "detail": "Diplôme traduit et notarié, motivation, recommandations et certificats médicaux."},
+        {"title": "Déposer la candidature", "detail": "En kazakh, en russe ou en anglais, selon la procédure de l'opérateur."},
+        {"title": "Sélection par l'opérateur", "detail": "Le détail des étapes n'est pas décrit sur la page lue."}
+      ],
+      "resources": [
+        {"label": "Page officielle du programme Study in Kazakhstan", "url": "https://www.gov.kz/memleket/entities/kazaid/activities/30352?lang=en"}
+      ],
+      "faq": [
+        {"question": "Combien de places sont proposées ?", "answer": "550 par an : 490 en licence, 50 en master et 10 en doctorat."},
+        {"question": "Les Sénégalais sont-ils éligibles ?", "answer": "La page lue ne donne pas la liste des pays : le programme est ouvert aux citoyens étrangers, mais il faut confirmer auprès de l'opérateur (info@bolashak.gov.kz) avant de candidater."}
+      ],
+      "tips": "Fais traduire et notarier tes diplômes à l'avance. Écris à l'opérateur pour confirmer les dates et que le Sénégal est bien concerné. Méfie-toi de toute personne qui te demande de l'argent pour une place.",
+      "officialUrl": "https://www.gov.kz/memleket/entities/kazaid/activities/30352?lang=en",
+      "linkChecked": false,
+      "sourceNote": "Conditions lues sur gov.kz le 14 décembre 2026. À vérifier avant publication : dates de la session 2027, avantages, pays éligibles (Sénégal), portail de dépôt."
+    },
+    {
+      "slug": "bourse-abe-initiative-jica-master-japon",
+      "title": "ABE Initiative (JICA) — master et stage en entreprise au Japon pour jeunes Africains",
+      "organization": "Agence japonaise de coopération internationale (JICA) — bureau du Sénégal",
+      "category": "BOURSE",
+      "summary": "Programme de la JICA qui permet à de jeunes Africains de faire un master dans une université japonaise, avec des stages en entreprise japonaise. Le bureau JICA du Sénégal recevait les candidatures du secteur privé et des jeunes diplômés. Aucun appel 2027 n'a été trouvé sur les pages lues.",
+      "details": "D'après la page du bureau JICA Sénégal, l'ABE Initiative s'adresse à trois groupes : des jeunes du secteur privé liés à des entreprises japonaises, des fonctionnaires dans des domaines liés aux entreprises ou technologies japonaises, et de jeunes diplômés avec au moins six mois d'expérience. Le programme prend en charge les frais de scolarité et de voyage, d'après la page JICA Sénégal sur les formations au Japon, et propose 148 formations dans 71 universités agréées. Les fonctionnaires déposent leur dossier par leur ministère auprès de la Direction de la Coopération Technique ; les autres envoient leur dossier au bureau JICA de Dakar. La dernière annonce trouvée sur le site du bureau (ABE 2021) a fermé le 16 ou 17 octobre 2020, et ne reflète pas le calendrier actuel. Un calendrier type, publié par une université japonaise partenaire, indique que les candidatures auprès des bureaux JICA ont lieu en août-septembre, avec une rentrée à l'université en septembre.",
+      "eligibility": "Selon la page du bureau JICA Sénégal : jeunes du secteur privé liés à des entreprises japonaises, fonctionnaires de domaines liés, ou jeunes diplômés avec au moins six mois d'expérience. Les conditions d'âge, de niveau d'anglais et de diplôme de la session en cours sont à confirmer auprès du bureau JICA du Sénégal.",
+      "levels": ["DIPLOME", "PROFESSIONNEL"],
+      "destination": "INTERNATIONAL",
+      "country": "Japon",
+      "location": "Universités japonaises agréées",
+      "domains": ["PLURIDISCIPLINAIRE", "ECONOMIE", "INGENIERIE"],
+      "funding": "FULL",
+      "documents": [
+        "Formulaire de candidature avec liste de contrôle",
+        "Annexes décrivant ton parcours professionnel, ton projet de carrière et ton projet de recherche",
+        "Formulaires d'informations sur l'université visée"
+      ],
+      "benefits": "Prise en charge des frais de scolarité et de voyage (page JICA Sénégal), master dans une université japonaise et stage possible en entreprise japonaise. Le détail des allocations est à confirmer dans la brochure du programme.",
+      "fees": "Non précisé sur les pages lues.",
+      "applyMode": "Contacte le bureau JICA du Sénégal à Dakar (adresse indiquée sur la page ABE : sn-abe-mip@jica.go.jp) pour connaître l'appel de la prochaine session. Les fonctionnaires passent par leur ministère et la Direction de la Coopération Technique du Secrétariat Général du Gouvernement.",
+      "recurring": true,
+      "selectionSteps": [
+        {"title": "Candidature au bureau JICA", "detail": "Dossier déposé à Dakar ou via le ministère pour les fonctionnaires, au moment de l'appel annuel."},
+        {"title": "Présélections JICA", "detail": "Examen des dossiers puis entretiens, selon le calendrier type d'une université partenaire."},
+        {"title": "Admission à l'université japonaise", "detail": "Les personnes recommandées par la JICA déposent ensuite leur candidature à l'université."}
+      ],
+      "resources": [
+        {"label": "Page ABE Initiative du bureau JICA Sénégal", "url": "https://www.jica.go.jp/senegal/english/office/others/abe.html"},
+        {"label": "Formations au Japon, bureau JICA Sénégal", "url": "https://www.jica.go.jp/senegal/french/activities/activity07.html"}
+      ],
+      "faq": [
+        {"question": "Peut-on candidater en ce moment ?", "answer": "Aucun appel actuel n'a été trouvé sur les pages officielles lues. Contacte le bureau JICA du Sénégal pour connaître la prochaine session."},
+        {"question": "La bourse couvre-t-elle les frais d'études ?", "answer": "Selon la page JICA Sénégal sur les formations au Japon, le programme prend en charge les frais de scolarité et de voyage. Demande le détail des allocations au bureau."}
+      ],
+      "tips": "Prépare un CV, un projet de carrière et un projet de recherche clairs. Améliore ton anglais, car les masters peuvent être enseignés dans cette langue. Écris au bureau JICA de Dakar pour te faire prévenir de l'ouverture de l'appel.",
+      "officialUrl": "https://www.jica.go.jp/senegal/english/office/others/abe.html",
+      "linkChecked": false,
+      "sourceNote": "Pages JICA Sénégal lues le 14 décembre 2026, mais la page ABE date de 2020 et aucun appel 2027 n'est affiché. À vérifier avant publication : appel en cours, conditions d'âge et de diplôme, allocations."
+    }
+  ]
+}

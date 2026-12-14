@@ -1,0 +1,560 @@
+{
+  "_source": "Mission DSN (découverte Sénégal), 14 décembre 2026. Sources lues : décret n° 2026-1112 (vie-publique.sn, PDF lu en entier) ; Office du baccalauréat (officedubac.sn : note sur les inscriptions au bac 2026 du 3 novembre 2025 et lettre sur le Concours général 2025 du 31 décembre 2024, PDF lus) ; CAMPUSEN (campusen.sn, orientation.campusen.sn) ; DER/FJ (der.sn) ; DECPC (decpc.net) ; 3FPT (3fpt.sn) ; esogn.gendarmerie.sn. Les brouillons s'appuient en partie sur la presse sénégalaise qui relaie les communiqués officiels : à revérifier avant publication.",
+  "defaultSourceNote": "Source officielle consultée le 14 décembre 2026.",
+  "items": [
+    {
+      "slug": "examen-cfee-senegal",
+      "title": "CFEE : certificat de fin d'études élémentaires (le concours d'entrée en 6e est supprimé)",
+      "organization": "Ministère de l'Éducation nationale du Sénégal",
+      "category": "EXAMEN",
+      "summary": "Le CFEE est désormais un diplôme unique qui clôt l'école élémentaire. Depuis le décret du 21 mai 2026, le concours d'entrée en Sixième n'existe plus : on passe au collège après l'école élémentaire, selon des conditions fixées par arrêté. Une moyenne d'au moins 5/10 est requise pour être admis.",
+      "details": "Le décret n° 2026-1112 du 21 mai 2026 crée le CFEE comme diplôme unique de fin de cycle élémentaire et supprime le concours d'entrée en classe de Sixième. Il remplace le décret de 2013 qui couplait l'examen et le concours.\n\nDeux options existent : Français (avec une épreuve facultative en arabe) et Franco-arabe (avec une épreuve facultative en français). D'autres options pourront être ouvertes.\n\nL'examen comprend des épreuves écrites et une épreuve d'éducation physique et sportive, sur le programme de l'étape 3 du cycle élémentaire. Il se déroule chaque année en deux sessions : une session normale et une session de remplacement. Le ministre fixe les centres d'examen sur proposition des inspecteurs d'académie, et le CFEE est organisé dans un centre, de la composition à la publication des résultats.\n\nLe diplôme est délivré par l'Inspecteur de l'Éducation et de la Formation (IEF) au candidat reçu. Les conditions de passage en Sixième (enseignement moyen général ou formation professionnelle) sont définies par arrêté : suis les communiqués de ton école et de ton IEF.",
+      "eligibility": "Élèves régulièrement inscrits en classe de CM2 (présentés par leur école) et candidats individuels, selon les modalités fixées par arrêté du ministre. Un enfant de moins de 10 ans peut être inscrit sur autorisation du ministre chargé de l'Éducation. Des dispositions spéciales existent pour les candidats à besoins éducatifs spéciaux.",
+      "levels": ["PRIMAIRE"],
+      "destination": "SENEGAL",
+      "country": "Sénégal",
+      "location": "Centres d'examen fixés chaque année dans les régions",
+      "domains": ["PLURIDISCIPLINAIRE"],
+      "funding": "NONE",
+      "keyDates": [
+        { "date": "2026-05-21", "label": "Décret n° 2026-1112 : création du CFEE unique et suppression du concours d'entrée en 6e" },
+        { "date": "2026-06-17", "label": "Session normale 2026 : début des épreuves (17 et 18 juin)" }
+      ],
+      "documents": [
+        "Demande d'inscription",
+        "Extrait d'acte de naissance",
+        "Fiche scolaire (pour les candidats présentés par une école publique ou privée disposant au moins d'un récépissé de dépôt)"
+      ],
+      "benefits": "Le CFEE valide la fin de l'école élémentaire et ouvre la voie au collège ou à la formation professionnelle. Il n'y a plus de concours d'entrée en 6e pour obtenir une place.",
+      "applyMode": "Les élèves de CM2 sont inscrits par leur école. Un candidat individuel dépose son dossier selon les modalités fixées par arrêté du ministre : renseigne-toi auprès de l'Inspection de l'Éducation et de la Formation (IEF) de ton secteur.",
+      "exams": [
+        { "subject": "Langue et Communication" },
+        { "subject": "Mathématiques" },
+        { "subject": "Éducation à la Science et à la Vie sociale" },
+        { "subject": "Éducation physique, sportive et artistique" },
+        { "subject": "Épreuve facultative (arabe pour l'option Français, français pour l'option Franco-arabe)" }
+      ],
+      "officialUrl": "https://www.vie-publique.sn/documents/11719/decret-2026-1112-creation-cfee-suppression-concours-sixieme-education-nationale",
+      "recurring": true,
+      "usualPeriod": "Session normale en juin (17 et 18 juin en 2026) ; dates 2027 à confirmer par le ministère",
+      "sessionLabel": "Session 2027 (dates à venir)",
+      "selectionSteps": [
+        { "title": "Inscription par l'école", "detail": "L'école de CM2 établit les listes de candidats avec l'extrait de naissance et la fiche scolaire." },
+        { "title": "Épreuves écrites et d'éducation physique", "detail": "Langue et communication, mathématiques, éducation à la science et à la vie sociale, éducation physique, sportive et artistique." },
+        { "title": "Délibération", "detail": "Est admis le candidat qui obtient une moyenne d'au moins 5/10 sur l'ensemble des épreuves." },
+        { "title": "Remise du diplôme et passage en 6e", "detail": "Le diplôme est remis par l'IEF. L'accès en Sixième ne passe plus par un concours." }
+      ],
+      "resources": [
+        { "label": "Décret n° 2026-1112 du 21 mai 2026 (vie-publique.sn)", "url": "https://www.vie-publique.sn/documents/11719/decret-2026-1112-creation-cfee-suppression-concours-sixieme-education-nationale" }
+      ],
+      "faq": [
+        { "question": "Le concours d'entrée en 6e existe-t-il encore ?", "answer": "Non. L'article 19 du décret n° 2026-1112 du 21 mai 2026 le supprime. Les conditions de passage en Sixième sont définies par arrêté." },
+        { "question": "Quelle note faut-il pour réussir le CFEE ?", "answer": "Une moyenne d'au moins 5/10 sur l'ensemble des épreuves de l'examen." },
+        { "question": "Y a-t-il une session de rattrapage ?", "answer": "Il existe une session de remplacement chaque année, en plus de la session normale. Demande à ton école ou à ton IEF qui peut y prétendre." }
+      ],
+      "tips": "Parents et élèves : ne payez jamais une personne qui promet une place en 6e ou une « inscription garantie ». Les listes passent par l'école et l'IEF. Les dates 2027 ne sont pas encore annoncées : suis les communiqués du ministère de l'Éducation nationale.",
+      "sourceNote": "Source : décret n° 2026-1112 du 21 mai 2026 (texte lu sur vie-publique.sn le 14/12/2026). Dates 2026 (17-18 juin) rapportées par la presse d'après le ministère ; calendrier 2027 non publié.",
+      "linkChecked": true
+    },
+    {
+      "slug": "examen-concours-general-senegalais",
+      "title": "Concours général sénégalais : élèves de Première et de Terminale",
+      "organization": "Office du baccalauréat (UCAD) pour le ministère de l'Éducation nationale",
+      "category": "EXAMEN",
+      "summary": "Compétition nationale qui récompense les meilleurs élèves de Première et de Terminale dans une discipline. Tu ne t'inscris pas seul : ton professeur te propose et ton chef d'établissement transmet le dossier à l'Office du baccalauréat. En 2026, la 60e édition a distingué 118 lauréats.",
+      "details": "Le Concours général sénégalais est organisé selon l'arrêté ministériel n° 003735 du 20 février 2018. Il concerne les élèves des classes de Première et de Terminale des établissements secondaires publics ou privés reconnus. Pour chaque discipline, l'épreuve est unique pour tous les candidats du niveau.\n\nDisciplines (liste de la session 2025). Première : citoyenneté et droits de l'Homme, composition française, éducation physique et sportive, géographie, histoire, langues et civilisations étrangères (anglais, allemand, arabe, espagnol, italien, portugais, russe), version latine, version grecque, mathématiques, sciences de la vie et de la Terre, sciences physiques. Terminale : dissertation philosophique, mathématiques, SVT, sciences physiques, histoire, géographie, sciences économiques, construction mécanique, électrotechnique et électronique, analyse de fabrication mécanique et d'outillage, techniques comptables, études islamiques, citoyenneté et droits de l'Homme, éducation physique et sportive, composition française.\n\nCalendrier de la session 2025, donné comme repère : inscriptions aux épreuves écrites reçues du 3 février au 21 mars 2025 à l'Office du baccalauréat ; candidatures d'éducation physique déposées aux Inspections d'académie du 20 janvier au 28 mars ; épreuves d'EPS les 16 et 17 avril au camp Leclerc (Dakar) ; épreuves écrites du 23 avril au 8 mai. La cérémonie de remise des prix de l'édition 2026 s'est tenue le 30 juillet 2026 à Dakar.",
+      "eligibility": "Élève de Première ou de Terminale d'un établissement public ou privé reconnu, inscrit au programme d'enseignement secondaire du Sénégal. Conditions de la session 2025 (à reconfirmer pour 2027) : n'avoir pas redoublé (Première : ni en Seconde ni en Première ; Terminale : jamais dans le cycle secondaire) ; moyenne générale d'au moins 12/20 en Seconde (et en Première pour les Terminales) et au premier semestre de l'année en cours ; au moins 14/20 au premier semestre dans la discipline visée ; être proposé par le professeur de la discipline. Limite d'âge : 20 ans en Première, 21 ans en Terminale.",
+      "ageLimit": "20 ans en Première, 21 ans en Terminale (session 2025)",
+      "levels": ["LYCEE"],
+      "destination": "SENEGAL",
+      "country": "Sénégal",
+      "location": "Épreuves écrites dans les centres de l'Office du baccalauréat ; épreuve d'EPS à Dakar",
+      "domains": ["PLURIDISCIPLINAIRE"],
+      "funding": "NONE",
+      "keyDates": [
+        { "date": "2026-07-30", "label": "Remise des prix de l'édition 2026 (60e édition), Grand Théâtre national à Dakar" }
+      ],
+      "documents": [
+        "Bulletins semestriels depuis la Seconde jusqu'au 1er semestre de l'année en cours",
+        "Extrait de naissance conforme à celui fourni lors du CFEE",
+        "Fiche de constat de l'Office du baccalauréat (une par épreuve choisie)"
+      ],
+      "benefits": "Prix et accessits nationaux décernés lors d'une cérémonie officielle. L'édition 2026 a décerné 129 distinctions à 118 lauréats, selon la presse. C'est un titre très valorisé dans un dossier d'admission ou de bourse.",
+      "applyMode": "Pas d'inscription individuelle : parle à ton professeur de la discipline. Le chef d'établissement établit les listes nominatives (fichier Excel fourni par l'Office du baccalauréat) et transmet les dossiers à l'Office du baccalauréat avant la date limite fixée par la lettre de lancement de la session.",
+      "contact": "Office du baccalauréat : support.offbac@ucad.edu.sn · 33 824 19 29",
+      "officialUrl": "https://officedubac.sn/2024/07/01/concours-general-2024/",
+      "recurring": true,
+      "usualPeriod": "Lettre de lancement en fin d'année ; inscriptions de février à fin mars ; épreuves écrites fin avril à début mai (calendrier 2025)",
+      "sessionLabel": "Session 2027 (appel non publié)",
+      "selectionSteps": [
+        { "title": "Proposition par le professeur", "detail": "Tu dois avoir de bonnes moyennes (générale et dans la discipline) et être proposé par ton professeur." },
+        { "title": "Dossier transmis par l'établissement", "detail": "Bulletins depuis la Seconde, extrait de naissance et fiche de constat ; le chef d'établissement envoie les listes à l'Office du baccalauréat." },
+        { "title": "Épreuve unique par discipline", "detail": "Une épreuve nationale identique pour tous les candidats d'un même niveau, en avril-mai selon le calendrier 2025." },
+        { "title": "Délibération et remise des prix", "detail": "Prix et accessits attribués par discipline, avec une cérémonie nationale l'été." }
+      ],
+      "resources": [
+        { "label": "Conditions et organisation du Concours général (Office du baccalauréat, session 2025, PDF)", "url": "https://officedubac.sn/wp-content/uploads/2025/01/CGS-2025.pdf" }
+      ],
+      "faq": [
+        { "question": "Puis-je m'inscrire moi-même au Concours général ?", "answer": "Non. Tu es proposé par le professeur de la discipline et ton chef d'établissement envoie le dossier à l'Office du baccalauréat." },
+        { "question": "Quelles sont les dates pour 2027 ?", "answer": "L'Office du baccalauréat ne les a pas encore publiées. Les dates de 2025 (inscriptions février-mars, épreuves avril-mai) servent de repère : attends la lettre de lancement de la session." },
+        { "question": "Peut-on choisir plusieurs disciplines ?", "answer": "Oui d'après la lettre de 2025, mais il faut une fiche de constat par épreuve ; l'histoire et la géographie comptent comme deux disciplines distinctes." }
+      ],
+      "tips": "Parle de ton envie de participer à ton professeur dès le premier semestre : sans moyenne d'au moins 14/20 dans la discipline à la fin du semestre, tu ne pourras pas être proposé. Les conditions de la session 2027 peuvent changer : lis la lettre de lancement de l'Office du baccalauréat.",
+      "sourceNote": "Source : Office du baccalauréat, lettre du 31/12/2024 (session 2025) lue le 14/12/2026 ; appel 2027 non encore publié. Cérémonie 2026 d'après la presse.",
+      "linkChecked": true
+    },
+    {
+      "slug": "examen-baccalaureat-senegal-2027",
+      "title": "Baccalauréat sénégalais, session 2027 : inscriptions et calendrier",
+      "organization": "Office du baccalauréat, Université Cheikh Anta Diop de Dakar",
+      "category": "EXAMEN",
+      "summary": "Le baccalauréat est l'examen qui donne accès à l'enseignement supérieur. L'inscription se fait par ton établissement ou, pour un candidat individuel, par une structure d'encadrement, avant la clôture du registre de début janvier. Les dates 2027 doivent être confirmées : repère pris sur la session 2026.",
+      "details": "Pour la session 2026, l'Office du baccalauréat a ouvert le registre des inscriptions le lundi 10 novembre 2025 et l'a clos le vendredi 9 janvier 2026 (note du 3 novembre 2025). Les épreuves ont commencé le lundi 15 juin 2026 pour le bac technique et le mardi 30 juin 2026 pour le bac général. Pour la session 2027, l'Office n'a pas encore publié son calendrier sur son site : demande les dates exactes à ton chef d'établissement ou à ta structure d'encadrement.\n\nDroits d'inscription en 2026 : 5 000 F CFA, plus 1 000 F par épreuve facultative, payés aux caisses du Trésor public. L'établissement valide les paiements dans la plateforme PortailBac.\n\nLes candidats individuels se rapprochent de leur structure d'encadrement pour connaître leur centre d'examen et le calendrier des épreuves (à partir du 27 avril en 2026).\n\nLes résultats provisoires sont publiés par académie et par établissement sur le site de l'Office. Une session de remplacement est organisée plus tard dans l'année pour les candidats empêchés. Après le bac, l'orientation vers les universités publiques et les ISEP passe par CAMPUSEN.",
+      "eligibility": "Élèves de Terminale (inscrits par leur établissement) et candidats individuels. Règles de la session 2026 (à reconfirmer pour 2027) : un candidat individuel qui se présente pour la première fois fournit une copie légalisée de son BFEM (obtenu en 2022 ou avant pour 2026, avec une dérogation pour le BFEM 2023 dans les structures d'entraide ou privées en attente d'arrêté de reconnaissance) ; pour une deuxième présentation ou plus, il fournit son relevé de notes le plus récent.",
+      "levels": ["LYCEE", "BACHELIER"],
+      "destination": "SENEGAL",
+      "country": "Sénégal",
+      "location": "Centres d'examen de chaque académie",
+      "domains": ["PLURIDISCIPLINAIRE"],
+      "funding": "NONE",
+      "keyDates": [
+        { "date": "2025-11-10", "label": "Session 2026 : ouverture du registre d'inscription (repère)" },
+        { "date": "2026-01-09", "label": "Session 2026 : clôture impérative du registre (repère)" },
+        { "date": "2026-06-15", "label": "Session 2026 : début du bac technique (repère)" },
+        { "date": "2026-06-30", "label": "Session 2026 : début du bac général (repère)" }
+      ],
+      "documents": [
+        "Extrait de naissance conforme à celui utilisé pour l'inscription au CFEE et figurant dans le dossier scolaire de 6e",
+        "Quittance du règlement des droits d'inscription (5 000 F CFA, plus 1 000 F par épreuve facultative en 2026)",
+        "Candidat individuel, première fois : copie légalisée du BFEM",
+        "Candidat présenté pour la deuxième fois ou plus : relevé de notes ou substitut de relevé le plus récent"
+      ],
+      "fees": "5 000 F CFA, plus 1 000 F par épreuve facultative (tarif de la session 2026, à reconfirmer pour 2027)",
+      "applyMode": "Élève de Terminale : ton chef d'établissement t'inscrit et dépose le dossier. Candidat individuel : inscris-toi via une structure d'encadrement ou l'établissement qui te présente ; le paiement se fait au Trésor public et la validation passe par la plateforme PortailBac de l'Office du baccalauréat. Certaines inspections d'académie indiquent un dépôt supplémentaire au CAOSP : renseigne-toi auprès de la tienne.",
+      "contact": "Office du baccalauréat : officedubac@ucad.edu.sn · support.offbac@ucad.edu.sn · 33 824 19 29",
+      "officialUrl": "https://officedubac.sn/",
+      "recurring": true,
+      "usualPeriod": "Registre ouvert de mi-novembre à début janvier ; épreuves à partir de la mi-juin (2026 : bac technique le 15 juin, bac général le 30 juin)",
+      "sessionLabel": "Session 2027 (calendrier à confirmer)",
+      "selectionSteps": [
+        { "title": "Inscription avant la clôture du registre", "detail": "Dossier complet via ton établissement ou ta structure d'encadrement ; paiement au Trésor public." },
+        { "title": "Vérification de ton inscription", "detail": "Contrôle ta série, tes options et ton état civil. Une erreur d'état civil se corrige tôt, avec ton établissement." },
+        { "title": "Convocation et épreuves", "detail": "Récupère ton centre d'examen et le calendrier des épreuves auprès de ton établissement ou de ta structure d'encadrement." },
+        { "title": "Résultats puis orientation", "detail": "Résultats sur le site de l'Office du baccalauréat ; l'orientation vers le public se fait ensuite sur CAMPUSEN." }
+      ],
+      "resources": [
+        { "label": "Office du baccalauréat : site officiel (actualités, épreuves, chronogramme)", "url": "https://officedubac.sn/" },
+        { "label": "Note sur les conditions d'inscription au bac 2026 (PDF)", "url": "https://officedubac.sn/wp-content/uploads/2025/11/INSCRIPTIONS_BAC_2026.pdf" }
+      ],
+      "faq": [
+        { "question": "Quand s'inscrire au bac 2027 ?", "answer": "L'Office du baccalauréat n'a pas encore publié son calendrier 2027 sur son site. Pour 2026, le registre était ouvert du 10 novembre 2025 au 9 janvier 2026 : demande à ton établissement si le tien est déjà ouvert." },
+        { "question": "Combien coûte l'inscription ?", "answer": "En 2026 : 5 000 F CFA plus 1 000 F par épreuve facultative, payés au Trésor public. Certaines inspections d'académie ou structures peuvent annoncer des frais complémentaires : demande un reçu pour toute somme versée." },
+        { "question": "Un acte de naissance différent de celui du CFEE est-il accepté ?", "answer": "Non, l'extrait doit être conforme à celui utilisé lors du CFEE et au dossier scolaire de 6e. En cas de différence, corrige l'état civil le plus tôt possible." }
+      ],
+      "tips": "Ne laisse pas passer la date du registre : l'Office précise que la clôture est impérative. Vérifie ton extrait de naissance dès maintenant : les erreurs d'état civil sont la première cause de blocage. Ne paie qu'au Trésor public ou auprès de ton établissement, jamais à un intermédiaire.",
+      "sourceNote": "Source : Office du baccalauréat (note du 03/11/2025 sur le bac 2026 et site officiedubac.sn), lus le 14/12/2026. Calendrier et tarifs 2027 non publiés sur le site : repères 2026.",
+      "linkChecked": true
+    },
+    {
+      "slug": "admission-campusen-orientation-bacheliers-universites-isep",
+      "title": "CAMPUSEN : orientation des nouveaux bacheliers vers les universités publiques et les ISEP",
+      "organization": "Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation (DGES) : plateforme CAMPUSEN",
+      "category": "ADMISSION",
+      "summary": "CAMPUSEN est la plateforme officielle par laquelle les nouveaux bacheliers demandent une place dans les universités publiques et les Instituts supérieurs d'enseignement professionnel (ISEP). La demande se fait en ligne pendant une fenêtre courte : pour la session de remplacement 2026, du 26 octobre au 8 novembre.",
+      "details": "Les bacheliers sénégalais admis (session normale ou session de remplacement) et les titulaires d'un baccalauréat étranger font leur demande d'orientation sur orientation.campusen.sn, la plateforme du ministère de l'Enseignement supérieur. Elle sert à entrer dans les universités publiques et les ISEP.\n\nProcédure indiquée par le communiqué de la Direction générale de l'Enseignement supérieur du 20 octobre 2026 (session de remplacement) : créer un compte, se connecter, choisir des formations dans un ordre de préférence puis valider définitivement. Le dossier ISEP comporte 18 choix : trois dans chacun des six ISEP (Thiès, Diamniadio, Bignona, Matam, Richard-Toll, Mbacké). Les établissements qui recrutent par concours, test ou entretien gardent leur propre procédure (voir les fiches de concours du catalogue).\n\nFenêtres 2026 pour la session de remplacement : du lundi 26 octobre au dimanche 8 novembre 2026 à 23 h 59 (délai de rigueur, sans dérogation). Bacheliers étrangers 2026 : jusqu'au 27 octobre 2026 à minuit. La fenêtre de la session normale est annoncée chaque année après les résultats du bac.\n\nAttention : garde secrets ton identifiant, ton mot de passe, ton numéro de table, ton année de bac et ton numéro de téléphone. Il est interdit de passer par des tiers ou des associations pour ton orientation : les contrevenants risquent de ne pas être orientés dans un établissement public.",
+      "eligibility": "Bacheliers sénégalais de l'année (session normale ou session de remplacement) et titulaires d'un baccalauréat étranger de l'année, qui souhaitent entrer dans une université publique ou un ISEP. Les nouveaux bacheliers sont concernés ; renseigne-toi pour les années antérieures.",
+      "levels": ["LYCEE", "BACHELIER"],
+      "destination": "SENEGAL",
+      "country": "Sénégal",
+      "location": "Plateforme en ligne (orientation.campusen.sn)",
+      "domains": ["PLURIDISCIPLINAIRE"],
+      "funding": "NONE",
+      "keyDates": [
+        { "date": "2026-10-26", "label": "Session de remplacement 2026 : ouverture de la plateforme" },
+        { "date": "2026-10-27", "label": "Bacheliers étrangers 2026 : clôture (minuit)" },
+        { "date": "2026-11-08", "label": "Session de remplacement 2026 : clôture à 23 h 59 (délai de rigueur)" }
+      ],
+      "documents": [
+        "Numéro de table et année du baccalauréat",
+        "Numéro de téléphone mobile (personnel)",
+        "Aucune pièce n'est listée dans le communiqué : l'inscription se fait en ligne"
+      ],
+      "applyMode": "En ligne uniquement sur orientation.campusen.sn : création de compte, choix des formations dans l'ordre de préférence, validation. Un guide d'utilisation et un tutoriel vidéo sont proposés sur la plateforme, accessible aussi depuis un smartphone. Pour les concours et admissions sur dossier, applique la procédure de chaque école.",
+      "contact": "Informations : campusen.sn et mesri.gouv.sn (MESRI)",
+      "officialUrl": "https://orientation.campusen.sn",
+      "recurring": true,
+      "usualPeriod": "Après les résultats du bac : une fenêtre d'environ deux semaines (session de remplacement 2026 : 26 octobre au 8 novembre)",
+      "sessionLabel": "Bacheliers 2027 (fenêtre à annoncer)",
+      "selectionSteps": [
+        { "title": "Créer ton compte CAMPUSEN", "detail": "Pendant la fenêtre annoncée, avec ton numéro de table, ton année de bac et ton téléphone." },
+        { "title": "Classer tes choix", "detail": "Choisis tes filières dans l'ordre de préférence : universités publiques d'un côté, ISEP de l'autre (18 choix pour le dossier ISEP, 3 dans chaque ISEP)." },
+        { "title": "Valider avant la clôture", "detail": "La clôture est un délai de rigueur : aucune dérogation n'est acceptée." },
+        { "title": "Consulter ton orientation", "detail": "Les résultats d'orientation sont publiés par le ministère ; garde tes identifiants pour la suite." }
+      ],
+      "resources": [
+        { "label": "Communiqué d'orientation des bacheliers (session de remplacement 2026)", "url": "https://campusen.sn/communiques/communique-relatif-lorientation-des-bacheliers-2026-admis-la-session-de-remplacement" },
+        { "label": "Catalogue des formations (CAMPUSEN)", "url": "https://formations.campusen.sn" }
+      ],
+      "faq": [
+        { "question": "Dois-je payer pour m'orienter sur CAMPUSEN ?", "answer": "Le communiqué n'annonce aucun paiement. Ne donne jamais ton mot de passe ni ton numéro de table à un tiers : passer par une association ou un intermédiaire est interdit et peut te faire perdre ton orientation." },
+        { "question": "CAMPUSEN remplace-t-il les concours des écoles ?", "answer": "Non. Les établissements qui recrutent par concours, test ou entretien gardent leur procédure (ex. EPT, ESP, ENSA). CAMPUSEN sert aux universités publiques et aux ISEP." },
+        { "question": "Que faire si je rate la date limite ?", "answer": "Le ministère n'accepte pas de demande d'exception. Surveille les communiqués dès la publication des résultats du bac." }
+      ],
+      "tips": "Prépare tes choix avant l'ouverture : consulte le catalogue des formations, vérifie les débouchés de chaque filière et classe-les par ordre réel de préférence. Valide un jour avant la clôture, pas le dernier soir.",
+      "sourceNote": "Source : communiqué DGES du 20/10/2026 et plateforme orientation.campusen.sn, lus le 14/12/2026. Fenêtre de la session normale 2027 non encore annoncée.",
+      "linkChecked": true
+    },
+    {
+      "slug": "programme-der-fj-financement-entrepreneurs-jeunes",
+      "title": "DER/FJ : financements et accompagnement pour lancer ou développer ton activité",
+      "organization": "DER/FJ (Délégation générale à l'Entrepreneuriat rapide des femmes et des jeunes)",
+      "category": "PROGRAMME",
+      "summary": "La DER/FJ finance des projets d'entrepreneurs au Sénégal : nano-crédits de 10 000 à 500 000 F CFA, micro-crédits et soutien aux TPE-PME jusqu'à 50 millions. La demande se dépose en ligne sur la plateforme e-DER, sans date limite annoncée. Ce sont des crédits remboursables.",
+      "details": "Guichets de financement présentés sur le site officiel : nano-crédit (10 000 à 500 000 F CFA, pour des entrepreneurs ayant un accès limité au système financier classique) ; micro-crédit (moins d'1 million F CFA, pour les personnes les plus vulnérables, seules ou regroupées) ; soutien aux TPE et PME (1 à 50 millions F CFA, en création ou en développement) ; structuration des chaînes de valeur (pôles regroupant les activités d'une filière).\n\nLe taux affiché est de 5 % (TEG) ; il est plafonné à 8 % pour les projets cofinancés avec des institutions financières. La DER/FJ indique que les garanties exigées sont allégées et prévoit des assouplissements pour les personnes en situation de handicap.\n\nLe site mentionne aussi des programmes d'accompagnement (BE YES pour les sortants de la formation professionnelle et technique, parcours d'incubation D-HUB) ; les conditions de chacun se lisent sur leur page.",
+      "eligibility": "Porteurs de projets installés au Sénégal, avec une pièce d'identité nationale (numéro NIN) et un certificat de résidence. Le site ne publie pas de limite d'âge ni de critère détaillé sur la page de dépôt : contacte la DER/FJ pour confirmer que ton profil et ton projet sont éligibles. Un plan d'affaires est exigé à partir de 10 millions F CFA.",
+      "levels": ["ETUDIANT", "DIPLOME", "PROFESSIONNEL"],
+      "destination": "SENEGAL",
+      "country": "Sénégal",
+      "location": "Dakar (siège) et antennes régionales ; dépôt en ligne",
+      "domains": ["ECONOMIE"],
+      "funding": "NONE",
+      "documents": [
+        "Carte nationale d'identité (recto et verso) scannée",
+        "Certificat de résidence de moins de 3 mois",
+        "Carte professionnelle pour les artisans",
+        "Plan d'affaires pour une demande de 10 000 000 F CFA ou plus"
+      ],
+      "benefits": "Crédit remboursable à 5 % (TEG), plafonné à 8 % en cofinancement ; garanties allégées. Montants de 10 000 F CFA à 50 millions selon le guichet. Ce n'est pas une subvention : tu dois rembourser.",
+      "applyMode": "Crée ton compte sur la plateforme e-DER (avec ton NIN, code reçu par SMS ou e-mail), clique sur « DEMANDE », choisis le montant et remplis le formulaire (jusqu'à 500 000 F : informations sur le projet ; de 500 001 à 10 millions : études technique, financière et de marché ; au-delà : plan d'affaires). Valide, puis suis ton dossier dans « MES CRÉDITS ». Tu peux aussi te renseigner au Pôle Emploi & Entrepreneuriat de ton département.",
+      "contact": "800 00 40 41 (gratuit) · contact@der.sn · assistance@der.sn · Point E, Immeuble Djaraf, Dakar",
+      "officialUrl": "https://www.der.sn/devenez-entrepreneur/comment-deposer-un-dossier-a-la-der/",
+      "recurring": true,
+      "usualPeriod": "Dépôt de demande en continu sur la plateforme e-DER ; des appels spécifiques sont publiés sur financement.der.sn",
+      "sessionLabel": "Guichet permanent",
+      "selectionSteps": [
+        { "title": "Préparer tes pièces", "detail": "CNI recto-verso, certificat de résidence, carte professionnelle si tu es artisan, plan d'affaires pour 10 millions F CFA ou plus." },
+        { "title": "Créer ton compte e-DER", "detail": "Avec ton numéro d'identification nationale (NIN) ; un code à 4 chiffres reçu par SMS ou e-mail sert de mot de passe." },
+        { "title": "Déposer la demande", "detail": "Choisis le montant : les informations demandées dépendent du palier (projet, études, plan d'affaires)." },
+        { "title": "Suivre ton dossier", "detail": "Rubrique « MES CRÉDITS » de la plateforme." }
+      ],
+      "resources": [
+        { "label": "Types de financements DER/FJ", "url": "https://www.der.sn/devenez-entrepreneur/types-de-financements/" },
+        { "label": "Comment déposer un dossier à la DER/FJ", "url": "https://www.der.sn/devenez-entrepreneur/comment-deposer-un-dossier-a-la-der/" }
+      ],
+      "faq": [
+        { "question": "Le financement de la DER/FJ est-il un don ?", "answer": "Non, ce sont des crédits à rembourser, avec un taux affiché de 5 % (TEG), plafonné à 8 % en cofinancement." },
+        { "question": "Quel montant puis-je demander ?", "answer": "De 10 000 à 500 000 F CFA en nano-crédit, jusqu'à 1 million en micro-crédit, et de 1 à 50 millions pour une TPE ou PME, selon ton projet." },
+        { "question": "Faut-il payer quelqu'un pour monter mon dossier ?", "answer": "Non. Le dépôt se fait sur la plateforme officielle ou auprès des services de la DER/FJ. Méfie-toi de toute personne qui te demande de l'argent en son nom." }
+      ],
+      "tips": "Écris d'abord ton projet sur une page : activité, clients, coûts, revenus attendus, besoin exact. Un montant réaliste et un remboursement possible rendent ton dossier plus solide qu'une grosse demande floue. Pour un projet technique, passe aussi par les programmes d'accompagnement de la DER/FJ.",
+      "sourceNote": "Source : der.sn (pages Types de financements et Comment déposer un dossier), lues le 14/12/2026. Âge et critères d'éligibilité détaillés non publiés sur ces pages.",
+      "linkChecked": true
+    },
+    {
+      "slug": "examen-decpc-cap-bep-bt-bts-formation-professionnelle",
+      "title": "DECPC : examens professionnels (CAP, BEP, BT, BTS) et concours de la formation professionnelle",
+      "organization": "DECPC, Direction des examens, concours professionnels et certifications (formation professionnelle et technique)",
+      "category": "EXAMEN",
+      "summary": "La DECPC organise en ligne les inscriptions aux examens de la formation professionnelle : CAP, BEP, BT, BTS, plus des concours professionnels et des certifications. Chaque examen a sa planification, publiée sur decpc.net. Tu t'inscris sur la plateforme tant que les registres sont ouverts.",
+      "details": "Le portail decpc.net indique que l'inscription se fait par la planification : tu choisis ta formation puis tu cliques sur « S'inscrire » tant que l'inscription est ouverte. Les résultats sont publiés sur la page « Résultats », classés par formation.\n\nExamens proposés : CAP, BEP, BT et BTS, ainsi que des concours professionnels et des certifications. Le portail liste des planifications récentes : session 2026 du BTS, BT Gestionnaire (centres d'examen ajoutés), concours BTI 2026, CAP Menuiserie 2026.\n\nChaque diplôme a son propre calendrier : il n'y a pas de date unique. Ton établissement de formation professionnelle t'indique les dates qui te concernent. Pour la session 2027, aucun calendrier n'était visible sur le portail le 14 décembre 2026.",
+      "eligibility": "Apprenants et candidats des filières CAP, BEP, BT et BTS (ou candidats individuels selon la planification de chaque examen). Les conditions exactes (niveau, pièces) sont précisées sur la planification de chaque examen : vérifie-les avant de t'inscrire.",
+      "levels": ["LYCEE", "BACHELIER", "ETUDIANT", "PROFESSIONNEL"],
+      "destination": "SENEGAL",
+      "country": "Sénégal",
+      "location": "Plateforme en ligne ; centres d'examen annoncés par la DECPC",
+      "domains": ["INGENIERIE", "ECONOMIE"],
+      "funding": "NONE",
+      "applyMode": "En ligne sur decpc.net : ouvre la section Planification, choisis ta formation (CAP, BEP, BT, BTS, certification ou concours) et clique sur « S'inscrire » pendant la période ouverte. Pour toute aide, appelle la DECPC ou utilise l'assistant du portail.",
+      "contact": "DECPC : 33 864 38 03 (appel ou WhatsApp)",
+      "officialUrl": "https://decpc.net/",
+      "recurring": true,
+      "usualPeriod": "Calendrier annuel publié sur decpc.net (rubrique Planification), formation par formation",
+      "sessionLabel": "Session 2027 (calendrier à venir)",
+      "selectionSteps": [
+        { "title": "Repérer ta formation dans la planification", "detail": "Chaque examen a sa propre fenêtre d'inscription : vérifie la date de clôture." },
+        { "title": "T'inscrire en ligne", "detail": "Clique sur « S'inscrire » sur la planification de ton examen et complète ton dossier." },
+        { "title": "Passer l'examen dans ton centre", "detail": "Les centres d'examen sont annoncés par la DECPC, par examen." },
+        { "title": "Consulter les résultats", "detail": "Rubrique « Résultats » du portail, classés par formation." }
+      ],
+      "resources": [
+        { "label": "Portail DECPC : planification, inscriptions et résultats", "url": "https://decpc.net/" }
+      ],
+      "faq": [
+        { "question": "Où trouver les dates d'inscription ?", "answer": "Dans la section Planification de decpc.net : chaque examen a sa fenêtre d'inscription. Si rien n'apparaît encore pour 2027, le calendrier n'est pas publié." },
+        { "question": "Quels diplômes sont concernés ?", "answer": "Le CAP, le BEP, le BT et le BTS, ainsi que des concours professionnels et des certifications." },
+        { "question": "Qui contacter en cas de problème d'inscription ?", "answer": "La DECPC au 33 864 38 03 (appel ou WhatsApp). Ne paie jamais un intermédiaire pour t'inscrire." }
+      ],
+      "tips": "Demande à ton établissement la liste de ses candidats et le calendrier prévu pour ton diplôme, et fais ton inscription dès l'ouverture de la planification. Garde la preuve de ton inscription (capture, reçu).",
+      "sourceNote": "Source : portail decpc.net (page d'accueil et planifications), lu le 14/12/2026. Aucun calendrier 2027 visible ; conditions détaillées par examen non lues.",
+      "linkChecked": true
+    },
+    {
+      "slug": "concours-crem-eleves-maitres-senegal",
+      "title": "CREM : concours de recrutement d'élèves-maîtres (devenir enseignant du primaire)",
+      "organization": "Ministère de l'Éducation nationale du Sénégal",
+      "category": "CONCOURS",
+      "summary": "Concours national pour entrer en formation d'enseignant du cycle élémentaire (élèves-maîtres), ouvert aux bacheliers sénégalais de 18 à 33 ans. L'inscription se fait en ligne sur la plateforme CREM. Pour la session 2026, elle a eu lieu du 10 juillet au 10 août 2026 ; la prochaine session n'est pas annoncée.",
+      "details": "D'après le communiqué du ministre de l'Éducation nationale relayé par la presse (session 2026) : inscriptions et paiement en ligne sur crem.education.sn du 10 juillet 2026 (8 h) au 10 août 2026 (17 h) ; présélection écrite le 20 août 2026 à partir de 10 h, dans des centres choisis par les Inspections d'académie.\n\nOptions : Français, Arabe, Daara et Anglais. Pour l'option Français, la dictée a été supprimée à titre provisoire : une épreuve unique de 2 h 30 sur les programmes de CM1 et CM2 (français et mathématiques, chacun noté sur 20). Les règles étaient provisoires en attendant l'arrêté définitif.\n\nLes candidats présélectionnés téléversent ensuite leurs pièces sur la plateforme et déposent leur dossier physique à l'IEF, qui le transmet à l'Inspection d'académie. Les détails de la sélection finale et de la formation en CRFPE ne figurent pas dans les articles consultés.",
+      "eligibility": "Nationalité sénégalaise ; baccalauréat officiel ou diplôme reconnu équivalent (les bacheliers de la session normale de l'année peuvent fournir un relevé de notes ou une attestation de réussite, mais pas un coupon) ; âge de 18 ans au moins et 33 ans au plus au 31 décembre de l'année du concours (session 2026).",
+      "ageLimit": "18 à 33 ans au 31 décembre 2026 (session 2026)",
+      "levels": ["BACHELIER"],
+      "destination": "SENEGAL",
+      "country": "Sénégal",
+      "location": "Centres désignés par les Inspections d'académie",
+      "domains": ["ENSEIGNEMENT"],
+      "funding": "NONE",
+      "keyDates": [
+        { "date": "2026-07-10", "label": "Session 2026 : ouverture des inscriptions (8 h)" },
+        { "date": "2026-08-10", "label": "Session 2026 : clôture des inscriptions et du paiement (17 h)" },
+        { "date": "2026-08-20", "label": "Session 2026 : présélection écrite (10 h)" }
+      ],
+      "documents": [
+        "Demande manuscrite adressée au ministre",
+        "Extrait de naissance ou copie légalisée de la carte d'identité",
+        "Certificat de nationalité (copie légalisée)",
+        "Baccalauréat (copie légalisée) ou attestation de réussite / relevé de notes",
+        "Certificat d'aptitude médicale à l'enseignement",
+        "Extrait de casier judiciaire (bulletin n° 3)",
+        "Certificat de bonne conduite"
+      ],
+      "fees": "10 000 F CFA non remboursables (session 2026)",
+      "applyMode": "Inscription et paiement en ligne sur la plateforme CREM (crem.education.sn). Si tu es présélectionné : téléversement des pièces puis dépôt du dossier physique à ton IEF.",
+      "officialUrl": "https://crem.education.sn",
+      "recurring": true,
+      "usualPeriod": "Session 2026 : inscriptions de juillet à août, présélection fin août (calendrier annuel fixé par le ministère)",
+      "sessionLabel": "Prochaine session à annoncer",
+      "selectionSteps": [
+        { "title": "Inscription en ligne et paiement", "detail": "Sur la plateforme CREM pendant la fenêtre annoncée." },
+        { "title": "Présélection écrite", "detail": "Épreuve unique (option Français : français et mathématiques sur les programmes de CM1-CM2) ; les autres options ont leurs épreuves spécifiques." },
+        { "title": "Dépôt du dossier", "detail": "Pièces téléversées en ligne, puis dossier physique remis à l'IEF." },
+        { "title": "Sélection finale et formation", "detail": "Modalités à lire dans l'arrêté et sur les plateformes officielles du ministère." }
+      ],
+      "resources": [
+        { "label": "Plateforme CREM", "url": "https://crem.education.sn" }
+      ],
+      "faq": [
+        { "question": "Le concours est-il ouvert à tous les bacheliers ?", "answer": "Aux bacheliers sénégalais âgés de 18 à 33 ans au 31 décembre de l'année du concours (règles 2026), qui choisissent une option : Français, Arabe, Daara ou Anglais." },
+        { "question": "Quand sera la prochaine session ?", "answer": "Elle n'est pas annoncée. La session 2026 a eu lieu de juillet à août : suis les communiqués du ministère de l'Éducation nationale." }
+      ],
+      "tips": "Prépare ton dossier à l'avance : certificat de nationalité, casier judiciaire (bulletin n° 3) et certificat médical prennent du temps. Entraîne-toi sur les programmes de CM1 et CM2 en français et en mathématiques. Ne paie que sur la plateforme officielle, jamais un service payant « d'aide à l'inscription ».",
+      "sourceNote": "À vérifier : plateforme crem.education.sn (JavaScript, détails non lisibles). Conditions 2026 d'après le communiqué ministériel relayé par la presse (Le Soleil, APS, Guindima, Senego).",
+      "linkChecked": false
+    },
+    {
+      "slug": "programme-3fpt-bons-formation-initiale-bfi",
+      "title": "3FPT : bons de formation initiale (BFI) pour se former à un métier",
+      "organization": "3FPT, Fonds de financement de la formation professionnelle et technique",
+      "category": "PROGRAMME",
+      "summary": "Le 3FPT ouvre des campagnes en ligne de bons de formation pour jeunes Sénégalais de 15 à 40 ans (CAP, BEP, BT, BTS, licence professionnelle). L'inscription est gratuite. La campagne 2026-2027 (5 000 bons) a eu lieu du 1er au 5 octobre 2026 ; une autre pour jeunes NEET s'est tenue en novembre.",
+      "details": "D'après un communiqué du 3FPT relayé par la presse : la campagne « nouveaux BFI longue durée 2026-2027 » proposait 5 000 bons de formation initiale pour l'année académique 2026-2027, sous la tutelle du ministère chargé de la Formation professionnelle et technique. Inscription en ligne uniquement sur financements.3fpt.sn du 1er au 5 octobre 2026 (validation avant le 5 octobre à 23 h 59).\n\nFormations éligibles : CAP, BEP, BT, BTS, licence professionnelle et titres professionnels. Les masters et les certificats professionnels de spécialisation (CPS) sont exclus de cette campagne. Profils visés : avec ou sans qualification préalable, jeunes déscolarisés en reconversion, migrants de retour, jeunes en situation de handicap.\n\nUne autre campagne (4 000 places en CPS de 3 à 6 mois pour jeunes NEET et déscolarisés) a eu lieu du 12 au 16 novembre 2026. Le site officiel du 3FPT (3fpt.sn) présente les guichets de financement et renvoie vers la plateforme de demande.",
+      "eligibility": "Jeunes de nationalité sénégalaise âgés de 15 à 40 ans (campagne BFI 2026-2027), avec ou sans qualification préalable. Les conditions changent d'une campagne à l'autre : lis l'appel publié sur la plateforme officielle.",
+      "ageLimit": "15 à 40 ans (campagne BFI 2026-2027)",
+      "levels": ["COLLEGE", "LYCEE", "BACHELIER", "PROFESSIONNEL"],
+      "destination": "SENEGAL",
+      "country": "Sénégal",
+      "location": "Établissements de formation partout au Sénégal ; inscription en ligne",
+      "domains": ["INGENIERIE", "AGRICULTURE", "ECONOMIE"],
+      "keyDates": [
+        { "date": "2026-10-01", "label": "Campagne BFI 2026-2027 : ouverture de la plateforme" },
+        { "date": "2026-10-05", "label": "Campagne BFI 2026-2027 : clôture (23 h 59)" },
+        { "date": "2026-11-16", "label": "Campagne CPS pour jeunes NEET : clôture des inscriptions" }
+      ],
+      "fees": "Inscription gratuite ; le 3FPT met en garde contre toute personne qui demande de l'argent pour garantir une sélection",
+      "applyMode": "En ligne uniquement sur la plateforme de financement du 3FPT (rubrique de la campagne en cours) : remplir le formulaire, joindre les pièces demandées et valider avant la date limite. Assistance gratuite : 800 44 44 44.",
+      "contact": "800 44 44 44 (gratuit) ou +221 33 869 25 80 · Sacré-Cœur, Cité Keur Gorgui, Dakar",
+      "officialUrl": "https://www.3fpt.sn",
+      "recurring": true,
+      "usualPeriod": "Campagnes courtes (quelques jours) annoncées par communiqué, plusieurs fois dans l'année",
+      "sessionLabel": "Prochaine campagne à annoncer",
+      "selectionSteps": [
+        { "title": "Surveiller l'annonce de campagne", "detail": "Les fenêtres durent quelques jours seulement : suis 3fpt.sn et la plateforme de financement." },
+        { "title": "Remplir et valider le dossier en ligne", "detail": "Formulaire, pièces demandées, validation avant la clôture." },
+        { "title": "Attendre la sélection", "detail": "Les résultats sont publiés par le 3FPT selon le calendrier de la campagne." }
+      ],
+      "faq": [
+        { "question": "L'inscription au 3FPT est-elle payante ?", "answer": "Non, l'inscription est gratuite. Ne paie personne qui te promet un bon de formation." },
+        { "question": "Quelles formations sont couvertes ?", "answer": "Pour la campagne BFI 2026-2027 : CAP, BEP, BT, BTS, licence professionnelle et titres professionnels ; masters et CPS exclus." }
+      ],
+      "tips": "Ces campagnes durent quelques jours : prépare tes pièces (pièce d'identité, diplômes, projet de formation) avant l'annonce et suis les pages officielles du 3FPT.",
+      "sourceNote": "À vérifier : page de campagne sur financements.3fpt.sn (accès refusé le 14/12). Faits d'après communiqués du 3FPT relayés par la presse ; le site 3fpt.sn n'affiche pas la campagne.",
+      "linkChecked": false
+    },
+    {
+      "slug": "bourse-mesri-bourses-etrangeres-etudiants-senegalais",
+      "title": "Bourses étrangères du ministère (MESRI) pour étudiants sénégalais à l'étranger : socio-pédagogique, cotutelle, mobilité",
+      "organization": "Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation (Direction des bourses)",
+      "category": "BOURSE",
+      "summary": "Chaque année, le ministère ouvre une plateforme en ligne pour les demandes de bourses d'étudiants sénégalais inscrits dans une université à l'étranger : bourse socio-pédagogique, bourse de cotutelle (thèse) et bourse de mobilité. La campagne 2026/2027 a couru du 10 novembre au 11 décembre 2026.",
+      "details": "D'après la presse qui reprend les informations de la plateforme et du ministère, la campagne 2026/2027 s'adresse aux étudiants sénégalais inscrits dans une université à l'étranger. Trois types de bourses sont ouverts : socio-pédagogique, cotutelle (thèse encadrée conjointement par deux universités) et mobilité. La demande se fait uniquement en ligne sur boursesetrangeres.campusen.sn, gratuitement, avec une seule adresse e-mail par candidat (les doublons sont rejetés).\n\nLes critères détaillés, les montants et les pièces ne figurent pas dans les articles consultés : à lire sur la plateforme ou sur campusen.sn et mesr.gouv.sn. La Direction des bourses a aussi alerté en février 2026 sur un faux programme de bourses canadiennes : ne communique tes données que sur les sites officiels.",
+      "eligibility": "Étudiants sénégalais déjà inscrits dans une université à l'étranger. Critères détaillés à lire sur la plateforme officielle.",
+      "levels": ["ETUDIANT", "DIPLOME"],
+      "destination": "INTERNATIONAL",
+      "country": "Pays d'études de l'étudiant",
+      "location": "Dépôt en ligne depuis l'étranger",
+      "domains": ["PLURIDISCIPLINAIRE"],
+      "keyDates": [
+        { "date": "2026-11-10", "label": "Campagne 2026/2027 : ouverture de la plateforme" },
+        { "date": "2026-12-11", "label": "Campagne 2026/2027 : clôture (23 h 59)" }
+      ],
+      "fees": "Démarche gratuite",
+      "applyMode": "En ligne uniquement sur boursesetrangeres.campusen.sn (une seule adresse e-mail par candidat).",
+      "officialUrl": "https://boursesetrangeres.campusen.sn",
+      "recurring": true,
+      "usualPeriod": "Campagne annuelle courte, observée de novembre à décembre en 2026",
+      "sessionLabel": "Campagne 2027/2028 (à annoncer)",
+      "selectionSteps": [
+        { "title": "Créer ton dossier en ligne", "detail": "Une seule adresse e-mail par candidat." },
+        { "title": "Choisir le type de bourse", "detail": "Socio-pédagogique, cotutelle ou mobilité." },
+        { "title": "Valider avant la clôture", "detail": "Ne laisse pas la dernière soirée : la plateforme peut être saturée." }
+      ],
+      "faq": [
+        { "question": "Qui peut demander cette bourse ?", "answer": "Les étudiants sénégalais inscrits dans une université à l'étranger. Pour les jeunes qui n'ont pas encore quitté le Sénégal, ce n'est pas le bon dispositif." },
+        { "question": "Y a-t-il des frais ?", "answer": "La démarche est gratuite. Évite tout site qui te réclame de l'argent : la Direction des bourses a signalé de faux programmes." }
+      ],
+      "tips": "Prépare tes justificatifs d'inscription et tes relevés avant l'ouverture. Surveille campusen.sn dès novembre pour la campagne suivante.",
+      "sourceNote": "À vérifier : critères, pièces et montants sur boursesetrangeres.campusen.sn (page titre seulement) ; dates 2026 d'après Le Petit Journal Dakar, non confirmées par un communiqué officiel lu.",
+      "linkChecked": false
+    },
+    {
+      "slug": "examen-bfem-senegal",
+      "title": "BFEM : brevet de fin d'études moyennes (inscriptions et calendrier)",
+      "organization": "Ministère de l'Éducation nationale du Sénégal",
+      "category": "EXAMEN",
+      "summary": "Le BFEM clôt le cycle moyen (la 3e). Les élèves sont inscrits par leur établissement ; les candidats individuels s'inscrivent à l'IEF de leur secteur. La session 2026 a débuté le 14 juillet 2026 avec 195 634 inscrits. Le calendrier 2027 n'est pas encore publié.",
+      "details": "Pour la session 2026, le ministère a indiqué que les épreuves du BFEM commençaient le 14 juillet 2026, et la presse a rapporté environ 195 600 candidats inscrits. Les résultats sont accessibles en ligne par QR code selon la presse.\n\nSelon l'arrêté n° 018359 du 5 mai 2021 (cité par la presse spécialisée) : l'élève de 3e est inscrit par son établissement ; le candidat individuel s'inscrit à l'IEF de son secteur avec une attestation de niveau de 3e ou un CFEE obtenu depuis au moins quatre ans ; deux options existent (Français, avec section Classique, Moderne ou Technique, et Franco-arabe). La session de remplacement est réservée aux candidats empêchés pour force majeure.\n\nLe décret du 21 mai 2026 qui supprime le concours d'entrée en 6e ne modifie pas le BFEM.",
+      "eligibility": "Élèves de 3e inscrits par leur établissement ; candidats individuels avec une attestation de niveau de 3e ou un CFEE d'au moins quatre ans (conditions de l'arrêté de 2021, à reconfirmer).",
+      "levels": ["COLLEGE"],
+      "destination": "SENEGAL",
+      "country": "Sénégal",
+      "location": "Centres d'examen de chaque académie",
+      "domains": ["PLURIDISCIPLINAIRE"],
+      "funding": "NONE",
+      "keyDates": [
+        { "date": "2026-07-14", "label": "Session 2026 : début des épreuves (repère)" }
+      ],
+      "documents": [
+        "Demande d'inscription indiquant l'option et la section (candidat individuel)",
+        "Extrait de naissance conforme à celui fourni pour le CFEE",
+        "Attestation de niveau de 3e ou copie légalisée du CFEE (candidat individuel)",
+        "Quittance des droits d'inscription"
+      ],
+      "applyMode": "Élève de 3e : ton établissement t'inscrit. Candidat individuel : dépose ton dossier à l'IEF de ton secteur pendant la période d'ouverture des registres, fixée chaque année.",
+      "officialUrl": "https://www.vie-publique.sn/documents/11719/decret-2026-1112-creation-cfee-suppression-concours-sixieme-education-nationale",
+      "recurring": true,
+      "usualPeriod": "Épreuves en juillet (14 juillet en 2026) ; dates 2027 à confirmer",
+      "sessionLabel": "Session 2027 (calendrier à venir)",
+      "selectionSteps": [
+        { "title": "Inscription par l'établissement ou l'IEF", "detail": "Avec l'extrait de naissance conforme à celui du CFEE." },
+        { "title": "Épreuves du BFEM", "detail": "Dates fixées par le ministère chaque année." },
+        { "title": "Résultats et orientation", "detail": "Résultats en ligne ; l'orientation vers le lycée ou la formation professionnelle suit." }
+      ],
+      "faq": [
+        { "question": "Où s'inscrit un candidat libre ?", "answer": "À l'IEF de son secteur, pendant la période d'ouverture des registres fixée chaque année." },
+        { "question": "Quand passe-t-on le BFEM ?", "answer": "En 2026, les épreuves ont commencé le 14 juillet. Les dates 2027 ne sont pas encore publiées : le ministère met en garde contre les faux calendriers circulant sur les réseaux sociaux." }
+      ],
+      "tips": "Ne te fie qu'aux communiqués du ministère de l'Éducation nationale : des images de faux calendriers circulent. Vérifie ton extrait de naissance dès le début de l'année.",
+      "sourceNote": "À vérifier : aucun texte officiel BFEM lu directement (arrêté de 2021 cité par la presse, date du 14/07/2026 rapportée d'après le ministère). Pas de calendrier 2027.",
+      "linkChecked": false
+    },
+    {
+      "slug": "concours-esogn-gendarmerie-nationale-senegal",
+      "title": "ESOGN : concours de l'École des sous-officiers de la Gendarmerie nationale",
+      "organization": "Gendarmerie nationale du Sénégal (ESOGN)",
+      "category": "CONCOURS",
+      "summary": "Concours d'entrée à l'École des sous-officiers de la Gendarmerie nationale, entièrement en ligne sur la plateforme de l'école. La session 2026 est close depuis le 24 février 2026 et ses résultats sont publiés. Aucune session 2027 n'est annoncée : le Haut commandement a démenti de faux avis.",
+      "details": "La plateforme esogn.gendarmerie.sn indique que la session 2026 est close depuis le 24/02/2026 à 00 h, que les résultats finaux sont disponibles et que les candidats retenus doivent télécharger leur convocation et leur récépissé à présenter à l'incorporation ; les candidats sur liste d'attente doivent rester joignables.\n\nSelon des guides de concours sénégalais (à confirmer sur l'avis officiel) : âge de 18 à 28 ans au 31 décembre 2025, BFEM au minimum selon les filières (bac pour certaines, diplôme d'État pour les spécialistes), taille minimale 1,65 m pour les hommes et 1,55 m pour les femmes, tests psychotechniques à partir du 29 juin 2026.\n\nLe Haut commandement de la Gendarmerie a déclaré que de faux avis de recrutement ESOGN circulaient : les lancements de concours (ESOGN, EOGN) sont annoncés uniquement par ses canaux officiels (gendarmerie.sn et sa page officielle).",
+      "eligibility": "Session 2026 : candidats sénégalais, hommes et femmes, de 18 à 28 ans au 31 décembre 2025, avec le diplôme exigé selon la filière et la taille minimale. À reconfirmer sur l'avis officiel de la prochaine session.",
+      "ageLimit": "18 à 28 ans au 31 décembre 2025 (session 2026)",
+      "levels": ["COLLEGE", "LYCEE", "BACHELIER"],
+      "destination": "SENEGAL",
+      "country": "Sénégal",
+      "location": "Inscription en ligne ; épreuves et formation à l'ESOGN",
+      "domains": ["DEFENSE"],
+      "funding": "NONE",
+      "keyDates": [
+        { "date": "2026-02-24", "label": "Session 2026 : clôture des inscriptions en ligne (à minuit)" }
+      ],
+      "applyMode": "Plateforme officielle esogn.gendarmerie.sn uniquement. Aucun frais ne doit être payé à un intermédiaire.",
+      "officialUrl": "https://esogn.gendarmerie.sn",
+      "recurring": true,
+      "usualPeriod": "Session 2026 : inscriptions closes fin février 2026 ; avis officiel de la prochaine session à attendre",
+      "sessionLabel": "Prochaine session non annoncée",
+      "selectionSteps": [
+        { "title": "Inscription en ligne", "detail": "Sur la plateforme esogn.gendarmerie.sn pendant la période ouverte par l'avis officiel." },
+        { "title": "Tests de sélection", "detail": "Plusieurs phases éliminatoires dont des tests psychotechniques et physiques, selon les guides spécialisés." },
+        { "title": "Résultats et incorporation", "detail": "Les retenus téléchargent leur convocation et leur récépissé sur la plateforme." }
+      ],
+      "faq": [
+        { "question": "Y a-t-il une session ouverte en ce moment ?", "answer": "Non. La session 2026 est close ; aucune session 2027 n'est annoncée. Attends l'avis officiel sur gendarmerie.sn." },
+        { "question": "Comment éviter les faux avis ?", "answer": "N'utilise que gendarmerie.sn, la plateforme esogn.gendarmerie.sn et la page officielle de la Gendarmerie. Aucun frais n'est demandé pour « réserver une place »." }
+      ],
+      "tips": "Entraîne-toi physiquement et vérifie ta taille et ton âge avant l'avis. Prépare tes pièces d'état civil et tes diplômes légalisés à l'avance.",
+      "sourceNote": "À vérifier : conditions d'âge, diplôme et taille (guides non officiels) ; seule l'indication de clôture et la publication des résultats viennent du site esogn.gendarmerie.sn, lu le 14/12/2026.",
+      "linkChecked": false
+    },
+    {
+      "slug": "bourse-excellence-uemoa-2026-2029",
+      "title": "Bourses d'excellence UEMOA 2026-2029 : 10 bourses par pays membre",
+      "organization": "Commission de l'UEMOA",
+      "category": "BOURSE",
+      "summary": "La Commission de l'UEMOA sélectionne chaque année dix étudiants méritants par État membre, dont le Sénégal, pour des bourses d'excellence en licence, master, doctorat ou spécialisation en santé humaine, dans un établissement de l'Union. L'appel de l'édition 2026-2029 existe ; la date limite et les critères sont à lire sur le site officiel.",
+      "details": "Le programme de bourses d'excellence de l'UEMOA pour la formation et la recherche (édition 2026-2029) retient dix lauréats par État membre pour une formation dans un établissement de l'Union. Les candidatures se font en ligne sur la plateforme de bourses de l'UEMOA (bourse.uemoa.int / e-bourse.uemoa.int).\n\nLa presse indique une clôture au 30 août 2026 et une moyenne minimale de 14/20, ainsi que des limites d'âge, des règles de non-cumul avec une autre bourse et l'exclusion des formations en ligne ; les critères de l'édition précédente fixaient des limites d'âge par niveau. Aucune de ces informations n'a pu être lue sur le site officiel (erreur de certificat), donc elles ne doivent pas être publiées telles quelles.",
+      "eligibility": "À confirmer sur l'appel officiel : étudiants ressortissants d'un État membre de l'UEMOA (dont le Sénégal), selon le niveau (licence, master, doctorat, spécialisation santé), avec conditions d'âge et de moyenne.",
+      "levels": ["BACHELIER", "ETUDIANT", "DIPLOME"],
+      "destination": "AFRIQUE",
+      "country": "États membres de l'UEMOA",
+      "location": "Établissements d'enseignement supérieur de l'Union",
+      "domains": ["PLURIDISCIPLINAIRE"],
+      "officialUrl": "https://www.uemoa.int/bourse-excellence-uemoa",
+      "recurring": true,
+      "usualPeriod": "Appel annuel à l'été (la précédente édition 2025-2028 a clos le 15 août 2025)",
+      "sessionLabel": "Édition 2026-2029",
+      "selectionSteps": [
+        { "title": "Lire l'appel officiel", "detail": "Critères d'âge et de moyenne par niveau, pièces, date limite." },
+        { "title": "Candidater en ligne", "detail": "Sur la plateforme de bourses de l'UEMOA, avec les pièces exigées." },
+        { "title": "Sélection nationale puis communautaire", "detail": "Les résultats sont publiés sur le site de la Commission de l'UEMOA." }
+      ],
+      "faq": [
+        { "question": "Les Sénégalais peuvent-ils candidater ?", "answer": "Oui : le Sénégal est un État membre de l'UEMOA, avec dix bourses par pays selon les relais de l'appel. Confirme sur l'appel officiel." },
+        { "question": "L'appel est-il encore ouvert ?", "answer": "La date limite de l'édition 2026-2029 aurait été fin août 2026 selon la presse : à vérifier sur uemoa.int. Prépare plutôt l'édition suivante." }
+      ],
+      "tips": "Cette bourse récompense l'excellence : garde tes relevés de notes et vise une moyenne solide. Surveille uemoa.int en été pour l'appel suivant.",
+      "sourceNote": "À vérifier : site uemoa.int illisible depuis notre outil (certificat). Existence de l'appel 2026-2029 confirmée par les résultats de recherche du site officiel ; critères et date limite d'après la presse.",
+      "linkChecked": false
+    },
+    {
+      "slug": "concours-national-mathematiques-olympiades-senegal",
+      "title": "Concours national de mathématiques (Olympiades de mathématiques) : élèves du CM2 à la Terminale",
+      "organization": "Ministère de l'Éducation nationale du Sénégal",
+      "category": "CONCOURS",
+      "summary": "Compétition nationale de mathématiques, sciences et technologies voulue par le chef de l'État en 2025 et ouverte aux élèves du CM2 à la Terminale. La première édition a couronné un Roi et une Reine des mathématiques le 13 avril 2026. Les modalités d'inscription 2027 ne sont pas encore connues.",
+      "details": "Le Président de la République a annoncé le 31 juillet 2025, à la cérémonie du Concours général, un concours national de mathématiques, sciences et technologies pour les élèves du CM2 à la Terminale, à compter de l'année scolaire 2025-2026.\n\nLa cérémonie nationale des Olympiades de mathématiques 2026 s'est tenue le lundi 13 avril 2026 à la Sphère ministérielle de Diamniadio, présidée par le ministre de l'Éducation nationale. Deux élèves de TS1 ont été couronnés Roi et Reine. Le Sénégal a aussi obtenu neuf médailles aux Olympiades panafricaines de mathématiques.\n\nLes articles consultés ne détaillent ni les étapes de sélection, ni les dates, ni les modalités d'inscription : demande à ton professeur de mathématiques ou à l'Inspection d'académie de ta région.",
+      "eligibility": "Élèves du CM2 à la Terminale (selon l'annonce présidentielle). Modalités de participation à confirmer auprès de ton établissement ou de ton Inspection d'académie.",
+      "levels": ["PRIMAIRE", "COLLEGE", "LYCEE"],
+      "destination": "SENEGAL",
+      "country": "Sénégal",
+      "location": "Établissements scolaires ; finale nationale à Diamniadio (2026)",
+      "domains": ["SCIENCES"],
+      "funding": "NONE",
+      "keyDates": [
+        { "date": "2026-04-13", "label": "Édition 2026 : cérémonie nationale des Olympiades de mathématiques (Diamniadio)" }
+      ],
+      "recurring": true,
+      "usualPeriod": "Édition 2026 : cérémonie nationale en avril ; calendrier 2027 non publié",
+      "sessionLabel": "Édition 2027 (à annoncer)",
+      "selectionSteps": [
+        { "title": "Te renseigner dans ton établissement", "detail": "Demande à ton professeur de mathématiques s'il y a une sélection dans ton école." },
+        { "title": "Suivre les étapes de sélection", "detail": "Les étapes de l'édition 2026 ne sont pas détaillées dans les sources lues." },
+        { "title": "Participer à la finale nationale", "detail": "La cérémonie 2026 a eu lieu à Diamniadio." }
+      ],
+      "faq": [
+        { "question": "Comment participer ?", "answer": "Les modalités ne sont pas détaillées dans les sources lues : demande à ton professeur de mathématiques et à l'Inspection d'académie." },
+        { "question": "Quels élèves sont concernés ?", "answer": "D'après l'annonce du Président en juillet 2025 : du CM2 à la Terminale." }
+      ],
+      "tips": "Travaille les exercices de raisonnement et de logique en plus du programme : les Olympiades demandent de chercher plus loin que le cours. Les anciens sujets du Concours général de mathématiques sont un bon entraînement.",
+      "sourceNote": "À vérifier : aucun texte officiel (règlement, calendrier, inscriptions) lu. Faits d'après Le Soleil et AllAfrica ; confirmer auprès du ministère de l'Éducation nationale.",
+      "linkChecked": false
+    }
+  ]
+}

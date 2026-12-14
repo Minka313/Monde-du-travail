@@ -23,7 +23,12 @@ class RbacService {
     });
 
     if (user?.role === 'ULTRA_ADMIN') {
-      return { permissions: ['*'], adminRoles: ['ULTRA_ADMIN'] };
+      // Tous les droits, mais aussi les autres rôles réellement attribués (ex. MENTOR_EXPERT : un président peut être mentor)
+      const assigned = await prisma.userAdminRole.findMany({
+        where: { userId, ...EFFECTIVE_ASSIGNMENT_WHERE },
+        select: { role: { select: { name: true } } },
+      });
+      return { permissions: ['*'], adminRoles: [...new Set(['ULTRA_ADMIN', ...assigned.map((a) => a.role.name)])] };
     }
 
     const userRoles = await prisma.userAdminRole.findMany({

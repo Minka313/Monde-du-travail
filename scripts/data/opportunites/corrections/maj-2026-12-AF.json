@@ -1,0 +1,377 @@
+{
+ "corrections": [
+  {
+   "slug": "admission-african-leadership-university",
+   "title": "African Leadership University (Rwanda) : admission en licence (BSc)",
+   "summary": "ALU, université panafricaine installée au Rwanda, propose trois licences en anglais : génie logiciel, leadership entrepreneurial et commerce international. Trois rentrées par an (janvier, mai, septembre), des aides financières sur critères sociaux et aucun frais de dossier.",
+   "details": "ALU propose les licences BSc (Hons) Software Engineering, BSc (Hons) Entrepreneurial Leadership et BSc (Hons) International Business & Trade (IBT), ainsi que des programmes non diplômants (anglais, bootcamp de leadership). L'IBT n'est ouvert qu'aux rentrées de mai et de septembre. Les rentrées se font en janvier, mai et septembre ; la candidature de janvier 2027 s'est fermée le 30 novembre 2026, celle de mai 2027 ouvre le 5 janvier 2027 (la date de clôture n'est pas publiée sur la page lue). Les décisions sont communiquées chaque semaine et on ne peut plus modifier un dossier une fois envoyé. L'ALU précise qu'elle ne demande jamais d'argent pour traiter une candidature et ne travaille pas avec des agents qui en réclament.",
+   "eligibility": "Avoir terminé les examens nationaux de fin d'études secondaires (le baccalauréat pour un Sénégalais) et un niveau équivalent au A-Level. Anglais niveau B2 pour une offre sans condition (par ex. IELTS 6.0, TOEFL iBT 72 ou Duolingo 100). Moyenne générale d'au moins 50 %. Génie logiciel : 60 % en mathématiques ou dans une matière informatique ; IBT : 60 % en mathématiques ; des voies indirectes existent avec un test de mathématiques de l'ALU. Les candidats scolarisés hors du Rwanda doivent obtenir un certificat d'équivalence avant l'inscription définitive.",
+   "levels": [
+    "BACHELIER"
+   ],
+   "funding": "PARTIAL",
+   "benefits": "Deux types d'aide sur dossier financier : les bourses Mastercard Foundation (études entièrement financées, en nombre limité, pour des jeunes à faibles revenus, réfugiés ou en situation de handicap) et les bourses ALU Grants (réduction partielle de la scolarité, non remboursable). Un candidat sans aide peut s'inscrire en payant lui-même. Les critères détaillés par pays ne sont pas publiés sur la page lue : renseigne-toi auprès de l'admission.",
+   "fees": "Aucun frais de dossier. Scolarité indiquée par ALU : 3 000 USD par an (génie logiciel, leadership entrepreneurial) et 4 000 USD par an (IBT), hors dépenses de vie.",
+   "documents": [
+    "Relevé de notes de l'examen national (baccalauréat)",
+    "Bulletins de la seconde à la terminale (grades 10 à 12)",
+    "Pièce d'identité (passeport, carte nationale ou extrait de naissance)",
+    "Certificat d'équivalence (obligatoire avant l'inscription pour les candidats hors Rwanda)",
+    "Résultat d'un test d'anglais (IELTS, TOEFL ou Duolingo)"
+   ],
+   "applyMode": "Crée un compte sur le portail de candidature d'ALU (lien « Apply now » du site), remplis l'étape 1 (présentation et dépôt des pièces), puis, si tu demandes une aide, les étapes 2 (finances) et 3 (ALU Fit Challenge). Les décisions tombent chaque semaine : admission sans condition, admission conditionnelle, offre préliminaire (en attendant l'équivalence) ou refus.",
+   "officialUrl": "https://www.alueducation.com/admissions/",
+   "openingDate": "2027-01-05",
+   "deadline": null,
+   "keyDates": [
+    {
+     "date": "2026-11-30",
+     "label": "Clôture des candidatures, rentrée de janvier 2027 (passée)"
+    },
+    {
+     "date": "2027-01-05",
+     "label": "Ouverture des candidatures, rentrée de mai 2027"
+    }
+   ],
+   "sessionLabel": "Rentrée de mai 2027",
+   "recurring": true,
+   "usualPeriod": "Trois rentrées par an : janvier, mai et septembre",
+   "selectionSteps": [
+    {
+     "title": "Dossier en ligne",
+     "detail": "Étape 1 sur le portail : parcours scolaire et pièces justificatives."
+    },
+    {
+     "title": "Dossier financier (facultatif)",
+     "detail": "Étape 2 (finances) puis étape 3 (ALU Fit Challenge) si tu demandes une bourse ou une aide."
+    },
+    {
+     "title": "Décision hebdomadaire",
+     "detail": "Admission, admission conditionnelle, offre préliminaire en attendant l'équivalence, ou refus."
+    },
+    {
+     "title": "Équivalence et inscription",
+     "detail": "Les candidats scolarisés hors du Rwanda obtiennent le certificat d'équivalence avant l'inscription."
+    }
+   ],
+   "faq": [
+    {
+     "question": "Faut-il payer pour candidater à ALU ?",
+     "answer": "Non. ALU indique qu'elle ne facture aucun frais de dossier et qu'elle ne travaille pas avec des agents qui demandent de l'argent. Méfie-toi de toute personne qui réclame un paiement."
+    },
+    {
+     "question": "Les cours sont-ils en français ?",
+     "answer": "Non, les licences sont en anglais. Un niveau B2 est demandé pour une admission sans condition, prouvé par IELTS, TOEFL ou Duolingo."
+    },
+    {
+     "question": "Une bourse complète est-elle garantie ?",
+     "answer": "Non. Les bourses Mastercard Foundation sont en nombre limité et réservées à certains profils. Les aides ALU Grants réduisent seulement une partie de la scolarité (3 000 à 4 000 USD par an)."
+    }
+   ],
+   "tips": "Prépare tôt ton test d'anglais et tes bulletins de la seconde à la terminale. Si tu veux une aide, remplis les étapes finances et Fit Challenge dès le départ. Pose tes questions sur la procédure d'équivalence du baccalauréat sénégalais avant de t'engager.",
+   "sourceNote": "Source : alueducation.com (pages Admissions et Apply now), consultée le 14 décembre 2026",
+   "_source": "https://www.alueducation.com/admissions/ ; https://www.alueducation.com/apply-now/ ; https://www.alueducation.com/",
+   "_note": "Brouillon complété depuis le site officiel. Rentrée de mai 2027 : ouverture le 5 janvier 2027, clôture non publiée. Rentrée de janvier 2027 close le 30 novembre 2026. Domaine et pays à renseigner dans l'interface (domains non modifiable par correction)."
+  },
+  {
+   "slug": "bourse-banque-africaine-japon-jsp",
+   "title": "Bourse Japan Africa Dream Scholarship (JADS) de la BAD : master au Japon",
+   "summary": "La Banque africaine de développement et le Japon financent un master de deux ans dans une université partenaire japonaise (énergie, agriculture, santé, environnement, ingénierie). On candidate directement auprès de l'université, pas auprès de la BAD. Réservé aux jeunes diplômés de 35 ans maximum ayant déjà travaillé.",
+   "details": "Le programme JADS est un dispositif de renforcement de capacités de la BAD et du gouvernement japonais. Il finance des masters de deux ans dans les domaines de l'énergie, de l'agriculture, de la santé, de la durabilité environnementale et de l'ingénierie. Les universités partenaires citées sur le site de la BAD sont l'Université de Tokyo, Sophia, Kyoto, Hiroshima, Kogakuin et l'Université Ritsumeikan Asia Pacific (APU). Les calendriers (rentrée d'avril, de septembre ou d'octobre, dépôt entre avril et novembre) dépendent de chaque université et la page de la BAD qui les liste date de 2022 : vérifie-les auprès de l'université choisie ou du secrétariat JADS. L'admission par l'université ne garantit pas la bourse : la BAD informe elle-même les lauréats.",
+   "eligibility": "Être citoyen d'un pays membre régional de la BAD (le Sénégal en fait partie). Avoir 35 ans au plus et être en bonne santé. Licence ou équivalent dans un domaine proche des champs du programme, avec d'excellents résultats. Avoir travaillé au moins un an, de façon rémunérée, dans son pays ou ailleurs en Afrique après la licence obtenue il y a moins de trois ans. Être admis dans un master d'une université partenaire. Ne pas être inscrit dans un autre master. Ne pas être membre du personnel de la BAD ni un proche d'un membre.",
+   "levels": [
+    "DIPLOME",
+    "PROFESSIONNEL"
+   ],
+   "funding": "FULL",
+   "benefits": "Scolarité prise en charge pendant 24 mois au plus, allocation mensuelle de subsistance, billet d'avion aller et retour, assurance santé (en général via l'université), jusqu'à six mois supplémentaires pour une préparation ou un stage après le diplôme, et parfois des aides pour la recherche ou des cours spéciaux (informatique, langue). Ne sont pas couverts : les frais de la famille, les formations hors programme, le matériel (ordinateur) et les voyages d'études.",
+   "fees": "Aucun frais de candidature à la BAD ; les universités peuvent avoir leurs propres frais de dossier.",
+   "documents": [
+    "CV à jour",
+    "Justificatifs d'emploi pour chaque poste occupé depuis la licence",
+    "Copie certifiée du diplôme le plus élevé",
+    "Deux références professionnelles",
+    "Plan de recherche et projet d'études",
+    "Résultat d'un test d'anglais (TOEFL iBT ou équivalent accepté par l'université)"
+   ],
+   "applyMode": "Demande le dossier à l'université partenaire de ton choix et dépose ta candidature d'admission auprès d'elle. L'université envoie sa liste de candidats retenus à la BAD, qui l'évalue puis contacte les lauréats. Il n'y a pas de candidature séparée auprès de la BAD.",
+   "officialUrl": "https://www.afdb.org/en/about-us/careers/japan-africa-dream-scholarship-jads-program",
+   "openingDate": null,
+   "deadline": null,
+   "keyDates": null,
+   "sessionLabel": "Dates selon l'université partenaire",
+   "recurring": true,
+   "usualPeriod": null,
+   "selectionSteps": [
+    {
+     "title": "Choix de l'université partenaire",
+     "detail": "Tokyo, Sophia, Kyoto, Hiroshima, Kogakuin ou Ritsumeikan APU, selon le master visé."
+    },
+    {
+     "title": "Candidature d'admission",
+     "detail": "Dépôt du dossier auprès de l'université, qui émet une offre provisoire aux candidats retenus."
+    },
+    {
+     "title": "Évaluation par la BAD",
+     "detail": "L'université transmet sa liste à la BAD, qui l'évalue avec l'unité d'exécution du programme."
+    },
+    {
+     "title": "Annonce aux lauréats",
+     "detail": "La BAD contacte les candidats retenus et informe les universités."
+    }
+   ],
+   "faq": [
+    {
+     "question": "Dois-je postuler auprès de la BAD ?",
+     "answer": "Non. Toutes les candidatures passent par les universités partenaires, qui transmettent ensuite leur sélection à la BAD."
+    },
+    {
+     "question": "Une licence suffit-elle sans expérience ?",
+     "answer": "Non. Il faut au moins un an d'emploi rémunéré après la licence, obtenue il y a moins de trois ans, et avoir 35 ans au plus."
+    },
+    {
+     "question": "Peut-on arrêter son emploi dès l'admission ?",
+     "answer": "Non. L'admission par l'université ne garantit pas la bourse : attends l'annonce officielle de la BAD avant de changer ta situation professionnelle."
+    }
+   ],
+   "tips": "Choisis ton université et ton master d'abord, puis consulte son calendrier : les dates diffèrent beaucoup d'une université à l'autre. Prépare tôt ton test d'anglais, tes justificatifs d'emploi et un plan de recherche clair, lié aux besoins du Sénégal.",
+   "sourceNote": "Source : afdb.org, pages du programme JADS (éligibilité, procédure, universités), consultée le 14 décembre 2026 ; ces pages datent de 2022 à 2024",
+   "_source": "https://www.afdb.org/en/about-us/careers/japan-africa-dream-scholarship-jads-program ; .../who-is-eligible-to-apply ; .../application-procedures ; .../list-of-universities",
+   "_note": "Le programme s'appelle JADS (Japan Africa Dream Scholarship). Pas de date d'appel publiée sur les pages officielles lues (mises à jour 2022-2024). Titre corrigé. Les agrégateurs évoquent une échéance du 15 septembre 2026 pour la rentrée 2027, non confirmée officiellement."
+  },
+  {
+   "slug": "programme-banque-africaine-developpement-jeunes-professionnels",
+   "title": "Banque africaine de développement : programme Jeunes professionnels (YPP)",
+   "summary": "Programme de trois ans de la BAD pour de jeunes cadres africains : rotations entre départements, formation au leadership et participation aux grandes opérations de la banque. Réservé aux titulaires d'un master, 32 ans au plus, avec trois ans d'expérience. La prochaine cohorte n'est pas annoncée.",
+   "details": "Le Young Professionals Program de la BAD dure trois ans. Les jeunes professionnels tournent entre plusieurs départements, se forment et participent aux opérations stratégiques et au conseil de la banque. Le siège est à Abidjan, mais la banque peut affecter ailleurs en Afrique. Les profils recherchés peuvent varier d'une cohorte à l'autre selon les besoins de la banque. La page officielle consultée ne donne pas de période de candidature : la banque ouvre le recrutement par une annonce publiée sur son site, et la dernière annonce connue s'est clôturée fin 2025.",
+   "eligibility": "Être citoyen d'un pays membre de la BAD (le Sénégal en fait partie). Avoir 32 ans au plus à la date de candidature. Master ou équivalent dans une discipline utile à la banque, avec un excellent parcours. Au moins trois ans d'expérience professionnelle dans les domaines prioritaires de la banque, dont une expérience concrète en Afrique ou dans d'autres pays en développement. Parler anglais et/ou français, maîtriser Word, Excel, PowerPoint, et accepter de vivre à Abidjan ou ailleurs en Afrique et de voyager.",
+   "levels": [
+    "PROFESSIONNEL"
+   ],
+   "benefits": "Trois ans d'expérience au sein de la BAD avec rotations entre départements, développement professionnel et exposition aux opérations stratégiques. La page lue ne détaille pas la rémunération : consulte l'annonce de la cohorte.",
+   "applyMode": "Candidature en ligne à l'ouverture de l'annonce du programme sur le site de la BAD (rubrique carrières) : CV concis et pièces demandées dans l'annonce. Les candidats externes et le personnel de la banque n'utilisent pas le même bouton de candidature.",
+   "officialUrl": "https://www.afdb.org/en/about-us/careers/young-professionals-program-ypp",
+   "openingDate": null,
+   "deadline": null,
+   "keyDates": null,
+   "sessionLabel": "Prochaine cohorte non annoncée",
+   "recurring": true,
+   "usualPeriod": null,
+   "selectionSteps": [
+    {
+     "title": "Annonce de la cohorte",
+     "detail": "La BAD publie l'appel sur son site carrières, avec la date limite."
+    },
+    {
+     "title": "Dossier en ligne",
+     "detail": "CV concis et pièces demandées dans l'annonce."
+    },
+    {
+     "title": "Présélection et évaluations",
+     "detail": "Les étapes détaillées sont précisées par la banque dans chaque annonce."
+    }
+   ],
+   "faq": [
+    {
+     "question": "Un étudiant peut-il postuler ?",
+     "answer": "Non. Il faut déjà un master et au moins trois ans d'expérience professionnelle, dont une expérience concrète en Afrique ou dans un pays en développement."
+    },
+    {
+     "question": "Quelle est la limite d'âge ?",
+     "answer": "32 ans au plus à la date de candidature."
+    },
+    {
+     "question": "Quand ouvre la prochaine candidature ?",
+     "answer": "La BAD ne l'a pas annoncée sur la page consultée. Surveille la rubrique carrières du site officiel."
+    }
+   ],
+   "tips": "Prépare un CV court centré sur tes résultats et tes expériences de terrain en Afrique. Surveille régulièrement les annonces de la BAD pour ne pas manquer l'ouverture.",
+   "sourceNote": "Source : afdb.org (page du programme et page des conditions d'éligibilité), consultée le 14 décembre 2026",
+   "_source": "https://www.afdb.org/en/about-us/careers/young-professionals-program-ypp ; https://www.afdb.org/en/careers/young-professionals-program-ypp/eligibility-requirements",
+   "_note": "Conditions confirmées sur le site officiel. Aucune cohorte ouverte vue. L'annonce de recrutement elle-même (afdb.org/en/vacancy) renvoyait 403, donc dates de la cohorte précédente non relues directement."
+  },
+  {
+   "slug": "concours-eamau-lome",
+   "summary": "L'EAMAU, école inter-États de Lomé, forme aux métiers de l'architecture et de l'urbanisme. L'entrée en première année se fait par un concours organisé chaque année en mai dans chaque pays membre (le Sénégal en fait partie), avec préinscription en ligne ouverte en mars.",
+   "details": "Selon la page Admission de l'école, l'entrée en première année passe par le concours d'entrée, organisé chaque mois de mai dans chaque pays par les ministères responsables ; les inscriptions s'ouvrent en mars. Les admis sont soit boursiers de leur État, soit boursiers d'une coopération internationale. Les candidats peuvent aussi être admis à titre privé s'ils couvrent la scolarité annuelle de 2 500 000 FCFA ; les candidats ayant au moins 10,00 de moyenne peuvent demander à être admis à titre privé en architecture ou en urbanisme et gestion urbaine, dans la limite des places, en écrivant à la Direction générale avec leur relevé de BAC 2 dès la publication des résultats. Une admission directe en années supérieures existe pour les titulaires de diplômes d'architecture ou voisins (frais d'inscription de 12 500 FCFA). Les dates et les conditions précises (âge, séries, centres) de la session 2027 pour le Sénégal ne sont pas publiées sur le site de l'école : suis les communiqués du ministère de l'Enseignement supérieur du Sénégal.",
+   "eligibility": "Être titulaire du baccalauréat (copie certifiée du BAC exigée à l'inscription) et réussir le concours d'entrée organisé dans son pays. Les conditions d'âge et de série, ainsi que l'accès à la bourse de l'État, dépendent de l'avis du concours publié dans chaque pays. Pour l'admission en années supérieures : diplôme d'architecture ou de génie civil/TP, selon les équivalences publiées par l'école.",
+   "levels": [
+    "BACHELIER"
+   ],
+   "funding": "NONE",
+   "benefits": "Admission à une école inter-États reconnue pour la formation d'architectes et d'urbanistes. Les admis au concours sont en principe boursiers de leur État ou d'une coopération internationale ; sans bourse, la scolarité privée est de 2 500 000 FCFA par an.",
+   "fees": "Scolarité à titre privé : 2 500 000 FCFA par an. Admission en années supérieures : 12 500 FCFA de frais d'inscription. Frais du concours dans ton pays : à voir dans l'avis du ministère.",
+   "documents": [
+    "Copie de la pièce d'identité",
+    "Copie certifiée conforme du baccalauréat",
+    "Certificat médical de moins de trois mois",
+    "Trois photos d'identité",
+    "Reçu de paiement des frais d'inscription",
+    "Attestation de bourse (boursiers d'État ou d'organisme)"
+   ],
+   "applyMode": "Préinscris-toi en ligne sur la plateforme indiquée dans l'avis du concours de ton pays (ouverture en mars), puis passe le concours en mai. Après l'admission, l'inscription à l'école est en ligne puis les pièces sont déposées à la scolarité à Lomé.",
+   "officialUrl": "https://www.eamau.org/",
+   "openingDate": null,
+   "deadline": null,
+   "keyDates": null,
+   "sessionLabel": "Concours 2027 : dates à confirmer",
+   "recurring": true,
+   "usualPeriod": "Préinscription en mars, concours en mai",
+   "selectionSteps": [
+    {
+     "title": "Préinscription en ligne",
+     "detail": "Ouverte en mars selon l'avis du concours de ton pays."
+    },
+    {
+     "title": "Concours d'entrée",
+     "detail": "Organisé en mai dans chaque pays par le ministère responsable."
+    },
+    {
+     "title": "Admission et bourse",
+     "detail": "Les admis sont boursiers de l'État ou d'une coopération, ou inscrits à titre privé."
+    },
+    {
+     "title": "Inscription à Lomé",
+     "detail": "Inscription en ligne puis dépôt des pièces à la scolarité de l'école."
+    }
+   ],
+   "faq": [
+    {
+     "question": "Faut-il aller à Lomé pour passer le concours ?",
+     "answer": "Non : selon la page Admission de l'école, le concours est organisé dans chaque pays par les ministères responsables. Vérifie le centre et l'avis de ton pays."
+    },
+    {
+     "question": "Peut-on entrer sans bourse ?",
+     "answer": "Oui, à titre privé, en payant 2 500 000 FCFA par an. Pour entrer à titre privé avec 10,00 de moyenne, écris à la Direction générale dès la publication des résultats."
+    },
+    {
+     "question": "Des admissions directes en années supérieures existent-elles ?",
+     "answer": "Oui, par validation des acquis, pour les titulaires de diplômes d'architecture ou de domaines voisins (frais de 12 500 FCFA)."
+    }
+   ],
+   "tips": "Suis les communiqués du ministère de l'Enseignement supérieur dès février-mars. Prépare mathématiques, dessin et culture générale. Garde sous la main ton baccalauréat certifié et ton certificat médical pour l'inscription.",
+   "sourceNote": "Source : eamau.org (pages Admission, Inscription 2026-2027 et accueil), consultée le 14 décembre 2026 ; avis du concours du Sénégal à consulter",
+   "_source": "https://www.eamau.org/?page_id=641 ; https://www.eamau.org/?page_id=1423 ; https://www.eamau.org/?p=4825 (liste des États membres, dont le Sénégal)",
+   "_note": "Publication possible mais à surveiller : le calendrier du concours du Sénégal n'a pas pu être lu (l'avis 2026 vu concernait le Gabon, source presse). Les épreuves (mathématiques, dessin, culture générale) viennent d'un article de presse sur la session gabonaise : non reprises dans les champs. Série/âge non confirmés."
+  },
+  {
+   "slug": "bourse-pan-african-university",
+   "sessionLabel": "2026-2027 clos ; 2027-2028 non annoncé",
+   "sourceNote": "Source : au.int (annonces) et pau-au.africa, consultées le 14 décembre 2026 : aucun appel 2027-2028 publié",
+   "_source": "https://au.int/en/announcements ; https://au.int/en/announcements/20251115/pan-african-university-call-scholarships-applications-academic-year-2026-2027 ; https://pau-au.africa/news-events/news ; https://pau-au.africa/admissions/scholarships",
+   "_note": "L'appel 2026-2027 (15 novembre au 15 décembre 2025) est clos. À la date du jour, la liste des annonces de l'Union africaine ne montre aucun appel 2027-2028 (le dernier appel PAU date du 15 novembre 2025). Date limite 2025-12-15 laissée : elle est correcte pour le dernier appel. Surveiller : l'appel 2027-2028 pourrait sortir mi-décembre 2026."
+  },
+  {
+   "slug": "bourse-mastercard-foundation-scholars",
+   "summary": "Bourses du programme Mastercard Foundation Scholars pour de jeunes Africains très motivés mais à ressources limitées : lycée, licence et master dans des universités partenaires. On candidate directement auprès de l'université partenaire, qui fixe ses dates et ses conditions. Au Sénégal, le partenaire est l'Université Gaston Berger.",
+   "details": "Le programme est présenté par la Fondation comme actif depuis août 2012. Il finance des études secondaires, de licence et de master (pas le doctorat), surtout en Afrique mais aussi en Amérique du Nord, en Europe et au Moyen-Orient. Il n'y a pas de candidature centrale : chaque université ou ONG partenaire choisit ses boursiers, avec ses formulaires, ses frais éventuels et ses dates. Au Sénégal, l'Université Gaston Berger (UGB) de Saint-Louis vise 1 000 jeunes issus de communautés difficiles d'accès au Sénégal et en Afrique francophone (70 % de jeunes femmes, 10 % de réfugiés et déplacés, 9 % de jeunes en situation de handicap) ; sa fiche officielle affichait « candidatures closes » le 14 décembre 2026, sans date de réouverture. D'autres partenaires, comme ALU au Rwanda ou 2iE au Burkina Faso, gèrent leurs propres appels. La Fondation avertit que des groupes sur les réseaux sociaux demandent de l'argent à tort : elle ne sollicite jamais de paiement d'un candidat.",
+   "eligibility": "Jeunes Africains talentueux, motivés et engagés pour leur communauté, issus de milieux à faibles revenus ou sous-représentés. Les critères exacts (âge, mention, filière) sont fixés par chaque université partenaire. Être admis par l'établissement ne garantit pas la bourse : la sélection est compétitive.",
+   "applyMode": "Choisis une université partenaire (liste « Where to apply » sur le site de la Fondation) et candidate directement sur son site, selon ses dates et ses conditions ; tu peux postuler à plusieurs établissements. Les frais de dossier de certains établissements sont remboursés en cas de sélection. Pour le Sénégal, suis les annonces de l'UGB (ugb.sn).",
+   "usualPeriod": "Dates propres à chaque université partenaire",
+   "officialUrl": "https://www.mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+   "resources": [
+    {
+     "label": "Où candidater : universités partenaires",
+     "url": "https://www.mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/where-to-apply/"
+    },
+    {
+     "label": "Université Gaston Berger : fiche du partenaire sénégalais",
+     "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/where-to-apply/universite-gaston-berger-ugb/"
+    }
+   ],
+   "sourceNote": "Source : mastercardfdn.org (page du programme, Where to apply, fiche UGB), consultée le 14 décembre 2026",
+   "_source": "https://www.mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/ ; .../where-to-apply/ (liste non chargée) ; .../where-to-apply/universite-gaston-berger-ugb/",
+   "_note": "Précisé : doctorat non couvert, pas de candidature centrale, partenaire sénégalais UGB (fiche affichée close, niveau licence, sans date), avertissement contre les arnaques. Retiré 'souvent entre septembre et novembre', non confirmé par la Fondation. Le détail des avantages (logement, voyage) n'est pas listé sur la page lue : champ benefits non modifié. La liste complète des partenaires n'a pas pu se charger (erreur de la page). Les liens d'autres partenaires (UCT, Cambridge, McGill) ne sont pas repris."
+  },
+  {
+   "slug": "stage-banque-mondiale",
+   "title": "Programme de stages de la Banque mondiale (WBG Pioneers)",
+   "summary": "Stages rémunérés du Groupe de la Banque mondiale (programme WBG Pioneers) pour étudiants en dernière année de licence, en master ou en doctorat, avec 0 à 6 ans d'expérience. Deux cycles par an : candidatures en janvier-février (printemps et été) et en juillet-août (automne et hiver).",
+   "eligibility": "Être étudiant de premier cycle en dernière année, ou en master ou doctorat. Être citoyen d'un pays membre du Groupe de la Banque mondiale (le Sénégal en est membre). Avoir une aisance en anglais et entre 0 et 6 ans d'expérience professionnelle. Montrer un engagement envers la mission et les valeurs du Groupe.",
+   "levels": [
+    "ETUDIANT",
+    "DIPLOME"
+   ],
+   "benefits": "Stage rémunéré à l'heure (montant non publié sur la page lue). Les stages ont lieu à Washington ou dans les bureaux pays.",
+   "documents": [
+    "CV de 2 pages maximum",
+    "Lettre de motivation d'une page maximum",
+    "Justificatif d'éligibilité (relevé de notes ou attestation d'inscription)",
+    "Lettre officielle de l'université, seulement pour un stage sans rémunération, confirmant que le stage répond aux exigences académiques"
+   ],
+   "applyMode": "Consulte les offres sur le portail carrières du Groupe de la Banque mondiale et postule à trois offres au plus : au-delà, les candidatures ne sont pas examinées. Joins CV, lettre de motivation et justificatif d'éligibilité.",
+   "officialUrl": "https://www.worldbank.org/ext/en/careers/talent-programs/wbg-pioneers",
+   "usualPeriod": "Candidatures en janvier-février et en juillet-août",
+   "sessionLabel": "Cycle printemps-été 2027 (janv.-févr.)",
+   "selectionSteps": [
+    {
+     "title": "Candidature en ligne",
+     "detail": "Postule à trois offres maximum sur le portail carrières avec CV et lettre."
+    },
+    {
+     "title": "Liste longue et évaluation",
+     "detail": "Cycle printemps-été : février ; cycle automne-hiver : août."
+    },
+    {
+     "title": "Entretiens",
+     "detail": "En mars (printemps-été) ou en septembre (automne-hiver)."
+    },
+    {
+     "title": "Sélection",
+     "detail": "En avril (printemps-été) ou en octobre (automne-hiver)."
+    }
+   ],
+   "sourceNote": "Source : worldbank.org (page WBG Pioneers), consultée le 14 décembre 2026",
+   "_source": "https://www.worldbank.org/en/about/careers/programs-and-internships ; https://www.worldbank.org/ext/en/careers/talent-programs/wbg-pioneers",
+   "_note": "Le programme de stages s'appelle désormais WBG Pioneers. Calendrier officiel : candidatures janvier-février et juillet-août. Niveau 'ETUDIANT' ajouté (dernière année de licence admise). Dates exactes de 2027 non publiées sur la page lue."
+  },
+  {
+   "slug": "bourse-auf-agence-universitaire-francophonie",
+   "summary": "L'AUF n'offre pas de bourse générale de licence ou de master ouverte aux bacheliers. Ses appels visent surtout des doctorants et enseignants-chercheurs d'établissements membres (par ex. bourses de recherche Eugen Ionescu avec séjour en Roumanie, clôture le 15 décembre 2026) et des formations à distance. Fiche à revoir ou archiver.",
+   "officialUrl": "https://appels-propositions.auf.org/en/",
+   "sourceNote": "Brouillon : plateforme des appels de l'AUF consultée le 14 décembre 2026 ; aucun appel de bourse d'études pour Sénégalais de premier cycle identifié",
+   "_source": "https://appels-propositions.auf.org/en/ (liste des appels ouverts, lue en partie) ; auf.org renvoie 403",
+   "_note": "Non publié. Appels ouverts vus : bourses postdoctorale et doctorale Eugen Ionescu (clôture 15/12/2026, séjour de 3 mois en Roumanie, doctorants et enseignants-chercheurs d'établissements membres), Défi découvrabilité Maroc (1er février 2027), PIMEF (15 mars 2027, doctorants), transformation pédagogique (18 janvier 2027). Pas de bourse d'études générale. À trancher : archiver la fiche ou la transformer en fiche 'bourses doctorales Eugen Ionescu' si l'équipe le souhaite."
+  },
+  {
+   "slug": "admission-2ie-burkina-faso",
+   "summary": "2iE (Ouagadougou) forme des ingénieurs, des masters spécialisés et des techniciens en eau, énergie, génie civil et numérique. L'inscription passe par un portail en ligne ; des appels à bourses ponctuels existent. Conditions et calendrier généraux non vérifiés.",
+   "officialUrl": "https://www.2ie-edu.org/",
+   "sourceNote": "Brouillon : site 2iE consulté le 14 décembre 2026 ; conditions d'admission et calendrier généraux non publiés sur les pages lues",
+   "_source": "https://www.2ie-edu.org/ ; /inscription/ ; /tarifs/ ; /formations/ ; appels de bourses 2026-2027 (Bachelor Centrale-2iE, BT-EMIH, MS ANC clos le 31 août 2026 ; DAAD clos le 12 novembre 2026)",
+   "_note": "Non publié : aucune condition d'admission ni date générale sur les pages lues (6 étapes d'inscription seulement). Appels de bourses ouverts aux 2iE 2026-2027 tous clos. Le Bachelor Centrale-2iE visait des publics ciblés (jeunes femmes, handicap, déplacés, orphelins burkinabè), moins de 21 ans. 40 % des étudiants sont boursiers selon la page tarifs."
+  },
+  {
+   "slug": "admission-ensea-abidjan",
+   "summary": "L'ENSEA d'Abidjan recrute par concours : analyste statisticien (AS) après le baccalauréat scientifique, ingénieur statisticien économiste (ISE) après une licence ou une classe préparatoire, et plusieurs masters. Dates et modalités pour les candidats étrangers non vérifiées.",
+   "eligibility": "Concours AS : bacheliers ou élèves de terminale des séries C, D, E ou S, avec une limite d'âge fixée chaque année. Concours ISE : titulaires d'une licence en économie ou en mathématiques, élèves de classes préparatoires ou titulaires du diplôme d'ITS. Masters (data science, actuariat, statistique agricole, infrastructures routières) : conditions propres à chaque formation.",
+   "levels": [
+    "BACHELIER",
+    "ETUDIANT"
+   ],
+   "officialUrl": "https://www.ensea.ed.ci/",
+   "sourceNote": "Brouillon : page d'admission de l'ENSEA consultée le 14 décembre 2026 ; calendrier et accès des Sénégalais non vérifiés",
+   "_source": "https://www.ensea.ed.ci/ ; https://www.ensea.ed.ci/formation-initiale/comment-etre-admis/",
+   "_note": "Non publié : ni dates, ni frais, ni modalités d'inscription pour candidats étrangers sur les pages lues. Un agrégateur évoque des inscriptions AS jusqu'au 6 février 2026 et une présélection le 28 février 2026 : non confirmé officiellement. Le master Data Science a un concours séparé pour les non-résidents ivoiriens."
+  },
+  {
+   "slug": "bourse-paset-rsif-doctorat",
+   "summary": "Le fonds RSIF du partenariat PASET finance des doctorats en Afrique dans des domaines scientifiques et technologiques (numérique, agriculture, énergie, mines, climat). Le dernier appel visible sur le site officiel est le sixième, clos le 16 septembre 2024 ; aucun nouvel appel n'est annoncé.",
+   "officialUrl": "https://www.rsif-paset.org/grants-scholarships/",
+   "sourceNote": "Brouillon : rsif-paset.org consulté le 14 décembre 2026 ; aucun appel doctoral ouvert",
+   "_source": "https://www.rsif-paset.org/grants-scholarships/ ; https://apply.rsif-paset.org/scholarships/10",
+   "_note": "Non publié. Liste officielle : sixième appel (16 septembre 2024, encore affiché 'Open' mais échu), appels réservés aux Rwandais et Nigérians, aux Mozambicains et Sénégalais (clos), appels précédents clos. Les appels ouverts (mobilité, JIRA) ne concernent que les doctorants déjà boursiers. Surveiller l'ouverture d'un septième appel."
+  }
+ ],
+ "verified": [
+  "bourse-bid-merit-msp-doctorat-haute-technologie",
+  "programme-yale-young-african-scholars",
+  "programme-tony-elumelu-entrepreneurship",
+  "programme-sonatel-academy-formation-numerique-gratuite"
+ ],
+ "publish": [
+  "admission-african-leadership-university",
+  "programme-banque-africaine-developpement-jeunes-professionnels",
+  "concours-eamau-lome"
+ ]
+}

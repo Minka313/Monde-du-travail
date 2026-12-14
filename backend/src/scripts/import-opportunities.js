@@ -151,7 +151,7 @@ async function enrich({ dry = false } = {}) {
 const CORRECT_DIR = path.join(DATA_DIR, 'corrections');
 const CORRECT_FIELDS = ['title', 'summary', 'details', 'eligibility', 'benefits', 'documents', 'applyMode', 'contact', 'fees', 'ageLimit',
   'openingDate', 'deadline', 'keyDates', 'usualPeriod', 'sessionLabel', 'officialUrl', 'levels', 'series', 'places', 'exams', 'funding',
-  'recurring', 'selectionSteps', 'faq', 'tips', 'resources', 'sourceNote', 'organization', 'location'];
+  'recurring', 'selectionSteps', 'faq', 'tips', 'resources', 'sourceNote', 'organization', 'location', 'domains', 'country', 'destination'];
 
 function loadCorrections() {
   if (!fs.existsSync(CORRECT_DIR)) return { corrections: [], verified: [], publish: [], errors: [] };
@@ -193,10 +193,12 @@ async function correct({ dry = false } = {}) {
     stats.champs += Object.keys(picked).length;
     if (!dry) await prisma.opportunity.update({ where: { slug }, data: { ...picked, lastVerifiedAt: new Date() } });
   }
+  // Le lien officiel peut venir de la correction elle-même (appliquée juste avant, sauf en essai)
+  const correctedUrl = new Map(corrections.filter((c) => c.officialUrl).map((c) => [c.slug, c.officialUrl]));
   for (const slug of new Set(publish)) {
     const existing = await prisma.opportunity.findUnique({ where: { slug }, select: { id: true, status: true, officialUrl: true } });
     if (!existing) { stats.absentes += 1; continue; }
-    if (!existing.officialUrl) throw new Error(`${slug} : publication refusée, aucun lien officiel`);
+    if (!existing.officialUrl && !correctedUrl.get(slug)) throw new Error(`${slug} : publication refusée, aucun lien officiel`);
     if (existing.status !== 'PUBLISHED') stats.publiees += 1;
     if (!dry) await prisma.opportunity.update({ where: { slug }, data: { status: 'PUBLISHED', lastVerifiedAt: new Date() } });
   }

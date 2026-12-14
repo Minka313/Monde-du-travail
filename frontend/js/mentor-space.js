@@ -90,7 +90,7 @@
       }
       if (c.isMentor) {
         list.push({ key: 'mentees', icon: '🤝', label: 'Mes mentorés' });
-        list.push({ key: 'myProfile', icon: '🪪', label: 'Mon profil', count: c.profileComplete ? 0 : '!' });
+        list.push({ key: 'myProfile', icon: '🪪', label: 'Mon profil', count: c.profileComplete ? (c.profilePublic ? 0 : '?') : '!' });
         list.push({ key: 'myTrainings', icon: '🎓', label: 'Mes formations' });
         list.push({ key: 'myReports', icon: '📝', label: 'Mes comptes rendus' });
       }
@@ -184,6 +184,14 @@
           <div class="ms-kpi ms-kpi-warn"><span>Binômes sans séance (45 j)</span><strong>${nf(st.quietPairs)}</strong></div>
         </div>
         ${pendingHtml}
+        <section class="ms-card" style="margin-bottom:1rem;">
+          <h3 style="margin:0 0 0.35rem;">📣 Annuaire public des mentors</h3>
+          <p class="ms-hint" style="margin:0 0 0.6rem;"><strong>${state.mentors.filter((m) => m.profile?.isPublic).length}</strong> mentor(s) sur ${state.mentors.length} apparaissent dans l'annuaire. Un mentor n'y figure que s'il l'a accepté lui-même dans « Mon profil » : la Présidence peut l'inviter à choisir, mais pas le publier à sa place.</p>
+          <div class="ms-actions">
+            <a class="ms-btn ms-btn-ghost" href="mentors.html" target="_blank" rel="noopener">👀 Voir l'annuaire public</a>
+            ${state.mentors.some((m) => !m.profile?.isPublic) ? '<button type="button" class="ms-btn ms-btn-primary" data-act="directory-invite-all">✉️ Inviter les autres mentors à choisir</button>' : ''}
+          </div>
+        </section>
         ${(st.toWatch || []).length ? `<section class="ms-card ms-watch"><h3 style="margin:0 0 0.5rem;">⚠️ Mentorés à suivre</h3>
           <p class="ms-hint" style="margin:0 0 0.5rem;">D'après le dernier compte rendu de leur mentor.</p>
           <ul class="ms-sessions">${st.toWatch.map((w) => `<li><span><strong>${esc(w.menteeName)}</strong> · mentor : ${esc(w.mentor)}<br><em>${esc(w.progression)} · ${esc(frDate(w.at))}</em></span></li>`).join('')}</ul></section>` : ''}
@@ -192,11 +200,13 @@
             <article class="ms-card">
               <div class="ms-card-head"><span class="ms-avatar">${esc((m.fullName || '?')[0])}</span><div><strong>${esc(m.fullName)}</strong><span>${esc(m.profile?.headline ? `${m.profile.headline}${m.profile.organization ? ` · ${m.profile.organization}` : ''}` : m.email)}</span></div></div>
               ${m.profile?.domains ? `<p class="ms-meta">Domaines : ${esc(m.profile.domains)}</p>` : '<p class="ms-meta"><em>Profil de mentor à compléter</em></p>'}
+              <p class="ms-meta">${m.profile?.isPublic ? '🟢 Visible dans l\'annuaire public' : '⚪ Pas dans l\'annuaire (accord non donné)'}</p>
               <div class="ms-stats"><span><strong>${m.mentorshipsCount}</strong> binôme(s)</span><span><strong>${m.formationsCount}</strong> formation(s)</span><span><strong>${m.reportsCount}</strong> compte(s) rendu(s)</span></div>
               <div class="ms-actions">
                 <button type="button" class="ms-btn ms-btn-primary" data-act="mentor-file" data-id="${esc(m.id)}">📁 Fiche</button>
                 <button type="button" class="ms-btn ms-btn-ghost" data-act="pair-new" data-mentor="${esc(m.id)}">+ Confier un mentoré</button>
                 <button type="button" class="ms-btn ms-btn-ghost" data-act="open-thread" data-thread="${esc(m.id)}">💬 Écrire</button>
+                ${m.profile?.isPublic ? '' : `<button type="button" class="ms-btn ms-btn-ghost" data-act="directory-invite" data-id="${esc(m.id)}">✉️ Inviter à choisir</button>`}
               </div>
             </article>`).join('')}
         </div>`;
@@ -303,7 +313,7 @@
 
     async function viewMentees() {
       const list = state.ctx.mentorships.filter((m) => m.mentor.id === user.id);
-      return `${state.ctx.profileComplete ? '' : '<div class="ms-card ms-watch" style="margin-bottom:1rem;"><strong>🪪 Complète ton profil de mentor</strong><p class="ms-hint" style="margin:0.3rem 0 0.5rem;">Tes mentorés pourront découvrir ton métier et ton parcours.</p><button type="button" class="ms-btn ms-btn-primary" data-tab-go="myProfile">Compléter mon profil</button></div>'}<div class="ms-grid">${list.length ? list.map((m) => mentorshipCard(m, { president: false })).join('') : empty('🤝', 'Aucun mentoré pour l\'instant', 'La Présidence vous confiera des mentorés : vous serez notifié.')}</div>`;
+      return `${state.ctx.profileComplete ? '' : '<div class="ms-card ms-watch" style="margin-bottom:1rem;"><strong>🪪 Complète ton profil de mentor</strong><p class="ms-hint" style="margin:0.3rem 0 0.5rem;">Tes mentorés pourront découvrir ton métier et ton parcours.</p><button type="button" class="ms-btn ms-btn-primary" data-tab-go="myProfile">Compléter mon profil</button></div>'}${state.ctx.profilePublic ? '' : '<div class="ms-card" style="margin-bottom:1rem;"><strong>📣 Annuaire public des mentors : à toi de choisir</strong><p class="ms-hint" style="margin:0.3rem 0 0.5rem;">Les jeunes découvrent les mentors du club dans un annuaire. Tu n\'y apparais que si tu l\'acceptes, et tu peux changer d\'avis à tout moment. Ton e-mail et ton téléphone ne sont jamais affichés.</p><button type="button" class="ms-btn ms-btn-ghost" data-tab-go="myProfile">Voir et choisir</button></div>'}<div class="ms-grid">${list.length ? list.map((m) => mentorshipCard(m, { president: false })).join('') : empty('🤝', 'Aucun mentoré pour l\'instant', 'La Présidence vous confiera des mentorés : vous serez notifié.')}</div>`;
     }
 
     async function viewMyTrainings() {
@@ -1009,6 +1019,12 @@
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
       const { act, id } = btn.dataset;
+      if (act === 'directory-invite' || act === 'directory-invite-all') {
+        const all = act === 'directory-invite-all';
+        if (!window.confirm(all ? 'Envoyer un e-mail aux mentors qui ne sont pas encore dans l\'annuaire, pour les inviter à choisir ?' : 'Envoyer un e-mail à ce mentor pour l\'inviter à choisir ?')) return;
+        const r = await run(btn, () => api('/mentors/directory-invite', json('POST', all ? {} : { mentorId: id })));
+        if (r) toast(`${r.data.sent} invitation(s) envoyée(s)`);
+      }
       if (act === 'pair-new') openPairForm(btn.dataset.mentor);
       if (act === 'pair-edit') openPairEdit(id);
       if (act === 'goals') openGoals(id, btn.dataset.name);

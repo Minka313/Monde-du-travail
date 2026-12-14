@@ -1,0 +1,556 @@
+{
+  "corrections": [
+    {
+      "slug": "bourse-excellence-gouvernement-suisse-2027-2028",
+      "summary": "Appel 2027-2028 clos : la Confédération suisse finançait un séjour de recherche de 6 à 12 mois ou un doctorat en Suisse pour des titulaires d'un master. Au Sénégal, les dossiers passaient par l'ambassade de Suisse à Dakar et se sont clôturés le 30 novembre 2026. Le prochain appel (2028-2029) est annoncé à partir d'août 2027.",
+      "usualPeriod": "Appel 2027-2028 : ouverture le 20 août 2026, clôture au Sénégal le 30 novembre 2026. Appel 2028-2029 annoncé à partir d'août 2027",
+      "sessionLabel": "Appel 2027-2028 clos ; suivant : août 2027",
+      "sourceNote": "Source : sbfi.admin.ch (page des bourses 2027-2028 et liste des pays du 26 octobre 2026, ligne Sénégal : bourses de recherche et de doctorat, clôture 30 novembre 2026), consultée le 14 décembre 2026.",
+      "_source": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships ; https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance ; https://www.sbfi.admin.ch/dam/en/sd-web/yBYiu8PC4jzg/2026-09-01_A_Z_List_of_countries_and_territories_complete.pdf",
+      "_note": "Date limite du 30 novembre 2026 dépassée : appel CLOS. Ligne Sénégal du PDF confirmée (Research Fellowship + PhD, ouverture 20 août 2026, clôture 30 nov 2026, ambassade de Suisse à Dakar). La page officielle annonce l'appel 2028-2029 à partir d'août 2027. Résumé et période habituelle reformulés pour ne plus présenter l'appel comme ouvert."
+    },
+    {
+      "slug": "bourse-eth-zurich-esop-master-2027",
+      "summary": "Fenêtre close : l'ESOP finance des étudiants de master d'excellence à l'ETH Zurich (13 500 CHF par semestre dès l'automne 2027, avec exonération des frais de scolarité). La demande se faisait dans le dossier de candidature au master, du 1er au 30 novembre 2026 ; elle n'est plus possible pour la rentrée 2027.",
+      "usualPeriod": "Dernière fenêtre : du 1er au 30 novembre 2026 (rentrée automne 2027), décisions fin mars. Prochaine fenêtre à surveiller sur la page officielle",
+      "sessionLabel": "Fenêtre automne 2027 close",
+      "sourceNote": "Source : ethz.ch, page de l'Excellence Scholarship & Opportunity Programme, consultée le 14 décembre 2026.",
+      "_source": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+      "_note": "Fenêtre 1er-30 novembre 2026 dépassée : clos pour la rentrée 2027. Montants (12 000 puis 13 500 CHF), env. 60 bourses, décision fin mars, aucune condition de nationalité : confirmés. Période habituelle reformulée (une seule fenêtre observée)."
+    },
+    {
+      "slug": "bourse-epfl-master-excellence-fellowships",
+      "summary": "L'EPFL attribue un nombre limité de bourses d'excellence de 10 000 CHF par semestre aux candidats au master (rentrée 2027). La demande se coche dans le dossier d'admission en ligne, payé et validé au plus tard le 15 décembre 2026 (dernier jour). Les décisions arrivent fin mars.",
+      "details": "Les Master Excellence Fellowships de l'EPFL s'adressent aux meilleurs candidats au master. Les résultats académiques comptent en premier, mais l'EPFL considère aussi la recherche (publications, prix), l'entrepreneuriat (brevets, création d'entreprise), l'engagement dans la société et les activités sportives ou artistiques. La bourse est renouvelable pour la deuxième année du master avec au moins 50 crédits ECTS et une moyenne générale de 5,0 sur 6. Le nombre de bourses n'est pas précisé. La page officielle ne mentionne aucune condition de nationalité. La page des bourses annonce la date limite du 15 décembre pour la bourse d'excellence 2027 (candidats externes, via IS-Academia) et le 31 janvier pour les étudiants de l'EPFL qui enchaînent sur un master. Les candidatures déposées après la date limite restent examinées pour l'admission au master, mais plus pour la bourse.",
+      "applyMode": "Candidats externes : remplir le formulaire de candidature en ligne au master de l'EPFL et cocher la case pour être considéré pour une excellence fellowship. Le dossier doit être payé et validé au plus tard le 15 décembre 2026. Les candidatures déposées plus tard restent examinées pour l'admission mais pas pour la bourse.",
+      "deadline": "2026-12-15",
+      "keyDates": [
+        {
+          "date": "2026-12-15",
+          "label": "Date limite du dossier (première fenêtre) pour la bourse, rentrée 2027"
+        }
+      ],
+      "usualPeriod": "Première fenêtre du master : de mi-novembre au 15 décembre ; décisions fin mars pour les dossiers de décembre",
+      "sessionLabel": "Rentrée automne 2027",
+      "sourceNote": "Source : epfl.ch (page Master Excellence Fellowships et page d'admission au master), consultée le 14 décembre 2026.",
+      "_source": "https://www.epfl.ch/education/master/master-excellence-fellowships/ ; https://www.epfl.ch/education/master/admission/",
+      "_note": "La page de la bourse annonce « new deadline for the 2027 EPFL Master Excellence Fellowship : December 15 » ; la page d'admission confirme fenêtre mi-novembre au 15 décembre, décisions fin mars pour décembre. Année déduite 2026 (rentrée 2027) : deadline 2026-12-15 ajoutée, mention « année à confirmer » retirée. Dernier jour = 15 décembre 2026 (le lendemain de la vérification)."
+    },
+    {
+      "slug": "bourse-maec-aecid-africa-med-master-espagne",
+      "details": "Le programme África-Med Máster fait partie des bourses MAEC-AECID. L'appel 2026-2027 offrait jusqu'à 30 bourses, de manière compétitive, pour des masters universitaires officiels, en présentiel, de 60 ECTS maximum dans des universités espagnoles. La période de bourse allait du 1er septembre 2026 au 31 juillet 2027, sans renouvellement ni prolongation possible.\n\nLes pays éligibles de l'appel 2026-2027 sont : Angola, Algérie, Cap-Vert, Cameroun, Tchad, Côte d'Ivoire, Égypte, Éthiopie, Gabon, Ghana, Guinée, Guinée-Bissau, Guinée équatoriale, Irak, Jordanie, Kenya, Liban, Libye, Mali, Maroc, Mauritanie, Mozambique, Namibie, Niger, Nigeria, Palestine, République démocratique du Congo, Sénégal, Afrique du Sud, Soudan, Tanzanie, Tunisie et Zimbabwe. La commission d'évaluation fixe des quotas par pays pour l'équilibre géographique.\n\nLa bourse comprend une allocation mensuelle de 2 000 euros et une assurance santé en Espagne pour les maladies non antérieures au début de la bourse, selon la police de l'AECID. Le boursier supporte les frais bancaires des virements vers un compte étranger.\n\nLe candidat doit être admis au master avant de demander la bourse.",
+      "benefits": "Allocation mensuelle de 2 000 euros et assurance santé en Espagne (maladies non antérieures à la bourse). Durée : du 1er septembre 2026 au 31 juillet 2027, sans renouvellement ni prolongation.",
+      "sourceNote": "Source : aecid.es et texte de l'appel 2026-2027 relayé par exteriores.gob.es, consultés le 14 décembre 2026. Appel clos (2 au 15 juillet 2026).",
+      "_source": "https://www.aecid.es/becas-para-ciudadanos-de-paises-de-america-latina-africa-y-asia ; https://www.aecid.es/w/la-aecid-abre-la-convocatoria-de-becas-maec-aecid-2026/2027-del-programa-%C3%A1frica-med-m%C3%A1ster ; https://exteriores.gob.es/Embajadas/rabat/es/Comunicacion/Noticias/Paginas/Articulos/CONVOCATORIA-DE-BECAS-MAEC-AECID-PARA-LA-CIUDADANIA-DE-PAISES-DE-AFRICA-Y-ORIENTE-MEDIO-2026-2027.aspx",
+      "_note": "Montant mensuel tranché : 2 000 euros (texte de l'appel : « Dotación mensual: 2.000 euros »), au lieu de « 2 000 ou 1 500 euros à confirmer ». Prime d'assurance « jusqu'à 80 euros » retirée (non relue). Appel 2026-2027 toujours clos (page AECID : « Plazo cerrado »), pas d'information sur l'édition 2027-2028."
+    },
+    {
+      "slug": "bourse-stipendium-hungaricum",
+      "summary": "Le gouvernement hongrois finance des études en licence, master et master long dans 31 universités hongroises (environ 900 formations en langues étrangères, surtout en anglais) : frais de scolarité pris en charge, allocation mensuelle et aide au logement. L'appel 2027/28 est publié : dépôt en ligne jusqu'au 15 janvier 2027 à 14 h (CET), avec nomination par l'autorité de ton pays. Vérifie que le Sénégal est bien partenaire.",
+      "details": "Le programme Stipendium Hungaricum, géré par la Tempus Public Foundation, repose sur des accords de coopération entre la Hongrie et chaque pays partenaire. Tu ne peux candidater que par le partenaire de ta nationalité, et seulement pour les niveaux et domaines prévus par l'accord entre la Hongrie et ton pays ; la liste figure sur la page « Partners » du site officiel et dans le système de candidature.\n\nL'appel 2027/28 pour la licence, le master, le master long et les formations non diplômantes est publié (un appel distinct existe pour le doctorat). Il n'y a qu'une seule date limite par an. Tu peux choisir jusqu'à deux formations, classées par ordre de préférence, et tu ne pourras plus les modifier après la date limite.\n\nLa sélection se fait en deux temps : contrôle technique par la Tempus Public Foundation, puis nomination par l'autorité de ton pays (liste transmise avant le 28 février 2027) ; ensuite les universités d'accueil évaluent les dossiers nommés (mi-mars à fin mai 2027). Seuls les candidats nommés sont examinés. Les résultats sont annoncés à partir de fin juin - mi-juillet 2027, l'arrivée en Hongrie est prévue avant le 30 septembre 2027.",
+      "eligibility": "Avoir la nationalité du pays partenaire par lequel tu candidates (pour toi : le partenaire sénégalais, s'il existe). Ne pas avoir la nationalité hongroise ni un statut de réfugié ou de protection en Hongrie. Être né avant le 1er septembre 2009 (majeur au 31 août 2027). Viser une formation et un niveau prévus par l'accord de coopération avec ton pays. Pour une licence : baccalauréat ou équivalent ; pour un master : licence ou équivalent. Respecter les conditions d'entrée et de langue de la formation choisie. Être nommé par l'autorité de ton pays. Une seule candidature par an.",
+      "benefits": "Frais de scolarité pris en charge ; allocation mensuelle de 43 700 forints (environ 120 euros) pour la licence et le master ; logement en résidence universitaire (selon les places) ou aide de 40 000 forints par mois (environ 110 euros) ; soins de santé selon la loi hongroise (si l'accord bilatéral le permet) et assurance complémentaire jusqu'à 65 000 forints par an (environ 178 euros). Ces aides ne couvrent pas tous les frais de vie.",
+      "fees": "Gratuit : l'inscription et les examens d'admission ne coûtent rien. Méfie-toi des agences qui font payer.",
+      "applyMode": "1) Vérifie sur la page « Partners » que ton pays est partenaire et quelles formations il peut viser. 2) Contacte tôt l'autorité de nomination de ton pays : ses dates et pièces peuvent différer. 3) Crée ton compte sur apply.stipendiumhungaricum.hu, remplis le formulaire en anglais, téléverse les pièces (4 Mo maximum par fichier) et clique sur « submit » avant le 15 janvier 2027, 14 h (CET) : un dossier seulement enregistré est rejeté. 4) Dépose aussi ton dossier auprès de l'autorité de ton pays si elle l'exige. 5) Après la date limite, tu peux seulement compléter des pièces manquantes (au plus tard le 1er août 2027).",
+      "documents": [
+        "Formulaire de candidature en ligne, en anglais, avec photo récente (moins de 2 ans)",
+        "Lettre de motivation (1 page au moins) dans la langue de la formation ou en hongrois",
+        "Preuve du niveau de langue exigé par l'université, avec traduction si besoin",
+        "Baccalauréat (licence) ou diplôme de licence (master), avec traduction si besoin",
+        "Relevés de notes de toutes les périodes d'études, avec traduction si besoin",
+        "Certificat médical : à présenter en Hongrie seulement si tu obtiens la bourse",
+        "Passeport (ou pièce d'identité et déclaration signée de fournir le passeport avant le 1er août)"
+      ],
+      "openingDate": null,
+      "deadline": "2027-01-15",
+      "keyDates": [
+        {
+          "date": "2027-01-15",
+          "label": "Date limite de candidature en ligne (14 h, heure d'Europe centrale)"
+        },
+        {
+          "date": "2027-02-28",
+          "label": "Contrôle technique et nominations par l'autorité du pays (au plus tard)"
+        },
+        {
+          "date": "2027-05-31",
+          "label": "Fin de l'évaluation par les universités (indicatif)"
+        },
+        {
+          "date": "2027-07-15",
+          "label": "Notification des résultats (indicatif)"
+        },
+        {
+          "date": "2027-09-30",
+          "label": "Arrivée en Hongrie (au plus tard)"
+        }
+      ],
+      "usualPeriod": "Un seul délai par an, mi-janvier : 15 janvier 2026 (session 2026/27), 15 janvier 2027 (session 2027/28)",
+      "sessionLabel": "Appel 2027/28",
+      "selectionSteps": [
+        {
+          "title": "Contrôle technique",
+          "detail": "La Tempus Public Foundation vérifie nationalité, âge, formations choisies et pièces ; un dossier non soumis, double ou hors critères est rejeté."
+        },
+        {
+          "title": "Nomination par l'autorité de ton pays",
+          "detail": "Elle présélectionne les dossiers et transmet une liste de candidats nommés et une liste de réserve avant le 28 février 2027 ; seuls les nommés continuent."
+        },
+        {
+          "title": "Évaluation par les universités hongroises",
+          "detail": "De mi-mars à fin mai 2027, selon les conditions d'entrée de la formation (examens ou entretiens possibles)."
+        },
+        {
+          "title": "Résultats et acceptation",
+          "detail": "Résultats annoncés à partir de fin juin - mi-juillet 2027 ; accepte la bourse dans le système en ligne avant le 1er août 2027."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Un Sénégalais peut-il candidater ?",
+          "answer": "Seulement si le Sénégal a un accord de coopération actif avec la Hongrie et une autorité de nomination. La page « Partners » du site officiel n'a pas pu être lue en ligne : vérifie-la et écris à stipendiumhungaricum@tpf.hu ou à l'ambassade de Hongrie si tu as un doute."
+        },
+        {
+          "question": "Faut-il parler hongrois ?",
+          "answer": "Non pour les formations en anglais : il faut le niveau d'anglais fixé par l'université. Les formations en hongrois demandent un niveau de hongrois."
+        },
+        {
+          "question": "Peut-on candidater sans passeport ?",
+          "answer": "Oui : tu peux téléverser ta pièce d'identité et une déclaration signée de fournir le passeport avant le 1er août 2027."
+        },
+        {
+          "question": "Combien de formations peut-on choisir ?",
+          "answer": "Deux au maximum, classées par ordre de préférence, sans modification possible après la date limite."
+        }
+      ],
+      "tips": "Contacte l'autorité de nomination de ton pays dès maintenant : ses délais peuvent être plus courts que le 15 janvier. Lis les conditions d'entrée de chaque formation dans le système avant de choisir tes deux vœux. Fais traduire et scanner tes diplômes tôt. Ne paie jamais une agence : le dépôt est gratuit.",
+      "resources": [
+        {
+          "label": "Page de candidature 2027/28 (calendrier, documents)",
+          "url": "https://stipendiumhungaricum.hu/apply/"
+        },
+        {
+          "label": "Appel 2027/28 : licence, master, master long",
+          "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
+        },
+        {
+          "label": "Pays partenaires et formations disponibles",
+          "url": "https://stipendiumhungaricum.hu/partners/"
+        },
+        {
+          "label": "Système de candidature en ligne",
+          "url": "https://apply.stipendiumhungaricum.hu/"
+        }
+      ],
+      "sourceNote": "Source : stipendiumhungaricum.hu (page Apply et appel 2027/28 licence-master), consultée le 14 décembre 2026. Éligibilité du Sénégal non confirmée en ligne : à vérifier auprès de la Tempus Public Foundation.",
+      "_source": "https://stipendiumhungaricum.hu ; https://stipendiumhungaricum.hu/apply/ ; https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+      "_note": "CHANGEMENT : l'appel 2027/28 est publié (PDF de décembre 2026), date limite 15 janvier 2027 14 h CET, calendrier et avantages (43 700 HUF / 40 000 HUF / assurance) ajoutés. Les anciens textes « appel 2027/28 non publié » sont remplacés. DOUTE : la page des partenaires est dynamique (liste vide à la lecture) et le Sénégal n'apparaît nulle part dans l'appel ni le site ; éligibilité du Sénégal non confirmée, formulée avec prudence."
+    },
+    {
+      "slug": "admission-tampere-finlande-master",
+      "title": "Université de Tampere (Finlande) : admission en master en anglais, rentrée 2027",
+      "summary": "Tampere University recrute pour ses masters enseignés en anglais (rentrée d'automne 2027). Candidature en ligne du 14 décembre 2026 au 7 janvier 2027 sur Studyinfo. Les étudiants hors UE/EEE/Suisse paient 12 000 euros par an et 100 euros de frais de dossier ; une bourse de 50 % existe mais est très sélective.",
+      "details": "Tampere University est une université finlandaise multidisciplinaire. Les masters enseignés en anglais acceptent des candidats du monde entier. Ce n'est pas une bourse : c'est une admission, et les citoyens de pays hors UE, EEE et Suisse paient des frais de scolarité de 12 000 euros par an dans tous les masters de l'université pour les admissions 2027 (certains programmes conjoints peuvent différer).\n\nL'université propose une bourse de frais de scolarité de 50 % pour toute la durée du programme. Elle est très sélective : pour l'admission 2026, neuf bourses ont été accordées dans l'ensemble des licences et masters. Tu la demandes dans le même formulaire que l'admission, pendant la période de candidature. Une réduction « early bird » de 2 000 euros sur la première année est accordée sans demande séparée aux étudiants qui n'ont pas reçu la bourse, à condition d'accepter la place et de payer les frais réduits dans les 21 jours après l'offre.\n\nIl n'y a pas d'examen d'entrée pour les programmes en anglais : des comités d'admission évaluent tes résultats antérieurs, ton anglais et ta motivation. Tu peux choisir deux programmes au maximum, classés dans un ordre qui ne peut plus changer après la clôture. L'université ne propose pas de cours de langue préparatoires et les frais de vie restent à ta charge.",
+      "eligibility": "Avoir une licence (bachelor) d'une université ou d'une haute école ; les étudiants en dernière année peuvent candidater s'ils obtiennent leur diplôme avant le début des études. Il n'y a pas de moyenne minimale fixée pour un diplôme obtenu hors de Finlande, mais les résultats comptent dans l'évaluation. Prouver ton anglais académique par un test valide au moins jusqu'au 7 janvier 2027 : TOEFL iBT 92 (aucune section sous 20), IELTS Academic 6,5 (aucune section sous 6), PTE Academic 68, ou autre test accepté (C1 Advanced, C2 Proficiency, YKI). Chaque programme ajoute ses propres critères : lis sa page sur Studyinfo.",
+      "levels": [
+        "ETUDIANT",
+        "DIPLOME"
+      ],
+      "location": "Tampere, Finlande",
+      "domains": [
+        "PLURIDISCIPLINAIRE"
+      ],
+      "funding": "NONE",
+      "openingDate": "2026-12-14",
+      "deadline": "2027-01-07",
+      "keyDates": [
+        {
+          "date": "2026-12-14",
+          "label": "Ouverture de la candidature en ligne (8 h, UTC+2)"
+        },
+        {
+          "date": "2027-01-07",
+          "label": "Clôture de la candidature (23 h 59, UTC+2)"
+        },
+        {
+          "date": "2027-01-14",
+          "label": "Date limite d'envoi des pièces justificatives (23 h 59)"
+        },
+        {
+          "date": "2027-03-23",
+          "label": "Résultats d'admission (au plus tard)"
+        },
+        {
+          "date": "2027-04-13",
+          "label": "Accepter la place pour la réduction early bird (23 h 59, UTC+3)"
+        },
+        {
+          "date": "2027-05-31",
+          "label": "Accepter la place pour une éventuelle bourse ; documents certifiés si admission conditionnelle"
+        }
+      ],
+      "documents": [
+        "Diplômes de licence et relevés de notes (copies scannées des originaux, en couleur de préférence)",
+        "Preuve de niveau d'anglais (test valide jusqu'au 7 janvier 2027 au moins) ou études qualifiantes acceptées",
+        "Pièces propres au programme visé (voir sa page Studyinfo)",
+        "Preuve du paiement des frais de dossier de 100 euros",
+        "Lettre pour la bourse de frais de scolarité, si tu la demandes",
+        "Documents certifiés ou légalisés : seulement après une offre d'admission, au plus tard le 31 mai 2027"
+      ],
+      "benefits": "Une place dans un master enseigné en anglais en Finlande. Aucun financement garanti. Bourse possible de 50 % des frais de scolarité (très sélective) ; réduction early bird de 2 000 euros sur la première année si tu n'as pas la bourse.",
+      "fees": "Frais de dossier : 100 euros (hors UE/EEE/Suisse), une seule fois par rentrée ; frais de scolarité : 12 000 euros par an en master pour les admissions 2027.",
+      "applyMode": "Candidature uniquement en ligne sur Studyinfo.fi du 14 décembre 2026 (8 h) au 7 janvier 2027 (23 h 59, UTC+2). Un seul formulaire, deux programmes maximum, classés par ordre de préférence (définitif après la clôture). Paie les 100 euros de frais de dossier avant l'échéance indiquée dans l'e-mail de Studyinfo, sinon la candidature est désactivée. Téléverse toutes les pièces avant le 14 janvier 2027 : un dossier incomplet n'est pas évalué. Demande la bourse dans le même formulaire.",
+      "recurring": true,
+      "usualPeriod": "Candidature de mi-décembre à début janvier pour la rentrée d'automne (14 décembre 2026 au 7 janvier 2027 pour 2027)",
+      "sessionLabel": "Rentrée automne 2027",
+      "selectionSteps": [
+        {
+          "title": "Choisir tes deux programmes",
+          "detail": "Lis les critères de chaque master sur Studyinfo et classe-les : l'ordre est binding."
+        },
+        {
+          "title": "Prouver ton anglais",
+          "detail": "Passe un test accepté assez tôt : le score doit rester valide jusqu'au 7 janvier 2027."
+        },
+        {
+          "title": "Déposer et payer",
+          "detail": "Formulaire Studyinfo avant le 7 janvier, frais de dossier de 100 euros, pièces avant le 14 janvier."
+        },
+        {
+          "title": "Évaluation par le comité",
+          "detail": "Pas d'examen d'entrée : le comité examine tes résultats, ton anglais et ta motivation."
+        },
+        {
+          "title": "Résultats et acceptation",
+          "detail": "Résultats par e-mail au plus tard le 23 mars 2027 ; accepte la place avant le 13 avril (early bird) ou le 31 mai (bourse), puis envoie les documents certifiés."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Un étudiant sénégalais paie-t-il des frais de scolarité ?",
+          "answer": "Oui : le Sénégal est hors UE/EEE/Suisse, donc 12 000 euros par an en master pour les admissions 2027, sauf bourse ou exemption de séjour."
+        },
+        {
+          "question": "La bourse de 50 % est-elle facile à obtenir ?",
+          "answer": "Non. L'université la décrit comme très sélective : neuf bourses ont été accordées pour tout le niveau licence et master à l'admission 2026."
+        },
+        {
+          "question": "Faut-il un test d'anglais ?",
+          "answer": "Oui, sauf études précédentes qualifiantes en anglais. Le test doit être valide jusqu'au 7 janvier 2027 au moins."
+        },
+        {
+          "question": "Les frais de vie sont-ils couverts ?",
+          "answer": "Non. Aucun financement n'est garanti ; prévois ton budget de vie en Finlande et les conditions du titre de séjour."
+        }
+      ],
+      "tips": "Réserve ton test d'anglais dès maintenant, les places peuvent manquer. Prépare tes documents scannés en couleur avant le 7 janvier. Si tu demandes la bourse, soigne la lettre de motivation et garde un plan B de financement. Vérifie les critères propres à chaque programme avant de les classer.",
+      "resources": [
+        {
+          "label": "Candidature aux masters de Tampere University",
+          "url": "https://www.tuni.fi/en/study-with-us/apply-to-tampere-university/applying-to-university-masters-programmes"
+        },
+        {
+          "label": "Exigences de langue pour les masters",
+          "url": "https://www.tuni.fi/en/study-with-us/apply-to-tampere-university/applying-to-university-masters-programmes/language-requirements"
+        },
+        {
+          "label": "Frais de scolarité et bourses",
+          "url": "https://www.tuni.fi/en/study-with-us/apply-to-tampere-university/financial-matters/tuition-fees"
+        }
+      ],
+      "officialUrl": "https://www.tuni.fi/en/study-with-us/apply-to-tampere-university/applying-to-university-masters-programmes",
+      "sourceNote": "Source : tuni.fi (pages de candidature aux masters, exigences de langue, frais de scolarité), consultées le 14 décembre 2026.",
+      "_source": "https://www.tuni.fi/en/study-with-us/apply-to-tampere-university/applying-to-university-masters-programmes ; .../application-process ; .../faq-on-applying ; .../language-requirements ; https://www.tuni.fi/en/study-with-us/apply-to-tampere-university/financial-matters/tuition-fees",
+      "_note": "Brouillon complété depuis le site officiel de Tampere (période 14 déc. 2026 - 7 janv. 2027, 100 € de frais de dossier, 12 000 €/an, bourse de 50 % avec 9 bourses accordées en 2026, early bird 2 000 €). Pas de condition de nationalité ; Sénégalais éligibles comme candidats non UE payant les frais."
+    },
+    {
+      "slug": "bourse-camoes-portugal",
+      "title": "Bourses d'études supérieures du Portugal (Camões, I.P.) : licence et master",
+      "summary": "Chaque année, l'institut Camões attribue des bourses pour étudier dans une université ou un institut polytechnique du Portugal aux ressortissants de pays partenaires, dont le Sénégal. Le dépôt se fait uniquement dans ton pays, auprès des autorités compétentes et de l'ambassade du Portugal, qui annoncent le nombre de bourses et les dates.",
+      "details": "Dans le cadre des programmes de coopération avec chaque pays partenaire, Camões, I.P. (Institut de la coopération et de la langue du Portugal) attribue chaque année des bourses pour des études universitaires ou polytechniques au Portugal. Les objectifs affichés sont de former de jeunes professionnels dans les domaines prioritaires de la stratégie de développement du pays d'origine et de favoriser les candidatures pour des cursus qui n'existent pas dans les établissements locaux.\n\nLe Sénégal figure parmi les pays éligibles actuellement listés par Camões (avec l'Angola, le Cap-Vert, la Colombie, l'Éthiopie, la Guinée-Bissau, le Mozambique, São Tomé-et-Príncipe et le Timor oriental). La page officielle ne donne pas de dates ni de nombre de places pour le Sénégal : ces informations sont publiées localement. Camões ne retient que les candidatures reçues par les canaux institutionnels.\n\nLes bourses de licence et de master sont renouvelables (licence : chaque année jusqu'à la durée normale du cursus, avec dossier de renouvellement avant le 15 octobre ; master : un an, renouvelable une fois). Les bourses de doctorat sont financées par la Fondation pour la science et la technologie (FCT). Le règlement applicable est le Despacho n° 12323/2023 du 4 décembre.",
+      "eligibility": "Être ressortissant ou résident d'un pays ayant une coopération bilatérale avec le Portugal ; le Sénégal est sur la liste. Souhaiter entrer dans l'enseignement supérieur portugais (université ou institut polytechnique). Déposer la candidature dans ton pays, auprès des autorités locales compétentes, selon l'avis publié avec l'ambassade du Portugal. Les conditions précises (diplômes, âge, pièces) figurent dans l'avis local et dans le règlement de concession des bourses.",
+      "levels": [
+        "BACHELIER",
+        "ETUDIANT",
+        "DIPLOME"
+      ],
+      "location": "Universités et instituts polytechniques du Portugal",
+      "domains": [
+        "PLURIDISCIPLINAIRE"
+      ],
+      "funding": "PARTIAL",
+      "documents": [
+        "Pièces fixées par l'avis publié localement (ambassade du Portugal et autorités compétentes)",
+        "Règlement de concession des bourses (Despacho n° 12323/2023) à lire avant de candidater"
+      ],
+      "benefits": "Allocation mensuelle d'entretien : 522,50 euros (licence), 914,38 euros (master), 1 045 euros (doctorat, financé par la FCT). Aide au logement de 156,75 euros par mois ; aide d'installation de 261,25 euros par an. Frais de scolarité remboursés jusqu'à 1 306,25 euros (licence), 1 567,50 euros (master) et 2 612,50 euros (doctorat) par an ; aide au matériel pédagogique de 209 euros par an en licence.",
+      "fees": "Aucun frais de candidature indiqué sur la page officielle. Les frais de scolarité sont remboursés seulement jusqu'au plafond annuel.",
+      "applyMode": "Candidature uniquement dans ton pays d'origine, auprès des autorités locales compétentes : pour le Sénégal, renseigne-toi auprès de l'ambassade du Portugal à Dakar, qui avec les autorités locales publie chaque année le nombre de bourses, les pièces demandées et les dates limites. Camões n'accepte pas les candidatures envoyées directement hors des canaux institutionnels.",
+      "recurring": true,
+      "usualPeriod": "Avis publié chaque année au niveau local ; aucune date n'est donnée par Camões pour le Sénégal",
+      "sessionLabel": "Appel local à surveiller",
+      "selectionSteps": [
+        {
+          "title": "Suivre l'avis local",
+          "detail": "L'ambassade du Portugal à Dakar et les autorités locales annoncent le nombre de bourses, les pièces et les dates."
+        },
+        {
+          "title": "Déposer le dossier dans ton pays",
+          "detail": "Uniquement par les canaux institutionnels indiqués dans l'avis."
+        },
+        {
+          "title": "Obtenir une place dans un établissement portugais",
+          "detail": "La bourse concerne un cursus de l'enseignement supérieur au Portugal."
+        },
+        {
+          "title": "Renouveler chaque année",
+          "detail": "Licence : dossier avant le 15 octobre ; master : un an renouvelable une fois."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Puis-je écrire directement à Camões pour candidater ?",
+          "answer": "Non. Camões ne retient que les candidatures reçues par les canaux institutionnels de ton pays, via les autorités locales et l'ambassade du Portugal."
+        },
+        {
+          "question": "Le Sénégal est-il éligible ?",
+          "answer": "Oui, le Sénégal est dans la liste des pays éligibles publiée par Camões. Les dates et le nombre de places pour le Sénégal ne sont pas publiés sur la page officielle."
+        },
+        {
+          "question": "Les frais de scolarité sont-ils tous payés ?",
+          "answer": "Seulement jusqu'à un plafond annuel : jusqu'à 1 306,25 euros en licence et 1 567,50 euros en master."
+        },
+        {
+          "question": "Les bourses de doctorat viennent-elles de Camões ?",
+          "answer": "Non : elles sont financées par la Fondation pour la science et la technologie (FCT)."
+        }
+      ],
+      "tips": "Contacte tôt l'ambassade du Portugal à Dakar pour savoir si un avis est ouvert cette année. Choisis un cursus qui n'existe pas au Sénégal et qui sert le développement de ton pays : c'est une priorité du programme. Lis le règlement avant de déposer. Sans date publiée, ne verse jamais d'argent à un intermédiaire.",
+      "resources": [
+        {
+          "label": "Bourses d'enseignement supérieur au Portugal (Camões)",
+          "url": "https://www.instituto-camoes.pt/en/index.php?Itemid=3028"
+        }
+      ],
+      "officialUrl": "https://www.instituto-camoes.pt/en/index.php?Itemid=3028",
+      "sourceNote": "Source : instituto-camoes.pt, page « Formação em Portugal », consultée le 14 décembre 2026. Aucune date publiée pour le Sénégal.",
+      "_source": "https://www.instituto-camoes.pt/en/index.php?Itemid=3028 ; https://www.instituto-camoes.pt/en/index.php?Itemid=4492",
+      "_note": "Page officielle lue : Sénégal listé parmi les pays éligibles ; barème des allocations ; dépôt uniquement via autorités locales / ambassade. Pas de calendrier Sénégal publié : fiche publiée comme programme annuel à surveiller, sans date. Les bourses de langue et culture portugaises (appel clos 18 mai 2026) sont un autre programme."
+    },
+    {
+      "slug": "bourse-daad-helmut-schmidt",
+      "title": "DAAD Helmut-Schmidt-Programme : master en politiques publiques et bonne gouvernance en Allemagne (rentrée 2027)",
+      "summary": "Le DAAD finance un master en anglais en Allemagne (sciences politiques et sociales, droit, économie, administration publique) pour de futurs responsables de pays en développement, dont le Sénégal : 992 euros par mois, assurance santé, voyage, sans frais de scolarité. Appel 2027 clos le 31 juillet 2026 ; appel suivant non publié.",
+      "details": "Le Helmut-Schmidt-Programme du DAAD, financé par le ministère allemand des Affaires étrangères, vise à promouvoir la bonne gouvernance et la société civile dans les pays en développement et émergents. Il prépare de futurs responsables à des postes de responsabilité dans leur région d'origine.\n\nLe programme finance sept masters enseignés en anglais, à partir de septembre ou octobre 2027 : Social Protection (Bonn-Rhein-Sieg), Development and Governance (Duisburg-Essen), Public Policy (Willy Brandt School, Erfurt), Peace and Conflict Studies (Magdebourg), Management in Nonprofit-Organisations (Osnabrück), Development Studies et Governance and Public Policy (Passau). Un cours d'allemand préalable en Allemagne, jusqu'à 4 mois, est obligatoire. Tu peux candidater à deux masters au maximum, en les classant dans ta lettre de motivation.\n\nLa candidature ne va pas au DAAD : elle est envoyée directement au(x) master(s) choisi(s). Une commission examine les dossiers (octobre-novembre 2026 pour l'appel 2027), puis le DAAD invite les candidats retenus à déposer leur dossier complet sur son portail. Les candidats sont informés par écrit en décembre 2026 ou janvier 2027.",
+      "eligibility": "Être titulaire d'un premier diplôme universitaire (licence ou équivalent) avec des résultats supérieurs à la moyenne (tiers supérieur) en sciences sociales et politiques, droit, économie, politiques publiques ou administration. Vivre et candidater depuis un pays en développement ou émergent de la liste officielle du DAAD (le Sénégal est sur la liste du CAD de l'OCDE utilisée par le programme). Avoir une expérience pratique utile (emploi, stage, engagement politique, associatif ou communautaire). Pour l'appel 2027 : dernier diplôme délivré pas avant le 1er janvier 2020 ; ne pas avoir passé plus de 15 mois récents dans un pays hors de la liste. Chaque master fixe ses propres critères (langue, notes, expérience).",
+      "levels": [
+        "DIPLOME"
+      ],
+      "location": "Universités et hautes écoles allemandes (Bonn-Rhein-Sieg, Duisburg-Essen, Erfurt, Magdebourg, Osnabrück, Passau)",
+      "domains": [
+        "ADMINISTRATION",
+        "ECONOMIE"
+      ],
+      "funding": "FULL",
+      "openingDate": "2026-06-01",
+      "deadline": "2026-07-31",
+      "keyDates": [
+        {
+          "date": "2026-06-01",
+          "label": "Ouverture des candidatures de l'appel 2027"
+        },
+        {
+          "date": "2026-07-31",
+          "label": "Clôture des candidatures de l'appel 2027"
+        }
+      ],
+      "documents": [
+        "Liste de contrôle signée à la main, scannée",
+        "Formulaire de candidature DAAD (rempli une seule fois)",
+        "Lettre de motivation unique (2 pages maximum), avec classement des deux masters visés",
+        "CV chronologique inversé au format Europass, daté",
+        "Diplômes et relevés de notes complets, avec explication du système de notation et traduction certifiée si besoin",
+        "Attestations d'expérience pratique (emploi, stage, engagement) sur papier à en-tête, signées et datées",
+        "Preuve de niveau d'anglais",
+        "Lettre de référence récente de l'employeur ou d'un enseignant (si tu es encore étudiant)"
+      ],
+      "benefits": "Bourse de 992 euros par mois, exonération des frais de scolarité, assurance santé en Allemagne, forfaits de voyage entre l'Allemagne et ton pays, aide d'études et de recherche, aides au loyer et pour la famille selon les cas, cours d'allemand préalable de 4 mois maximum (obligatoire). Pour Social Protection (blended learning), 500 euros par mois au 4e semestre à distance.",
+      "fees": "Aucun frais de candidature indiqué dans l'appel du DAAD.",
+      "applyMode": "Ne candidate pas auprès du DAAD : envoie ton formulaire et tes pièces au(x) master(s) choisi(s) (deux au maximum). Si tu es proposé, le DAAD t'écrit pour que tu déposes ton dossier complet sur son portail ; n'envoie rien avant. Les dossiers sont en anglais ou en allemand. Les appels sont publiés chaque année : l'appel 2027 a eu lieu du 1er juin au 31 juillet 2026, le suivant n'est pas encore publié.",
+      "recurring": true,
+      "usualPeriod": "Appel 2027 : du 1er juin au 31 juillet 2026 ; appel suivant non encore publié",
+      "sessionLabel": "Appel rentrée 2027 clos",
+      "selectionSteps": [
+        {
+          "title": "Candidature auprès des masters",
+          "detail": "Dossier complet envoyé directement au(x) master(s) choisi(s), pendant la période de l'appel."
+        },
+        {
+          "title": "Sélection par une commission",
+          "detail": "Professeurs des masters et représentants du DAAD, en octobre-novembre pour l'appel 2027."
+        },
+        {
+          "title": "Dossier sur le portail DAAD",
+          "detail": "Seuls les candidats proposés sont invités par e-mail à téléverser leurs pièces."
+        },
+        {
+          "title": "Réponse écrite",
+          "detail": "Tous les candidats sont informés après la fin de la sélection (décembre 2026 ou janvier 2027 pour l'appel 2027)."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Le Sénégal est-il éligible ?",
+          "answer": "Oui, le Sénégal figure sur la liste du CAD de l'OCDE que le programme utilise. Tu dois vivre au Sénégal et y candidater, et respecter les conditions d'ancienneté du diplôme."
+        },
+        {
+          "question": "Où envoyer ma candidature ?",
+          "answer": "Directement au master visé (deux au maximum), jamais au DAAD. Les candidatures envoyées au DAAD ne sont pas transmises."
+        },
+        {
+          "question": "Faut-il de l'expérience professionnelle ?",
+          "answer": "Il faut une expérience pratique utile : emploi, stage, engagement politique, associatif ou communautaire. Les exigences exactes varient selon le master."
+        },
+        {
+          "question": "Que couvre la bourse ?",
+          "answer": "992 euros par mois, l'exonération des frais de scolarité, l'assurance santé, les voyages et un cours d'allemand préalable obligatoire de 4 mois au plus."
+        }
+      ],
+      "tips": "Prépare dès maintenant : l'appel suivant devrait suivre le même cycle, sans date confirmée. Rassemble tes attestations d'expérience sur papier à en-tête signées. Rédige une lettre de motivation de deux pages qui relie ton projet aux objectifs du programme. Surveille la page du DAAD pour l'ouverture.",
+      "resources": [
+        {
+          "label": "Page du programme dans la base de bourses du DAAD",
+          "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026397"
+        },
+        {
+          "label": "Appel en cours du DAAD (appel 2027, PDF)",
+          "url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf"
+        },
+        {
+          "label": "Liste des pays (liste du CAD de l'OCDE)",
+          "url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_list_of_countries.pdf"
+        }
+      ],
+      "officialUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026397",
+      "sourceNote": "Source : DAAD, appel Helmut-Schmidt-Programme 2027 (mai 2026) et liste des pays, consultés le 14 décembre 2026. Appel clos le 31 juillet 2026.",
+      "_source": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026397 ; https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf ; https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_list_of_countries.pdf",
+      "_note": "Appel officiel (Stand 05/2026) lu en entier : période 1er juin - 31 juillet 2026 (CLOS), 7 masters, 992 euros/mois, Sénégal (LM) dans la liste DAC. Publié comme appel clos, prochain appel non annoncé (aucune période habituelle affirmée)."
+    },
+    {
+      "slug": "bourse-italie-maeci-etudiants-etrangers",
+      "title": "Bourses du gouvernement italien (MAECI) pour étudiants étrangers : master, doctorat, recherche",
+      "summary": "Chaque année, le ministère italien des Affaires étrangères offre des bourses de 9 mois (10 800 euros) à des étudiants étrangers pour un master, un doctorat ou un projet de recherche en Italie. Le Sénégal figure dans la liste des pays éligibles. L'appel 2026-2027 a été clos le 26 mars 2026 ; l'appel 2027-2028 n'est pas encore publié.",
+      "details": "Le MAECI offre des bourses d'études, de formation ou de recherche dans des établissements italiens publics ou légalement reconnus, uniquement pour des cours en présentiel en Italie. La sélection se fait selon la nationalité et on ne peut concourir que pour un seul pays. L'appel 2026-2027 couvrait : le master (2e cycle), les cursus d'art, de musique et de danse (AFAM), le doctorat, des projets de recherche et des cours intensifs d'italien de 3 mois (niveau A2 requis). Il ne finançait ni la licence (sauf renouvellement), ni le master à cycle unique, ni les masters universitaires de 1er et 2e niveau, ni les cours d'un an ou les cours isolés.\n\nLes bourses de 9 mois couraient du 1er novembre 2026 au 31 juillet 2027, sans report. Elles sont renouvelables ; le renouvellement est accordé en priorité à ceux qui ont déjà obtenu 15 crédits. Le Sénégal, la Gambie et le Mali dépendent de l'ambassade d'Italie à Dakar, qui a publié le classement 2026-2027 en juillet 2026. Pour l'année suivante, surveille la liste des appels du portail Study in Italy : l'appel 2027-2028 n'est pas publié à ce jour.",
+      "eligibility": "Être citoyen d'un pays de la liste des pays bénéficiaires (le Sénégal figure dans la liste de l'appel 2026-2027) et candidater pour un seul pays. Pour un master ou un cursus AFAM : avoir un diplôme de premier cycle (licence) permettant l'inscription, être majeur et avoir au plus 28 ans à la date limite (doctorat : 30 ans ; recherche : 40 ans). Prouver un niveau B2 en italien ou en anglais selon la langue du cours (autocertification possible dans certains cas), sauf doctorat et recherche. Ne pas être déjà inscrit ni diplômé d'un établissement du secondaire ou du supérieur en Italie, viser la première année du cursus, et ne pas être employé de l'administration publique italienne. Études à temps plein uniquement.",
+      "levels": [
+        "ETUDIANT",
+        "DIPLOME"
+      ],
+      "location": "Universités et institutions italiennes (en présentiel)",
+      "domains": [
+        "PLURIDISCIPLINAIRE"
+      ],
+      "funding": "PARTIAL",
+      "deadline": "2026-03-26",
+      "keyDates": [
+        {
+          "date": "2026-03-26",
+          "label": "Clôture des candidatures de l'appel 2026-2027 (14 h, heure italienne)"
+        },
+        {
+          "date": "2026-07-01",
+          "label": "Date limite des documents complémentaires, si demandés (14 h)"
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Début de la bourse 2026-2027"
+        },
+        {
+          "date": "2027-07-31",
+          "label": "Fin de la bourse 2026-2027"
+        }
+      ],
+      "documents": [
+        "Passeport ou pièce d'identité en cours de validité (copie lisible)",
+        "Diplôme donnant accès au cursus choisi",
+        "Certificat de langue italienne ou anglaise (B2), selon le cours",
+        "Pour le doctorat : lettre d'admission ; pour la recherche : lettre d'invitation du tuteur et projet"
+      ],
+      "benefits": "10 800 euros pour 9 mois, versés en trois fois (5 500 euros à partir de novembre, 2 300 euros à partir de février, 3 000 euros à partir de juin si 27 crédits sont obtenus). Montant réduit si tu arrives après le 15 novembre 2026. Assurance santé collective prise en charge par le MAECI pendant la bourse. Les frais d'inscription et la taxe régionale peuvent rester à ta charge.",
+      "fees": "L'appel ne mentionne pas de frais de candidature ; les frais d'inscription dépendent de l'université et peuvent être dus.",
+      "applyMode": "Candidature uniquement en ligne sur le portail Study in Italy (studyinitaly.esteri.it), sur la période de l'appel (2026-2027 : jusqu'au 26 mars 2026, 14 h heure italienne). La commission de l'ambassade d'Italie à Dakar compare les dossiers, convoque les candidats à un entretien, puis publie le classement. Les documents complémentaires sont déposés seulement si le portail le permet. Aucun autre canal n'est accepté.",
+      "recurring": true,
+      "usualPeriod": "Appel 2026-2027 : candidature jusqu'au 26 mars 2026 ; appel 2027-2028 non encore publié",
+      "sessionLabel": "Appel 2027-2028 à surveiller",
+      "selectionSteps": [
+        {
+          "title": "Inscription au portail Study in Italy",
+          "detail": "Crée ton compte et dépose ta candidature en ligne pendant la période de l'appel."
+        },
+        {
+          "title": "Comparaison des dossiers",
+          "detail": "La représentation italienne évalue les conditions et le mérite de ton parcours."
+        },
+        {
+          "title": "Entretien",
+          "detail": "Seuls les candidats retenus à l'étape précédente sont convoqués."
+        },
+        {
+          "title": "Classement et acceptation",
+          "detail": "Le classement est publié par l'ambassade (Dakar pour le Sénégal) ; les gagnants acceptent la bourse et reçoivent la déclaration d'attribution."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Le Sénégal est-il éligible ?",
+          "answer": "Oui : le Sénégal figure dans la liste des pays éligibles de l'appel 2026-2027. Vérifie la liste de l'appel 2027-2028 quand il sera publié."
+        },
+        {
+          "question": "Quand sera ouvert le prochain appel ?",
+          "answer": "Il n'est pas publié à ce jour. L'appel 2026-2027 s'est terminé le 26 mars 2026 ; surveille le portail Study in Italy."
+        },
+        {
+          "question": "La bourse finance-t-elle une licence ?",
+          "answer": "Non, sauf renouvellement d'une bourse existante. Elle concerne le master, l'AFAM, le doctorat, la recherche et les cours d'italien de 3 mois."
+        },
+        {
+          "question": "Quelle est la limite d'âge ?",
+          "answer": "Pour l'appel 2026-2027 : 28 ans au plus à la date limite pour le master, 30 pour le doctorat, 40 pour la recherche."
+        }
+      ],
+      "tips": "Prépare dès maintenant ton dossier : diplôme, certificat B2 d'italien ou d'anglais, passeport valide. Vérifie les épreuves d'admission de l'université choisie sur Universitaly avant de candidater. Ne mets pas ta candidature à la dernière minute : le portail peut être saturé. Ne paie jamais pour obtenir une bourse italienne.",
+      "resources": [
+        {
+          "label": "Portail Study in Italy : liste des appels",
+          "url": "https://studyinitaly.esteri.it/ListaBandi"
+        },
+        {
+          "label": "Appel 2026-2027 (PDF, italien)",
+          "url": "https://iicmadrid.esteri.it/wp-content/uploads/2026/03/BANDO-BORSE-2026-2027.pdf"
+        },
+        {
+          "label": "Liste des pays éligibles 2026-2027 (PDF)",
+          "url": "https://iicpraga.esteri.it/wp-content/uploads/2026/03/Elenco-dei-paesi-ammissibili-List-of-eligible-countries.pdf"
+        }
+      ],
+      "officialUrl": "https://studyinitaly.esteri.it/ListaBandi",
+      "sourceNote": "Source : MAECI, appel 2026-2027 et liste des pays, portail Study in Italy, consultés le 14 décembre 2026. L'appel 2027-2028 n'est pas publié.",
+      "_source": "https://iicmadrid.esteri.it/wp-content/uploads/2026/03/BANDO-BORSE-2026-2027.pdf ; https://iicpraga.esteri.it/wp-content/uploads/2026/03/Elenco-dei-paesi-ammissibili-List-of-eligible-countries.pdf ; https://studyinitaly.esteri.it/ListaBandi ; https://ambdakar.esteri.it/en/",
+      "_note": "Pages esteri.it principales protégées par un anti-bot (non lues), mais appel officiel 2026-2027 (PDF MAECI) et liste des pays lus en entier : Sénégal listé, 10 800 euros en 3 tranches, délai 26 mars 2026 (clos). Le portail Study in Italy indique de surveiller l'appel suivant. Publié comme programme annuel clos, sans date inventée."
+    }
+  ],
+  "verified": [
+    "bourse-aalto-university-excellence-scholarship-master-2027",
+    "bourse-universite-helsinki-exoneration-frais-master-2027",
+    "bourse-tum-exoneration-frais-scolarite-master-non-ue",
+    "bourse-politecnico-di-milano-merit-master-2027-2028",
+    "bourse-daad-leadership-for-africa-senegal",
+    "bourse-daad-epos"
+  ],
+  "publish": [
+    "admission-tampere-finlande-master",
+    "bourse-camoes-portugal",
+    "bourse-daad-helmut-schmidt",
+    "bourse-italie-maeci-etudiants-etrangers"
+  ]
+}

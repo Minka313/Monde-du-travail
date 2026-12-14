@@ -1,0 +1,399 @@
+{
+  "corrections": [
+    {
+      "slug": "bourse-gouvernement-chinois-csc",
+      "summary": "Bourse complète du gouvernement chinois pour étudier en Chine en licence, master ou doctorat. L'ambassade de Chine à Dakar a publié le 13 novembre 2026 l'appel 2027-2028 pour les étudiants sénégalais : candidature en ligne et dossier papier à déposer jusqu'au 15 février 2027, résultats en juillet 2027.",
+      "details": "La bourse du gouvernement chinois (CSC) est destinée aux étudiants sénégalais qui souhaitent faire une licence, un master ou un doctorat dans une université chinoise habilitée à accueillir des boursiers. La liste de ces universités et de leurs filières figure sur campuschina.org.\n\nPour la session 2027-2028, l'ambassade de Chine à Dakar demande de remplir le formulaire en ligne du CSC, de choisir une spécialité et trois universités, puis de remettre en même temps un dossier papier à la Direction des Bourses à Dakar pour une évaluation préliminaire.\n\nEn licence, la formation se fait uniquement en chinois et un relevé de résultats du test CSCA daté du 1er mars 2025 ou après est demandé. En master et en doctorat, les programmes peuvent être en chinois (niveau HSK 4 exigé) ou en anglais. Si tu n'as pas le niveau de chinois requis, une année de langue préparatoire, également financée, est possible.\n\nCalendrier annoncé : dépôt jusqu'au 15 février 2027, résultats de la bourse et de l'admission universitaire en juillet 2027, départ des lauréats fin août ou début septembre 2027.",
+      "eligibility": "Être de nationalité sénégalaise. Viser une licence, un master ou un doctorat dans une filière proposée par une université chinoise qualifiée (liste sur campuschina.org). Obtenir au moins un avis de pré-admission parmi les trois universités choisies avant de déposer la demande. Licence : formation uniquement en chinois et relevé du test CSCA daté du 1er mars 2025 ou après. Master ou doctorat : programme en chinois (HSK 4 exigé) ou en anglais ; une année de langue financée est possible si ton niveau de chinois est insuffisant. Les lauréats ne peuvent pas cumuler une autre bourse chinoise. L'annonce de l'ambassade ne mentionne aucune limite d'âge.",
+      "benefits": "Frais de scolarité, logement, allocation de vie quotidienne et assurance médicale pendant toute la durée du cycle d'études. Billet d'avion international vers la Chine, puis billet de retour définitif vers le Sénégal à la fin des études, après l'obtention du diplôme.",
+      "fees": "Aucun frais de candidature n'est mentionné dans l'annonce de l'ambassade. Méfie-toi de toute personne qui te demande de l'argent pour « garantir » la bourse.",
+      "applyMode": "1) Remplis le formulaire en ligne sur le système du CSC (campuschina.org) et téléverse les pièces. 2) Choisis une spécialité et trois universités, et obtiens au moins une pré-admission parmi elles. 3) Fais traduire de façon certifiée (en chinois ou en anglais) tout document rédigé dans une autre langue. 4) Dépose en même temps le dossier papier au Service Courrier de la Direction des Bourses, 52 rue Saint Michel (ex Dr Thèse), face au Centre Commercial Rotonde, à Dakar. L'annonce de l'ambassade comprend la liste des pièces, le guide du système en ligne et le formulaire d'examen médical.",
+      "contact": "Direction des Bourses, Dakar : 33 920 11 11 (numéro indiqué dans l'annonce de l'ambassade de Chine au Sénégal)",
+      "documents": [
+        "Formulaire de candidature rempli sur le système en ligne du CSC",
+        "Dossier papier déposé à la Direction des Bourses à Dakar",
+        "Avis de pré-admission d'au moins une des trois universités choisies",
+        "Relevé de résultats du test CSCA (licence uniquement)",
+        "Certificat de niveau de chinois HSK 4 (programme en chinois, master et doctorat)",
+        "Formulaire d'examen médical pour étrangers",
+        "Traductions certifiées en chinois ou en anglais des documents rédigés dans une autre langue"
+      ],
+      "levels": [
+        "BACHELIER",
+        "ETUDIANT",
+        "DIPLOME"
+      ],
+      "location": "Chine",
+      "domains": [
+        "PLURIDISCIPLINAIRE"
+      ],
+      "funding": "FULL",
+      "recurring": true,
+      "openingDate": "2026-11-13",
+      "deadline": "2027-02-15",
+      "keyDates": [
+        {
+          "date": "2026-11-13",
+          "label": "Publication de l'appel par l'ambassade de Chine"
+        },
+        {
+          "date": "2026-12-19",
+          "label": "Test CSCA, première session proposée (19 et 20 décembre)"
+        },
+        {
+          "date": "2027-01-23",
+          "label": "Test CSCA, seconde session proposée (23 et 24 janvier)"
+        },
+        {
+          "date": "2027-02-15",
+          "label": "Date limite de candidature"
+        }
+      ],
+      "usualPeriod": "Appel publié à l'automne par l'ambassade de Chine à Dakar, dépôt jusqu'à mi-février",
+      "sessionLabel": "Session 2027-2028",
+      "selectionSteps": [
+        {
+          "title": "Pré-admission universitaire",
+          "detail": "Contacte directement tes trois universités pour obtenir au moins un avis de pré-admission avant de déposer."
+        },
+        {
+          "title": "Candidature en ligne et dossier papier",
+          "detail": "Formulaire du CSC rempli en ligne, dossier papier remis à la Direction des Bourses à Dakar, avant le 15 février 2027."
+        },
+        {
+          "title": "Évaluation préliminaire à Dakar",
+          "detail": "Le dossier papier sert à une première évaluation avant la décision finale."
+        },
+        {
+          "title": "Résultats et départ",
+          "detail": "Résultats de la bourse et de l'admission en juillet 2027 ; départ des lauréats fin août ou début septembre 2027."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Faut-il déposer le dossier en ligne ET sur papier ?",
+          "answer": "Oui. L'ambassade demande de remplir la candidature sur le système en ligne du CSC et de remettre en même temps le dossier papier à la Direction des Bourses à Dakar."
+        },
+        {
+          "question": "Peut-on candidater sans parler chinois ?",
+          "answer": "Oui, en master ou en doctorat si le programme est en anglais, ou avec une année de langue préparatoire financée. La licence, elle, se fait uniquement en chinois."
+        },
+        {
+          "question": "Le test CSCA est-il obligatoire ?",
+          "answer": "Il concerne la licence : un relevé de résultats daté du 1er mars 2025 ou après est demandé. L'annonce cite des sessions les 19-20 décembre 2026 et les 23-24 janvier 2027."
+        }
+      ],
+      "tips": "Commence par la pré-admission : c'est l'étape la plus longue, contacte tes trois universités dès maintenant. Fais traduire tes documents tôt et prévois l'examen médical. Si tu vises la licence, inscris-toi sans attendre au test CSCA, car les deux sessions proposées tombent avant la date limite. Ne paie jamais d'intermédiaire.",
+      "resources": [
+        {
+          "label": "Annonce de l'ambassade de Chine au Sénégal (13 novembre 2026)",
+          "url": "http://sn.china-embassy.gov.cn/fra/sgdt/202611/t20261113_12059031.htm"
+        },
+        {
+          "label": "Portail du CSC pour les candidatures et la liste des universités",
+          "url": "https://www.campuschina.org/"
+        }
+      ],
+      "officialUrl": "http://sn.china-embassy.gov.cn/fra/sgdt/202611/t20261113_12059031.htm",
+      "sourceNote": "Source : annonce de l'ambassade de Chine au Sénégal du 13 novembre 2026, consultée le 14 décembre 2026. Le portail campuschina.org refuse l'accès automatique : consulte-le toi-même pour la liste des universités.",
+      "_source": "http://sn.china-embassy.gov.cn/fra/sgdt/202611/t20261113_12059031.htm (lue en entier) ; campuschina.org inaccessible (HTTP 412)",
+      "_note": "Brouillon complété à partir de l'annonce officielle 2027/2028 pour les Sénégalais (date limite 15 février 2027). Prêt à publier."
+    },
+    {
+      "slug": "bourse-taiwan-moe-icdf",
+      "title": "Bourses TaiwanICDF (Taïwan) : master et doctorat en anglais, Sénégal éligible",
+      "organization": "Taiwan International Cooperation and Development Fund (TaiwanICDF)",
+      "summary": "TaiwanICDF finance des études en master et doctorat dans des universités taïwanaises partenaires, avec des programmes enseignés en anglais. Le Sénégal figure sur la liste 2027 des pays éligibles. Candidature en ligne du 1er décembre 2026 au 15 mars 2027, plus une candidature séparée auprès de l'université.",
+      "details": "Le programme international de bourses d'enseignement supérieur de TaiwanICDF offre des bourses complètes à des étudiants de pays partenaires pour étudier à Taïwan dans des universités partenaires. Le guide 2027 présente 35 programmes en anglais (master et doctorat pour le Sénégal) dans des domaines comme l'intelligence artificielle et les semi-conducteurs, la santé, l'agriculture et l'alimentation, l'environnement, la gestion et la gouvernance, l'éducation.\n\nIl y a deux candidatures distinctes : la bourse TaiwanICDF, en ligne, entre le 1er décembre 2026 et le 15 mars 2027, et l'admission dans l'université choisie, qui a son propre dossier et sa propre date limite (certaines tombent avant celle de la bourse). L'admission ne vaut pas attribution de la bourse.\n\nLes licences ne sont ouvertes qu'aux pays ayant des relations diplomatiques avec Taïwan : ce n'est pas le cas du Sénégal, donc seules les voies master et doctorat te concernent.\n\nLa bourse couvre le seul étudiant, pas sa famille.",
+      "eligibility": "Avoir la nationalité d'un pays de la liste officielle 2027 (52 pays, dont le Sénégal). Candidater à un master ou un doctorat de la liste 2027 des programmes approuvés (les licences sont réservées aux pays alliés diplomatiques de Taïwan, dont le Sénégal ne fait pas partie). Remplir à la fois les conditions de TaiwanICDF et celles de l'université choisie : diplôme requis, moyenne, test d'anglais ou lettre attestant que tes études étaient en anglais, recommandations, plan d'études. Le guide recommande de vérifier l'annonce officielle d'éligibilité 2027 avant de candidater.",
+      "benefits": "D'après le guide 2027 : prise en charge de la scolarité et des frais universitaires obligatoires, allocation mensuelle selon le niveau d'études, hébergement organisé ou désigné par l'université, assurance étudiante, billet d'avion international selon les règles de la bourse. Les montants précis sont donnés dans les documents d'attribution. La bourse ne couvre pas le conjoint ni les enfants.",
+      "documents": [
+        "Passeport",
+        "Relevés de notes et diplômes (traductions certifiées si nécessaire)",
+        "Plan d'études et lettre de motivation",
+        "Lettres de recommandation",
+        "Preuve de niveau d'anglais (test ou lettre attestant des études en anglais)",
+        "Pièces demandées par l'université et par le bureau taïwanais désigné pour ton pays"
+      ],
+      "levels": [
+        "ETUDIANT",
+        "DIPLOME"
+      ],
+      "destination": "INTERNATIONAL",
+      "country": "Taïwan",
+      "location": "Taïwan (universités partenaires)",
+      "domains": [
+        "PLURIDISCIPLINAIRE"
+      ],
+      "funding": "FULL",
+      "recurring": true,
+      "openingDate": "2026-12-01",
+      "deadline": "2027-03-15",
+      "keyDates": [
+        {
+          "date": "2026-12-01",
+          "label": "Ouverture des candidatures TaiwanICDF 2027"
+        },
+        {
+          "date": "2027-03-15",
+          "label": "Date limite de candidature à la bourse TaiwanICDF"
+        }
+      ],
+      "usualPeriod": "Appel annuel : de décembre à mi-mars pour la rentrée suivante",
+      "sessionLabel": "Rentrée 2027",
+      "applyMode": "1) Vérifie que ton pays est sur la liste 2027 et choisis un programme de master ou de doctorat dans la liste approuvée. 2) Prépare passeport, relevés, plan d'études, recommandations et preuve d'anglais. 3) Dépose la candidature en ligne à la bourse TaiwanICDF entre le 1er décembre 2026 et le 15 mars 2027. 4) Dépose séparément ta candidature à l'université, avec sa date limite. 5) Suis les consignes du bureau taïwanais désigné pour ton pays (documents ou entretien éventuels).",
+      "selectionSteps": [
+        {
+          "title": "Candidature à la bourse",
+          "detail": "Dossier en ligne sur le site de TaiwanICDF entre le 1er décembre 2026 et le 15 mars 2027."
+        },
+        {
+          "title": "Candidature à l'université",
+          "detail": "Dossier séparé, avec la date limite et les exigences propres au programme choisi."
+        },
+        {
+          "title": "Étapes avec le bureau taïwanais désigné",
+          "detail": "Il peut demander des documents supplémentaires ou un entretien : demande-lui ses consignes avant la date limite."
+        },
+        {
+          "title": "Décisions distinctes",
+          "detail": "L'admission universitaire et l'attribution de la bourse sont deux décisions séparées."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Un Sénégalais peut-il demander une licence avec cette bourse ?",
+          "answer": "Non d'après le guide 2027 : les licences sont réservées aux pays ayant des relations diplomatiques avec Taïwan, ce qui n'est pas le cas du Sénégal. Les voies master et doctorat restent possibles."
+        },
+        {
+          "question": "Faut-il candidater deux fois ?",
+          "answer": "Oui : une candidature à la bourse TaiwanICDF et une candidature à l'université. Leurs dates limites peuvent être différentes, note-les toutes les deux."
+        },
+        {
+          "question": "Y a-t-il d'autres bourses taïwanaises ?",
+          "answer": "Le ministère de l'Éducation taïwanais propose aussi la Taiwan Scholarship, mais cette fiche ne couvre que TaiwanICDF, dont le guide 2027 a été lu en entier."
+        }
+      ],
+      "tips": "Consulte d'abord la liste des 35 programmes : chacun a sa date limite universitaire, parfois dès fin janvier. Relis la liste des pays sur la page officielle avant de candidater, car le guide demande de confirmer l'éligibilité. Demande à TaiwanICDF quel bureau taïwanais gère les candidats sénégalais.",
+      "resources": [
+        {
+          "label": "Page officielle de candidature TaiwanICDF 2027",
+          "url": "https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2"
+        },
+        {
+          "label": "Guide de candidature TaiwanICDF 2027 (PDF)",
+          "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796733678212.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v2.pdf"
+        }
+      ],
+      "officialUrl": "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31562&mp=2",
+      "sourceNote": "Source : site de TaiwanICDF et guide de candidature 2027, consultés le 14 décembre 2026. Bourse MOE Taiwan Scholarship non vérifiée (site inaccessible) : hors périmètre de cette fiche.",
+      "_source": "https://www.icdf.org.tw/wSite/ct?xItem=12505&ctNode=31562&mp=2 ; https://www.icdf.org.tw/wSite/np?ctNode=31563&CtUnit=365&BaseDSD=7&mp=2 ; guide PDF 2027 (lu)",
+      "_note": "Fiche recentrée sur TaiwanICDF (Sénégal dans la liste des 52 pays, hors licence). Titre changé : le volet MOE n'a pas pu être lu (pages taiwanscholarship.moe.gov.tw en 404, roc-taiwan.org 403). À valider par un humain car le bureau taïwanais compétent pour le Sénégal n'est pas précisé."
+    },
+    {
+      "slug": "bourse-iccr-inde",
+      "title": "Bourses ICCR (Inde) : India-Africa Maitri Scholarship Scheme",
+      "summary": "Bourses du gouvernement indien (ICCR) pour étudier en licence, master ou doctorat dans des universités indiennes, via la candidature en ligne sur le portail A2A. La session 2026-2027 a ouvert le 27 février 2026 et s'est close le 22 avril 2026 : le calendrier 2027-2028 n'est pas encore publié.",
+      "details": "Les candidatures aux bourses de l'ICCR se font uniquement en ligne sur le portail A2A (a2ascholarships.iccr.gov.in) ; les dossiers envoyés à l'ambassade, à l'ICCR ou à une université par un autre moyen ne sont pas pris en compte. Tu peux classer jusqu'à cinq universités ou instituts par ordre de préférence, après avoir lu leurs conditions.\n\nPour 2026-2027, le calendrier officiel était : ouverture du portail aux étudiants du 27 février au 22 avril 2026, vérification des dossiers par les universités jusqu'au 31 mai, sélection par les missions indiennes jusqu'au 15 juin, second tour du 15 au 30 juin, arrivée des étudiants de juin à août 2026.\n\nLes places sont réparties par pays. L'ambassade de l'Inde à Dakar relaie les appels pour le Sénégal : surveille son site et le portail A2A à partir de février 2027.",
+      "eligibility": "Selon l'annonce du programme (relayée par une ambassade de l'Inde en 2026) : âge de 18 à 40 ans pour la licence et le master, jusqu'à 50 ans pour le doctorat ; savoir parler, lire et écrire l'anglais (langue d'enseignement) ; physique, chimie et mathématiques au lycée pour les licences de sciences et d'ingénierie. Traduction en anglais pour tout document rédigé dans une autre langue. Les quotas par pays varient : confirme auprès de l'ambassade de l'Inde à Dakar que le Sénégal dispose de places pour la prochaine session.",
+      "benefits": "Billet d'avion aller-retour en classe économique, frais de scolarité, allocation de vie mensuelle et hébergement dans la résidence universitaire (d'après l'annonce du programme pour 2026-2027).",
+      "applyMode": "Crée ton compte et candidate sur le portail A2A de l'ICCR (a2ascholarships.iccr.gov.in). Choisis jusqu'à cinq universités ou instituts par ordre de préférence, lis leurs conditions, puis dépose avant la date limite. Contacte l'ambassade de l'Inde à Dakar pour toute question propre au Sénégal.",
+      "levels": [
+        "BACHELIER",
+        "ETUDIANT",
+        "DIPLOME"
+      ],
+      "ageLimit": "18 à 40 ans (licence, master) ; jusqu'à 50 ans (doctorat)",
+      "funding": "FULL",
+      "recurring": true,
+      "usualPeriod": "Portail ouvert de fin février à avril pour la rentrée suivante (session 2026-2027 : 27 février - 22 avril 2026)",
+      "sessionLabel": "2026-2027 close, 2027-2028 à annoncer",
+      "officialUrl": "https://a2ascholarships.iccr.gov.in/",
+      "sourceNote": "Source : portail A2A de l'ICCR (calendrier 2026-2027) et annonce d'une ambassade de l'Inde, consultés le 14 décembre 2026. Participation du Sénégal en 2026-2027 non confirmée ; annonce de l'ambassade à Dakar non trouvée.",
+      "resources": [
+        {
+          "label": "Portail A2A de l'ICCR",
+          "url": "https://a2ascholarships.iccr.gov.in/"
+        }
+      ],
+      "_source": "https://a2ascholarships.iccr.gov.in/ ; https://a2ascholarships.iccr.gov.in/assets/site/docs/Timeline-AY-2026-27.pdf (calendrier lu) ; https://www.indianembassyalgiers.gov.in/section/news/india-africa-maitri-scholarship-scheme-announcement-for-ay-2026-2027/ ; https://www.hcililongwe.gov.in/section/news/iccr-scholarship-scheme-2026-27",
+      "_note": "Lien officiel corrigé : www.iccr.gov.in n'existe pas (DNS), le domaine est iccr.gov.in (certificat refusé côté robot) ; le portail A2A fonctionne. Non publié : l'éligibilité du Sénégal 2026-2027 n'est pas confirmée par une annonce de l'ambassade de l'Inde à Dakar (pages 404)."
+    },
+    {
+      "slug": "admission-kaust-master-doctorat-arabie-saoudite",
+      "summary": "KAUST, université de recherche en sciences et ingénierie près de Djeddah, admet des étudiants de toutes nationalités en master et en doctorat. Les étudiants admis reçoivent automatiquement la KAUST Fellowship (scolarité, logement, assurance santé, installation). Pour la rentrée d'août 2027, dépôt jusqu'au 3 janvier 2027.",
+      "openingDate": "2026-09-28",
+      "deadline": "2027-01-03",
+      "keyDates": [
+        {
+          "date": "2026-09-28",
+          "label": "Ouverture du tour d'admission pour l'automne 2027"
+        },
+        {
+          "date": "2027-01-03",
+          "label": "Date limite de candidature (master, master-doctorat, doctorat)"
+        },
+        {
+          "date": "2027-03-17",
+          "label": "Décisions annoncées au plus tard"
+        },
+        {
+          "date": "2027-08-29",
+          "label": "Début du semestre d'automne 2027"
+        }
+      ],
+      "applyMode": "Candidature en ligne sur admissions.kaust.edu.sa. Pour la rentrée d'automne 2027, le tour a ouvert le 28 septembre 2026 et ferme le 3 janvier 2027 ; les décisions sont annoncées au plus tard le 17 mars 2027. Les référents doivent envoyer leur lettre dans les 7 jours calendaires suivant la date limite.",
+      "usualPeriod": "Tour d'automne : ouverture fin septembre, clôture début janvier (2027 : 28 septembre 2026 au 3 janvier 2027)",
+      "sessionLabel": "Rentrée automne 2027",
+      "tips": "Contacte tes référents avant de saisir leurs coordonnées : les demandes partent automatiquement. Prépare tôt ton test d'anglais, son score est valable deux ans. Indique les professeurs de KAUST avec qui tu veux travailler et lis leurs travaux avant d'écrire ta lettre de motivation. La date limite du 3 janvier 2027 est proche : commence dès maintenant.",
+      "sourceNote": "Source : admissions.kaust.edu.sa (page Admission Timelines), consultée le 14 décembre 2026.",
+      "_source": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines (lue)",
+      "_note": "Date limite d'automne 2027 : 3 janvier 2027 (ouverture 28 sept. 2026, décisions au 17 mars 2027, rentrée 29 août 2027). L'ancien texte « ouverture mi-août » était périmé. Tour de printemps 2027 (doctorat) clos le 27 sept. 2026."
+    },
+    {
+      "slug": "admission-nyu-abu-dhabi-licence-aide-financiere",
+      "summary": "NYU Abu Dhabi recrute des étudiants internationaux en licence via la Common Application (85 USD, dispense possible). L'aide financière est fondée sur les besoins de la famille et demandée par le CSS Profile. Entrée automne 2027 : il reste l'Early Decision II (1er janvier 2027) et le Regular Decision (5 janvier 2027).",
+      "deadline": "2027-01-05",
+      "keyDates": [
+        {
+          "date": "2027-01-01",
+          "label": "Date limite Early Decision II (23 h 59, heure de New York)"
+        },
+        {
+          "date": "2027-01-05",
+          "label": "Date limite Regular Decision (23 h 59, heure de New York)"
+        },
+        {
+          "date": "2027-01-10",
+          "label": "Date limite du CSS Profile (Early Decision II)"
+        },
+        {
+          "date": "2027-02-01",
+          "label": "Date limite du CSS Profile (Regular Decision)"
+        },
+        {
+          "date": "2027-02-15",
+          "label": "Décision Early Decision II"
+        },
+        {
+          "date": "2027-04-01",
+          "label": "Décision Regular Decision"
+        }
+      ],
+      "applyMode": "Dépôt via la Common Application. Pour l'entrée de l'automne 2027 : Early Decision I clos (1er novembre 2026) ; Early Decision II le 1er janvier 2027 (décision le 15 février) ; Regular Decision le 5 janvier 2027 (décision le 1er avril). CSS Profile pour l'aide : 10 janvier 2027 (Early Decision II) et 1er février 2027 (Regular Decision). Heures : 23 h 59, côte Est des États-Unis. Contact aide financière : nyuad.financial.support@nyu.edu.",
+      "usualPeriod": "Dépôt de novembre à début janvier ; décisions de décembre à avril",
+      "sessionLabel": "Entrée automne 2027",
+      "eligibility": "Candidats de fin d'études secondaires, y compris internationaux. La page ne fixe pas de restriction de nationalité pour l'admission. Test d'anglais requis pour la plupart des candidats non anglophones. Documents officiels signés par le registraire ou portant le sceau de l'établissement, avec traduction par un responsable de l'école ou une agence agréée si non rédigés en anglais ; le nom doit correspondre au passeport ou à l'acte de naissance. Les aides de NYUAD pour les non-Émiratis sont toutes fondées sur les besoins financiers démontrés. NYU reste facultatif (test-optional) pour les tests SAT/ACT jusqu'au cycle de candidature 2027-2028.",
+      "tips": "Dépose ta Common Application environ un mois avant la date limite du tour choisi, comme le conseille NYUAD. Prépare ton CSS Profile en avance : il tombe avant les dates de notification. N'envoie pas de documents financiers supplémentaires sauf demande du bureau d'aide. Les dates limites de janvier 2027 sont proches : si tu vises l'automne 2027, prépare dès maintenant ta Common Application et ton CSS Profile.",
+      "sourceNote": "Source : nyuad.nyu.edu (pages Apply et Key Dates and Deadlines), consultées le 14 décembre 2026.",
+      "_source": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html ; https://nyuad.nyu.edu/en/apply/undergraduate/apply.html (lues)",
+      "_note": "Dates 2027 confirmées pour l'entrée automne 2027 (promotion 2031) ; Early Decision I déjà clos ; la note « année non précisée » est levée."
+    },
+    {
+      "slug": "admission-hbku-master-doctorat-qatar",
+      "keyDates": [
+        {
+          "date": "2026-10-01",
+          "label": "Ouverture des candidatures de master et de doctorat"
+        },
+        {
+          "date": "2027-02-01",
+          "label": "Date limite pour les candidats internationaux (master, doctorat)"
+        }
+      ],
+      "sourceNote": "Source : hbku.edu.qa (pages Admissions et Scholarship), consultées le 14 décembre 2026.",
+      "_source": "https://www.hbku.edu.qa/en/admissions ; https://www.hbku.edu.qa/scholarship (lues)",
+      "_note": "Dates et allocations (7 000 QAR master, 9 000 QAR doctorat, 21 et 45 mois) confirmées ; ajout des dates clés. Les frais de dossier de 250 QAR n'étaient pas sur les pages relues aujourd'hui."
+    },
+    {
+      "slug": "bourse-khalifa-university-doctorat-emirats",
+      "benefits": "Bourse attribuée pendant l'admission, sans dossier séparé. Voie Research Path (doctorat à temps plein, avec engagement de travailler ensuite pour l'université ou une entité désignée, pour une durée égale aux études) : niveaux I et II, scolarité complète ; niveau III, 75 % de réduction ; niveau IV, 50 % avec logement gratuit si éligible. Allocation de base de 20 000 AED par mois aux niveaux I à III, plus un complément de 20 000 AED (I) ou 10 000 AED (II) soumis à approbation et progression. Voie Study Path (sans engagement) : niveau I, scolarité complète et 4 000 AED par mois ; niveau II, 75 % et 2 000 AED ; niveaux III et IV, 50 % et 25 %, sans allocation ; logement gratuit pour les étudiants éligibles à temps plein. Dans tous les cas : assurance santé, vols aller-retour pour les étudiants venant de l'étranger et frais de visa.",
+      "keyDates": [
+        {
+          "date": "2027-02-01",
+          "label": "Date limite de candidature au doctorat (automne 2027)"
+        }
+      ],
+      "sourceNote": "Source : ku.ac.ae (admissions de troisième cycle et page de la bourse pour étudiants internationaux), consultées le 14 décembre 2026.",
+      "_source": "https://www.ku.ac.ae/postgraduate-admissions ; https://www.ku.ac.ae/scholarship/graduate-research-teaching-scholarship-for-international-students (lues)",
+      "_note": "Avantages corrigés : l'ancienne formule « frais de scolarité complets à 50 % de réduction » était confuse ; niveaux détaillés selon la page officielle. Date limite 1er février 2027, frais 200 AED et conditions confirmés."
+    },
+    {
+      "slug": "bourse-yenching-academy-chine",
+      "summary": "Master interdisciplinaire de deux ans en études chinoises à l'Université de Pékin, avec la bourse Yenching (scolarité, logement, allocation mensuelle). L'appel pour l'entrée de septembre 2027 a été clos le 30 novembre 2026 (9 h, heure de Pékin) : prépare la prochaine session.",
+      "sessionLabel": "Entrée sept. 2027 (clos le 30 nov. 2026)",
+      "sourceNote": "Date limite du 30 novembre 2026 relevée sur la page admissions de l'Académie (extrait de recherche) ; le site était inaccessible depuis nos serveurs le 14 décembre 2026. Prochaine session non annoncée.",
+      "_source": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm (timeout), extraits de recherche du 14 décembre 2026",
+      "_note": "Fiche non rouverte sur le site officiel (timeout) : seule la formulation « candidatures ouvertes » est retirée car la date limite du 30 novembre 2026 est dépassée. Le reste du contenu n'a pas pu être relu."
+    },
+    {
+      "slug": "bourse-mext-japon",
+      "sessionLabel": "Appel 2027 clos le 1er juin 2026",
+      "sourceNote": "Vérifié sur studyinjapan.go.jp le 14 décembre 2026 (catégories, âge, passage par l'ambassade). Dernier appel : dossiers à l'ambassade du Japon à Dakar jusqu'au 1er juin 2026 (extrait de sa page). Prochain appel non publié.",
+      "_source": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/ (lue) ; page de l'ambassade du Japon au Sénégal (403 robot, extrait de recherche : appel du 20 avril 2026, dépôt jusqu'au 1er juin 2026)",
+      "_note": "Limites d'âge confirmées (recherche et formation d'enseignants moins de 35 ans ; licence, KOSEN, formation spécialisée moins de 25 ans). Calendrier de l'appel 2027 vu seulement en extrait de recherche."
+    },
+    {
+      "slug": "bourse-gks-coree",
+      "eligibility": "Avoir une nationalité éligible fixée par le NIIED pour la voie « ambassade » (pour le master et le doctorat 2026, le Sénégal figurait dans la liste, avec 4 places) ; toi et tes deux parents ne devez pas avoir la nationalité coréenne. Licence (GKS-U) : moins de 25 ans, diplôme du secondaire obtenu ou à venir. Master et doctorat (GKS-G) : moins de 40 ans, licence (pour le master) ou master (pour le doctorat) obtenu ou à venir avant fin juillet de l'année de l'appel, avec une moyenne d'au moins 80 % ou un classement dans les 20 % premiers (ou 2,64/4 environ). La voie « université » existe aussi, avec des dates fixées par chaque université.",
+      "ageLimit": "Moins de 25 ans (licence) ; moins de 40 ans (master, doctorat)",
+      "benefits": "Billet d'avion aller en classe économique, frais de scolarité (jusqu'à 5 millions de wons par an), frais de cours de coréen (5,2 millions de wons), allocation mensuelle (environ 14,4 millions de wons par an pendant l'année de coréen et 16,56 millions de wons par an en cursus, soit 1,2 et 1,38 million par mois), assurance. Durée type : master 3 ans (1 an de coréen + 2 ans), doctorat 4 ans (1 an + 3 ans). Budget soumis aux fonds disponibles.",
+      "usualPeriod": "Voie ambassade : licence mi-fin septembre (2027 : 15-30 sept. 2026) ; master et doctorat mi-fin février (2026 : 12-25 fév.)",
+      "sourceNote": "Sources : studyinkorea.go.kr, avis 2027 de l'ambassade (GKS-U) et guide GKS-G 2026 du NIIED, consultés le 14 décembre 2026. Quota 2027 du Sénégal non confirmé : vois l'ambassade de Corée à Dakar.",
+      "_source": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1 ; https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813 ; https://www.mofa.go.kr/ke-en/brd/m_10538/view.do?seq=761541 ; guide GKS-G 2026 (PDF lu : Sénégal quota 4, voie ambassade 12-25 février 2026)",
+      "_note": "Calendrier précisé (GKS-U 2027 voie ambassade 15-30 septembre 2026, clos ; GKS-G voie ambassade février, appel 2027 à venir). Sénégal confirmé dans le guide GKS-G 2026 (quota 4), pas encore dans un guide 2027."
+    },
+    {
+      "slug": "bourse-turkiye-burslari",
+      "eligibility": "Ouvert aux ressortissants de tous les pays sauf les citoyens turcs (et ceux qui ont perdu la nationalité turque). Être diplômé ou en passe de l'être avant août de l'année de l'appel. Moyenne minimale : 70 % pour l'associate et la licence, 75 % pour le master et le doctorat, 90 % pour la médecine, la dentisterie et la pharmacie. Âge : moins de 21 ans (associate, licence), moins de 30 ans (master), moins de 35 ans (doctorat), moins de 50 ans (bourse de recherche). Ne pas être déjà inscrit dans une université turque au même niveau. Sans certificat de turc C1, une année de turc est obligatoire (niveau C1 à atteindre en fin d'année).",
+      "ageLimit": "Moins de 21 ans (licence) ; 30 ans (master) ; 35 ans (doctorat) ; 50 ans (recherche)",
+      "documents": [
+        "Carte d'identité ou passeport valide",
+        "Photo de moins d'un an",
+        "Diplôme ou attestation provisoire de fin d'études",
+        "Relevé de notes",
+        "Résultats d'examens nationaux ou internationaux (SAT, GRE, GMAT) si le programme l'exige",
+        "Certificat de langue (TOEFL, DELF, etc.) si exigé",
+        "Doctorat : sujet de recherche et texte de recherche antérieur"
+      ],
+      "usualPeriod": "Candidatures en ligne du 10 janvier au 20 février ; évaluation mars-avril, entretiens avril-juin, résultats début août",
+      "sourceNote": "Source : turkiyeburslari.gov.tr (calendrier, critères, annonce 2026 : 10 janvier - 20 février 2026), consultée le 14 décembre 2026. Appel 2027 pas encore publié.",
+      "_source": "https://turkiyeburslari.gov.tr/calendar ; https://turkiyeburslari.gov.tr/scholarshipsprograms ; https://turkiyeburslari.gov.tr/applysteps ; https://turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121 (lues)",
+      "_note": "Eligibilité précisée (âges et moyennes par niveau, exclusion des citoyens turcs, année de turc C1) ; calendrier annuel confirmé. L'appel 2027 est attendu en janvier, non annoncé au 14 décembre 2026."
+    },
+    {
+      "slug": "bourse-universite-islamique-medine-licence",
+      "eligibility": "Bourse complète (« externe ») : ne pas résider en Arabie saoudite ; âge de 17 à 25 ans ; diplôme du secondaire (filière scientifique pour les facultés scientifiques) de moins de cinq ans ; bonne conduite, sans exclusion disciplinaire d'une autre université ; ne pas avoir reçu de bourse d'un autre établissement saoudien ; lettre de recommandation d'un organisme ou d'une personnalité reconnue de ton pays ; aptitude médicale ; réussite aux examens d'entrée annoncés. Faculté du Coran : mémorisation complète du Coran, vérifiée à l'oral. Facultés scientifiques : preuve d'anglais si tes études n'étaient pas en anglais. L'enseignement est en arabe dans les facultés théoriques et en anglais dans les facultés scientifiques. Aucune restriction de nationalité n'est mentionnée.",
+      "benefits": "Bourse complète en licence à temps plein, sans frais : allocation mensuelle, indemnité d'arrivée équivalente à deux mois, indemnité de fin d'études équivalente à trois mois pour l'envoi des livres, billet d'avion en classe économique à tarif réduit à la fin de chaque année universitaire (si personne d'autre ne le fournit), logement universitaire et repas subventionnés. Les montants ne sont pas publiés dans le guide.",
+      "documents": [
+        "Copie du diplôme du secondaire",
+        "Relevé de notes",
+        "Copie du passeport",
+        "Acte de naissance ou preuve d'âge",
+        "Extrait de casier judiciaire",
+        "Certificat médical (bonne santé, pas de maladie infectieuse ni de handicap)",
+        "Deux recommandations académiques d'organismes ou de personnalités reconnus de ton pays",
+        "Photo récente",
+        "Preuve d'anglais (facultés scientifiques)"
+      ],
+      "applyMode": "Candidature uniquement sur la plateforme « Study in Saudi Arabia » (studyinsaudi.moe.gov.sa), pendant la période d'ouverture annoncée par l'université. Joins les pièces justificatives et conserve les numéros de référence : sans elles, la candidature n'est pas prise en compte. L'université n'a aucun bureau ni agent autorisé à recevoir des candidatures : méfie-toi des intermédiaires.",
+      "resources": [
+        {
+          "label": "Guide d'admission 2026-2027 (1448 H) de l'université, en anglais (PDF)",
+          "url": "https://iu.edu.sa/media/%D8%B9%D9%85%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D9%82%D8%A8%D9%88%D9%84%20%D9%88%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84/Undergraduate%20Admission%20Guide%20-%201448.pdf"
+        }
+      ],
+      "sourceNote": "Source : iu.edu.sa et guide d'admission 1448 H, consultés le 14 décembre 2026. Dates de la prochaine période d'ouverture non trouvées (dernier appel externe lu : entrée 1447 H, annoncé au printemps 2025).",
+      "_source": "https://iu.edu.sa/en-us ; guide d'admission 1448 H (PDF lu)",
+      "_note": "Conditions, avantages et documents précisés d'après le guide 1448 H (2 recommandations, indemnités, pas d'agents). Pas de nouvelle date d'ouverture publiée."
+    }
+  ],
+  "verified": [
+    "bourse-schwarzman-scholars-tsinghua",
+    "bourse-qatar-university-etudiants-internationaux-licence"
+  ],
+  "publish": [
+    "bourse-gouvernement-chinois-csc",
+    "bourse-taiwan-moe-icdf"
+  ]
+}

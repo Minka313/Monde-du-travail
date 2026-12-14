@@ -1,0 +1,585 @@
+{
+  "corrections": [
+    {
+      "slug": "concours-ept-thies",
+      "openingDate": "2026-02-05",
+      "deadline": "2026-04-22",
+      "keyDates": [
+        {
+          "date": "2026-02-05",
+          "label": "Ouverture des candidatures (le calendrier du site indique le 2 février)"
+        },
+        {
+          "date": "2026-04-22",
+          "label": "Date limite de dépôt des dossiers (reportée du 15 au 22 avril)"
+        },
+        {
+          "date": "2026-06-13",
+          "label": "Concours écrit (15 h – 18 h, toutes les régions)"
+        }
+      ],
+      "usualPeriod": "Candidatures de février à avril · concours écrit mi-juin (session 2026 : dépôt jusqu'au 22 avril, concours le 13 juin)",
+      "sourceNote": "Source : concours.ept.edu.sn (dates importantes, communiqué) et ept.edu.sn, consultés le 14 décembre 2026. Session 2026 terminée, session 2027 non annoncée. Les pages officielles divergent sur certaines dates (voir le site).",
+      "_source": "https://concours.ept.edu.sn ; https://concours.ept.edu.sn/communique/ ; https://fd.ept.edu.sn/wp-content/uploads/2026/02/Councours.pdf ; https://ept.edu.sn/concours-d-entree-a-l-ept/",
+      "_note": "Date limite 15 avril -> 22 avril 2026 (bandeau « Nouvelle date » sur concours.ept.edu.sn ; le communiqué PDF indique 13 avril à 15 h). Ouverture : communiqué = jeudi 5 février, calendrier = 2 février ; 5 février retenu. La FAQ de ept.edu.sn (1er mars-30 mai) est contredite par les pages dédiées au concours. Frais 7 000 FCFA, 22 ans max au 1er octobre 2026, séries S1-S3, STIDD, T1, T2, épreuves QCM 3 h confirmés. Ouvert aux Sénégalais et aux étrangers résidents."
+    },
+    {
+      "slug": "concours-ensa-thies",
+      "documents": [
+        "Adresse e-mail valide",
+        "Numéro de téléphone Orange Money provisionné du montant des frais (7 500 FCFA)",
+        "Admissibles (entretien) : photocopie légalisée de la CNI, photocopie légalisée du relevé de notes du bac, CNI, relevés de notes de Seconde, Première et Terminale"
+      ],
+      "exams": [
+        {
+          "subject": "Mathématiques",
+          "duration": "2 h"
+        },
+        {
+          "subject": "Sciences de la vie et de la Terre",
+          "duration": "2 h"
+        },
+        {
+          "subject": "Physique et chimie",
+          "duration": "2 h"
+        },
+        {
+          "subject": "Entretien avec le jury (admissibles)"
+        }
+      ],
+      "details": "L'ENSA de Thiès forme des ingénieurs en agronomie, productions végétales et animales, génie rural, économie agricole et développement rural. La candidature se fait uniquement en ligne sur la plateforme du concours (concoursensa.com lors de la session 2026). Il faut une adresse e-mail valide et un numéro Orange Money avec 7 500 FCFA disponibles. Session 2026 : écrits le samedi 30 mai à partir de 7 h 30 (mathématiques et SVT le matin, physique-chimie l'après-midi), puis entretien avec le jury pour les admissibles. À la rentrée d'octobre 2026, la 46e promotion comptait 66 admis inscrits.",
+      "selectionSteps": [
+        {
+          "title": "Candidature en ligne",
+          "detail": "Remplis le formulaire jusqu'à la validation, avant la mi-mai habituellement (15 mai en 2026, minuit)."
+        },
+        {
+          "title": "Paiement des frais",
+          "detail": "Paie 7 500 FCFA par Orange Money."
+        },
+        {
+          "title": "Épreuves écrites",
+          "detail": "Mathématiques, SVT et physique-chimie (2 h chacune), le même jour, dans les centres du territoire (30 mai en 2026)."
+        },
+        {
+          "title": "Entretien avec le jury",
+          "detail": "Réservé aux admissibles, avec le dossier légalisé demandé (CNI, relevé du bac, relevés de Seconde, Première et Terminale) : il décide de l'admission définitive."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Quelles séries sont acceptées ?",
+          "answer": "S1, S2, S3, S4 et S5, pour les élèves de Terminale comme pour les bacheliers, de nationalité sénégalaise."
+        },
+        {
+          "question": "Quelle est la limite d'âge ?",
+          "answer": "22 ans au plus au 1er janvier de l'année du concours (nés avant le 1er janvier 2004 exclus pour la session 2026)."
+        },
+        {
+          "question": "Quelles sont les épreuves ?",
+          "answer": "Mathématiques, SVT et physique-chimie à l'écrit, puis un entretien avec le jury pour les admissibles."
+        }
+      ],
+      "contact": "Questions sur le concours : gestionnaire@concoursensa.com (indiqué sur la page officielle du concours) ; formulaire de contact sur ensath.sn",
+      "resources": [
+        {
+          "label": "Site officiel de l'ENSA de Thiès",
+          "url": "https://ensath.sn"
+        },
+        {
+          "label": "Plateforme du concours (session 2026)",
+          "url": "https://concoursensa.com/index.php"
+        }
+      ],
+      "sourceNote": "Source : page officielle du concours (concoursensa.com) et ensath.sn, consultées le 14 décembre 2026. Session 2026 terminée (30 mai) ; l'appel 2027 n'est pas publié.",
+      "_source": "https://concoursensa.com/index.php ; https://ensath.sn/admission/ ; https://ensath.sn/2026/10/30/accueil-de-la-46eme-promotion-de-lensa-lagriculture-de-demain-commence-aujourdhui/",
+      "_note": "Dates 15 mai / 30 mai 2026, frais 7 500 FCFA, 22 ans au 1er janvier, séries S1-S5, nationalité sénégalaise confirmés. Ajoutés : épreuves (maths, SVT, physique-chimie 2 h), entretien des admissibles et pièces demandées, contact, 66 admis de la 46e promotion. L'avis officiel PDF (concoursensa.com/web/docs/doc_218.pdf) n'a pas pu être lu (redirection publicitaire)."
+    },
+    {
+      "slug": "concours-cesti",
+      "eligibility": "Bacheliers (ou diplôme équivalent) et élèves de Terminale sous réserve du bac. Professionnels : bac et au moins 2 ans d'expérience (en journalisme : 2 ans d'exercice du métier de journaliste). Communication et production audiovisuelle : aussi les titulaires d'une licence 1 ou 2 dans ces domaines (ou équivalent). Agents de l'État : dossier par voie hiérarchique.",
+      "ageLimit": "Bacheliers : 18 ans au moins et 24 ans au plus. Professionnels du journalisme : 30 ans au plus. Communication et production audiovisuelle : pas de limite d'âge pour les titulaires d'une licence 1 ou 2 ni pour les professionnels.",
+      "benefits": "Selon le CESTI, la formation initiale est gratuite pour les nouveaux bacheliers ; la formation continue (professionnels, titulaires de licence) est payante. Licences de 3 ans en journalisme, communication et production audiovisuelle.",
+      "details": "Le CESTI, école de l'UCAD à Dakar, propose des licences de 3 ans en journalisme, en communication et en production audiovisuelle, ainsi qu'un master et un doctorat. L'entrée se fait par concours. Pour les bacheliers et élèves de Terminale, l'âge doit être compris entre 18 et 24 ans. Les professionnels (bac et 2 ans d'expérience) et, en communication et production audiovisuelle, les titulaires d'une licence 1 ou 2 peuvent aussi candidater. Les agents de l'État déposent leur dossier par voie hiérarchique. Les conditions détaillées sont publiées par filière sur cesti.ucad.sn.",
+      "faq": [
+        {
+          "question": "Quel âge faut-il avoir ?",
+          "answer": "Pour les bacheliers et élèves de Terminale : entre 18 et 24 ans. Pour les professionnels du journalisme : 30 ans au plus. En communication et production audiovisuelle, pas de limite d'âge pour les titulaires d'une licence 1 ou 2 et pour les professionnels."
+        },
+        {
+          "question": "Puis-je candidater en Terminale ?",
+          "answer": "Oui, sous réserve de l'obtention du bac : tu fournis alors les relevés de Seconde et Première et le certificat de scolarité."
+        },
+        {
+          "question": "La formation est-elle payante ?",
+          "answer": "Selon le site du CESTI, la formation initiale est gratuite pour les nouveaux bacheliers. La formation continue est payante."
+        }
+      ],
+      "sourceNote": "Source : cesti.ucad.sn (pages des 3 filières, résultats du 24 septembre 2026), consultées le 14 décembre 2026. Dates d'inscription, frais et pièces de la session 2026 non relus sur le site : conservés.",
+      "_source": "https://cesti.ucad.sn/formations/journalisme/ ; https://cesti.ucad.sn/formations/communication/ ; https://cesti.ucad.sn/formations/production-audiovisuelle/ ; https://cesti.ucad.sn/2026/09/24/resultats-du-concours-dentree-2026-au-cesti-journalisme/",
+      "_note": "Âge 17-24 -> 18-24 ans (bacheliers) ; professionnels : 4 ans d'expérience -> 2 ans, avec 30 ans max en journalisme ; niveau licence = licence 1 ou 2 en communication/audiovisuel ; gratuité de la formation initiale pour les nouveaux bacheliers ajoutée. Résultats 2026 (niveau bac et master en journalisme) publiés le 24/09/2026. Frais 10 000/10 100 FCFA et dates de dépôt 2026 non reconfirmés."
+    },
+    {
+      "slug": "concours-ensetp-ucad",
+      "sessionLabel": "Session 2026-2027",
+      "openingDate": "2026-04-28",
+      "deadline": "2026-06-08",
+      "keyDates": [
+        {
+          "date": "2026-04-28",
+          "label": "Ouverture du dépôt des dossiers"
+        },
+        {
+          "date": "2026-06-08",
+          "label": "Clôture du dépôt des dossiers"
+        },
+        {
+          "date": "2026-06-25",
+          "label": "Test d'admissibilité (reporté du 11 juin)"
+        },
+        {
+          "date": "2026-07-31",
+          "label": "Publication des résultats et de la liste d'attente"
+        }
+      ],
+      "usualPeriod": "Dépôt de fin avril à début juin · test mi-juin ou fin juin (session 2026-2027 : test le 25 juin après report du 11 juin)",
+      "eligibility": "Élèves de Terminale des séries S1, S2, S3, STIDD, T1, T2, bacheliers de ces séries, ou titulaires (ou inscrits dans une formation menant à) un diplôme équivalent au bac.",
+      "documents": [
+        "Demande manuscrite adressée au directeur de l'ENSETP",
+        "Copie légalisée de la carte nationale d'identité",
+        "Copie légalisée du diplôme ou de l'attestation du baccalauréat",
+        "Certificat de scolarité de l'année en cours (élèves de Terminale)",
+        "Formulaire d'inscription (scolarité de l'ENSETP ou ensetp.ucad.sn)",
+        "Reçu du versement des 5 000 FCFA de frais de dossier"
+      ],
+      "fees": "5 000 FCFA, non remboursables (à verser à l'ENSETP ou par transfert)",
+      "exams": [
+        {
+          "subject": "Élèves et bacheliers S1 ou S2 : mathématiques, physique, français"
+        },
+        {
+          "subject": "Élèves et bacheliers S3, STIDD, T1, T2 : mathématiques, construction mécanique ou électrotechnique, français"
+        }
+      ],
+      "applyMode": "Dépôt à la scolarité de l'ENSETP (cité Claudel, Corniche Ouest, en face de l'hôtel Terrou-Bi) ou envoi par e-mail à concours.ensetp@ucad.edu.sn. La bourse n'est pas automatique.",
+      "contact": "Scolarité de l'ENSETP : M. Lat Niang 78 454 18 40 · Mme Awa Sy 77 438 91 58 · concours.ensetp@ucad.edu.sn",
+      "details": "L'ENSETP, école de l'UCAD, forme des enseignants et des professionnels du technique à travers des licences en construction et ouvrages, systèmes électro-énergétiques, et mécanique et procédés de fabrication. Session 2026-2027 : test d'admissibilité le 25 juin 2026 (report du 11 juin) à Dakar (ENSETP), Thiès (LTP François Xavier Ndione), Saint-Louis (LTAP), Tambacounda (LETFP), Diourbel (LTAB) et Ziguinchor (BST). Résultats et liste d'attente publiés le 31 juillet 2026. La bourse n'est pas automatique.",
+      "selectionSteps": [
+        {
+          "title": "Retrait du formulaire",
+          "detail": "Télécharge le formulaire d'inscription sur ensetp.ucad.sn ou retire-le à la scolarité."
+        },
+        {
+          "title": "Dépôt du dossier",
+          "detail": "Dépose les pièces à la scolarité ou envoie-les par e-mail, avec le reçu des 5 000 FCFA (2026 : du 28 avril au 8 juin)."
+        },
+        {
+          "title": "Test d'admissibilité",
+          "detail": "Épreuves écrites choisies selon ta série (S1/S2 : maths, physique, français ; S3, STIDD, T1, T2 : maths, construction mécanique ou électrotechnique, français), dans l'un des six centres."
+        },
+        {
+          "title": "Résultats",
+          "detail": "Listes principales par licence et liste d'attente publiées sur ensetp.ucad.sn (31 juillet en 2026)."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Quelles séries sont acceptées ?",
+          "answer": "S1, S2, S3, STIDD, T1 et T2, ou un diplôme équivalent au bac."
+        },
+        {
+          "question": "Combien coûtent les frais de dossier ?",
+          "answer": "5 000 FCFA, non remboursables."
+        },
+        {
+          "question": "Où passe-t-on le test ?",
+          "answer": "À Dakar (ENSETP), Thiès, Saint-Louis, Tambacounda, Diourbel ou Ziguinchor, selon l'avis de la session."
+        },
+        {
+          "question": "La bourse est-elle automatique ?",
+          "answer": "Non, elle n'est pas automatique."
+        }
+      ],
+      "tips": "Prépare tes copies légalisées de la CNI et du diplôme avant le dépôt. Si tu es en Terminale, joins le certificat de scolarité. Révise les épreuves de ta série : maths, physique, français ou construction mécanique/électrotechnique selon le cas. Pour toute question, appelle la scolarité (78 454 18 40).",
+      "sourceNote": "Source : avis officiel du 27 avril 2026, communiqué de report du 20 mai 2026 et résultats du 31 juillet 2026 sur ensetp.ucad.sn, consultés le 14 décembre 2026. Session 2026-2027 terminée ; appel suivant non annoncé.",
+      "_source": "https://ensetp.ucad.sn/fr/concours-dentree-en-1ere-annee-de-licence-en-construction-et-ouvrages-licence-en-systemes-electro-0 ; https://ensetp.ucad.sn/fr/resultats-du-concours-dentree-en-premiere-annee-de-licence-2026-co-see-mecapro",
+      "_note": "Session 2026-2027 ajoutée (avis PDF n°257 du 27/04/2026 et communiqué de report n°321 du 20/05/2026 lus) : dépôt 28/04-08/06, test reporté du 11 au 25 juin, résultats 31 juillet. Frais 5 000 FCFA et séries S1, S2, S3, STIDD, T1, T2 confirmés. Contact remplacé (anciens numéros plus publiés). Épreuves, centres et pièces ajoutés."
+    },
+    {
+      "slug": "concours-esea-ucad",
+      "sessionLabel": "Session 2026-2027",
+      "openingDate": "2026-07-17",
+      "deadline": "2026-08-29",
+      "keyDates": [
+        {
+          "date": "2026-07-17",
+          "label": "Ouverture du dépôt des dossiers"
+        },
+        {
+          "date": "2026-08-29",
+          "label": "Clôture du dépôt des dossiers"
+        },
+        {
+          "date": "2026-09-08",
+          "label": "Épreuves écrites (8 et 9 septembre, à l'ESEA)"
+        },
+        {
+          "date": "2026-10-05",
+          "label": "Publication de la liste des admissibles"
+        },
+        {
+          "date": "2026-10-07",
+          "label": "Épreuves orales des admissibles (7 au 9 octobre)"
+        }
+      ],
+      "usualPeriod": "Dépôts de juillet à fin août ou début septembre · écrits en septembre · oraux début octobre",
+      "ageLimit": "24 ans au plus au 31 décembre de l'année du concours (31 décembre 2026 pour la session 2026-2027).",
+      "eligibility": "Bacheliers sénégalais des séries L, S et STEG. L'inscription à l'ESEA n'autorise pas la double inscription dans une autre structure de formation la même année.",
+      "details": "L'ESEA propose des formations de 4 ans dans trois filières : aménagement du territoire, environnement et gestion urbaine (ATEGU), développement communautaire et formation (DECOF, avec deux options : inspecteurs de l'animation du développement ou médiateurs pédagogiques) et planification économique et gestion des organisations (PEGO). Le concours comprend une épreuve de culture générale commune, une épreuve de spécialité et une épreuve de mathématiques (niveau Terminale L pour ATEGU et DECOF, niveau Terminale S ou STEG pour PEGO), puis des oraux pour les admissibles. L'admission définitive est prononcée après les oraux, selon les places disponibles.",
+      "selectionSteps": [
+        {
+          "title": "Dépôt en ligne",
+          "detail": "Sur concours.ucad.sn, en précisant la filière (ATEGU, DECOF ou PEGO) dans ta demande manuscrite (2026 : du 17 juillet au 29 août)."
+        },
+        {
+          "title": "Épreuves écrites",
+          "detail": "Culture générale, épreuve de spécialité et mathématiques, dans les locaux de l'ESEA (8 et 9 septembre en 2026)."
+        },
+        {
+          "title": "Oraux",
+          "detail": "Réservés aux admissibles, qui fournissent avant les oraux leur casier judiciaire et leur certificat de nationalité (7 au 9 octobre en 2026)."
+        },
+        {
+          "title": "Admission définitive",
+          "detail": "Prononcée à l'issue des oraux, dans la limite des places disponibles."
+        }
+      ],
+      "sourceNote": "Source : appel à candidatures 2026-2027 et avis du 5 octobre 2026 sur esea.ucad.sn, consultés le 14 décembre 2026. Session terminée ; l'appel suivant n'est pas annoncé.",
+      "_source": "https://esea.ucad.sn/?q=actualit%C3%A9s/esea-concours-direct-dentr%C3%A9e-2026-2027 ; https://esea.ucad.sn/?q=actualit%C3%A9s/liste-des-admissibles-aux-concours-direct-2026-2027",
+      "_note": "Calendrier 2026-2027 maintenant publié : dépôt 17 juillet-29 août 2026, écrits 8-9 septembre, admissibles 5 octobre, oraux 7-9 octobre. Frais 10 000 FCFA (InTouch), séries L/S/STEG, 24 ans au 31/12/2026, pièces et épreuves confirmés."
+    },
+    {
+      "slug": "concours-ebad-ucad",
+      "sessionLabel": "Session 2026",
+      "openingDate": "2026-03-26",
+      "deadline": "2026-07-25",
+      "keyDates": [
+        {
+          "date": "2026-03-26",
+          "label": "Ouverture des registres"
+        },
+        {
+          "date": "2026-07-25",
+          "label": "Clôture des registres"
+        },
+        {
+          "date": "2026-07-29",
+          "label": "Test de présélection (14 h : Dakar, Kaolack, Ziguinchor)"
+        },
+        {
+          "date": "2026-10-29",
+          "label": "Épreuves orales des admissibles (29 et 30 octobre, à l'EBAD)"
+        }
+      ],
+      "usualPeriod": "Session 2026 : inscriptions du 26 mars au 25 juillet, test le 29 juillet, oraux les 29 et 30 octobre (la session 2024 avait eu lieu d'avril à juin)",
+      "eligibility": "Bacheliers sénégalais de 2024 et 2025 et élèves en classe de Terminale (session 2026).",
+      "fees": "10 000 FCFA, plus les frais Wave (paiement par Wave uniquement), non remboursables",
+      "documents": [
+        "Demande manuscrite adressée au directeur de l'EBAD",
+        "Photocopie légalisée du relevé de notes du bac",
+        "Certificat de scolarité (élèves de Terminale)",
+        "Photocopie légalisée de la carte nationale d'identité",
+        "Justificatif du paiement des droits d'inscription",
+        "Formulaire de candidature (ebad.ucad.sn)"
+      ],
+      "applyMode": "Dossier complet en version papier, déposé dans le lieu choisi pour le concours : scolarité de l'EBAD (Dakar), lycée Valdiodio Ndiaye (Kaolack) ou inspection d'académie de Ziguinchor. Les candidats passent le test dans le centre indiqué sur leur convocation (Dakar, Kaolack ou Ziguinchor, lycée Djignabo).",
+      "contact": "scolarite.ebad@ucad.edu.sn · scolarité de l'EBAD (Dakar) : Mme Coura Touré, 77 515 02 56",
+      "selectionSteps": [
+        {
+          "title": "Dépôt du dossier",
+          "detail": "Dépose le dossier papier à la scolarité de l'EBAD (Dakar), au lycée Valdiodio Ndiaye (Kaolack) ou à l'inspection d'académie de Ziguinchor, avec le justificatif de paiement."
+        },
+        {
+          "title": "Test de présélection",
+          "detail": "Épreuves écrites dans le centre de ta convocation : Dakar, Kaolack ou Ziguinchor (29 juillet 2026, 14 h)."
+        },
+        {
+          "title": "Épreuves orales",
+          "detail": "Pour les candidats admissibles à l'écrit. Session 2026 : les oraux ont eu lieu les 29 et 30 octobre 2026 à l'EBAD."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Qui peut candidater ?",
+          "answer": "Pour la session 2026 : les bacheliers sénégalais de 2024 ou 2025 et les élèves de Terminale."
+        },
+        {
+          "question": "Où passer le test ?",
+          "answer": "À l'EBAD (Dakar), au lycée Valdiodio Ndiaye (Kaolack) ou au lycée Djignabo (Ziguinchor), selon ta convocation."
+        },
+        {
+          "question": "Quelles pièces faut-il ?",
+          "answer": "Une demande manuscrite au directeur, le relevé de notes du bac et la CNI légalisés, le certificat de scolarité si tu es en Terminale, le justificatif de paiement et le formulaire de candidature."
+        }
+      ],
+      "tips": "Télécharge le formulaire de candidature sur ebad.ucad.sn et fais légaliser tes copies avant la date limite. Choisis le lieu de dépôt et de composition le plus proche de chez toi : Dakar, Kaolack ou Ziguinchor. Le paiement se fait uniquement par Wave.",
+      "sourceNote": "Source : page officielle du test de présélection (17 avril 2026) et avis des admissibles sur ebad.ucad.sn, consultés le 14 décembre 2026. Session 2026 terminée ; l'appel suivant n'est pas annoncé.",
+      "_source": "https://ebad.ucad.sn/content/test-de-preselection-des-bacheliers-senegalais ; https://ebad.ucad.sn/content/avis-aux-candidats-admissibles-au-concours-dentr%C3%A9e-%C3%A0-lebad",
+      "_note": "Calendrier de la session 2026 maintenant lu : registres du 26 mars au 25 juillet, test le 29 juillet à 14 h, oraux 29-30 octobre. Ajout du centre de Ziguinchor (lycée Djignabo) et du dépôt à l'inspection d'académie de Ziguinchor. Frais 10 000 FCFA + frais Wave. Contact rétabli à scolarite.ebad@ucad.edu.sn (adresse de la page officielle)."
+    },
+    {
+      "slug": "concours-esp-dakar-dut",
+      "series": [
+        "S1",
+        "S2",
+        "S3",
+        "F6",
+        "F7",
+        "T1",
+        "T2",
+        "STIDD",
+        "G",
+        "L2"
+      ],
+      "details": "Le concours donne accès aux diplômes universitaires de technologie (DUT) de l'ESP : analyses biologiques, génie chimique, industries alimentaires, génie biomédical, génie civil, génie électrique, génie mécanique, informatique, télécommunications et réseaux, gestion. Les épreuves communes sont les mathématiques, le français et l'anglais. Selon l'option s'ajoutent chimie-biologie-physique, physique-électricité ou économie. Chaque option est ouverte à des séries précises du bac. Session 2026-2027 : 22 centres ouverts (dont Dakar, Thiès, Saint-Louis, Ziguinchor, Kolda, Sédhiou, Kaolack, Tambacounda, Kédougou), convocation le 6 juin 2026 à 14 h 30 avec une pièce d'identité ; seule la calculatrice non programmable est autorisée.",
+      "sourceNote": "Source : communiqué officiel du concours DUT 2026-2027 (esp.sn) et page des résultats, consultés le 14 décembre 2026. Session terminée ; l'appel suivant n'est pas annoncé. concours.esp.sn non joignable lors de la vérification.",
+      "_source": "https://esp.sn/wp-content/uploads/2026/02/Communique-DUT-concours-2026_signe.pdf ; https://esp.sn/resultats/resultats-des-tests-dentree-au-cycle-dut-de-lecole-superieure-polytechnique-2026-2027/",
+      "_note": "Dates (30 avril, 6 juin 2026), frais 5 000 FCFA, épreuves confirmés. Ajouts : série STIDD (génie électrique/informatique/mécanique d'après la fiche de candidature), liste des 22 centres (dont Sédhiou, lycée Ibou Diallo), calculatrice. Les résultats des listes principales et d'attente du DUT 2026-2027 sont publiés sur esp.sn. concours.esp.sn ne répondait pas (délai dépassé) : lien à re-tester."
+    },
+    {
+      "slug": "concours-iut-thies-dut",
+      "deadline": "2026-05-11",
+      "keyDates": [
+        {
+          "date": "2026-05-11",
+          "label": "Date limite de candidature (repoussée, lundi 11 mai à 12 h)"
+        },
+        {
+          "date": "2026-05-13",
+          "label": "Test QCM (15 h)"
+        }
+      ],
+      "usualPeriod": "Candidatures jusqu'à début ou mi-mai · test mi-mai",
+      "sourceNote": "Source : plateforme d'admission de l'IUT (iut.uidt.sn/admissions), consultée le 14 décembre 2026 : bandeau de report de la date limite au lundi 11 mai à 12 h. Autres informations non relues.",
+      "_source": "https://iut.uidt.sn/admissions (application web ; bandeau lu dans le code de la page d'inscription)",
+      "_note": "Date limite 6 mai -> lundi 11 mai à 12 h : bandeau « Date limite d'inscription repoussée » trouvé dans le code de la plateforme (année non écrite, mais le 11 mai 2026 est bien un lundi). Date du test (13 mai) non reconfirmée. Frais, âge et centres non relus (site sans texte lisible hors JavaScript) : conservés. Session 2026 terminée."
+    },
+    {
+      "slug": "concours-polytech-diamniadio-uam",
+      "resources": [
+        {
+          "label": "Dépôt des dossiers UAM",
+          "url": "https://depot.uam.sn"
+        },
+        {
+          "label": "Admission à l'UAM (page officielle)",
+          "url": "https://uam.sn/admission-a-luam/"
+        }
+      ],
+      "sourceNote": "Source : uam.sn/admission-a-luam (le concours est ouvert chaque année, dates annoncées à l'ouverture), consulté le 14 décembre 2026. Aucune date 2026-2027 publiée.",
+      "_source": "https://uam.sn/admission-a-luam/ ; https://uam.sn/polytech-diamniadio/ ; https://depot.uam.sn",
+      "_note": "ALERTE : la page uam.sn/concours-dentree/ (liée dans la correction de novembre) sert aujourd'hui une page piratée de spam (jeux d'argent) : lien retiré des ressources, remplacé par la page Admission de l'UAM. La page Admission confirme : concours ouvert chaque année, date d'ouverture et critères annoncés par les canaux habituels ; les UFR TECNA, STA, SEG passent par Campusen. Frais 10 000 FCFA et autres conditions non relus (page du concours inaccessible) : conservés."
+    },
+    {
+      "slug": "concours-ensmg-ucad",
+      "sourceNote": "Source : ensmg.ucad.sn (liste des admis au concours d'entrée en CPI1, signée le 17 août 2026 : 25 admis), consulté le 14 décembre 2026. Appel détaillé non relu sur le site (page des admissions datée de 2019) ; plateforme concours.ucad.sn.",
+      "_source": "https://ensmg.ucad.sn/sites/default/files/Admis%20concours%20liste%20principale.pdf ; https://ensmg.ucad.sn/Admissions",
+      "_note": "Rien de factuel modifié. Résultats du concours d'entrée en CPI1 publiés (liste principale de 25 admis, fait à Dakar le 17 août 2026, intitulée « 2025-2026 » dans le document) : cohérent avec un concours fin juillet 2026. Les pages Admissions de l'école (non datées, 2019) parlent de tests en octobre : en contradiction avec les dates mai-juillet de la fiche, dont la source n'a pas pu être relue. À confirmer auprès de l'ENSMG."
+    },
+    {
+      "slug": "admission-igt-ucad",
+      "officialUrl": "https://igtdl.ucad.sn",
+      "resources": [
+        {
+          "label": "Site de l'IGT (UCAD)",
+          "url": "https://igtdl.ucad.sn"
+        },
+        {
+          "label": "Page IGT sur le site de l'UCAD (appel 2023)",
+          "url": "https://www.ucad.sn/igt-recrutement-licence-institut-de-gouvernance-territoriale-et-de-developpement-local"
+        }
+      ],
+      "sourceNote": "Source : igtdl.ucad.sn (site de l'IGT), consulté le 14 décembre 2026 : aucun appel 2026-2027 lisible sur les pages consultées. Écris à igt@ucad.edu.sn pour connaître l'appel en cours.",
+      "_source": "https://igtdl.ucad.sn ; https://www.ucad.sn/igt-recrutement-licence-institut-de-gouvernance-territoriale-et-de-developpement-local",
+      "_note": "Lien officiel : ucad.sn (page générale) -> igtdl.ucad.sn (site propre de l'IGT, atteint et lu). Les pages officielles lisibles ne donnent que l'appel de 2023 (dépôt du 1er au 25 novembre 2023, 8e promotion) ; l'appel 2026-2027 (dépôt 10 août-16 octobre 2026, relayé par la presse) n'a pas pu être lu sur un site officiel : dates non modifiées. Contact officiel : +221 33 860 48 19, igt@ucad.edu.sn."
+    },
+    {
+      "slug": "concours-inseps-ucad",
+      "usualPeriod": "Tests chaque année en octobre-novembre (dernière session publiée : octobre 2025)",
+      "sourceNote": "Source : inseps.ucad.sn (page Admissions et appels aux tests d'octobre 2025), consultés le 14 décembre 2026. Aucun appel pour 2026 publié sur le site.",
+      "_source": "https://inseps.ucad.sn ; https://inseps.ucad.sn/Admissions",
+      "_note": "Admissions : tests d'entrée organisés chaque année en octobre-novembre ; les derniers appels publiés (STASEJS 29-30 octobre, EPS 7-18 octobre, MAAPS 22-24 octobre 2025) datent de 2025, rien pour 2026 sur le site. usualPeriod précisé (octobre-novembre). Les autres informations (40 places, frais, épreuves) restent celles de la session 2025."
+    },
+    {
+      "slug": "concours-ensae-niveau-bac",
+      "sessionLabel": "Session 2027",
+      "openingDate": null,
+      "deadline": "2027-01-29",
+      "keyDates": [
+        {
+          "date": "2027-01-29",
+          "label": "Date limite de dépôt du dossier au centre d'examen"
+        },
+        {
+          "date": "2027-04-05",
+          "label": "Épreuves écrites (5 et 6 avril)"
+        }
+      ],
+      "usualPeriod": "Avis diffusé au 4e trimestre · dossier déposé au plus tard fin janvier · épreuves écrites début avril · jury avant le 30 juin",
+      "ageLimit": "Être né après le 31 décembre 2004 (session 2027).",
+      "eligibility": "Bac scientifique (S, C, D, E, SM ou SE) ou inscription en classe de Terminale (admission sous réserve du bac). Au plus 100 candidats par pays. L'ENSAE de Dakar recrute en ISE cycle long et en analyste statisticien ; l'ENSEA (Abidjan) recrute seulement des analystes statisticiens.",
+      "exams": [
+        {
+          "subject": "1re composition de mathématiques (comprend un exercice obligatoire éliminatoire)",
+          "duration": "4 h",
+          "coefficient": "30"
+        },
+        {
+          "subject": "Ordre général",
+          "duration": "3 h",
+          "coefficient": "25"
+        },
+        {
+          "subject": "2e composition de mathématiques",
+          "duration": "3 h",
+          "coefficient": "30"
+        },
+        {
+          "subject": "Contraction de texte",
+          "duration": "3 h",
+          "coefficient": "15"
+        }
+      ],
+      "applyMode": "Le dossier d'inscription s'obtient à l'ENSAE (Dakar), à la Direction de la statistique ou auprès du CAPESA, et se dépose complet au centre d'examen au plus tard le 29 janvier 2027. Une présélection nationale peut être organisée : renseigne-toi auprès de l'ENSAE.",
+      "contact": "ENSAE : scolarite.ensae@ansd.sn · +221 33 825 15 19 · immeuble ANSD, Rocade Fann Bel-Air Cerf-Volant, Dakar",
+      "details": "Le concours niveau bac est organisé par le CAPESA pour l'ENSAE (Dakar), l'ISSEA (Yaoundé) et l'ENSEA (Abidjan). Il mène à deux cursus : l'ISE cycle long (5 ans) ou analyste statisticien (3 ans). Pour la session de 2027, seules des épreuves écrites sont prévues les lundi 5 et mardi 6 avril 2027 ; le jury se réunit au plus tard le 30 juin et les lauréats sont prévenus par courriel dans la première quinzaine de juillet. Les lauréats peuvent demander une bourse à leur gouvernement.",
+      "selectionSteps": [
+        {
+          "title": "Dossier d'inscription",
+          "detail": "Retire-le (ENSAE, Direction de la statistique, CAPESA) et dépose-le complet, au plus tard le 29 janvier 2027, au centre d'examen de ton pays."
+        },
+        {
+          "title": "Présélection nationale",
+          "detail": "Le nombre de candidats est limité à 100 par pays : l'ENSAE peut organiser un test de présélection. Date et modalités à confirmer auprès de l'école."
+        },
+        {
+          "title": "Épreuves écrites",
+          "detail": "Lundi 5 et mardi 6 avril 2027 : deux compositions de mathématiques, ordre général et contraction de texte. Un exercice obligatoire éliminatoire figure dans la 1re composition de mathématiques."
+        },
+        {
+          "title": "Résultats",
+          "detail": "Jury au plus tard le 30 juin ; les candidats reçus sont informés par courriel dans la première quinzaine de juillet."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Quelle est la limite d'âge ?",
+          "answer": "Il faut être né après le 31 décembre 2004 pour la session 2027."
+        },
+        {
+          "question": "Puis-je candidater aux deux cursus ?",
+          "answer": "Oui, en indiquant ton ordre de préférence : l'ENSAE recrute en ISE cycle long et en analyste statisticien."
+        },
+        {
+          "question": "Faut-il avoir le bac ?",
+          "answer": "Non, une inscription en Terminale scientifique suffit : l'admission est prononcée sous réserve de l'obtention du bac."
+        }
+      ],
+      "tips": "Les mathématiques comptent pour 60 des 100 points de coefficient : fais-en ton axe principal. L'exercice éliminatoire de la 1re composition de mathématiques ne se rate pas : lis bien la première page du sujet. Entraîne-toi sur les annales du CAPESA et prépare ton dossier dès la publication de l'avis, bien avant le 29 janvier.",
+      "resources": [
+        {
+          "label": "CAPESA : brochures du concours d'avril 2027",
+          "url": "https://capesa.ensai.fr/informations/"
+        },
+        {
+          "label": "ENSAE Pierre Ndiaye",
+          "url": "https://www.ensae.sn"
+        },
+        {
+          "label": "Brochure officielle ISE cycle long / AS (concours 2027)",
+          "url": "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-CLAS.pdf"
+        }
+      ],
+      "sourceNote": "Source : brochure officielle CAPESA mise à jour en octobre 2026 (concours 2027), consultée le 14 décembre 2026. Site ensae.sn inaccessible (certificat) : avis local, frais et présélection à confirmer auprès de l'ENSAE.",
+      "_source": "https://capesa.ensai.fr/informations/ ; https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-CLAS.pdf",
+      "_note": "Passage à la session 2027 : épreuves 5-6 avril 2027 ; dossier au plus tard le 29 janvier (centre d'examen) ; nés après le 31/12/2004 (avant : après 31/12/2003) ; 2e composition de maths 3 h (et non 4 h) ; max 100 candidats par pays ; ENSEA recrute seulement des AS. openingDate vidée (appel 2027 non lu : 4e trimestre 2026). Présélection du 14 février 2026 retirée des dates (non confirmée pour 2027). Frais 5 000 FCFA non reconfirmés. https://www.ensae.sn ne peut pas être ouvert (chaîne de certificats incomplète)."
+    },
+    {
+      "slug": "concours-ensae-niveau-licence",
+      "sessionLabel": "Session 2027",
+      "openingDate": null,
+      "deadline": "2027-01-29",
+      "keyDates": [
+        {
+          "date": "2027-01-29",
+          "label": "Date limite de dépôt du dossier au centre d'examen"
+        },
+        {
+          "date": "2027-04-07",
+          "label": "Épreuves écrites (7 et 8 avril)"
+        }
+      ],
+      "usualPeriod": "Avis diffusé au 4e trimestre · dossier déposé au plus tard fin janvier · épreuves écrites début avril · jury avant le 30 juin",
+      "ageLimit": "Être né après le 31 décembre 2000 (session 2027), sauf fonctionnaires du système statistique national (âge limite de leur pays).",
+      "eligibility": "Option mathématiques : inscription en 3e année de licence de mathématiques ou en mathématiques spéciales. Option économie : inscription en 3e année de licence de sciences économiques. Ouvert aux ingénieurs des travaux statistiques (ITS) et analystes statisticiens (AS) diplômés ou en dernière année. Admission soumise à l'obtention de la licence ou du diplôme. Trois tentatives au maximum, options confondues.",
+      "details": "Ce concours, organisé par le CAPESA, donne accès au cycle d'ingénieur statisticien économiste (3 ans) à l'ENSAE (Dakar), à l'ISSEA (Yaoundé), à l'ENSEA (Abidjan) ou à l'ENEAM (Cotonou). Deux options existent : mathématiques et économie. Session 2027 : épreuves écrites les 7 et 8 avril 2027. En option économie, la 1re épreuve de mathématiques est filtrante : seuls les candidats ayant au moins 5 voient leurs autres copies corrigées. Une épreuve d'anglais en QCM d'une heure est organisée depuis 2026.",
+      "applyMode": "Le dossier d'inscription s'obtient à l'ENSAE (Dakar), à la Direction de la statistique ou auprès du CAPESA, et se dépose complet au centre d'examen au plus tard le 29 janvier 2027.",
+      "contact": "ENSAE : scolarite.ensae@ansd.sn · +221 33 825 15 19 · immeuble ANSD, Rocade Fann Bel-Air Cerf-Volant, Dakar",
+      "selectionSteps": [
+        {
+          "title": "Dossier d'inscription",
+          "detail": "Retire-le (ENSAE, Direction de la statistique, CAPESA) et dépose-le complet, au plus tard le 29 janvier 2027, au centre d'examen de ton pays."
+        },
+        {
+          "title": "Épreuves écrites",
+          "detail": "Les 7 et 8 avril 2027 : ordre général, deux compositions de mathématiques, contraction de texte (option maths) ou économie (option éco), et anglais en QCM (1 h)."
+        },
+        {
+          "title": "Résultats",
+          "detail": "Jury au plus tard le 30 juin ; les candidats reçus sont informés par courriel dans la première quinzaine de juillet. Les lauréats peuvent demander une bourse à leur gouvernement."
+        }
+      ],
+      "faq": [
+        {
+          "question": "Quelle est la limite d'âge ?",
+          "answer": "Être né après le 31 décembre 2000 pour la session 2027, sauf pour les fonctionnaires du système statistique national."
+        },
+        {
+          "question": "Combien de tentatives ai-je ?",
+          "answer": "Trois au maximum, options mathématiques et économie confondues."
+        },
+        {
+          "question": "Quelle différence entre les deux options ?",
+          "answer": "L'option mathématiques est ouverte aux L3 de mathématiques ou mathématiques spéciales ; l'option économie aux L3 de sciences économiques. Les épreuves et coefficients diffèrent, et la 1re épreuve de mathématiques de l'option économie est filtrante (note d'au moins 5)."
+        }
+      ],
+      "tips": "Regarde bien les coefficients de ton option : 35 pour la 1re composition de maths en option maths, 30 pour l'économie en option éco. N'oublie pas l'anglais (QCM d'1 h, coefficient 5). En option économie, vise au moins 5 à la 1re épreuve de maths, sinon tes autres copies ne sont pas corrigées. Garde ton attestation d'inscription en L3 à jour.",
+      "resources": [
+        {
+          "label": "CAPESA : brochures du concours d'avril 2027",
+          "url": "https://capesa.ensai.fr/informations/"
+        },
+        {
+          "label": "ENSAE Pierre Ndiaye",
+          "url": "https://www.ensae.sn"
+        },
+        {
+          "label": "Brochure officielle ISE option mathématiques (concours 2027)",
+          "url": "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-MATHS.pdf"
+        },
+        {
+          "label": "Brochure officielle ISE option économie (concours 2027)",
+          "url": "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-ECO.pdf"
+        }
+      ],
+      "sourceNote": "Source : brochures officielles CAPESA mises à jour en octobre 2026 (concours 2027), consultées le 14 décembre 2026. Site ensae.sn inaccessible (certificat) : avis local et frais à confirmer auprès de l'ENSAE.",
+      "_source": "https://capesa.ensai.fr/informations/ ; https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-MATHS.pdf ; https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-ECO.pdf",
+      "_note": "Passage à la session 2027 : épreuves 7-8 avril 2027 (la brochure maths écrit « vendredi 8 avril », or le 8 avril 2027 est un jeudi) ; dossier au plus tard le 29 janvier ; nés après le 31/12/2000 (avant : 1999) ; filtre note >= 5 à la 1re épreuve de maths en option éco ; l'ENEAM (Cotonou) fait partie des écoles pouvant admettre les lauréats. Coefficients et durées des épreuves inchangés. openingDate vidée. Frais 10 000 FCFA non reconfirmés."
+    }
+  ],
+  "verified": [
+    "admission-eismv",
+    "admission-aims-senegal"
+  ],
+  "publish": []
+}

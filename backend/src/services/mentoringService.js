@@ -219,12 +219,13 @@ class MentoringService {
     });
     const ratingOf = Object.fromEntries(ratings.map((r) => [r.mentorshipId, { average: Math.round((r._avg.menteeRating || 0) * 10) / 10, count: r._count.menteeRating }]));
 
-    const ownProfile = isMentor(user) ? await prisma.mentorProfile.findUnique({ where: { userId: user.id }, select: { headline: true, domains: true, bio: true } }) : null;
+    const ownProfile = isMentor(user) ? await prisma.mentorProfile.findUnique({ where: { userId: user.id }, select: { headline: true, domains: true, bio: true, isPublic: true } }) : null;
 
     return {
       isMentor: isMentor(user),
       isPresident: president,
       profileComplete: Boolean(ownProfile?.headline && ownProfile?.domains && ownProfile?.bio),
+      profilePublic: Boolean(ownProfile?.isPublic),
       stats: president ? await MentoringService.presidentStats(mentorships, pendingRequests) : null,
       templates: MENTOR_TEMPLATES,
       unreadMessages: unread,
@@ -290,6 +291,35 @@ class MentoringService {
       reportsCount: u._count.mentorReports,
       profile: mentorProfileDto(u.mentorProfile),
     }));
+  }
+
+  /**
+   * Invite les mentors à choisir pour l'annuaire public (e-mail). La Présidence ne peut pas publier un mentor à sa place :
+   * seul le mentor coche son accord dans « Mon profil ». Sans mentorId : tous ceux qui n'apparaissent pas encore.
+   */
+  static async inviteToDirectory(user, { mentorId } = {}) {
+    requirePresident(user);
+    const ids = await mentorUserIds();
+    if (mentorId && !ids.includes(mentorId)) throw new NotFoundError('Mentor introuvable');
+    const targets = await prisma.user.findMany({
+      where: { id: { in: mentorId ? [mentorId] : ids }, isActive: true, mentorProfile: { is: { isPublic: false } } },
+      select: { id: true, email: true, firstName: true },
+    });
+    const withoutProfile = await prisma.user.findMany({
+      where: { id: { in: mentorId ? [mentorId] : ids }, isActive: true, mentorProfile: null },
+      select: { id: true, email: true, firstName: true },
+    });
+    const list = [...targets, ...withoutProfile];
+    let sent = 0;
+    for (const m of list) {
+      try {
+        await EmailService.notifyMentorDirectoryInvite({ to: m.email, firstName: m.firstName });
+        sent += 1;
+      } catch (error) {
+        logger.warn(`Invitation annuaire non envoyée (${m.id}) : ${error.message}`);
+      }
+    }
+    return { sent, total: list.length };
   }
 
   /**
