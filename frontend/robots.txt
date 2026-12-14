@@ -11,6 +11,11 @@ Disallow: /adhesion
 Disallow: /profile.html
 Disallow: /reset-password
 Disallow: /visio.html
+Disallow: /bureau.html
+Disallow: /mentor.html
+Disallow: /salon.html
+Disallow: /reunions.html
+Disallow: /forum-create.html
 Disallow: /maintenance.html
 
 Sitemap: https://lemondedutravail.org/sitemap.xml

@@ -327,7 +327,7 @@
   function renderShortcuts() {
     const tiles = [
       ['🧭', 'Test RIASEC', state.riasec ? `Ton profil : ${state.riasec.code}` : 'Découvre ton profil', state.riasec ? 'test-riasec.html?resultat' : 'test-riasec.html'],
-      ['💼', 'Métiers', '21 familles, 535 métiers', 'job.html'],
+      ['💼', 'Métiers', '21 familles, plus de 500 métiers', 'job.html'],
       ['🎓', 'Formations', 'Ateliers et programmes', 'formations.html'],
       ['🎯', 'Ressources', 'Concours, bourses, guides', 'ressources.html'],
       ['🤝', 'Mentors', 'Ils t\'accompagnent', 'mentors.html'],

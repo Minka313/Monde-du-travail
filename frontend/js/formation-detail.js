@@ -52,8 +52,17 @@
 
   // ===== Bandeau =====
 
+  // Adresse de référence de la fiche (évite les doublons ?slug=… / .html pour les moteurs de recherche)
+  function setCanonical(url) {
+    let link = document.querySelector('link[rel="canonical"]');
+    if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
+    link.href = url;
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+  }
+
   function renderHero(f) {
     document.title = `${f.title} — Fiche formation WOW | Le Monde du Travail`;
+    setCanonical(`https://lemondedutravail.org/formation-detail?slug=${encodeURIComponent(f.slug || '')}`);
     $('metaDescription')?.setAttribute('content', f.tagline);
     $('ogTitle')?.setAttribute('content', `${f.title} — Fiche formation`);
     $('ogDescription')?.setAttribute('content', f.tagline);

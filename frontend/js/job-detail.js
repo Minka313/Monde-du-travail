@@ -186,6 +186,13 @@
 
     // 1. Balises SEO dynamiques
     document.title = `${job.title} — Fiche Métier & Orientation | Le Monde du Travail`;
+    try {
+      const url = `https://lemondedutravail.org/job-detail?slug=${encodeURIComponent(job.slug || job.id || '')}`;
+      let link = document.querySelector('link[rel="canonical"]');
+      if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
+      link.href = url;
+      document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+    } catch (_) { /* référencement : sans effet sur la page */ }
     const pageDesc = job.shortDescription || job.simpleDefinition || `Découvrez la fiche métier complète de ${job.title} : compétences, formations au Sénégal, salaires et débouchés.`;
     
     const metaDesc = document.getElementById('metaDescription');
