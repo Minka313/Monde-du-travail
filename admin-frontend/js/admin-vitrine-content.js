@@ -11,11 +11,12 @@
     ['testimonials', '💬 Témoignages (Accueil)'],
     ['mentors', '🎓 Mentors & leur mot (À Propos)'],
     ['team', '🏛️ Bureau du club (À Propos)'],
+    ['quotes', '💭 Citations (À Propos)'],
     ['forum', '📌 Discussions à l\'accueil'],
   ];
 
   let members = [];
-  const state = { testimonials: [], mentors: [], team: [] };
+  const state = { testimonials: [], mentors: [], team: [], quotes: [] };
 
   const esc = (value) => window.AdminPages.escapeHtml(value == null ? '' : value);
   const toast = (message, type) => window.AdminPages.showToast(message, type);
@@ -81,6 +82,22 @@
           <textarea class="form-input" data-f="quote" rows="3" maxlength="600" placeholder="Ce que le club lui a apporté, avec ses mots." style="width:100%;">${esc(t.quote || '')}</textarea>
         </label>
       </div>`,
+    quotes: (q = {}) => `
+      <div class="timeline-step-card vc-row" style="display:flex;flex-direction:column;gap:0.6rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="badge badge-primary" style="font-size:0.78rem;">Citation</span>
+          <button type="button" class="btn btn-danger btn-sm" data-vc-remove>🗑️ Retirer</button>
+        </div>
+        <label style="font-size:0.82rem;font-weight:600;">Citation *
+          <textarea class="form-input" data-f="text" rows="3" maxlength="500" placeholder="Le texte de la citation, sans les guillemets." style="width:100%;">${esc(q.text || '')}</textarea>
+        </label>
+        <label style="font-size:0.82rem;font-weight:600;">Auteur *
+          <input type="text" class="form-input" data-f="author" maxlength="80" value="${esc(q.author || '')}" placeholder="Ex. Cheikh Anta Diop" style="width:100%;">
+        </label>
+        <label style="font-size:0.82rem;font-weight:600;">Pays et présentation (facultatif)
+          <input type="text" class="form-input" data-f="origin" maxlength="160" value="${esc(q.origin || '')}" placeholder="Ex. Sénégal · Historien, scientifique et penseur africain" style="width:100%;">
+        </label>
+      </div>`,
     team: (m = {}) => `
       <div class="timeline-step-card vc-row" style="display:flex;flex-direction:column;gap:0.6rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -142,11 +159,13 @@
     state.testimonials = parseList(settings.find((s) => s.key === 'home.testimonials')?.value);
     state.mentors = parseList(settings.find((s) => s.key === 'about.mentors')?.value);
     state.team = parseList(settings.find((s) => s.key === 'about.team')?.value);
+    state.quotes = parseList(settings.find((s) => s.key === 'about.quotes')?.value);
     return `
       <datalist id="vc-members"></datalist>
       ${listPane('testimonials', "Témoignages réels de membres, affichés sur la page d'accueil. Demandez l'accord de la personne avant de publier son témoignage et sa photo.", 'Ajouter un témoignage', 'Enregistrer les témoignages')}
       ${listPane('mentors', "Mentors et professionnels du club, avec leur mot aux jeunes, affichés sur la page À Propos. Reliez le mentor à son compte pour afficher sa photo de profil.", 'Ajouter un mentor', 'Enregistrer les mentors')}
       ${listPane('team', "Les personnes du bureau, affichées sur la page À Propos. Chaque personne n'est publiée qu'avec son accord (case à cocher). Reliez-la à son compte pour reprendre sa photo de profil. La section reste masquée tant que la liste est vide.", 'Ajouter une personne', 'Enregistrer le bureau')}
+      ${listPane('quotes', "Les citations qui défilent sur la page À Propos (grandes figures africaines, paroles qui inspirent le club). Indiquez toujours l'auteur. Si la liste est vide, la bande de citations est masquée sur le site.", 'Ajouter une citation', 'Enregistrer les citations')}
       <div id="vitrine-tab-forum-pane" class="vitrine-tab-pane" style="display:none;">
         <p style="margin:0 0 1rem;font-size:0.9rem;color:var(--color-muted);max-width:720px;">
           Les discussions <strong>épinglées</strong> s'affichent en premier sur la page d'accueil (3 au maximum) et en tête du forum. Sans discussion épinglée, l'accueil montre les plus récentes.
@@ -172,7 +191,7 @@
   }
 
   async function save(key, button) {
-    const settingKey = { testimonials: 'home.testimonials', mentors: 'about.mentors', team: 'about.team' }[key];
+    const settingKey = { testimonials: 'home.testimonials', mentors: 'about.mentors', team: 'about.team', quotes: 'about.quotes' }[key];
     const items = readRows(key);
     button.disabled = true;
     try {

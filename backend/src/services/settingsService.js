@@ -60,6 +60,7 @@ const DEFAULT_SETTINGS = [
   // Contenus éditoriaux : vides tant que l'équipe ne les a pas renseignés (aucune donnée fictive)
   { key: 'home.testimonials', value: '[]', category: 'vitrine', label: 'Témoignages des membres (Page d\'accueil)', isSensitive: false },
   { key: 'about.mentors', value: '[]', category: 'vitrine', label: 'Mentors et leur mot (Page À Propos)', isSensitive: false },
+  { key: 'about.quotes', value: JSON.stringify([{"text": "Les intellectuels doivent étudier le passé non pour s'y complaire, mais pour y puiser des leçons ou s'en écarter en connaissance de cause si cela est nécessaire.", "author": "Cheikh Anta Diop", "origin": "Sénégal · Historien, scientifique et penseur africain"}, {"text": "Chaque peuple a une histoire.", "author": "Cheikh Anta Diop", "origin": "Sénégal"}, {"text": "Une opportunité peut être ouverte pour vous par d'autres. Mais votre ascension dépend de vous.", "author": "Strive Masiyiwa", "origin": "Zimbabwe · Entrepreneur, fondateur du groupe Econet"}, {"text": "L'Afrique doit s'unir.", "author": "Kwame Nkrumah", "origin": "Ghana · Premier président du Ghana indépendant et défenseur de l'unité africaine"}]), category: 'vitrine', label: 'Citations (Page À Propos)', isSensitive: false },
   { key: 'about.team', value: '[]', category: 'vitrine', label: 'Le bureau du club (Page À Propos)', isSensitive: false },
   // Réseaux Sociaux (Administrables depuis l'espace admin)
   { key: 'social.twitter', value: 'https://x.com', category: 'reseaux', label: 'Lien X (Twitter)', isSensitive: false },
@@ -115,6 +116,11 @@ const EDITORIAL_SCHEMAS = {
     linkedin: z.string().trim().max(300).refine((v) => !v || /^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(v), 'Lien LinkedIn invalide').optional().nullable(),
     userId: memberRef,
   }).refine((m) => m.name || m.userId, 'Indiquez le nom ou reliez un membre')).max(24),
+  'about.quotes': z.array(z.object({
+    text: z.string().trim().min(5, 'Citation trop courte').max(500),
+    author: z.string().trim().min(2, 'Auteur requis').max(80),
+    origin: z.string().trim().max(160).optional().nullable(),
+  })).max(12),
   // Bureau du club : une personne n'est publiée qu'avec son accord (case obligatoire, conservée avec la fiche)
   'about.team': z.array(z.object({
     name: z.string().trim().max(80).optional().nullable(),

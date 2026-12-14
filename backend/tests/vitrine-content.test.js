@@ -7,7 +7,7 @@ const SettingsService = require('../src/services/settingsService');
 // Vitrine éditoriale : témoignages et mentors saisis dans l'admin (aucun contenu fictif),
 // photo de profil reprise du compte relié, anciennes valeurs inventées corrigées.
 const EMAILS = ['ultra@vitrine.test.com', 'mentor@vitrine.test.com'];
-const KEYS = ['home.testimonials', 'about.mentors', 'about.team', 'about.timeline_steps', 'site.contactEmail', 'home.featured_monthly'];
+const KEYS = ['home.testimonials', 'about.mentors', 'about.team', 'about.quotes', 'about.timeline_steps', 'site.contactEmail', 'home.featured_monthly'];
 
 describe('Vitrine éditoriale', () => {
   let ultraToken, mentor, saved;
@@ -106,5 +106,17 @@ describe('Vitrine éditoriale', () => {
     expect(ok.status).toBe(200);
     const [m] = (await publicSettings())['about.team'];
     expect(m).toMatchObject({ name: 'Awa Diallo', photo: 'https://media.example.org/avatars/awa-2.webp', role: 'Secrétaire générale', consent: true });
+  });
+
+  it('les citations de la page À propos se modifient depuis l\'admin (valeurs de départ, validation, liste vide)', async () => {
+    await prisma.setting.updateMany({ where: { key: 'about.quotes' }, data: { value: JSON.stringify([{ text: 'Chaque peuple a une histoire.', author: 'Cheikh Anta Diop' }]) } });
+    expect((await publicSettings())['about.quotes']).toHaveLength(1);
+    expect((await put('about.quotes', [{ text: 'Sans auteur reconnu', author: '' }])).status).toBe(400);
+    expect((await put('about.quotes', [{ text: 'ok', author: 'Moi' }])).status).toBe(400);
+    const ok = await put('about.quotes', [{ text: 'Demain se prépare aujourd\'hui.', author: 'Le club', origin: 'WOW' }, { text: 'Apprendre, agir, construire.', author: 'Le club' }]);
+    expect(ok.status).toBe(200);
+    expect((await publicSettings())['about.quotes']).toHaveLength(2);
+    expect((await put('about.quotes', [])).status).toBe(200);
+    expect((await publicSettings())['about.quotes']).toEqual([]);
   });
 });

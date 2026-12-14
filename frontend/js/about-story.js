@@ -10,6 +10,13 @@
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  // Réglages publics (une seule requête partagée par la frise et les citations)
+  let settingsPromise = null;
+  const getSettings = () => {
+    if (!settingsPromise) settingsPromise = (window.Api && window.Api.settings ? window.Api.settings.getPublic() : Promise.reject(new Error('API absente'))).then((r) => (r && r.data) || {}).catch(() => ({}));
+    return settingsPromise;
+  };
+
   // ---------- Apparition au défilement ----------
   function initReveal() {
     const items = document.querySelectorAll('.as-reveal');
@@ -140,8 +147,7 @@
     const list = $('asSteps');
     if (!list) return;
     try {
-      const res = await window.Api.settings.getPublic();
-      const admin = res && res.data && res.data['about.timeline_steps'];
+      const admin = (await getSettings())['about.timeline_steps'];
       if (Array.isArray(admin) && admin.length >= 2 && admin.every((s) => s && s.title)) {
         list.innerHTML = stepsHtml(admin.slice(0, 12));
       }
@@ -200,9 +206,20 @@
   }
 
   // ---------- Citations ----------
-  function initQuotes() {
+  async function initQuotes() {
     const stage = $('asQuoteStage');
     if (!stage) return;
+    // Les citations se modifient dans l'admin (Vitrine & Éditorial › Citations). Liste vide : la bande est masquée.
+    const admin = (await getSettings())['about.quotes'];
+    if (Array.isArray(admin)) {
+      const valid = admin.filter((q) => q && q.text && q.author);
+      if (!valid.length) { const band = stage.closest('.as-quotes'); if (band) band.style.display = 'none'; return; }
+      stage.innerHTML = valid.map((q, k) => `<figure class="as-quote${k === 0 ? ' is-on' : ''}"><blockquote>« ${esc(q.text)} »</blockquote><figcaption>${esc(q.author)}${q.origin ? `<small>${esc(q.origin)}</small>` : ''}</figcaption></figure>`).join('');
+      const dotsBox = $('asDots');
+      if (dotsBox) dotsBox.innerHTML = valid.map((_, k) => `<i${k === 0 ? ' class="on"' : ''}></i>`).join('');
+      const ctrl = document.querySelector('.as-quote-ctrl');
+      if (ctrl) ctrl.style.display = valid.length > 1 ? '' : 'none';
+    }
     const quotes = Array.from(stage.querySelectorAll('.as-quote'));
     const dots = Array.from(document.querySelectorAll('#asDots i'));
     let i = 0; let timer = null;
@@ -212,7 +229,7 @@
       quotes[i].classList.add('is-on');
       dots.forEach((d, k) => d.classList.toggle('on', k === i));
     }
-    function auto() { if (reduceMotion) return; clearInterval(timer); timer = setInterval(() => go(i + 1), 8000); }
+    function auto() { if (reduceMotion || quotes.length < 2) return; clearInterval(timer); timer = setInterval(() => go(i + 1), 8000); }
     $('asQPrev').addEventListener('click', () => { go(i - 1); auto(); });
     $('asQNext').addEventListener('click', () => { go(i + 1); auto(); });
     stage.addEventListener('mouseenter', () => clearInterval(timer));
