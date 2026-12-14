@@ -17,7 +17,7 @@
     <title>Sujet - Le Monde du Travail</title>
     <link rel="icon" type="image/webp" href="logo.webp">
     <link rel="stylesheet" href="css/styles.min.css?v=20261024-4">
-    <link rel="stylesheet" href="css/forum-advanced.css?v=20261028-2">
+    <link rel="stylesheet" href="css/forum-advanced.css?v=20261214-1">
     <script src="js/theme-engine.js"></script>
     <script src="js/wow-brand.js?v=20261024-1"></script>
 <link rel="stylesheet" href="css/a11y.css?v=20261214-1">
@@ -336,7 +336,16 @@
           });
         }
 
+        // Badges d'entraide gagnés par l'auteur (Réponse reconnue, Esprit d'entraide)
+        function renderCommunityBadges(author) {
+          return ((author && author.communityBadges) || []).map((b) => `<span class="role-badge role-badge--community" title="${escapeHtml(b.label)}">${escapeHtml(b.icon)} ${escapeHtml(b.label)}</span>`).join('');
+        }
+
         function renderAuthorBadge(author) {
+          return renderRoleBadge(author) + renderCommunityBadges(author);
+        }
+
+        function renderRoleBadge(author) {
           if (!author) return '';
           // Mentor vérifié : rôle MENTOR_EXPERT approuvé par la Présidence
           if ((author.adminRoles || []).some((r) => r.role && r.role.name === 'MENTOR_EXPERT')) {

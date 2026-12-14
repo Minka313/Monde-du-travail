@@ -152,5 +152,23 @@ describe('Fil d\'activité de la Communauté', () => {
         await prisma.topic.deleteMany({ where: { id: mine.id } });
       }
     });
+
+    it("affiche à côté des réponses du forum uniquement les badges d'entraide, jamais les privés", async () => {
+      const helper = await prisma.user.findUnique({ where: { email: EMAILS[1] } });
+      const plain = await prisma.reply.create({ data: { content: 'Une réponse simple, pas encore reconnue.', topicId: topic.id, authorId: helper.id } });
+      let page = await request(app).get(`/api/forum/${topic.id}`);
+      let reply = page.body.data.replies.find((r) => r.id === plain.id);
+      expect(reply.author.communityBadges).toEqual([]); // un coup de main ne suffit pas
+      await prisma.reply.update({ where: { id: plain.id }, data: { endorsedAt: new Date() } });
+      try {
+        page = await request(app).get(`/api/forum/${topic.id}`);
+        reply = page.body.data.replies.find((r) => r.id === plain.id);
+        expect(reply.author.communityBadges.map((b) => b.id)).toEqual(['recognized']);
+        expect(JSON.stringify(reply.author.communityBadges)).not.toMatch(/first-question|first-help|member|group/);
+        expect(page.body.data.author.communityBadges).toEqual([]); // l'auteur du fil n'a rien répondu
+      } finally {
+        await prisma.reply.deleteMany({ where: { id: plain.id } });
+      }
+    });
   });
 });

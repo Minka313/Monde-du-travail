@@ -377,12 +377,15 @@ class ForumService {
       });
 
       const hasLiked = userId ? Boolean(topic.likes && topic.likes.length > 0) : false;
+      // Badges d'entraide à côté des auteurs (une seule requête pour toute la page)
+      const badgeMap = await require('./communityFeedService').publicBadgesFor([topic.author?.id, ...(topic.replies || []).map((r) => r.author?.id)]);
+      const withBadges = (a) => (a ? { ...a, communityBadges: badgeMap.get(a.id) || [] } : a);
       const formattedReplies = (topic.replies || []).map(r => {
         const replyHasLiked = userId ? Boolean(r.likes && r.likes.length > 0) : false;
         const { likes, ...restReply } = r;
         return {
           ...restReply,
-          author: ForumService.publicAuthor(restReply.author),
+          author: withBadges(ForumService.publicAuthor(restReply.author)),
           endorsedBy: ForumService.publicAuthor(restReply.endorsedBy),
           hasLiked: replyHasLiked,
         };
@@ -395,7 +398,7 @@ class ForumService {
       const { likes, ...restTopic } = topic;
       return {
         ...restTopic,
-        author: ForumService.publicAuthor(restTopic.author),
+        author: withBadges(ForumService.publicAuthor(restTopic.author)),
         category: Categories.canonical(restTopic.category),
         hasLiked,
         isFollowing: following > 0,

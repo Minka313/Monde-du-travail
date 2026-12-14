@@ -24,8 +24,8 @@ const BADGES = [
   { id: 'member', icon: '🎓', label: 'Membre du club', hint: 'Rejoins le club depuis « Mon espace » pour accéder aux groupes, rencontres et au salon.', url: 'profile.html#accueil', test: (f) => f.adherent },
   { id: 'first-question', icon: '🌱', label: 'Première question', hint: 'Pose ta première question : la communauté te répond.', url: 'forum-create.html', test: (f) => f.questions >= 1 },
   { id: 'first-help', icon: '🙌', label: 'Premier coup de main', hint: 'Réponds à la question de quelqu\'un.', url: 'forum.html?status=unanswered', test: (f) => f.helps >= 1 },
-  { id: 'recognized', icon: '✅', label: 'Réponse reconnue', hint: 'Une de tes réponses validée par un mentor ou choisie comme solution.', url: 'forum.html?status=unanswered', test: (f) => f.recognized >= 1 },
-  { id: 'solidarity', icon: '🤝', label: 'Esprit d\'entraide', hint: 'Réponds à 5 questions pour l\'obtenir.', url: 'forum.html?status=unanswered', test: (f) => f.helps >= 5, progress: (f) => `${Math.min(f.helps, 5)}/5` },
+  { id: 'recognized', icon: '✅', label: 'Réponse reconnue', hint: 'Une de tes réponses validée par un mentor ou choisie comme solution.', url: 'forum.html?status=unanswered', public: true, test: (f) => f.recognized >= 1 },
+  { id: 'solidarity', icon: '🤝', label: 'Esprit d\'entraide', hint: 'Réponds à 5 questions pour l\'obtenir.', url: 'forum.html?status=unanswered', public: true, test: (f) => f.helps >= 5, progress: (f) => `${Math.min(f.helps, 5)}/5` },
   { id: 'group', icon: '👥', label: 'En groupe', hint: 'Rejoins un groupe de mentors de ton domaine.', url: 'groupes.html', test: (f) => f.groups >= 1 },
   { id: 'mentor', icon: '🧑‍🏫', label: 'Mentor du club', hint: 'Tu veux transmettre ? Deviens mentor du club.', url: 'devenir-mentor.html', test: (f) => f.mentor },
 ];
@@ -45,11 +45,38 @@ async function badgeFacts(user, member) {
 function buildBadges(facts) {
   return BADGES.map((b) => {
     const earned = Boolean(b.test(facts));
-    return { id: b.id, icon: b.icon, label: b.label, earned, hint: earned ? null : b.hint, progress: !earned && b.progress ? b.progress(facts) : null, url: earned ? null : b.url };
+    return { id: b.id, icon: b.icon, label: b.label, public: Boolean(b.public), earned, hint: earned ? null : b.hint, progress: !earned && b.progress ? b.progress(facts) : null, url: earned ? null : b.url };
   }).sort((a, b) => Number(b.earned) - Number(a.earned));
 }
 
+/**
+ * Badges d'entraide affichés à côté des réponses du forum (Réponse reconnue, Esprit d'entraide).
+ * Seuls ceux qui récompensent une contribution sont publics ; les autres restent privés.
+ * Une requête groupée pour tous les auteurs d'une page, jamais une par auteur.
+ */
+async function publicBadgesFor(authorIds) {
+  const ids = [...new Set((authorIds || []).filter(Boolean))];
+  const out = new Map(ids.map((id) => [id, []]));
+  if (!ids.length) return out;
+  const rows = await prisma.$queryRaw`
+    SELECT r."authorId" AS id,
+           COUNT(*) FILTER (WHERE t."authorId" <> r."authorId")::int AS helps,
+           COUNT(*) FILTER (WHERE r."endorsedAt" IS NOT NULL OR r."isSolution")::int AS recognized
+    FROM replies r JOIN topics t ON t.id = r."topicId"
+    WHERE r."authorId" = ANY(${ids})
+    GROUP BY r."authorId"`;
+  rows.forEach((row) => {
+    const facts = { adherent: false, questions: 0, helps: row.helps, recognized: row.recognized, groups: 0, mentor: false };
+    out.set(row.id, BADGES.filter((b) => b.public && b.test(facts)).map((b) => ({ id: b.id, icon: b.icon, label: b.label })));
+  });
+  return out;
+}
+
 class CommunityFeedService {
+  static publicBadgesFor(authorIds) {
+    return safely('badges publics', publicBadgesFor(authorIds), new Map());
+  }
+
   static async feed(user) {
     const member = isAdherent(user);
     const [topics, posts, meetings, groups, announcements, counts] = await Promise.all([

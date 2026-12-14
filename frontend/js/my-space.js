@@ -421,7 +421,7 @@
     const stat = p.counts ? `<ul class="ms-cp-stats" aria-label="Mon activité en chiffres"><li><b>${p.counts.questions}</b><span>question${p.counts.questions > 1 ? 's' : ''} posée${p.counts.questions > 1 ? 's' : ''}</span></li><li><b>${p.counts.helps}</b><span>coup${p.counts.helps > 1 ? 's' : ''} de main</span></li><li><b>${p.counts.recognized}</b><span>réponse${p.counts.recognized > 1 ? 's' : ''} reconnue${p.counts.recognized > 1 ? 's' : ''}</span></li></ul>` : '';
     box.innerHTML = `<div class="ms-card ms-cp">
       <div class="ms-card-head"><h3>Mon profil communautaire</h3></div>
-      <p class="ms-hint" style="margin:0 0 0.8rem;">Le même pseudonyme te représente au forum et dans les échanges de la communauté. Tes badges ne sont visibles que par toi.</p>
+      <p class="ms-hint" style="margin:0 0 0.8rem;">Le même pseudonyme te représente au forum et dans les échanges de la communauté. Tes badges d'entraide s'affichent à côté de tes réponses ; les autres restent privés.</p>
       <form class="ms-cp-form" id="msCpForm" novalidate>
         <label for="msCpName"><strong>Mon pseudonyme</strong></label>
         <div class="ms-cp-row"><input type="text" id="msCpName" maxlength="32" minlength="2" autocomplete="nickname" placeholder="Ex. : Étoile du Sahel" value="${esc(p.displayName || '')}"><button type="submit" class="ms-btn" id="msCpSave">Enregistrer</button></div>
@@ -431,7 +431,7 @@
       </form>
       ${stat}
       <h4 class="ms-cp-h">Mes badges <small>${earned.length}/${p.badges.length}</small></h4>
-      <ul class="ms-badges">${earned.map((b) => `<li class="ms-badge is-earned"><span class="ms-badge-ico" aria-hidden="true">${b.icon}</span><span><strong>${esc(b.label)}</strong><small>Obtenu</small></span></li>`).join('')}${todo.map((b) => `<li class="ms-badge"><span class="ms-badge-ico" aria-hidden="true">${b.icon}</span><span><strong>${esc(b.label)}${b.progress ? ` <em>${esc(b.progress)}</em>` : ''}</strong><small>${b.url ? `<a href="${esc(b.url)}">${esc(b.hint)}</a>` : esc(b.hint)}</small></span></li>`).join('')}</ul>
+      <ul class="ms-badges">${earned.map((b) => `<li class="ms-badge is-earned"><span class="ms-badge-ico" aria-hidden="true">${b.icon}</span><span><strong>${esc(b.label)}</strong><small>Obtenu${b.public ? ' · visible au forum' : ''}</small></span></li>`).join('')}${todo.map((b) => `<li class="ms-badge"><span class="ms-badge-ico" aria-hidden="true">${b.icon}</span><span><strong>${esc(b.label)}${b.progress ? ` <em>${esc(b.progress)}</em>` : ''}</strong><small>${b.url ? `<a href="${esc(b.url)}">${esc(b.hint)}</a>` : esc(b.hint)}</small></span></li>`).join('')}</ul>
     </div>`;
     const status = (msg, bad) => { const el = $('msCpStatus'); el.style.color = bad ? '#b91c1c' : ''; el.textContent = msg; };
     const save = async (fields, okMsg) => {

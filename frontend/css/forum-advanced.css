@@ -399,6 +399,7 @@
 .forum-suggest small { color: var(--forum-muted); }
 
 /* Mentor vérifié et réponse validée */
+.role-badge--community { background: #ecfdf5; color: #166534; border: 1px solid rgba(22, 101, 52, 0.25); font-weight: 600; }
 .role-badge--verified { background: var(--forum-amber-light); color: var(--forum-amber); border: 1px solid rgba(217, 119, 6, 0.35); font-weight: 700; }
 .forum-reply.is-endorsed { border-left: 4px solid var(--forum-amber); }
 .forum-endorsed-banner { display: flex; align-items: center; gap: 0.4rem; padding: 0.45rem 1.25rem; font-size: 0.82rem; font-weight: 700; color: var(--forum-amber); background: var(--forum-amber-light); border-bottom: 1px solid rgba(217, 119, 6, 0.2); }
