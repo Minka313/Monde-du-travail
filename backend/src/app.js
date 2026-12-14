@@ -35,6 +35,7 @@ const mentorDirectoryRoutes = require('./routes/mentorDirectory');
 const mentorGroupRoutes = require('./routes/mentorGroups');
 const mentorshipGoalRoutes = require('./routes/mentorshipGoals');
 const listeningRoutes = require('./routes/listening');
+const shareRoutes = require('./routes/share');
 const salonRoutes = require('./routes/salon');
 const meetingRoutes = require('./routes/meetings');
 const meRoutes = require('./routes/me');
@@ -123,6 +124,9 @@ app.get('/health', (req, res) => {
 });
 
 // Sitemap généré depuis le contenu publié (mis en cache 1 h par le CDN)
+// Pages de détail avec leurs balises de partage (aperçus des liens partagés)
+app.use('/', shareRoutes);
+
 const SitemapService = require('./services/sitemapService');
 app.get('/sitemap.xml', async (req, res, next) => {
   try {

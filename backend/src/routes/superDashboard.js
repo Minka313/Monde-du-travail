@@ -15,6 +15,15 @@ router.get('/stats', authorize(['dashboard.read', '*']), SuperDashboardControlle
 router.get('/activities', authorize(['dashboard.read', '*']), SuperDashboardController.getRecentActivities);
 router.get('/alerts', authorize(['dashboard.read', '*']), SuperDashboardController.getAlerts);
 
+// « À traiter » : réservé à la Présidence
+router.get('/priorities', authorizeUltraAdmin, async (req, res, next) => {
+  try {
+    res.json({ success: true, data: await require('../services/prioritiesService').summary() });
+  } catch (error) {
+    next(error);
+  }
+});
+
 // Gestion exclusive Ultra Admin (suspension et gouvernance des administrateurs)
 router.get('/admins', authorizeUltraAdmin, SuperDashboardController.getAdmins);
 router.post('/admins/:id/suspend', authorizeUltraAdmin, SuperDashboardController.suspendAdmin);

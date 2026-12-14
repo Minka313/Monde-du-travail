@@ -604,7 +604,7 @@
       let html = '';
       switch (module) {
         case 'dashboard':
-          html = await loadDashboard();
+          html = (await renderPriorities()) + await loadDashboard();
           break;
         case 'analytics':
           html = await loadAnalytics();
@@ -637,7 +637,7 @@
           html = await window.AdminListening.render();
           break;
         case 'accueil':
-          html = renderHome();
+          html = (await renderPriorities()) + renderHome();
           break;
         case 'espace_mentor':
           html = '<div class="card"><div class="card-header"><div><h2 style="margin:0 0 0.25rem;">🤝 Mon espace mentor</h2><p style="margin:0;font-size:0.85rem;color:#64748b;">Tes mentorés, tes séances, tes formations et tes comptes rendus. Tu peux aussi y accéder depuis le site.</p></div><a class="btn btn-outline" style="text-decoration:none;" href="../frontend/mentor.html" target="_blank" rel="noopener">Ouvrir sur le site</a></div></div><div id="admin-mentor-root"></div>';
@@ -719,6 +719,49 @@
         </section>`).join('')}
       <p class="home-help">Une question ? <a href="../frontend/guide.html#admin" target="_blank" rel="noopener noreferrer">Le guide d'utilisation</a> explique chaque espace.</p>`;
   }
+
+  // « À traiter » : ce qui attend une action de la Présidence (reste masqué pour les autres comptes)
+  async function renderPriorities() {
+    if (window.AdminApp.currentUser?.role !== 'ULTRA_ADMIN') return '';
+    let data;
+    try { data = (await window.AdminApi.request('/super-dashboard/priorities'))?.data; } catch (_) { return ''; }
+    if (!data) return '';
+    const chips = data.items.map((i) => `
+      <button type="button" class="prio-chip${i.urgent ? ' prio-urgent' : ''}" data-prio-go="${escapeHtml(i.module)}">
+        <span class="prio-ico" aria-hidden="true">${i.icon}</span>
+        <span class="prio-n">${i.count}</span>
+        <span class="prio-t">${escapeHtml(i.text)}</span>
+      </button>`).join('');
+    const waiting = data.info?.formationAlerts ? `<span class="prio-info">🔔 ${data.info.formationAlerts} personne${data.info.formationAlerts > 1 ? 's' : ''} attend${data.info.formationAlerts > 1 ? 'ent' : ''} la prochaine session de formation</span>` : '';
+    return `
+      <section class="card prio-card" aria-label="À traiter">
+        <div class="card-header" style="flex-wrap:wrap;gap:0.5rem;">
+          <div>
+            <h2 style="margin:0 0 0.2rem;">📌 À traiter</h2>
+            <p style="margin:0;font-size:0.85rem;color:#64748b;">${data.total ? `${data.total} élément${data.total > 1 ? 's' : ''} attendent une action de la Présidence.` : 'Tout est à jour. Rien n\'attend la Présidence.'}</p>
+          </div>
+          ${waiting}
+        </div>
+        ${data.items.length ? `<div class="prio-grid">${chips}</div>` : '<div class="prio-ok">✅ Aucune demande en attente.</div>'}
+      </section>
+      <style>
+        .prio-card { margin-bottom: 1rem; }
+        .prio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; margin-top: 0.8rem; }
+        .prio-chip { display: flex; align-items: center; gap: 0.7rem; text-align: left; padding: 0.7rem 0.9rem; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; font: inherit; cursor: pointer; }
+        .prio-chip:hover, .prio-chip:focus-visible { border-color: #0f2b46; box-shadow: 0 4px 12px rgba(15, 43, 70, .12); }
+        .prio-urgent { border-color: #f5a623; background: #fffbeb; }
+        .prio-ico { font-size: 1.3rem; }
+        .prio-n { min-width: 2rem; height: 2rem; padding: 0 0.4rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: #0f2b46; color: #fff; font-weight: 800; }
+        .prio-urgent .prio-n { background: #dc2626; }
+        .prio-t { color: #334155; font-size: 0.88rem; line-height: 1.35; }
+        .prio-info { font-size: 0.85rem; color: #5b4300; background: #fff7e6; border: 1px solid #f0d49a; border-radius: 999px; padding: 0.35rem 0.8rem; }
+        .prio-ok { margin-top: 0.8rem; padding: 0.8rem 1rem; border-radius: 12px; background: #ecfdf5; color: #065f46; font-weight: 600; }
+      </style>`;
+  }
+  document.addEventListener('click', (event) => {
+    const go = event.target.closest && event.target.closest('[data-prio-go]');
+    if (go) window.AdminRouter.navigate(go.dataset.prioGo);
+  });
 
   async function loadDashboard() {
     // Récupération consolidée et optimisée (4 requêtes ciblées au lieu de 7)
