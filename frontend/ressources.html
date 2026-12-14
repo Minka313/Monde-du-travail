@@ -25,7 +25,7 @@
     <title>Ressources - Le Monde du Travail</title>
     <link rel="icon" type="image/webp" href="logo.webp">
     <link rel="stylesheet" href="css/styles.min.css?v=20261024-4">
-    <link rel="stylesheet" href="css/opportunites.css?v=20261107-1">
+    <link rel="stylesheet" href="css/opportunites.css?v=20261214-3">
     <script src="js/theme-engine.js"></script>
     <script src="js/wow-brand.js?v=20261024-1"></script>
 <style>
@@ -106,6 +106,7 @@
                     <label class="sr-only" for="oppSearch">Rechercher une annonce</label>
                     <span aria-hidden="true">🔎</span>
                     <input type="search" id="oppSearch" placeholder="École, bourse, pays, série du bac (S2, T1…)" maxlength="100" autocomplete="off">
+                    <button type="submit" class="opp-hero-submit">Rechercher</button>
                 </form>
                 <div class="opp-stats" id="oppStats" aria-live="polite"></div>
                 <p class="opp-hero-links">
@@ -132,7 +133,7 @@
                 <div class="opp-layout">
                     <aside class="opp-sidebar" id="oppSidebar" aria-label="Filtres">
                         <div class="opp-sidebar-head">
-                            <h2>Filtrer</h2>
+                            <h2>Affiner</h2>
                             <button type="button" class="opp-sidebar-close" id="oppFiltersClose" aria-label="Fermer les filtres">&times;</button>
                         </div>
                         <div class="opp-sidebar-body" id="oppFilterGroups"></div>
@@ -143,6 +144,7 @@
                     </aside>
 
                     <div class="opp-results">
+                        <div class="opp-types" id="oppTypeTabs" role="group" aria-label="Type d'annonce"></div>
                         <div class="opp-toolbar">
                             <button type="button" class="btn btn-outline btn-sm opp-filters-toggle" id="oppFiltersOpen" aria-controls="oppSidebar" aria-expanded="false">⚙️ Filtres <span id="oppFilterCount"></span></button>
                             <p class="opp-count" id="oppCount" aria-live="polite"></p>
@@ -320,8 +322,8 @@
     <script defer src="js/analytics-tracker.js"></script>
     <script defer src="js/layout.js"></script>
     <script defer src="js/main.js?v=20261107-2"></script>
-    <script defer src="js/opportunity-common.js?v=20261106-1"></script>
-    <script defer src="js/opportunites.js?v=20261106-1"></script>
+    <script defer src="js/opportunity-common.js?v=20261214-1"></script>
+    <script defer src="js/opportunites.js?v=20261214-3"></script>
 <script>
   // Adapter la page à la situation du membre (choisie dans Mon espace) : proposition, jamais d'office
   document.addEventListener('DOMContentLoaded', function () {

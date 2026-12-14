@@ -158,15 +158,23 @@
     setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 500);
   }
 
-  function badges(o) {
+  // `phase: false` : dans une liste déjà groupée par statut, le statut n'est pas répété sur chaque fiche
+  function badges(o, { phase = true } = {}) {
     const cat = CATEGORY[o.category] || { label: o.category, icon: '' };
     return `<span class="opp-badge opp-badge--${esc(o.category)}">${cat.icon} ${esc(cat.label)}</span>`
-      + `<span class="opp-badge opp-phase--${esc(phaseKey(o))}">${esc(PHASE[phaseKey(o)] || '')}</span>`
+      + (phase ? `<span class="opp-badge opp-phase--${esc(phaseKey(o))}">${esc(PHASE[phaseKey(o)] || '')}</span>` : '')
       + (o.funding === 'FULL' ? '<span class="opp-badge opp-badge--funded">💰 Bourse complète</span>' : '');
   }
 
   const levelText = (o) => (o.levels || []).map((l) => LEVEL[l]).filter(Boolean).join(', ');
   const place = (o) => [o.location, o.country].filter(Boolean).join(', ') || (o.destination ? DESTINATION[o.destination].replace(/^\S+\s/, '') : '');
+
+  // Sur une carte : la ville si elle est courte, sinon le pays (les adresses complètes sont sur la fiche)
+  function placeShort(o) {
+    const location = String(o.location || '').trim();
+    if (o.country && (!location || location.length > 26)) return o.country;
+    return [location, o.country].filter(Boolean).join(', ') || place(o);
+  }
 
   function deadlineFact(o) {
     if (isReference(o)) return ['Vérifié le', o.lastVerifiedAt ? formatDay(o.lastVerifiedAt) : 'À vérifier'];
@@ -178,7 +186,9 @@
     return ['Date limite', o.deadline ? formatDay(o.deadline) : 'Non communiquée'];
   }
 
-  function renderCard(o) {
+  // `grouped` : la carte est affichée sous un titre de statut (« Candidatures ouvertes »…), inutile de le répéter
+  function renderCard(o, opts) {
+    const grouped = Boolean(opts && opts.grouped === true);
     const timer = countdown(o);
     const closed = ['CLOSED', 'RESULTS'].includes(o.phase);
     const fav = favorites.has(o.id);
@@ -187,25 +197,26 @@
       [deadlineLabel, deadlineValue],
       o.fees ? ['Frais', o.fees] : null,
       levelText(o) ? ['Public', levelText(o)] : null,
-      o.places ? ['Places', String(o.places)] : null,
-    ].filter(Boolean);
+      o.places && !o.fees ? ['Places', String(o.places)] : null,
+    ].filter(Boolean).slice(0, 3);
     const chips = [
-      ...(o.domains || []).slice(0, 2).map((d) => `<span class="opp-chip">${esc(DOMAIN[d] || d)}</span>`),
-      ...(o.series || []).slice(0, 5).map((x) => `<span class="opp-chip opp-chip--series">${esc(x)}</span>`),
-      (o.series || []).length > 5 ? `<span class="opp-chip opp-chip--series">+${o.series.length - 5}</span>` : '',
+      ...(o.domains || []).filter((d) => DOMAIN[d] !== 'Toutes filières').slice(0, 2).map((d) => `<span class="opp-chip">${esc(DOMAIN[d] || d)}</span>`),
+      ...(o.series || []).slice(0, 4).map((x) => `<span class="opp-chip opp-chip--series">${esc(x)}</span>`),
+      (o.series || []).length > 4 ? `<span class="opp-chip opp-chip--series">+${o.series.length - 4}</span>` : '',
     ].join('');
     const check = verification(o);
+    const where = placeShort(o);
     return `
       <article class="opp-card${closed ? ' is-closed' : ''}${timer && timer.urgent ? ' is-urgent' : ''}">
         <div class="opp-card-top">
-          <div class="opp-badges">${badges(o)}</div>
+          <div class="opp-badges">${badges(o, { phase: !grouped })}</div>
           <button type="button" class="opp-fav" data-fav="${esc(o.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}" title="${fav ? 'Retirer des favoris' : 'Suivre cette annonce'}">${fav ? '★' : '☆'}</button>
         </div>
         <h3><a class="opp-card-link" href="${esc(detailUrl(o))}">${esc(o.title)}</a></h3>
-        <p class="opp-org">${esc(o.organization)}${place(o) ? ` <span class="opp-place">· 📍 ${esc(place(o))}</span>` : ''}</p>
+        <p class="opp-org"><span class="opp-org-name">${esc(o.organization)}</span>${where ? `<span class="opp-place">📍 ${esc(where)}</span>` : ''}</p>
         <p class="opp-summary">${esc(o.summary)}</p>
         <dl class="opp-card-facts">
-          ${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}
+          ${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd title="${esc(value)}">${esc(value)}</dd></div>`).join('')}
         </dl>
         ${chips ? `<div class="opp-chips">${chips}</div>` : ''}
         <div class="opp-card-foot">

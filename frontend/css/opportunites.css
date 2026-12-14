@@ -424,3 +424,90 @@
 .opp-outcome-btn[aria-pressed="true"] { background: #0f2b46; border-color: #0f2b46; color: #fff; }
 [data-theme="dark"] .opp-outcome-btn[aria-pressed="true"] { background: #f5a623; border-color: #f5a623; color: #0f2b46; }
 .opp-outcome-note { min-height: 1.2em; margin: 0.5rem 0 0; font-size: 0.85rem; }
+
+/* =====================================================================
+   Refonte v2 (décembre 2026) : en-tête resserré, onglets de type,
+   filtres repliables, cartes compactes, « À ne pas manquer » lisible
+   ===================================================================== */
+
+/* En-tête : plus bas, plus net, la recherche reste le geste principal */
+.opp-hero { padding: var(--space-12) 0 var(--space-10); }
+.opp-hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: var(--space-3); }
+.opp-hero p { max-width: 640px; font-size: 1.02rem; line-height: 1.6; }
+.opp-hero-search { width: min(680px, 100%); margin-top: var(--space-6); padding: 0.3rem 0.3rem 0.3rem 1.1rem; }
+.opp-hero-submit { flex: none; border: 0; border-radius: var(--radius-full); background: var(--color-secondary); color: #0f172a; font: inherit; font-size: 0.95rem; font-weight: 800; padding: 0.75rem 1.4rem; min-height: 44px; cursor: pointer; transition: filter var(--transition-fast); }
+.opp-hero-submit:hover { filter: brightness(1.06); }
+.opp-hero-submit:focus-visible { outline: 3px solid #0f2b46; outline-offset: 2px; }
+.opp-stats { width: min(680px, 100%); gap: 0.6rem; margin-top: var(--space-5); }
+.opp-stat { padding: 0.6rem 0.4rem; background: rgba(255, 255, 255, 0.08); }
+.opp-stat strong { font-size: 1.35rem; }
+.opp-stat span { font-size: 0.76rem; }
+.opp-hero .opp-hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: var(--space-4); }
+.opp-hero .opp-hero-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0.35rem 0.95rem; border-radius: var(--radius-full); border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+.opp-hero .opp-hero-links a:hover, .opp-hero .opp-hero-links a:focus-visible { background: rgba(255, 255, 255, 0.18); border-color: #fff; }
+
+/* À ne pas manquer : cartes lisibles (titre sur 2 lignes, délai sous le titre) */
+.opp-soon { grid-auto-columns: minmax(280px, 330px); }
+.opp-soon .opp-event { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+.opp-soon .opp-event-in { grid-column: 2; justify-self: start; margin-top: -0.25rem; padding: 0.1rem 0.55rem; border-radius: var(--radius-full); background: var(--surface-soft); font-size: 0.78rem; }
+.opp-soon .opp-event-in.is-urgent { background: rgba(220, 38, 38, 0.1); }
+
+/* Onglets de type */
+.opp-types { display: flex; gap: 0.5rem; margin: 0 0 var(--space-4); padding: 2px 2px 6px; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.opp-type { flex: none; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.4rem 1rem; border-radius: var(--radius-full); border: 1px solid var(--border-subtle); background: var(--surface-raised); color: var(--text-secondary); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast); }
+.opp-type em { font-style: normal; font-size: 0.76rem; font-weight: 800; padding: 0.05rem 0.45rem; border-radius: var(--radius-full); background: var(--surface-soft); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.opp-type:hover { border-color: var(--color-secondary); color: var(--text-primary); }
+.opp-type.is-active { background: var(--color-primary, #0f2b46); border-color: var(--color-primary, #0f2b46); color: #fff; }
+.opp-type.is-active em { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.opp-type.is-empty { opacity: 0.5; }
+.opp-type:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
+[data-theme="dark"] .opp-type.is-active { background: var(--color-secondary); border-color: var(--color-secondary); color: #0f172a; }
+[data-theme="dark"] .opp-type.is-active em { background: rgba(15, 23, 42, 0.18); color: #0f172a; }
+
+/* Filtres repliables */
+.opp-sidebar-head h2 { font-size: 1.05rem; }
+.opp-fgroup { padding: 0; }
+.opp-fgroup > summary { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.8rem 0; min-height: 44px; list-style: none; cursor: pointer; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-secondary); }
+.opp-fgroup > summary::-webkit-details-marker { display: none; }
+.opp-fgroup > summary::after { content: ''; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); transform: rotate(45deg); transition: transform var(--transition-fast); }
+.opp-fgroup[open] > summary::after { transform: rotate(-135deg); }
+.opp-fgroup > summary:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 2px; border-radius: 6px; }
+.opp-fdot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-secondary); }
+.opp-fbody { padding: 0 0 0.85rem; }
+.opp-ffield { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+/* Cartes compactes et régulières */
+.opp-results .opp-grid { grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); }
+.opp-soon .opp-event { align-content: start; }
+.opp-card { padding: 1.1rem 1.15rem; gap: 0.5rem; }
+.opp-card h3 { font-size: 1.05rem; line-height: 1.32; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.opp-card .opp-org { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; font-size: 0.86rem; }
+.opp-card .opp-org-name { font-weight: 700; color: var(--text-primary); }
+.opp-card .opp-place { color: var(--text-muted); font-weight: 500; font-size: 0.82rem; }
+.opp-card .opp-summary { font-size: 0.9rem; line-height: 1.5; flex: 0 0 auto; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.opp-card-facts { grid-template-columns: 1fr; gap: 0.3rem; margin: 0.2rem 0 0; padding: 0.55rem 0.75rem; }
+.opp-card-facts div { display: flex; align-items: baseline; gap: 0.6rem; }
+.opp-card-facts dt { flex: 0 0 5.4rem; }
+.opp-card-facts dd { flex: 1; min-width: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.opp-card-foot { margin-top: auto; }
+.opp-chips:empty { display: none; }
+
+@media (max-width: 640px) {
+  .opp-hero-search { padding-left: 0.9rem; }
+  .opp-hero-submit { padding-inline: 1rem; }
+  .opp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opp-results .opp-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .opp-fgroup > summary::after, .opp-type { transition: none; } }
+
+.opp-hero p { text-align: center; }
+@media (max-width: 640px) {
+  .opp-hero .section-label { font-size: 0.68rem; letter-spacing: 0.05em; line-height: 1.5; padding: 0.4rem 0.8rem; }
+  .opp-toolbar { gap: 0.5rem; }
+  .opp-toolbar .opp-count { flex: 1 1 100%; order: -1; }
+  .opp-toolbar .opp-filters-toggle { flex: none; }
+  .opp-toolbar-right { flex: 1 1 0; min-width: 0; justify-content: space-between; gap: 0.5rem; }
+  .opp-sort { flex: 1; min-width: 0; }
+  .opp-sort select { width: 100%; min-width: 0; }
+  .opp-view button { padding-inline: 0.6rem; }
+}

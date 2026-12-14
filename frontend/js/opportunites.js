@@ -34,7 +34,8 @@
   // Fiches affichées par groupe avant « Afficher les autres »
   const GROUP_PREVIEW = 6;
 
-  const state = { all: [], filters: { ...DEFAULTS, domains: [] }, sort: 'relevance', view: 'cards', expanded: new Set() };
+  // Groupes de filtres repliables : `open` mémorise ce que la personne a ouvert ou fermé
+  const state = { all: [], filters: { ...DEFAULTS, domains: [] }, sort: 'relevance', view: 'cards', expanded: new Set(), open: {} };
   let els = {};
 
   const normalize = (text) => String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -79,37 +80,52 @@
   const count = (skip, test) => state.all.filter((o) => matches(o, skip) && test(o)).length;
 
   // ---------- Filtres ----------
-  function radioGroup(name, title, options) {
+  // Un filtre est dans l'état par défaut ou non (sert à ouvrir d'office les groupes réglés et à les signaler)
+  function isTouched(name) {
+    const f = state.filters;
+    if (name === 'profile') return Boolean(f.level || f.series);
+    if (name === 'options') return f.funded || f.free || f.favorites;
+    if (name === 'domains') return f.domains.length > 0;
+    if (name === 'phase') return f.phase !== DEFAULTS.phase;
+    return Boolean(f[name]);
+  }
+
+  function section(name, title, body, { openByDefault = false } = {}) {
+    const open = name in state.open ? state.open[name] : (openByDefault || isTouched(name));
     return `
-      <fieldset class="opp-fgroup">
-        <legend>${title}</legend>
+      <details class="opp-fgroup" data-group="${name}"${open ? ' open' : ''}>
+        <summary><span>${title}</span>${isTouched(name) ? '<i class="opp-fdot" aria-label="filtre actif"></i>' : ''}</summary>
+        <div class="opp-fbody">${body}</div>
+      </details>`;
+  }
+
+  function radioGroup(name, title, options, config) {
+    return section(name, title, `
+      <fieldset class="opp-ffield">
+        <legend class="sr-only">${title}</legend>
         ${options.map(([value, label, n]) => `
           <label class="opp-option${n === 0 && state.filters[name] !== value ? ' is-empty' : ''}">
             <input type="radio" name="opp-${name}" value="${esc(value)}" ${state.filters[name] === value ? 'checked' : ''}>
             <span>${label}</span>${n != null ? `<em>${n}</em>` : ''}
           </label>`).join('')}
-      </fieldset>`;
+      </fieldset>`, config);
   }
 
   function renderFilters() {
     const f = state.filters;
-    const categories = Object.keys(O.CATEGORY).filter((c) => state.all.some((o) => o.category === c));
     const allSeries = [...new Set(state.all.flatMap((o) => o.series || []))].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
     const domains = Object.keys(O.DOMAIN).filter((d) => state.all.some((o) => (o.domains || []).includes(d)));
     const freeCount = count('free', O.isFree);
     const favCount = count('favorites', (o) => O.favorites.has(o.id));
 
     els.groups.innerHTML = `
-      ${radioGroup('category', 'Type', [['', 'Tout', count('category', () => true)],
-        ...categories.map((c) => [c, `${O.CATEGORY[c].icon} ${O.CATEGORY[c].plural}`, count('category', (o) => o.category === c)])])}
       ${radioGroup('phase', 'Statut', PHASE_FILTERS.map(([value, label]) => [value, label,
-        count('phase', (o) => (value === '' ? true : value === 'ACTIVE' ? O.isActive(o) : phaseGroup(o) === value))]))}
+        count('phase', (o) => (value === '' ? true : value === 'ACTIVE' ? O.isActive(o) : phaseGroup(o) === value))]), { openByDefault: true })}
       ${radioGroup('within', 'Date limite', WITHIN.map(([value, label]) => [value, label, value ? count('within', (o) => {
         const days = o.phase === 'OPEN' && o.deadline ? O.daysUntil(o.deadline) : null;
         return days !== null && days >= 0 && days <= Number(value);
       }) : null]))}
-      <fieldset class="opp-fgroup">
-        <legend>Mon profil</legend>
+      ${section('profile', 'Mon profil', `
         <label class="opp-select">Mon niveau
           <select id="oppLevel">
             <option value="">Tous les niveaux</option>
@@ -122,24 +138,19 @@
             ${allSeries.map((s) => `<option value="${esc(s)}" ${f.series === s ? 'selected' : ''}>${esc(s)} (${count('series', (o) => (o.series || []).includes(s))})</option>`).join('')}
           </select>
         </label>
-        <p class="opp-fhint">La série n'est indiquée que pour les concours qui la précisent.</p>
-      </fieldset>
-      <fieldset class="opp-fgroup">
-        <legend>Domaine</legend>
-        ${domains.map((d) => {
+        <p class="opp-fhint">La série n'est indiquée que pour les concours qui la précisent.</p>`)}
+      ${section('domains', 'Domaine', `<fieldset class="opp-ffield"><legend class="sr-only">Domaine</legend>${domains.map((d) => {
           const n = count('domains', (o) => (o.domains || []).includes(d));
           return `<label class="opp-option${n === 0 && !f.domains.includes(d) ? ' is-empty' : ''}"><input type="checkbox" name="opp-domain" value="${d}" ${f.domains.includes(d) ? 'checked' : ''}><span>${esc(O.DOMAIN[d])}</span><em>${n}</em></label>`;
-        }).join('')}
-      </fieldset>
+        }).join('')}</fieldset>`)}
       ${radioGroup('destination', 'Destination', [['', 'Toutes', null],
         ...Object.entries(O.DESTINATION).map(([value, label]) => [value, label, count('destination', (o) => o.destination === value)])])}
       ${countrySelect()}
-      <fieldset class="opp-fgroup">
-        <legend>Options</legend>
+      ${section('options', 'Options', `<fieldset class="opp-ffield"><legend class="sr-only">Options</legend>
         <label class="opp-option"><input type="checkbox" name="opp-flag" value="funded" ${f.funded ? 'checked' : ''}><span>💰 Bourses complètes</span><em>${count('funded', (o) => o.funding === 'FULL')}</em></label>
         ${freeCount || f.free ? `<label class="opp-option"><input type="checkbox" name="opp-flag" value="free" ${f.free ? 'checked' : ''}><span>Sans frais de dossier</span><em>${freeCount}</em></label>` : ''}
         <label class="opp-option"><input type="checkbox" name="opp-flag" value="favorites" ${f.favorites ? 'checked' : ''}><span>★ Mes favoris</span><em>${favCount}</em></label>
-      </fieldset>`;
+      </fieldset>`)}`;
   }
 
   // Pays de destination, groupés par région du monde (Afrique, Europe, Amériques, Asie, Moyen-Orient)
@@ -153,15 +164,12 @@
       <optgroup label="${esc(r)}">${byRegion[r].sort((a, b) => a.localeCompare(b, 'fr')).map((c) => `
         <option value="${esc(c)}" ${f.country === c ? 'selected' : ''}>${esc(c)} (${count('country', (o) => o.country === c)})</option>`).join('')}
       </optgroup>`).join('');
-    return `
-      <fieldset class="opp-fgroup">
-        <legend>Pays</legend>
+    return section('country', 'Pays', `
         <label class="opp-select">Pays de destination
           <select id="oppCountry">
             <option value="">Tous les pays</option>${groups}
           </select>
-        </label>
-      </fieldset>`;
+        </label>`);
   }
 
   function activeFilters() {
@@ -180,6 +188,16 @@
     if (f.free) list.push(['free', 'Sans frais de dossier']);
     if (f.favorites) list.push(['favorites', 'Mes favoris']);
     return list;
+  }
+
+  // Les types (Concours, Bourses…) sont le premier choix de la personne : onglets au-dessus des résultats
+  function renderTypeTabs() {
+    if (!els.types) return;
+    const categories = Object.keys(O.CATEGORY).filter((c) => state.all.some((o) => o.category === c));
+    const tabs = [['', 'Tout', count('category', () => true)],
+      ...categories.map((c) => [c, `${O.CATEGORY[c].icon} ${O.CATEGORY[c].plural}`, count('category', (o) => o.category === c)])];
+    els.types.innerHTML = tabs.map(([value, label, n]) => `
+      <button type="button" class="opp-type${state.filters.category === value ? ' is-active' : ''}${n === 0 && state.filters.category !== value ? ' is-empty' : ''}" data-type="${esc(value)}" aria-pressed="${state.filters.category === value}">${label} <em>${n}</em></button>`).join('');
   }
 
   function renderActive() {
@@ -208,7 +226,7 @@
   }
 
   function renderCards(results) {
-    if (state.sort !== 'relevance') return `<div class="opp-grid">${sortItems(results).map(O.renderCard).join('')}</div>`;
+    if (state.sort !== 'relevance') return `<div class="opp-grid">${sortItems(results).map((o) => O.renderCard(o)).join('')}</div>`;
     return GROUPS.map((group) => {
       const items = results.filter((o) => phaseGroup(o) === group.key);
       // Sessions passées : la prochaine attendue d'abord
@@ -223,7 +241,7 @@
             <h2 id="opp-group-${group.key}"><span aria-hidden="true">${group.icon}</span> ${group.title} <span class="opp-group-count">${items.length}</span></h2>
             <p>${group.hint}</p>
           </header>
-          <div class="opp-grid">${(state.expanded.has(group.key) ? items : items.slice(0, GROUP_PREVIEW)).map(O.renderCard).join('')}</div>
+          <div class="opp-grid">${(state.expanded.has(group.key) ? items : items.slice(0, GROUP_PREVIEW)).map((o) => O.renderCard(o, { grouped: true })).join('')}</div>
           ${items.length > GROUP_PREVIEW && !state.expanded.has(group.key)
             ? `<div class="opp-more"><button type="button" class="btn btn-outline" data-expand="${group.key}">Afficher les ${items.length - GROUP_PREVIEW} autres</button></div>` : ''}
         </section>`;
@@ -287,6 +305,7 @@
     els.count.innerHTML = total ? `<strong>${results.length}</strong> annonce${results.length > 1 ? 's' : ''} sur ${total}` : '';
     els.apply.textContent = `Voir ${results.length} résultat${results.length > 1 ? 's' : ''}`;
     renderFilters();
+    renderTypeTabs();
     renderActive();
     document.querySelectorAll('.opp-view [data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
     els.sort.value = state.sort;
@@ -436,6 +455,18 @@
       update();
     });
 
+    // Mémorise les groupes de filtres ouverts ou fermés (l'événement « toggle » ne remonte pas : capture)
+    els.groups.addEventListener('toggle', (event) => {
+      const g = event.target.closest && event.target.closest('details[data-group]');
+      if (g && g === event.target) state.open[g.dataset.group] = g.open;
+    }, true);
+    els.types.addEventListener('click', (event) => {
+      const tab = event.target.closest('[data-type]');
+      if (!tab) return;
+      state.filters.category = tab.dataset.type;
+      update();
+    });
+
     let timer;
     els.search.addEventListener('input', () => {
       clearTimeout(timer);
@@ -501,13 +532,14 @@
       search: document.getElementById('oppSearch'),
       sort: document.getElementById('oppSort'),
       stats: document.getElementById('oppStats'),
+      types: document.getElementById('oppTypeTabs'),
       soon: document.getElementById('oppSoon'),
       soonSection: document.getElementById('oppSoonSection'),
       sidebar: document.getElementById('oppSidebar'),
       open: document.getElementById('oppFiltersOpen'),
       apply: document.getElementById('oppFiltersApply'),
     };
-    if (!els.results || !window.Api || !O) return;
+    if (!els.results || !els.types || !window.Api || !O) return;
 
     readUrl();
     els.search.value = state.filters.search;

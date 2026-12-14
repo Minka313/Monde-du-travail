@@ -157,3 +157,7 @@
 .opp-alert-legal { margin: 0.25rem 0 0; font-size: 0.78rem; color: var(--text-muted, #64748b); line-height: 1.5; }
 .opp-alert-legal a { color: inherit; }
 .opp-dialog [hidden] { display: none !important; }
+
+/* Marges latérales : le conteneur du site n'en a pas, la fiche était collée au bord de l'écran */
+.opp-detail-page .container { padding-inline: var(--space-6, 1.5rem); }
+@media (max-width: 480px) { .opp-detail-page .container { padding-inline: 1rem; } }
