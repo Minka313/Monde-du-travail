@@ -1021,6 +1021,23 @@
     section.style.display = '';
   }
 
+  // Bureau du club (À propos) : saisi dans l'admin, publié uniquement avec l'accord de chaque personne
+  function renderTeam(list) {
+    const section = document.getElementById('aboutTeamSection');
+    const grid = document.getElementById('aboutTeamGrid');
+    if (!section || !grid || !Array.isArray(list)) return;
+    const people = list.filter((m) => m && m.consent === true && (m.name || m.userId));
+    if (!people.length) return;
+    grid.innerHTML = people.map((m) => `
+      <article class="as-member">
+        <div class="photo">${personAvatar({ name: m.name, photo: m.photo }, 104)}</div>
+        <h3>${escapeHtml(m.name || '')}</h3>
+        <span class="role">${escapeHtml(m.role || '')}</span>
+        ${m.bio ? `<p>${escapeHtml(m.bio)}</p>` : ''}
+      </article>`).join('');
+    section.style.display = '';
+  }
+
   function renderMentors(list) {
     const section = document.getElementById('aboutMentorsSection');
     const grid = document.getElementById('aboutMentorsGrid');
@@ -1167,6 +1184,7 @@
         // Témoignages (Accueil) et mentors (À Propos) : saisis dans l'admin, aucun contenu fictif
         renderTestimonials(settings['home.testimonials']);
         renderMentors(settings['about.mentors']);
+        renderTeam(settings['about.team']);
         const contactLink = document.getElementById('aboutContactEmail');
         const contactEmail = settings['site.contactEmail'];
         if (contactLink && typeof contactEmail === 'string' && /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(contactEmail)) {

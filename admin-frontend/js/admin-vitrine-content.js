@@ -10,11 +10,12 @@
   const TABS = [
     ['testimonials', '💬 Témoignages (Accueil)'],
     ['mentors', '🎓 Mentors & leur mot (À Propos)'],
+    ['team', '🏛️ Bureau du club (À Propos)'],
     ['forum', '📌 Discussions à l\'accueil'],
   ];
 
   let members = [];
-  const state = { testimonials: [], mentors: [] };
+  const state = { testimonials: [], mentors: [], team: [] };
 
   const esc = (value) => window.AdminPages.escapeHtml(value == null ? '' : value);
   const toast = (message, type) => window.AdminPages.showToast(message, type);
@@ -80,6 +81,24 @@
           <textarea class="form-input" data-f="quote" rows="3" maxlength="600" placeholder="Ce que le club lui a apporté, avec ses mots." style="width:100%;">${esc(t.quote || '')}</textarea>
         </label>
       </div>`,
+    team: (m = {}) => `
+      <div class="timeline-step-card vc-row" style="display:flex;flex-direction:column;gap:0.6rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="badge badge-primary" style="font-size:0.78rem;">Membre du bureau</span>
+          <button type="button" class="btn btn-danger btn-sm" data-vc-remove>🗑️ Retirer</button>
+        </div>
+        ${personFields(m)}
+        <label style="font-size:0.82rem;font-weight:600;">Fonction *
+          <input type="text" class="form-input" data-f="role" maxlength="120" value="${esc(m.role || '')}" placeholder="Ex. Président, Secrétaire général, Responsable Communication…" style="width:100%;">
+        </label>
+        <label style="font-size:0.82rem;font-weight:600;">Présentation courte (facultatif)
+          <textarea class="form-input" data-f="bio" rows="2" maxlength="300" placeholder="Son rôle dans le club, en une ou deux phrases." style="width:100%;">${esc(m.bio || '')}</textarea>
+        </label>
+        <label style="display:flex;gap:0.5rem;align-items:flex-start;font-size:0.84rem;padding:0.6rem 0.75rem;background:#fff7e6;border:1px solid #f0d49a;border-radius:8px;">
+          <input type="checkbox" data-f="consent" ${m.consent ? 'checked' : ''} style="margin-top:0.2rem;">
+          <span><strong>J'ai l'accord de cette personne</strong> pour publier son nom, sa fonction et sa photo sur la page À propos. <span style="color:#64748b;">(obligatoire)</span></span>
+        </label>
+      </div>`,
     mentors: (m = {}) => `
       <div class="timeline-step-card vc-row" style="display:flex;flex-direction:column;gap:0.6rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -122,10 +141,12 @@
   function renderPanes(settings) {
     state.testimonials = parseList(settings.find((s) => s.key === 'home.testimonials')?.value);
     state.mentors = parseList(settings.find((s) => s.key === 'about.mentors')?.value);
+    state.team = parseList(settings.find((s) => s.key === 'about.team')?.value);
     return `
       <datalist id="vc-members"></datalist>
       ${listPane('testimonials', "Témoignages réels de membres, affichés sur la page d'accueil. Demandez l'accord de la personne avant de publier son témoignage et sa photo.", 'Ajouter un témoignage', 'Enregistrer les témoignages')}
       ${listPane('mentors', "Mentors et professionnels du club, avec leur mot aux jeunes, affichés sur la page À Propos. Reliez le mentor à son compte pour afficher sa photo de profil.", 'Ajouter un mentor', 'Enregistrer les mentors')}
+      ${listPane('team', "Les personnes du bureau, affichées sur la page À Propos. Chaque personne n'est publiée qu'avec son accord (case à cocher). Reliez-la à son compte pour reprendre sa photo de profil. La section reste masquée tant que la liste est vide.", 'Ajouter une personne', 'Enregistrer le bureau')}
       <div id="vitrine-tab-forum-pane" class="vitrine-tab-pane" style="display:none;">
         <p style="margin:0 0 1rem;font-size:0.9rem;color:var(--color-muted);max-width:720px;">
           Les discussions <strong>épinglées</strong> s'affichent en premier sur la page d'accueil (3 au maximum) et en tête du forum. Sans discussion épinglée, l'accueil montre les plus récentes.
@@ -142,6 +163,7 @@
           if (input.dataset.userId) item.userId = input.dataset.userId;
           return;
         }
+        if (input.type === 'checkbox') { if (input.checked) item[input.dataset.f] = true; return; }
         const value = input.value.trim();
         if (value) item[input.dataset.f] = value;
       });
@@ -150,7 +172,7 @@
   }
 
   async function save(key, button) {
-    const settingKey = key === 'testimonials' ? 'home.testimonials' : 'about.mentors';
+    const settingKey = { testimonials: 'home.testimonials', mentors: 'about.mentors', team: 'about.team' }[key];
     const items = readRows(key);
     button.disabled = true;
     try {

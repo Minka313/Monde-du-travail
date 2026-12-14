@@ -60,6 +60,7 @@ const DEFAULT_SETTINGS = [
   // Contenus éditoriaux : vides tant que l'équipe ne les a pas renseignés (aucune donnée fictive)
   { key: 'home.testimonials', value: '[]', category: 'vitrine', label: 'Témoignages des membres (Page d\'accueil)', isSensitive: false },
   { key: 'about.mentors', value: '[]', category: 'vitrine', label: 'Mentors et leur mot (Page À Propos)', isSensitive: false },
+  { key: 'about.team', value: '[]', category: 'vitrine', label: 'Le bureau du club (Page À Propos)', isSensitive: false },
   // Réseaux Sociaux (Administrables depuis l'espace admin)
   { key: 'social.twitter', value: 'https://x.com', category: 'reseaux', label: 'Lien X (Twitter)', isSensitive: false },
   { key: 'social.linkedin', value: 'https://linkedin.com', category: 'reseaux', label: 'Lien LinkedIn', isSensitive: false },
@@ -114,6 +115,15 @@ const EDITORIAL_SCHEMAS = {
     linkedin: z.string().trim().max(300).refine((v) => !v || /^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(v), 'Lien LinkedIn invalide').optional().nullable(),
     userId: memberRef,
   }).refine((m) => m.name || m.userId, 'Indiquez le nom ou reliez un membre')).max(24),
+  // Bureau du club : une personne n'est publiée qu'avec son accord (case obligatoire, conservée avec la fiche)
+  'about.team': z.array(z.object({
+    name: z.string().trim().max(80).optional().nullable(),
+    role: z.string().trim().min(2, 'Fonction requise').max(120),
+    bio: z.string().trim().max(300).optional().nullable(),
+    photo: photoUrl,
+    userId: memberRef,
+    consent: z.literal(true, { errorMap: () => ({ message: "L'accord de la personne est requis pour la publier" }) }),
+  }).refine((m) => m.name || m.userId, 'Indiquez le nom ou reliez un membre')).max(30),
 };
 
 const sameJson = (a, b) => {
@@ -253,7 +263,7 @@ class SettingsService {
 
   // Témoignage ou mentor relié à un compte membre : sa photo de profil et son nom suivent le compte
   static async attachMemberPhotos(result) {
-    const lists = ['home.testimonials', 'about.mentors'].filter((key) => Array.isArray(result[key]));
+    const lists = ['home.testimonials', 'about.mentors', 'about.team'].filter((key) => Array.isArray(result[key]));
     const ids = [...new Set(lists.flatMap((key) => result[key].map((item) => item && item.userId).filter(Boolean)))];
     if (!ids.length) return;
     const users = await prisma.user.findMany({

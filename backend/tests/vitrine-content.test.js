@@ -7,7 +7,7 @@ const SettingsService = require('../src/services/settingsService');
 // Vitrine éditoriale : témoignages et mentors saisis dans l'admin (aucun contenu fictif),
 // photo de profil reprise du compte relié, anciennes valeurs inventées corrigées.
 const EMAILS = ['ultra@vitrine.test.com', 'mentor@vitrine.test.com'];
-const KEYS = ['home.testimonials', 'about.mentors', 'about.timeline_steps', 'site.contactEmail', 'home.featured_monthly'];
+const KEYS = ['home.testimonials', 'about.mentors', 'about.team', 'about.timeline_steps', 'site.contactEmail', 'home.featured_monthly'];
 
 describe('Vitrine éditoriale', () => {
   let ultraToken, mentor, saved;
@@ -92,5 +92,19 @@ describe('Vitrine éditoriale', () => {
     // Une frise écrite par l'équipe est conservée telle quelle
     await prisma.setting.update({ where: { key: 'about.timeline_steps' }, data: { value: JSON.stringify([{ year: '2027', title: 'Étape réelle' }]) } });
     expect((await publicSettings())['about.timeline_steps']).toEqual([{ year: '2027', title: 'Étape réelle' }]);
+  });
+
+  it("le bureau du club n'est publié qu'avec l'accord de chaque personne, et suit le profil du membre relié", async () => {
+    await prisma.setting.updateMany({ where: { key: 'about.team' }, data: { value: '[]' } });
+    expect((await publicSettings())['about.team']).toEqual([]);
+    // sans accord, ou avec un accord « faux » : refusé
+    expect((await put('about.team', [{ name: 'Fatou K.', role: 'Présidente' }])).status).toBe(400);
+    expect((await put('about.team', [{ name: 'Fatou K.', role: 'Présidente', consent: false }])).status).toBe(400);
+    expect((await put('about.team', [{ role: 'Trésorier', consent: true }])).status).toBe(400);
+    expect((await put('about.team', [{ name: 'X', role: 'Secrétaire', consent: true, photo: 'http://non-https.example.com/a.jpg' }])).status).toBe(400);
+    const ok = await put('about.team', [{ userId: mentor.id, role: 'Secrétaire générale', bio: 'En charge des comptes rendus.', consent: true }]);
+    expect(ok.status).toBe(200);
+    const [m] = (await publicSettings())['about.team'];
+    expect(m).toMatchObject({ name: 'Awa Diallo', photo: 'https://media.example.org/avatars/awa-2.webp', role: 'Secrétaire générale', consent: true });
   });
 });
