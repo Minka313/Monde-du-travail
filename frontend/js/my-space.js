@@ -366,6 +366,7 @@
     // Communauté
     const c = slot('communaute');
     c.innerHTML = `<div class="ms-tiles">
+      <a class="ms-tile" href="communaute.html"><span class="ms-tile-icon" aria-hidden="true">🏠</span><strong>Le fil de la communauté</strong><small>Tout ce qui se passe, au même endroit.</small></a>
       <a class="ms-tile" href="forum-create.html"><span class="ms-tile-icon" aria-hidden="true">✍️</span><strong>Poser une question</strong><small>La communauté te répond.</small></a>
       <a class="ms-tile" href="forum.html"><span class="ms-tile-icon" aria-hidden="true">💬</span><strong>Discussions actives</strong><small>Lis et participe.</small></a>
       <a class="ms-tile" href="groupes.html"><span class="ms-tile-icon" aria-hidden="true">👥</span><strong>Groupes de mentors</strong><small>Rejoins un groupe de ton domaine.</small></a>

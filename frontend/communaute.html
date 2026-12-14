@@ -51,6 +51,7 @@
         @media (prefers-reduced-motion: reduce) { .cm-card { transition: none; } }
     </style>
 <link rel="stylesheet" href="css/a11y.css?v=20261214-1">
+<link rel="stylesheet" href="css/community.css?v=20261214-1">
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
@@ -112,54 +113,35 @@
             <div class="container">
                 <span class="section-label">Communauté</span>
                 <h1>La communauté du club</h1>
-                <p>Pose tes questions, suis l'actualité du club, retrouve les autres jeunes et les mentors. Chaque espace a son rôle : certains sont ouverts à tous, d'autres réservés aux adhérents.</p>
+                <p>Pose tes questions, suis l'actualité du club, rejoins un groupe et retrouve les autres jeunes et les mentors. Tout ce qui se passe, au même endroit.</p>
             </div>
         </section>
 
-        <div class="container" style="padding:2rem 1.5rem;">
-            <div class="cm-grid">
-                <a class="cm-card" href="forum.html">
-                    <span class="cm-icon" aria-hidden="true">💬</span>
-                    <h2>Forum et entraide</h2>
-                    <p>Pour poser une question et garder la réponse : orientation, métiers, concours, études. Ouvert à tous les comptes, les réponses restent visibles pour ceux qui se posent la même question.</p>
-                    <span class="cm-cta">Aller au forum →</span>
-                </a>
-                <a class="cm-card" href="blog.html">
-                    <span class="cm-icon" aria-hidden="true">📰</span>
-                    <h2>Actualités et blog</h2>
-                    <p>Les activités, projets et rencontres du club, racontés par ceux qui les font vivre.</p>
-                    <span class="cm-cta">Lire les actualités →</span>
-                </a>
-                <a class="cm-card" href="groupes.html">
-                    <span class="cm-icon" aria-hidden="true">🧑‍🤝‍🧑</span>
-                    <h2>Groupes de mentorat</h2>
-                    <p>Des mentors animent des groupes autour d'un domaine ou d'un concours. Demande à rejoindre celui qui t'intéresse.</p>
-                    <span class="cm-tag">Adhérents</span>
-                    <span class="cm-cta">Voir les groupes →</span>
-                </a>
-                <a class="cm-card" href="reunions.html">
-                    <span class="cm-icon" aria-hidden="true">🎥</span>
-                    <h2>Réunions en visio</h2>
-                    <p>Les réunions du bureau, des mentors et des adhérents, avec rappel et lien de visio.</p>
-                    <span class="cm-tag">Adhérents</span>
-                    <span class="cm-cta">Voir les réunions →</span>
-                </a>
-                <a class="cm-card" href="salon.html">
-                    <span class="cm-icon" aria-hidden="true">🗨️</span>
-                    <h2>Salon des membres</h2>
-                    <p>Pour parler entre adhérents : annonces du bureau, projets du club, échanges du quotidien. Réservé aux adhérents.</p>
-                    <span class="cm-tag">Adhérents</span>
-                    <span class="cm-cta">Entrer dans le salon →</span>
-                </a>
+        <div class="cf-wrap">
+            <div class="cf-actions" role="group" aria-label="Participer">
+                <a class="cf-action" href="forum-create.html"><span class="ico" aria-hidden="true">✍️</span><span>Poser une question<small>La communauté te répond</small></span></a>
+                <a class="cf-action" href="forum.html?status=unanswered"><span class="ico" aria-hidden="true">🤝</span><span>Aider quelqu'un<small id="cfHelpCount">Réponds à une question</small></span></a>
+                <a class="cf-action" href="groupes.html"><span class="ico" aria-hidden="true">👥</span><span>Rejoindre un groupe<small>Avec un mentor, à plusieurs</small></span></a>
+                <a class="cf-action" href="profile.html#ecoute"><span class="ico" aria-hidden="true">🗨️</span><span>Écrire au club<small>Message privé à la Présidence</small></span></a>
             </div>
-            <div class="cm-note" style="margin-top:1.4rem;">
+
+            <div class="cf-grid">
+                <section class="cf-card" aria-labelledby="cfUpTitle">
+                    <h2 id="cfUpTitle">À venir</h2>
+                    <p class="cf-sub">Rencontres en visio et groupes ouverts</p>
+                    <div id="cfUpcoming"><div class="cf-empty">Chargement…</div></div>
+                </section>
+                <section class="cf-card" aria-labelledby="cfRecTitle">
+                    <h2 id="cfRecTitle">Activité récente</h2>
+                    <p class="cf-sub" id="cfStats">Questions, actualités et annonces du club</p>
+                    <div class="cf-filters" id="cfFilters" role="group" aria-label="Filtrer l'activité"></div>
+                    <div id="cfRecent" aria-live="polite"><div class="cf-empty">Chargement…</div></div>
+                </section>
+            </div>
+
+            <div class="cf-note">
                 <strong>💡 Forum ou salon ?</strong><br>
-                Tu as une <strong>question</strong> dont la réponse peut servir à d'autres (quelle filière, quel concours, comment préparer un dossier) : le <a href="forum.html">forum</a>. Tu veux <strong>discuter avec les autres adhérents</strong> ou suivre les annonces du bureau : le <a href="salon.html">salon</a>. Pour un accompagnement personnel, c'est le <a href="mentors.html">mentorat</a>.
-            </div>
-            <div class="cm-note">
-                <strong>🙋 Pas encore membre ?</strong><br>
-                Connecte-toi ou crée ton compte pour participer. Si tu cherches un accompagnement personnalisé, découvre aussi nos mentors.
-                <div><a class="btn btn-primary btn-sm" href="login.html">Se connecter</a> <a class="btn btn-outline btn-sm" href="mentors.html">Découvrir les mentors</a></div>
+                Une <strong>question</strong> dont la réponse peut servir à d'autres (quelle filière, quel concours, comment préparer un dossier) : le <a href="forum.html">forum</a>, ouvert à tous les comptes. Une <strong>discussion entre adhérents</strong> ou les annonces du bureau : le <a href="salon.html">salon</a>. Un <strong>accompagnement personnel</strong> : le <a href="mentors.html">mentorat</a>.
             </div>
         </div>
     </main>
@@ -275,6 +257,8 @@
     <script defer src="js/layout.js"></script>
     <script defer src="js/main.js?v=20261107-2"></script>
     <script defer src="js/guide.js?v=20261028-1"></script>
+<script defer src="js/community-feed.js?v=20261214-1"></script>
+<script defer src="js/community-nav.js?v=20261214-1"></script>
 <script defer src="js/pwa.js?v=20261028-1"></script>
 <script defer src="js/guide-hint.js?v=20261029-4"></script>
 <script defer src="js/account-sync.js?v=20261029-1"></script>

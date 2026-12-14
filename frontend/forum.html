@@ -41,6 +41,7 @@
         .fr-ideas .fr-ideas-mentor a { color: #0f2b46; font-weight: 700; }
     </style>
 <link rel="stylesheet" href="css/a11y.css?v=20261214-1">
+<link rel="stylesheet" href="css/community.css?v=20261214-1">
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
@@ -637,12 +638,20 @@
           });
         });
 
+        // Lien depuis la Communauté (« Aider quelqu'un ») : filtre demandé dans l'adresse
+        const wanted = new URLSearchParams(location.search).get('status');
+        if (wanted && ['unanswered', 'resolved', 'pinned'].includes(wanted)) {
+          currentStatus = wanted;
+          filterButtons.forEach((b) => b.setAttribute('aria-current', String(b.getAttribute('data-filter') === wanted)));
+        }
+
         loadCategories();
         loadPopularTags();
         loadTopics();
         loadStats();
       });
     </script>
+<script defer src="js/community-nav.js?v=20261214-1"></script>
 <script defer src="js/pwa.js?v=20261028-1"></script>
 <script defer src="js/guide-hint.js?v=20261029-4"></script>
 <script defer src="js/account-sync.js?v=20261029-1"></script>
