@@ -25,7 +25,7 @@
     <title>Ressources - Le Monde du Travail</title>
     <link rel="icon" type="image/webp" href="logo.webp">
     <link rel="stylesheet" href="css/styles.min.css?v=20261024-4">
-    <link rel="stylesheet" href="css/opportunites.css?v=20261214-3">
+    <link rel="stylesheet" href="css/opportunites.css?v=20261214-6">
     <script src="js/theme-engine.js"></script>
     <script src="js/wow-brand.js?v=20261024-1"></script>
 <style>
@@ -40,6 +40,7 @@
         .opp-card-facts dd { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     </style>
 <link rel="stylesheet" href="css/a11y.css?v=20261214-1">
+    <link rel="stylesheet" href="css/hero-page.css?v=20261214-2">
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
@@ -97,24 +98,28 @@
 </nav>
 
     <main id="main-content">
-        <section class="opp-hero hero-scene scene" data-scene="opp-hero">
-            <div class="container">
-                <span class="section-label">Concours · Bourses · Admissions · Stages · Programmes · Guides · Documents</span>
-                <h1>Ressources</h1>
-                <p>Les concours des grandes écoles et lycées d'excellence du Sénégal, les bourses pour étudier à l'étranger, les stages et programmes : conditions, dossier, épreuves, frais, calendrier et lien officiel, vérifiés par le club.</p>
-                <form class="opp-hero-search" role="search" id="oppSearchForm">
-                    <label class="sr-only" for="oppSearch">Rechercher une annonce</label>
-                    <span aria-hidden="true">🔎</span>
-                    <input type="search" id="oppSearch" placeholder="École, bourse, pays, série du bac (S2, T1…)" maxlength="100" autocomplete="off">
-                    <button type="submit" class="opp-hero-submit">Rechercher</button>
-                </form>
-                <div class="opp-stats" id="oppStats" aria-live="polite"></div>
-                <p class="opp-hero-links">
-                    <a href="ressources.html?fav=1">★ Mes favoris</a>
-                    <a href="profile.html#favoris">📋 Suivre mes candidatures</a>
-                    <a href="test-riasec.html">🧭 Quel concours pour moi ?</a>
-                </p>
-                <div class="opp-profile-banner" id="oppProfileBanner" hidden role="region" aria-label="Adapter à ta situation"></div>
+        <section class="hero hero-visual hero-page scene" data-scene="opp-hero">
+            <img src="images/leadership.webp" alt="" fetchpriority="high" decoding="async" width="800" height="450" data-scrolly-scale="true">
+            <div class="hero-aurora" aria-hidden="true"></div>
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <span class="hero-label">Concours · Bourses · Admissions · Stages · Programmes · Guides · Documents</span>
+                    <h1>Ressources</h1>
+                    <p>Les concours des grandes écoles et lycées d'excellence du Sénégal, les bourses pour étudier à l'étranger, les stages et programmes : conditions, dossier, épreuves, frais, calendrier et lien officiel, vérifiés par le club.</p>
+                    <form class="opp-hero-search" role="search" id="oppSearchForm">
+                        <label class="sr-only" for="oppSearch">Rechercher une annonce</label>
+                        <span aria-hidden="true">🔎</span>
+                        <input type="search" id="oppSearch" placeholder="École, bourse, pays, série du bac (S2, T1…)" maxlength="100" autocomplete="off">
+                        <button type="submit" class="opp-hero-submit">Rechercher</button>
+                    </form>
+                    <div class="opp-stats" id="oppStats" aria-live="polite"></div>
+                    <p class="opp-hero-links">
+                        <a href="ressources.html?fav=1">★ Mes favoris</a>
+                        <a href="profile.html#favoris">📋 Suivre mes candidatures</a>
+                        <a href="test-riasec.html">🧭 Quel concours pour moi ?</a>
+                    </p>
+                    <div class="opp-profile-banner" id="oppProfileBanner" hidden role="region" aria-label="Adapter à ta situation"></div>
+                </div>
             </div>
         </section>
 
@@ -322,8 +327,8 @@
     <script defer src="js/analytics-tracker.js"></script>
     <script defer src="js/layout.js"></script>
     <script defer src="js/main.js?v=20261107-2"></script>
-    <script defer src="js/opportunity-common.js?v=20261214-1"></script>
-    <script defer src="js/opportunites.js?v=20261214-3"></script>
+    <script defer src="js/opportunity-common.js?v=20261214-2"></script>
+    <script defer src="js/opportunites.js?v=20261214-4"></script>
 <script>
   // Adapter la page à la situation du membre (choisie dans Mon espace) : proposition, jamais d'office
   document.addEventListener('DOMContentLoaded', function () {

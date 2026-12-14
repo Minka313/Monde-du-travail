@@ -269,6 +269,31 @@
       </li>`;
   }
 
+  // Carte « À ne pas manquer » : toute la carte est cliquable, date en évidence, compte à rebours en pastille.
+  function soonCard(e, o) {
+    const date = O.toDate(e.date);
+    const days = O.daysUntil(e.date);
+    const [tag, cls] = EVENT_TAGS[e.type];
+    const when = days === 0 ? "Aujourd'hui" : days === 1 ? 'Demain' : `Dans ${days} jours`;
+    return `
+      <li class="opp-soon-card opp-soon-card--${cls}">
+        <a class="opp-soon-link" href="${esc(O.detailUrl(o))}">
+          <span class="opp-soon-top">
+            <time class="opp-soon-date" datetime="${esc(e.date)}">
+              <strong>${date.getUTCDate()}</strong>
+              <span>${esc(date.toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' }))}</span>
+            </time>
+            <span class="opp-soon-meta">
+              <span class="opp-event-tag">${tag}</span>
+              <span class="opp-soon-in${days <= 7 ? ' is-urgent' : ''}">${when}</span>
+            </span>
+          </span>
+          <span class="opp-soon-title">${esc(o.title)}</span>
+          <span class="opp-soon-sub">${esc(e.label)}</span>
+        </a>
+      </li>`;
+  }
+
   function renderCalendar(results) {
     const limit = new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10);
     const all = results.flatMap((o) => O.events(o).filter((e) => e.date <= limit).map((e) => ({ e, o })))
@@ -354,7 +379,7 @@
       .sort((a, b) => a.e.date.localeCompare(b.e.date))
       .slice(0, 8);
     els.soonSection.hidden = entries.length === 0;
-    els.soon.innerHTML = entries.map(({ e, o }) => eventRow(e, o)).join('');
+    els.soon.innerHTML = entries.map(({ e, o }) => soonCard(e, o)).join('');
   }
 
   // ---------- Adresse (filtres partageables) ----------

@@ -1,0 +1,20 @@
+/* Hero des pages « espaces » : photo visible, pastille flottante, grand titre (même famille que l'accueil, en plus bas) */
+.hero.hero-visual.hero-page { min-height: 0 !important; height: auto !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+.hero-page .hero-inner { padding: 3.2rem 1.25rem 3.6rem; min-height: 0 !important; }
+.hero-page h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); }
+.hero-page .hero-content > p { font-size: 1.05rem; }
+.hero-page .hero-label { white-space: normal; text-align: center; max-width: 100%; }
+.hero-page .hp-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin-top: 1.3rem; }
+.hero-page .btn-primary { background: #f5a623; border-color: #f5a623; color: #0f172a; font-weight: 700; }
+.hero-page .hp-ghost { color: #fff; border: 2px solid rgba(255, 255, 255, 0.65); background: transparent; }
+.hero-page .hp-ghost:hover, .hero-page .hp-ghost:focus-visible { background: rgba(255, 255, 255, 0.14); }
+/* Recherche dans le hero (Ressources) */
+.hero-page .opp-hero-search { margin-inline: auto; }
+@media (max-width: 640px) {
+  .hero-page .hero-inner { padding: 2.4rem 1rem 2.8rem; }
+  .hero-page .hero-label { font-size: 0.7rem; letter-spacing: 0.05em; line-height: 1.5; }
+}
+
+/* Voile un peu plus dense que l'accueil : ces pages portent plus de texte (sous-titre, recherche, boutons) */
+.hero.hero-visual.hero-page::before { background: linear-gradient(135deg, rgba(11, 29, 46, 0.86), rgba(6, 17, 26, 0.7)); }
+.hero-page h1, .hero-page .hero-content > p { text-shadow: 0 2px 14px rgba(6, 17, 26, 0.55); }

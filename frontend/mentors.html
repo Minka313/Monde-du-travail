@@ -91,6 +91,7 @@
         @media (max-width: 560px) { .mt-steps { grid-template-columns: 1fr; } .mt-status { flex-direction: column; } .mt-wrap { padding: 1.5rem 1rem 2.5rem; } }
     </style>
 <link rel="stylesheet" href="css/a11y.css?v=20261214-1">
+    <link rel="stylesheet" href="css/hero-page.css?v=20261214-2">
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
@@ -148,14 +149,18 @@
 </nav>
 
     <main id="main-content" class="guide-page">
-        <section class="guide-hero mt-hero">
-            <div class="container">
-                <span class="section-label">Mentorat</span>
-                <h1>Ne reste pas seul(e) face à tes choix</h1>
-                <p>Un mentor est un professionnel ou un étudiant avancé qui a fait le chemin avant toi. Il t'aide à fixer des objectifs, à avancer étape par étape et à garder le cap : choix de filière, concours, premier stage, premier emploi.</p>
-                <div class="mt-hero-actions">
-                    <a class="btn btn-primary" href="#mtMyStatus" id="mtHeroCta">Demander un mentor</a>
-                    <a class="btn btn-outline mt-btn-light" href="devenir-mentor.html">Je veux devenir mentor</a>
+        <section class="hero hero-visual hero-page scene">
+            <img src="images/orientation.webp" alt="" fetchpriority="high" decoding="async" width="800" height="450" data-scrolly-scale="true">
+            <div class="hero-aurora" aria-hidden="true"></div>
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <span class="hero-label">🤝 Mentorat</span>
+                    <h1>Ne reste pas seul(e) face à tes choix</h1>
+                    <p>Un mentor est un professionnel ou un étudiant avancé qui a fait le chemin avant toi. Il t'aide à fixer des objectifs, à avancer étape par étape et à garder le cap : choix de filière, concours, premier stage, premier emploi.</p>
+                    <div class="hp-actions mt-hero-actions">
+                        <a class="btn btn-primary" href="#mtMyStatus" id="mtHeroCta">Demander un mentor</a>
+                        <a class="btn hp-ghost mt-btn-light" href="devenir-mentor.html">Je veux devenir mentor</a>
+                    </div>
                 </div>
             </div>
         </section>

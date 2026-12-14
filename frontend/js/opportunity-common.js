@@ -159,11 +159,11 @@
   }
 
   // `phase: false` : dans une liste déjà groupée par statut, le statut n'est pas répété sur chaque fiche
-  function badges(o, { phase = true } = {}) {
+  function badges(o, { phase = true, funding = true } = {}) {
     const cat = CATEGORY[o.category] || { label: o.category, icon: '' };
     return `<span class="opp-badge opp-badge--${esc(o.category)}">${cat.icon} ${esc(cat.label)}</span>`
       + (phase ? `<span class="opp-badge opp-phase--${esc(phaseKey(o))}">${esc(PHASE[phaseKey(o)] || '')}</span>` : '')
-      + (o.funding === 'FULL' ? '<span class="opp-badge opp-badge--funded">💰 Bourse complète</span>' : '');
+      + (funding && o.funding === 'FULL' ? '<span class="opp-badge opp-badge--funded">💰 Bourse complète</span>' : '');
   }
 
   const levelText = (o) => (o.levels || []).map((l) => LEVEL[l]).filter(Boolean).join(', ');
@@ -186,19 +186,35 @@
     return ['Date limite', o.deadline ? formatDay(o.deadline) : 'Non communiquée'];
   }
 
+  const shortDay = (d) => toDate(dayKey(d)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+  // Pastilles de repère d'une carte : la date qui compte, puis les atouts (bourse complète, sans frais)
+  function cardPills(o) {
+    const pills = [];
+    if (o.nextSession) {
+      const next = expectedNext(o);
+      pills.push(['🔁', next ? `Vers ${next.label} (estimation)` : 'Prochaine session à venir']);
+    } else if (o.phase === 'UPCOMING' && o.openingDate) pills.push(['🔵', `Ouvre le ${shortDay(o.openingDate)}`]);
+    else if (o.phase === 'OPEN' && o.deadline) pills.push(['📅', `Date limite ${shortDay(o.deadline)}`]);
+    else if (['CLOSED', 'RESULTS'].includes(o.phase) && o.deadline) pills.push(['⚪', `Clôturée le ${shortDay(o.deadline)}`]);
+    if (o.funding === 'FULL') pills.push(['💰', 'Bourse complète']);
+    if (isFree(o)) pills.push(['🆓', 'Sans frais de dossier']);
+    return pills;
+  }
+
+  // Carte d'annonce, sur le modèle des cartes de métiers : bandeau visuel par type, titre, pastilles, bouton.
   // `grouped` : la carte est affichée sous un titre de statut (« Candidatures ouvertes »…), inutile de le répéter
   function renderCard(o, opts) {
     const grouped = Boolean(opts && opts.grouped === true);
     const timer = countdown(o);
     const closed = ['CLOSED', 'RESULTS'].includes(o.phase);
     const fav = favorites.has(o.id);
-    const [deadlineLabel, deadlineValue] = deadlineFact(o);
+    const cat = CATEGORY[o.category] || { label: o.category, icon: '📌' };
     const facts = [
-      [deadlineLabel, deadlineValue],
       o.fees ? ['Frais', o.fees] : null,
       levelText(o) ? ['Public', levelText(o)] : null,
       o.places && !o.fees ? ['Places', String(o.places)] : null,
-    ].filter(Boolean).slice(0, 3);
+    ].filter(Boolean).slice(0, 2);
     const chips = [
       ...(o.domains || []).filter((d) => DOMAIN[d] !== 'Toutes filières').slice(0, 2).map((d) => `<span class="opp-chip">${esc(DOMAIN[d] || d)}</span>`),
       ...(o.series || []).slice(0, 4).map((x) => `<span class="opp-chip opp-chip--series">${esc(x)}</span>`),
@@ -206,23 +222,28 @@
     ].join('');
     const check = verification(o);
     const where = placeShort(o);
+    const pills = cardPills(o);
     return `
-      <article class="opp-card${closed ? ' is-closed' : ''}${timer && timer.urgent ? ' is-urgent' : ''}">
-        <div class="opp-card-top">
-          <div class="opp-badges">${badges(o, { phase: !grouped })}</div>
-          <button type="button" class="opp-fav" data-fav="${esc(o.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}" title="${fav ? 'Retirer des favoris' : 'Suivre cette annonce'}">${fav ? '★' : '☆'}</button>
+      <article class="opp-card opp-card--v3 opp-type--${esc(o.category)}${closed ? ' is-closed' : ''}${timer && timer.urgent ? ' is-urgent' : ''}">
+        <div class="opp-card-visual">
+          <span class="opp-card-glyph" aria-hidden="true">${cat.icon}</span>
+          <div class="opp-card-top">
+            <div class="opp-badges">${badges(o, { phase: !grouped, funding: false })}</div>
+            <button type="button" class="opp-fav" data-fav="${esc(o.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}" title="${fav ? 'Retirer des favoris' : 'Suivre cette annonce'}">${fav ? '★' : '☆'}</button>
+          </div>
+          ${timer ? `<span class="opp-countdown${timer.urgent ? ' is-urgent' : ''}">⏳ ${esc(timer.text)}</span>` : ''}
         </div>
-        <h3><a class="opp-card-link" href="${esc(detailUrl(o))}">${esc(o.title)}</a></h3>
-        <p class="opp-org"><span class="opp-org-name">${esc(o.organization)}</span>${where ? `<span class="opp-place">📍 ${esc(where)}</span>` : ''}</p>
-        <p class="opp-summary">${esc(o.summary)}</p>
-        <dl class="opp-card-facts">
-          ${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd title="${esc(value)}">${esc(value)}</dd></div>`).join('')}
-        </dl>
-        ${chips ? `<div class="opp-chips">${chips}</div>` : ''}
-        <div class="opp-card-foot">
-          ${timer ? `<span class="opp-countdown${timer.urgent ? ' is-urgent' : ''}">⏳ ${esc(timer.text)}</span>`
-            : `<span class="opp-verified${check && check.stale ? ' is-stale' : ''}">${check ? `${check.stale ? '⏳ À revérifier' : '✓ Vérifié'} le ${esc(check.date)}` : ''}</span>`}
-          <span class="opp-card-more" aria-hidden="true">Voir la fiche →</span>
+        <div class="opp-card-body">
+          <h3><a class="opp-card-link" href="${esc(detailUrl(o))}">${esc(o.title)}</a></h3>
+          <p class="opp-org"><span class="opp-org-name">${esc(o.organization)}</span>${where ? `<span class="opp-place">📍 ${esc(where)}</span>` : ''}</p>
+          <p class="opp-summary">${esc(o.summary)}</p>
+          ${pills.length ? `<ul class="opp-pills">${pills.map(([icon, text]) => `<li><span aria-hidden="true">${icon}</span> ${esc(text)}</li>`).join('')}</ul>` : ''}
+          ${facts.length ? `<dl class="opp-card-facts">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd title="${esc(value)}">${esc(value)}</dd></div>`).join('')}</dl>` : ''}
+          ${chips ? `<div class="opp-chips">${chips}</div>` : ''}
+          <div class="opp-card-foot">
+            <span class="opp-verified${check && check.stale ? ' is-stale' : ''}">${check ? `${check.stale ? '⏳ À revérifier' : '✓ Vérifié'} le ${esc(check.date)}` : ''}</span>
+            <span class="opp-card-more" aria-hidden="true">Voir la fiche <span>→</span></span>
+          </div>
         </div>
       </article>`;
   }
