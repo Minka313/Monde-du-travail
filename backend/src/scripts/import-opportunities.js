@@ -154,12 +154,18 @@ const CORRECT_FIELDS = ['title', 'summary', 'details', 'eligibility', 'benefits'
   'recurring', 'selectionSteps', 'faq', 'tips', 'resources', 'sourceNote', 'organization', 'location'];
 
 function loadCorrections() {
-  if (!fs.existsSync(CORRECT_DIR)) return { corrections: [], errors: [] };
+  if (!fs.existsSync(CORRECT_DIR)) return { corrections: [], verified: [], publish: [], errors: [] };
   const schema = z.object({ slug: z.string(), ...Object.fromEntries(CORRECT_FIELDS.map((k) => [k, fields[k].optional()])) }).strict();
   const corrections = [];
+  const verified = [];
+  const publish = [];
   const errors = [];
   fs.readdirSync(CORRECT_DIR).filter((f) => f.endsWith('.json')).sort().forEach((file) => {
-    const { corrections: list = [] } = JSON.parse(fs.readFileSync(path.join(CORRECT_DIR, file), 'utf8'));
+    const { corrections: list = [], verified: confirmed = [], publish: toPublish = [] } = JSON.parse(fs.readFileSync(path.join(CORRECT_DIR, file), 'utf8'));
+    // « verified » : annonces relues sur la source officielle sans rien à corriger (seule la date de vérification est mise à jour)
+    // « publish » : brouillons dont la source officielle a été relue et le contenu vérifié : passent en ligne
+    toPublish.forEach((slug) => (typeof slug === 'string' ? publish.push(slug) : errors.push(`${file} : « publish » attend une liste de slugs`)));
+    confirmed.forEach((slug) => (typeof slug === 'string' ? verified.push(slug) : errors.push(`${file} : « verified » attend une liste de slugs`)));
     list.forEach((raw, index) => {
       const { _source, _note, ...rest } = raw;
       const parsed = schema.safeParse(rest);
@@ -167,16 +173,16 @@ function loadCorrections() {
       else errors.push(`${file} #${index + 1} (${raw.slug}) : ${parsed.error.errors.map((e) => `${e.path.join('.')} ${e.message}`).join(' ; ')}`);
     });
   });
-  return { corrections, errors };
+  return { corrections, verified, publish, errors };
 }
 
 async function correct({ dry = false } = {}) {
-  const { corrections, errors } = loadCorrections();
+  const { corrections, verified, publish, errors } = loadCorrections();
   if (errors.length) {
     errors.forEach((e) => console.error(`✖ ${e}`));
     throw new Error(`${errors.length} correction(s) invalide(s) : rien n'a été écrit`);
   }
-  const stats = { annonces: 0, champs: 0, absentes: 0 };
+  const stats = { annonces: 0, champs: 0, absentes: 0, verifiees: 0, publiees: 0 };
   for (const { slug, ...values } of corrections) {
     const existing = await prisma.opportunity.findUnique({ where: { slug }, select: { id: true } });
     if (!existing) { stats.absentes += 1; continue; }
@@ -187,7 +193,22 @@ async function correct({ dry = false } = {}) {
     stats.champs += Object.keys(picked).length;
     if (!dry) await prisma.opportunity.update({ where: { slug }, data: { ...picked, lastVerifiedAt: new Date() } });
   }
-  console.log(`✔ Corrections${dry ? ' (essai, rien écrit)' : ''} : ${stats.champs} champ(s) corrigé(s) sur ${stats.annonces} annonce(s)${stats.absentes ? `, ${stats.absentes} introuvable(s)` : ''}.`);
+  for (const slug of new Set(publish)) {
+    const existing = await prisma.opportunity.findUnique({ where: { slug }, select: { id: true, status: true, officialUrl: true } });
+    if (!existing) { stats.absentes += 1; continue; }
+    if (!existing.officialUrl) throw new Error(`${slug} : publication refusée, aucun lien officiel`);
+    if (existing.status !== 'PUBLISHED') stats.publiees += 1;
+    if (!dry) await prisma.opportunity.update({ where: { slug }, data: { status: 'PUBLISHED', lastVerifiedAt: new Date() } });
+  }
+  const corrected = new Set(corrections.map((c) => c.slug));
+  for (const slug of new Set(verified)) {
+    if (corrected.has(slug)) continue;
+    const existing = await prisma.opportunity.findUnique({ where: { slug }, select: { id: true } });
+    if (!existing) { stats.absentes += 1; continue; }
+    stats.verifiees += 1;
+    if (!dry) await prisma.opportunity.update({ where: { slug }, data: { lastVerifiedAt: new Date() } });
+  }
+  console.log(`✔ Corrections${dry ? ' (essai, rien écrit)' : ''} : ${stats.champs} champ(s) corrigé(s) sur ${stats.annonces} annonce(s), ${stats.verifiees} confirmée(s) sans changement, ${stats.publiees} brouillon(s) publié(s)${stats.absentes ? `, ${stats.absentes} introuvable(s)` : ''}.`);
   return stats;
 }
 
