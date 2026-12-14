@@ -39,3 +39,10 @@ gpg --batch --passphrase-file ~/.secrets/sauvegarde-mot-de-passe.txt -d mondedut
 # 3. Restaurer (PostgreSQL 17) — remplace le contenu de la base cible
 pg_restore --clean --if-exists --no-owner --no-privileges -d "postgresql://…/postgres" sauvegarde.dump
 ```
+
+
+## Test de restauration (à refaire chaque trimestre)
+
+`./scripts/tester-restauration.sh` télécharge la dernière sauvegarde, la déchiffre, la restaure dans une base **temporaire** sur ton poste, compare le nombre de lignes avec la production (en lecture seule) puis efface tout.
+
+**Dernier test : 14 décembre 2026 — réussi.** Sauvegarde du 14/12/2026 10 h 20 (12 conservées) : déchiffrée, restaurée, 63 tables sur 65 (les 2 manquantes sont les tables du canal d'écoute, créées après la sauvegarde). Les 11 seules erreurs viennent d'extensions propres à Supabase (pg_cron, vault, rôle service_role), sans effet sur le site. Tous les comptages concordent (formations, inscriptions, ressources, métiers, forum…) ; les petits écarts (utilisateurs, réglages, journal) sont les créations faites depuis la sauvegarde.
