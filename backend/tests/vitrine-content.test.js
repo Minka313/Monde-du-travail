@@ -7,7 +7,7 @@ const SettingsService = require('../src/services/settingsService');
 // Vitrine éditoriale : témoignages et mentors saisis dans l'admin (aucun contenu fictif),
 // photo de profil reprise du compte relié, anciennes valeurs inventées corrigées.
 const EMAILS = ['ultra@vitrine.test.com', 'mentor@vitrine.test.com'];
-const KEYS = ['home.testimonials', 'about.mentors', 'about.team', 'about.quotes', 'about.timeline_steps', 'site.contactEmail', 'home.featured_monthly'];
+const KEYS = ['home.testimonials', 'about.mentors', 'about.team', 'about.quotes', 'about.actions', 'about.flagship', 'about.rhythm', 'about.timeline_steps', 'site.contactEmail', 'home.featured_monthly'];
 
 describe('Vitrine éditoriale', () => {
   let ultraToken, mentor, saved;
@@ -118,5 +118,23 @@ describe('Vitrine éditoriale', () => {
     expect((await publicSettings())['about.quotes']).toHaveLength(2);
     expect((await put('about.quotes', [])).status).toBe(200);
     expect((await publicSettings())['about.quotes']).toEqual([]);
+  });
+
+  it("domaines d'action, projet phare et rythme du club : valeurs de départ puis modification validée", async () => {
+    await SettingsService.ensureDefaults();
+    const data = await publicSettings();
+    expect(data['about.actions']).toHaveLength(7);
+    expect(data['about.actions'].map((a) => a.title)).toContain('Mentorat');
+    expect(data['about.rhythm'].sessions.length).toBeGreaterThan(0);
+    expect(data['about.flagship'].title).toMatch(/Agrinova/);
+    // liens : page du site ou https, jamais javascript:
+    expect((await put('about.actions', [{ title: 'X', text: 'Domaine sans lien sûr', link: 'javascript:alert(1)' }])).status).toBe(400);
+    expect((await put('about.actions', [{ title: 'Formation', text: 'Développer ses compétences.', link: 'formations.html', cta: 'Voir →' }])).status).toBe(200);
+    expect((await publicSettings())['about.actions']).toHaveLength(1);
+    // rythme : jour entre 0 et 6, session avec titre
+    expect((await put('about.rhythm', { title: 'Chaque jeudi', weekday: 9, sessions: [] })).status).toBe(400);
+    expect((await put('about.rhythm', { title: 'Chaque jeudi', weekday: 4, hour: '18 h', sessions: [{ title: 'Atelier', items: ['Pitch', 'Débat'] }] })).status).toBe(200);
+    expect((await publicSettings())['about.rhythm']).toMatchObject({ weekday: 4, hour: '18 h' });
+    expect((await put('about.flagship', { title: '' })).status).toBe(200);
   });
 });

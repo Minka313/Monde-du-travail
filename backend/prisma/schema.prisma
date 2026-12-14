@@ -632,6 +632,7 @@ model User {
   mentorReports          MentorReport[]          @relation("MentorReportAuthor")
   reviewedMentorReports  MentorReport[]          @relation("MentorReportReviewer")
   staffThreadMessages    StaffMessage[]          @relation("StaffMessageThread")
+  listeningThreads       ListeningThread[]       @relation("ListeningThreadUser")
   staffMessages          StaffMessage[]          @relation("StaffMessageAuthor")
 
   @@map("users")
@@ -1515,4 +1516,37 @@ model MentorshipStep {
 
   @@index([goalId, position])
   @@map("mentorship_steps")
+}
+
+// Canal d'écoute : un jeune écrit à la Présidence du club, qui lui répond (fil privé, un par sujet)
+model ListeningThread {
+  id            String             @id @default(cuid())
+  userId        String
+  // ORIENTATION, CONCOURS, MENTORAT, FORMATION, PERSONNEL, COMPTE, IDEE, AUTRE
+  topic         String
+  // OPEN (en attente de réponse), ANSWERED (le club a répondu), CLOSED (clos)
+  status        String             @default("OPEN")
+  lastMessageAt DateTime           @default(now())
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  user          User               @relation("ListeningThreadUser", fields: [userId], references: [id], onDelete: Cascade)
+  messages      ListeningMessage[]
+
+  @@index([userId, lastMessageAt])
+  @@index([status, lastMessageAt])
+  @@map("listening_threads")
+}
+
+model ListeningMessage {
+  id        String          @id @default(cuid())
+  threadId  String
+  authorId  String
+  fromStaff Boolean         @default(false)
+  body      String
+  readAt    DateTime?
+  createdAt DateTime        @default(now())
+  thread    ListeningThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, createdAt])
+  @@map("listening_messages")
 }

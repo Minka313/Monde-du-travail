@@ -12,6 +12,7 @@
     mentorat: { label: 'Mentorat', icon: '🧑‍🏫' },
     espace_mentor: { label: 'Mon espace mentor', icon: '🤝' },
     suggestions: { label: 'Propositions des mentors', icon: '✏️' },
+    ecoute: { label: 'Écoute', icon: '🗨️' },
     notifications: { label: 'Notifications Push', icon: '🔔' },
     formations: { label: 'Formations', icon: '📚' },
     metiers: { label: 'Métiers', icon: '💼' },
@@ -46,6 +47,7 @@
       mentorat: 'Mentors, binômes et demandes des jeunes',
       espace_mentor: 'Tes mentorés, tes séances et tes comptes rendus',
       forum: 'Modération du forum',
+      ecoute: 'Messages que les jeunes écrivent à la Présidence',
       notifications: 'Envoyer une notification aux membres',
     } },
     { title: 'Équipe & membres', modules: {
@@ -630,6 +632,9 @@
           break;
         case 'suggestions':
           html = await window.AdminSuggestions.render();
+          break;
+        case 'ecoute':
+          html = await window.AdminListening.render();
           break;
         case 'accueil':
           html = renderHome();
@@ -6806,6 +6811,10 @@
     }
     if (module === 'suggestions') {
       window.AdminSuggestions.bind();
+      return;
+    }
+    if (module === 'ecoute') {
+      window.AdminListening.bind();
       return;
     }
     if (module === 'accueil') {

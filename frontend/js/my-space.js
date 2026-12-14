@@ -24,6 +24,7 @@
     favoris: { title: 'Mes favoris', lead: 'Les métiers et les ressources que tu as gardés de côté, et ce que tu en fais.' },
     agenda: { title: 'Agenda', lead: 'Tes prochaines séances de mentorat et réunions, au même endroit.' },
     notifications: { title: 'Notifications', lead: 'Les nouvelles qui te concernent : réponses, rappels, invitations.' },
+    ecoute: { title: 'Parler au club', lead: 'Une question, un doute, un coup de moins bien, une idée : écris à la Présidence du club. Ton message est privé et nous te répondons.' },
     communaute: { title: 'Communauté', lead: 'Pose tes questions, partage ton expérience et rencontre d\'autres jeunes comme toi.' },
     espaces: { title: 'Mes espaces', lead: 'Les outils liés à ta fonction au sein du club.' },
     compte: { title: 'Mon compte', lead: 'Tes informations, ta situation et ta session.' },
@@ -79,12 +80,13 @@
     { id: 'accompagne', label: 'Je veux être accompagné(e)', text: 'Un mentor t\'aide à fixer des objectifs, à avancer étape par étape et à garder le cap. Tu peux voir les mentors du club et faire ta demande.', actions: [['Demander un mentor', '#mentor', true], ['Voir les mentors', 'mentors.html']] },
     { id: 'question', label: 'J\'ai une question', text: 'Pose-la à la communauté : d\'autres jeunes et des membres du club répondent, et ta question aidera aussi ceux qui se la posent.', actions: [['Poser une question', 'forum-create.html', true], ['Lire les discussions', 'forum.html']] },
     { id: 'former', label: 'Je veux me former', text: 'Le club propose des formations et ateliers pour développer des compétences utiles : prise de parole, CV, entretien, méthode de travail…', actions: [['Voir les formations', 'formations.html', true]] },
-    { id: 'perdu', label: 'Je me sens perdu(e)', text: 'Merci de le dire : ce n\'est pas un échec, c\'est le point de départ de beaucoup de parcours. Fais une chose à la fois. Le test RIASEC prend quelques minutes, et un mentor ou la communauté peuvent t\'écouter et te conseiller.', actions: [['Faire le test (5 min)', 'test-riasec.html', true], ['Parler à un mentor', '#mentor'], ['En parler au forum', 'forum-create.html']] },
+    { id: 'perdu', label: 'Je me sens perdu(e)', text: 'Merci de le dire : ce n\'est pas un échec, c\'est le point de départ de beaucoup de parcours. Fais une chose à la fois. Le test RIASEC prend quelques minutes, et un mentor ou la communauté peuvent t\'écouter et te conseiller.', actions: [['Écrire au club', '#ecoute', true], ['Faire le test (5 min)', 'test-riasec.html'], ['Parler à un mentor', '#mentor']] },
+    { id: 'ecrire', label: 'Je veux écrire au club', text: 'Une question, une idée, un souci ou simplement besoin de parler : écris à la Présidence. Ton message est privé, nous te répondons ici, dans ton espace.', actions: [['Écrire au club', '#ecoute', true]] },
   ];
 
   const state = {
     user: null, isVisitor: true, profileType: null, riasec: null, favJobs: [], formations: [], oppFavs: [],
-    mentoring: null, meetings: [], outcomes: [], notifs: [], unread: 0, loaded: {},
+    mentoring: null, meetings: [], outcomes: [], notifs: [], unread: 0, loaded: {}, listen: { threads: [], topics: {}, unread: 0 }, openThread: null,
   };
   let currentPanel = 'accueil';
 
@@ -306,6 +308,7 @@
       }
       if ((m.toReview || []).length) out.push(['✍️', 'Donne ton avis sur ta dernière séance : ça aide ton mentor', 'Donner mon avis', '#mentor']);
     });
+    if (state.listen.unread > 0) out.push(['🗨️', `Le club t'a répondu (${state.listen.unread} message${state.listen.unread > 1 ? 's' : ''})`, 'Lire', '#ecoute']);
     if (state.unread > 0) out.push(['🔔', `${state.unread} notification${state.unread > 1 ? 's' : ''} non lue${state.unread > 1 ? 's' : ''}`, 'Lire', '#notifications']);
     return out.slice(0, 3);
   }
@@ -358,6 +361,8 @@
     move('profileFavoritesBox', 'favoris');
     // Agenda, notifications : rendus par le script
     slot('notifications').innerHTML = '<div id="msNotifList"></div>';
+    // Parler au club : canal d'écoute
+    slot('ecoute').innerHTML = '<div id="msEcoute"></div>';
     // Communauté
     const c = slot('communaute');
     c.innerHTML = `<div class="ms-tiles">
@@ -422,6 +427,106 @@
   }
   function markNotifsSeen() { renderNotifs(); }
 
+
+  // ---------- Parler au club (canal d'écoute) ----------
+  const ECOUTE_STATE = { OPEN: 'En attente de réponse', ANSWERED: 'Le club a répondu', CLOSED: 'Clos' };
+  const fmtDate = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' · ' + fmtHour(d);
+
+  function renderEcoute() {
+    const box = $('msEcoute');
+    if (!box) return;
+    const L = state.listen;
+    const cnt = $('msEcouteCount');
+    if (cnt) { cnt.hidden = L.unread <= 0; cnt.textContent = String(L.unread); }
+    if (state.openThread) { renderThread(box); return; }
+    const topics = Object.entries(L.topics || {});
+    const threads = L.threads || [];
+    box.innerHTML = `
+      <div class="ms-card">
+        <div class="ms-private"><span aria-hidden="true">🔒</span><span>Ton message est lu <strong>uniquement par la Présidence du club</strong>. Nous te répondons ici, dans ton espace, et tu reçois une notification.</span></div>
+        <form class="ms-form" id="msEcouteForm" novalidate>
+          <label for="msEcouteTopic">De quoi veux-tu parler ?</label>
+          <select id="msEcouteTopic" required>${topics.length ? topics.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('') : '<option value="AUTRE">Autre sujet</option>'}</select>
+          <label for="msEcouteMsg">Ton message</label>
+          <textarea id="msEcouteMsg" maxlength="2000" placeholder="Explique-nous avec tes mots. Il n'y a pas de mauvaise question." required></textarea>
+          <div class="ms-form-row"><span class="ms-hint" id="msEcouteCount2">0 / 2000</span><button type="submit" class="ms-btn ms-btn-gold" id="msEcouteSend">Envoyer au club</button></div>
+          <p class="ms-hint" id="msEcouteMsgStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="ms-card">
+        <div class="ms-card-head"><h3>Mes conversations</h3></div>
+        ${threads.length ? `<div class="ms-list">${threads.map((t) => `<button type="button" class="ms-thread${t.unread ? ' unread' : ''}" data-thread="${esc(t.id)}"><span class="ms-thread-body"><strong>${esc(t.topicLabel)}</strong><small>${esc(t.preview)}</small></span><span class="ms-state" data-s="${esc(t.status)}">${esc(ECOUTE_STATE[t.status] || t.status)}</span></button>`).join('')}</div>` : '<p class="ms-empty">Tu n\'as pas encore écrit au club. Ta première conversation apparaîtra ici.</p>'}
+      </div>`;
+    const ta = $('msEcouteMsg');
+    ta.addEventListener('input', () => { $('msEcouteCount2').textContent = `${ta.value.length} / 2000`; });
+    $('msEcouteForm').addEventListener('submit', sendThread);
+    box.querySelectorAll('[data-thread]').forEach((b) => b.addEventListener('click', () => openThread(b.dataset.thread)));
+  }
+
+  async function reloadEcoute() {
+    try {
+      const r = await window.Api.request('/listening/threads');
+      if (r && r.data) { state.listen = { threads: r.data.threads || [], topics: r.data.topics || {}, unread: r.data.unread || 0 }; }
+    } catch (_) { /* on garde l'état affiché */ }
+    state.loaded.ecoute = true;
+    renderEcoute(); renderAlerts();
+  }
+
+  async function sendThread(e) {
+    e.preventDefault();
+    const status = $('msEcouteMsgStatus'); const btn = $('msEcouteSend'); const msg = $('msEcouteMsg').value.trim();
+    if (msg.length < 10) { status.textContent = 'Écris au moins 10 caractères pour que nous puissions te répondre.'; status.style.color = '#b91c1c'; return; }
+    btn.disabled = true; status.style.color = '#475569'; status.textContent = 'Envoi…';
+    try {
+      const r = await window.Api.request('/listening/threads', { method: 'POST', body: JSON.stringify({ topic: $('msEcouteTopic').value, message: msg }) });
+      track('ecoute_send', $('msEcouteTopic').value);
+      await reloadEcoute();
+      state.openThread = r.data.id;
+      await openThread(r.data.id, true);
+    } catch (err) {
+      btn.disabled = false; status.style.color = '#b91c1c'; status.textContent = err.message || 'Envoi impossible pour le moment.';
+    }
+  }
+
+  async function openThread(id, justSent) {
+    state.openThread = id;
+    const box = $('msEcoute');
+    box.innerHTML = '<div class="ms-card"><p class="ms-empty">Chargement…</p></div>';
+    try {
+      const r = await window.Api.request(`/listening/threads/${encodeURIComponent(id)}`);
+      state.threadData = r.data; state.justSent = Boolean(justSent);
+    } catch (err) { state.openThread = null; box.innerHTML = `<div class="ms-card"><p class="ms-empty">${esc(err.message || 'Conversation introuvable.')}</p></div>`; return; }
+    renderThread(box);
+    await reloadEcoute();
+  }
+
+  function renderThread(box) {
+    const t = state.threadData;
+    if (!t) { state.openThread = null; renderEcoute(); return; }
+    const closed = t.status === 'CLOSED';
+    box.innerHTML = `
+      <div class="ms-card">
+        <button type="button" class="ms-link" id="msThreadBack">← Toutes mes conversations</button>
+        <div class="ms-card-head" style="margin-top:.6rem"><h3>${esc(t.topicLabel)}</h3><span class="ms-state" data-s="${esc(t.status)}">${esc(ECOUTE_STATE[t.status] || t.status)}</span></div>
+        ${state.justSent ? '<div class="ms-private" role="status"><span aria-hidden="true">✅</span><span>Message envoyé. La Présidence te répondra ici ; tu seras prévenu(e) par une notification.</span></div>' : ''}
+        <div class="ms-chat" aria-live="polite">${t.messages.map((m) => `<div class="ms-bubble ${m.fromStaff ? 'staff' : 'mine'}">${esc(m.body)}<small>${m.fromStaff ? 'Le club' : 'Toi'} · ${esc(fmtDate(m.createdAt))}</small></div>`).join('')}</div>
+        ${closed ? '<p class="ms-hint">Cette conversation est close. Si tu écris à nouveau, elle sera rouverte.</p>' : ''}
+        <form class="ms-form" id="msReplyForm" novalidate>
+          <label for="msReplyMsg">Ta réponse</label>
+          <textarea id="msReplyMsg" maxlength="2000" placeholder="Écris ici…" style="min-height:90px"></textarea>
+          <div class="ms-form-row"><span class="ms-hint" id="msReplyStatus" role="status" aria-live="polite"></span><button type="submit" class="ms-btn ms-btn-gold" id="msReplySend">Envoyer</button></div>
+        </form>
+      </div>`;
+    $('msThreadBack').addEventListener('click', () => { state.openThread = null; state.threadData = null; state.justSent = false; renderEcoute(); });
+    $('msReplyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = $('msReplyMsg').value.trim(); const st = $('msReplyStatus'); const btn = $('msReplySend');
+      if (text.length < 10) { st.textContent = 'Au moins 10 caractères.'; st.style.color = '#b91c1c'; return; }
+      btn.disabled = true; st.style.color = '#475569'; st.textContent = 'Envoi…';
+      try { await window.Api.request(`/listening/threads/${encodeURIComponent(t.id)}/messages`, { method: 'POST', body: JSON.stringify({ message: text }) }); state.justSent = false; await openThread(t.id); } catch (err) { btn.disabled = false; st.style.color = '#b91c1c'; st.textContent = err.message || 'Envoi impossible.'; }
+    });
+  }
+
   // ---------- Rôles : « Mes espaces » ----------
   function renderRoles() {
     const u = state.user || {};
@@ -455,6 +560,7 @@
 
     const safe = (p) => p.catch(() => null);
     const jobs = [
+      reloadEcoute(),
       safe(A.request('/me/profile')).then((r) => { if (r && r.data) { state.profileType = r.data.profileType || state.profileType; if (r.data.profileType) { try { localStorage.setItem('mdt_profile_type', r.data.profileType); } catch (_) { /* stockage */ } } } state.loaded.profile = true; renderHome(); }),
       safe(A.request('/me/outcomes')).then((r) => { state.outcomes = (r && r.data) || []; state.loaded.outcomes = true; renderHome(); }),
       safe(A.request('/notifications?limit=30')).then((r) => { state.notifs = (r && r.data) || []; state.unread = (r && r.pagination && r.pagination.unreadCount) != null ? r.pagination.unreadCount : state.notifs.filter((n) => !n.isRead).length; state.loaded.notifs = true; renderNotifs(); renderAlerts(); }),
@@ -479,6 +585,7 @@
     buildOtherPanels();
     renderRoles();
     renderNotifs();
+    renderEcoute();
     $('msLegacy').hidden = true; // toutes les boîtes ont été rangées dans leurs panneaux
     const legacyMentor = $('profileMentorshipBox');
     if (legacyMentor && window.MutationObserver) new MutationObserver(renderMentorFallback).observe(legacyMentor, { attributes: true, attributeFilter: ['hidden'] });

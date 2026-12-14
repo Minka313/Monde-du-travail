@@ -1,7 +1,7 @@
 /* Accessibilité et confort mobile : appliqué à toutes les pages (après la feuille principale) */
 
 /* 1. Focus clavier toujours visible */
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
   outline: 3px solid #f5a623 !important;
   outline-offset: 2px !important;
   border-radius: 6px;

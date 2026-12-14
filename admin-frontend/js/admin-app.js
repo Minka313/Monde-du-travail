@@ -14,6 +14,8 @@
     mentorat: 'mentoring.manage',
     // Propositions des mentors sur les fiches : Présidence, admins Formations ou Métiers
     suggestions: 'formation.update',
+    // Écoute : messages des jeunes à la Présidence (Ultra Admin uniquement)
+    ecoute: 'ecoute.manage',
     formations: 'formation.read',
     metiers: 'metier.read',
     opportunites: 'opportunite.read',

@@ -156,17 +156,65 @@
     fillLiveStats();
   }
 
-  // ---------- Prochain samedi ----------
-  function initSaturday() {
-    const el = $('asNextSat');
-    if (!el) return;
+  // ---------- Ce que nous construisons : domaines et projet phare (admin : Vitrine & Éditorial) ----------
+  const safeLink = (v) => (/^[a-z0-9-]+\.html(\?[^#\s]*)?$/i.test(v || '') || /^https:\/\//i.test(v || '') ? v : '');
+  async function initBuild() {
+    const grid = $('asDomains');
+    if (!grid) return;
+    const cfg = await getSettings();
+    const actions = cfg['about.actions'];
+    if (Array.isArray(actions) && actions.length) {
+      const agri = $('asAgriCard');
+      grid.querySelectorAll('.as-domain:not(.as-mission)').forEach((el) => el.remove());
+      const html = actions.map((a, k) => {
+        const link = safeLink(a.link);
+        const inner = `<span class="ico" aria-hidden="true">${esc(a.icon || '•')}</span><span class="no" aria-hidden="true">${String(k + 1).padStart(2, '0')}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>${link ? `<span class="go">${esc(a.cta || 'En savoir plus →')}</span>` : ''}`;
+        return link ? `<a class="as-domain is-in" href="${esc(link)}">${inner}</a>` : `<div class="as-domain is-in">${inner}</div>`;
+      }).join('');
+      if (agri) agri.insertAdjacentHTML('beforebegin', html); else grid.insertAdjacentHTML('beforeend', html);
+    }
+    const f = cfg['about.flagship'];
+    const card = $('asAgriCard');
+    if (card && f && typeof f === 'object' && !Array.isArray(f)) {
+      if (!f.title) { card.style.display = 'none'; return; }
+      $('asAgri').textContent = f.title;
+      $('asAgriTag').textContent = f.tag || '';
+      $('asAgriText').textContent = f.text || '';
+      const note = $('asAgriNote'); note.textContent = f.note || ''; note.style.display = f.note ? '' : 'none';
+      const steps = Array.isArray(f.steps) ? f.steps : [];
+      const list = $('asAgriSteps');
+      list.innerHTML = steps.map((t, i) => `<li><b>${i + 1}</b>${esc(t)}</li>`).join('');
+      list.hidden = !steps.length;
+    }
+  }
+
+  // ---------- Le rythme du club : réunion régulière (admin : Vitrine & Éditorial) ----------
+  const DAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  async function initRhythm() {
+    const box = $('asNextSat');
+    if (!box) return;
+    const r = (await getSettings())['about.rhythm'];
+    let weekday = 6; let hour = '21 h';
+    if (r && typeof r === 'object' && !Array.isArray(r)) {
+      const sessions = Array.isArray(r.sessions) ? r.sessions : [];
+      const section = $('asRhythm') && $('asRhythm').closest('section');
+      if (!r.title && !sessions.length) { if (section) section.style.display = 'none'; return; }
+      if (r.title) $('asRhythm').textContent = r.title;
+      if (r.intro != null) $('asRhythmIntro').textContent = r.intro;
+      if (Number.isInteger(r.weekday)) weekday = r.weekday;
+      if (r.hour) hour = r.hour;
+      $('asSessions').innerHTML = sessions.map((x) => `<div class="as-session">${x.time ? `<span class="time">${esc(x.time)}</span>` : ''}<h3>${esc(x.title)}</h3>${(x.items || []).length ? `<ul>${x.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}</div>`).join('');
+      $('asSessions').dataset.n = String(sessions.length);
+    }
+    // Prochaine date : le jour choisi dans l'admin
     const now = new Date();
     const d = new Date(now);
-    const add = (6 - now.getDay() + 7) % 7;
+    const add = (weekday - now.getDay() + 7) % 7;
     d.setDate(now.getDate() + add);
-    // Samedi après 23 h : on annonce le suivant
-    if (add === 0 && now.getHours() >= 23) d.setDate(d.getDate() + 7);
-    el.textContent = add === 0 && now.getHours() < 23 ? "ce soir (samedi)" : d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const label = add === 0 ? "aujourd'hui" : d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    box.textContent = label;
+    const h = $('asNextHour'); if (h) h.textContent = hour;
+    if (!DAYS[weekday]) { const nb = $('asNextBox'); if (nb) nb.style.display = 'none'; }
   }
 
   // ---------- Choisis ta place ----------
@@ -237,5 +285,5 @@
     auto();
   }
 
-  document.addEventListener('DOMContentLoaded', () => { initReveal(); initTrail(); initSaturday(); initPlace(); initQuotes(); });
+  document.addEventListener('DOMContentLoaded', () => { initReveal(); initTrail(); initBuild(); initRhythm(); initPlace(); initQuotes(); });
 })();

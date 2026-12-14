@@ -1044,15 +1044,21 @@
     if (!section || !grid || !Array.isArray(list) || !list.length) return;
     grid.innerHTML = list.map((m) => {
       const linkedin = m.linkedin && window.safeUrl ? window.safeUrl(m.linkedin) : '';
+      // Le mot du mentor est mis en avant ; sans mot, sa présentation prend la place
+      const lead = m.quote ? `<blockquote class="as-mentor-quote">${escapeHtml(m.quote)}</blockquote>` : (m.bio ? `<p class="as-mentor-quote as-mentor-quote--bio">${escapeHtml(m.bio)}</p>` : '');
       return `
-      <div class="mentor-card">
-        <div class="mentor-photo">${personAvatar({ name: m.name, photo: m.photo }, 84)}</div>
-        <h3 class="mentor-name">${escapeHtml(m.name || '')}</h3>
-        <div class="mentor-role">${escapeHtml(m.role || '')}</div>
-        ${m.bio ? `<p class="mentor-bio">${escapeHtml(m.bio)}</p>` : ''}
-        ${m.quote ? `<blockquote class="mentor-quote"><span>Le mot du mentor</span>« ${escapeHtml(m.quote)} »</blockquote>` : ''}
-        ${linkedin ? `<a class="mentor-linkedin" href="${escapeHtml(linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>` : ''}
-      </div>`;
+      <article class="as-mentor${m.quote ? '' : ' no-quote'}">
+        ${lead}
+        <div class="as-mentor-who">
+          <div class="as-mentor-photo">${personAvatar({ name: m.name, photo: m.photo }, 64)}</div>
+          <div>
+            <strong>${escapeHtml(m.name || '')}</strong>
+            <span>${escapeHtml(m.role || '')}</span>
+          </div>
+        </div>
+        ${m.quote && m.bio ? `<p class="as-mentor-bio">${escapeHtml(m.bio)}</p>` : ''}
+        ${linkedin ? `<a class="as-mentor-link" href="${escapeHtml(linkedin)}" target="_blank" rel="noopener noreferrer">Voir le profil LinkedIn ↗</a>` : ''}
+      </article>`;
     }).join('');
     section.style.display = '';
   }

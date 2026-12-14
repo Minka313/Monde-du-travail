@@ -120,3 +120,26 @@ a.ms-item:hover { border-color: #0f2b46; }
 
 /* Le titre du panneau suffit : on masque le titre en double des anciennes boîtes */
 #profileMentorshipBox > h2, #profileFormationsBox > h2, #profileFavoritesBox > h2, #profileForumBox > h2 { display: none; }
+
+/* ---------- Parler au club (canal d'écoute) ---------- */
+.ms-form label { display: block; font-weight: 700; font-size: .9rem; color: #0f172a; margin: .7rem 0 .3rem; }
+.ms-form select, .ms-form textarea { width: 100%; box-sizing: border-box; padding: .7rem .85rem; border-radius: 12px; border: 1.5px solid #cbd5e1; font: inherit; background: #fff; color: #0f172a; }
+.ms-form textarea { min-height: 130px; resize: vertical; line-height: 1.55; }
+.ms-form select:focus, .ms-form textarea:focus { border-color: #0f2b46; outline: 3px solid rgba(245, 166, 35, .45); }
+.ms-form-row { display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap; margin-top: .8rem; }
+.ms-hint { margin: .5rem 0 0; font-size: .82rem; color: #64748b; }
+.ms-private { display: flex; gap: .6rem; align-items: flex-start; padding: .8rem 1rem; border-radius: 14px; background: #eef6ff; border: 1px solid #cfe3fb; color: #1e3a5f; font-size: .9rem; line-height: 1.5; }
+.ms-thread { display: flex; align-items: center; gap: .8rem; width: 100%; text-align: left; padding: .85rem 1rem; border-radius: 14px; border: 1px solid #e2e8f0; background: #fff; font: inherit; cursor: pointer; }
+.ms-thread:hover { border-color: #0f2b46; }
+.ms-thread.unread { border-color: #f5a623; background: #fffbeb; }
+.ms-thread-body { min-width: 0; flex: 1; }
+.ms-thread-body strong { display: block; color: #0f172a; font-size: .95rem; }
+.ms-thread-body small { display: block; color: #64748b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-state { flex: 0 0 auto; padding: .2rem .65rem; border-radius: 999px; font-size: .72rem; font-weight: 800; background: #e8eef6; color: #475569; }
+.ms-state[data-s="ANSWERED"] { background: #e6f4ea; color: #166534; }
+.ms-state[data-s="OPEN"] { background: #fff1d6; color: #9a5b00; }
+.ms-chat { display: flex; flex-direction: column; gap: .7rem; margin: 1rem 0; }
+.ms-bubble { max-width: 85%; padding: .75rem 1rem; border-radius: 16px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; }
+.ms-bubble small { display: block; margin-top: .3rem; font-size: .72rem; opacity: .7; }
+.ms-bubble.mine { align-self: flex-end; background: #0f2b46; color: #fff; border-bottom-right-radius: 4px; }
+.ms-bubble.staff { align-self: flex-start; background: #fff7e6; border: 1px solid #f0d49a; color: #3b2a00; border-bottom-left-radius: 4px; }

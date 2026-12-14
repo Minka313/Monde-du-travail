@@ -60,6 +60,9 @@ const DEFAULT_SETTINGS = [
   // Contenus éditoriaux : vides tant que l'équipe ne les a pas renseignés (aucune donnée fictive)
   { key: 'home.testimonials', value: '[]', category: 'vitrine', label: 'Témoignages des membres (Page d\'accueil)', isSensitive: false },
   { key: 'about.mentors', value: '[]', category: 'vitrine', label: 'Mentors et leur mot (Page À Propos)', isSensitive: false },
+  { key: 'about.actions', value: JSON.stringify([{"icon": "📣", "title": "Sensibilisation", "text": "Informer et sensibiliser toute la population."}, {"icon": "🎓", "title": "Formation", "text": "Aider les personnes à développer leurs compétences.", "link": "formations.html", "cta": "Voir les formations →"}, {"icon": "🧭", "title": "Orientation", "text": "Faire découvrir les métiers et les possibilités professionnelles.", "link": "job.html", "cta": "Explorer les métiers →"}, {"icon": "💻", "title": "Site internet", "text": "Développer et gérer la plateforme numérique du club."}, {"icon": "🎬", "title": "Communication", "text": "Faire connaître le club et valoriser ses activités."}, {"icon": "🤝", "title": "Mentorat", "text": "Permettre aux débutants d'apprendre auprès de personnes expérimentées.", "link": "mentors.html", "cta": "Découvrir le mentorat →"}, {"icon": "🌱", "title": "Entrepreneuriat", "text": "Encourager la création de projets et d'activités, comme Agrinova."}]), category: 'vitrine', label: "Domaines d'action du club (Page À Propos)", isSensitive: false },
+  { key: 'about.flagship', value: JSON.stringify({"tag": "Projet phare · Entrepreneuriat", "title": "Agrinova : l'agriculture comme levier de développement", "text": "Un projet agricole porté par le club pour montrer que l'agriculture offre de vraies possibilités d'emploi, d'entrepreneuriat et de développement économique.", "note": "Il commencera à l'échelle locale, avec l'ambition de s'étendre progressivement à plusieurs régions du Sénégal.", "steps": []}), category: 'vitrine', label: 'Projet phare, par exemple Agrinova (Page À Propos)', isSensitive: false },
+  { key: 'about.rhythm', value: JSON.stringify({"title": "Chaque samedi, de 21 h à 23 h", "intro": "Une réunion générale pour se retrouver, faire le point et préparer les prochaines activités. Entre brainstorming et pratique, personne n'est spectateur.", "weekday": 6, "hour": "21 h", "sessions": [{"time": "21 h – 21 h 50", "title": "Brainstorming & feedbacks", "items": ["Accueil et ouverture", "Retour sur la réunion précédente", "Rapports et point sur les projets", "Décisions et répartition du travail"]}, {"time": "21 h 50 – 22 h 50", "title": "Pratique", "items": ["Simulations d'entretiens", "Présentations de pitchs", "Cours d'anglais", "Débats sur des thématiques", "Mises en situation"]}, {"time": "22 h 50 – 23 h", "title": "Résumé & clôture", "items": ["Bilan de la soirée", "Compte rendu du secrétariat"]}]}), category: 'vitrine', label: 'Rythme du club : réunion hebdomadaire (Page À Propos)', isSensitive: false },
   { key: 'about.quotes', value: JSON.stringify([{"text": "Les intellectuels doivent étudier le passé non pour s'y complaire, mais pour y puiser des leçons ou s'en écarter en connaissance de cause si cela est nécessaire.", "author": "Cheikh Anta Diop", "origin": "Sénégal · Historien, scientifique et penseur africain"}, {"text": "Chaque peuple a une histoire.", "author": "Cheikh Anta Diop", "origin": "Sénégal"}, {"text": "Une opportunité peut être ouverte pour vous par d'autres. Mais votre ascension dépend de vous.", "author": "Strive Masiyiwa", "origin": "Zimbabwe · Entrepreneur, fondateur du groupe Econet"}, {"text": "L'Afrique doit s'unir.", "author": "Kwame Nkrumah", "origin": "Ghana · Premier président du Ghana indépendant et défenseur de l'unité africaine"}]), category: 'vitrine', label: 'Citations (Page À Propos)', isSensitive: false },
   { key: 'about.team', value: '[]', category: 'vitrine', label: 'Le bureau du club (Page À Propos)', isSensitive: false },
   // Réseaux Sociaux (Administrables depuis l'espace admin)
@@ -116,6 +119,31 @@ const EDITORIAL_SCHEMAS = {
     linkedin: z.string().trim().max(300).refine((v) => !v || /^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(v), 'Lien LinkedIn invalide').optional().nullable(),
     userId: memberRef,
   }).refine((m) => m.name || m.userId, 'Indiquez le nom ou reliez un membre')).max(24),
+  'about.actions': z.array(z.object({
+    icon: z.string().trim().max(8).optional().nullable(),
+    title: z.string().trim().min(2, 'Titre requis').max(80),
+    text: z.string().trim().min(5, 'Description requise').max(400),
+    link: z.string().trim().max(200).refine((v) => !v || /^[a-z0-9-]+\.html(\?[^#\s]*)?$/i.test(v) || /^https:\/\//i.test(v), 'Lien invalide (page du site, ex. formations.html, ou lien https)').optional().nullable(),
+    cta: z.string().trim().max(40).optional().nullable(),
+  })).max(12),
+  'about.flagship': z.object({
+    tag: z.string().trim().max(80).optional().nullable(),
+    title: z.string().trim().max(120).optional().nullable(),
+    text: z.string().trim().max(900).optional().nullable(),
+    note: z.string().trim().max(400).optional().nullable(),
+    steps: z.array(z.string().trim().min(2).max(160)).max(8).optional(),
+  }),
+  'about.rhythm': z.object({
+    title: z.string().trim().max(120).optional().nullable(),
+    intro: z.string().trim().max(500).optional().nullable(),
+    weekday: z.number().int().min(0).max(6).optional().nullable(),
+    hour: z.string().trim().max(20).optional().nullable(),
+    sessions: z.array(z.object({
+      time: z.string().trim().max(40).optional().nullable(),
+      title: z.string().trim().min(2, 'Titre de session requis').max(80),
+      items: z.array(z.string().trim().min(2).max(120)).max(8).optional(),
+    })).max(6),
+  }),
   'about.quotes': z.array(z.object({
     text: z.string().trim().min(5, 'Citation trop courte').max(500),
     author: z.string().trim().min(2, 'Auteur requis').max(80),
