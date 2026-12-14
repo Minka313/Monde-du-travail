@@ -28,6 +28,17 @@
     <link rel="stylesheet" href="css/opportunites.css?v=20261107-1">
     <script src="js/theme-engine.js"></script>
     <script src="js/wow-brand.js?v=20261024-1"></script>
+<style>
+        .opp-hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.2rem; margin: 1.1rem 0 0; font-size: 0.92rem; }
+        .opp-hero-links a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .opp-profile-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1rem; margin: 1.1rem auto 0; max-width: 760px; padding: 0.8rem 1.1rem; border-radius: 14px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); color: #fff; font-size: 0.93rem; }
+        .opp-profile-banner[hidden] { display: none; }
+        .opp-profile-banner button { padding: 0.45rem 1rem; border-radius: 999px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+        .opp-profile-banner .opp-pb-go { background: #f5a623; color: #0f172a; }
+        .opp-profile-banner .opp-pb-no { background: transparent; color: #dbe7f3; text-decoration: underline; }
+        .opp-soon-section .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .opp-card-facts dd { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
@@ -96,6 +107,12 @@
                     <input type="search" id="oppSearch" placeholder="École, bourse, pays, série du bac (S2, T1…)" maxlength="100" autocomplete="off">
                 </form>
                 <div class="opp-stats" id="oppStats" aria-live="polite"></div>
+                <p class="opp-hero-links">
+                    <a href="ressources.html?fav=1">★ Mes favoris</a>
+                    <a href="profile.html#favoris">📋 Suivre mes candidatures</a>
+                    <a href="test-riasec.html">🧭 Quel concours pour mon profil ?</a>
+                </p>
+                <div class="opp-profile-banner" id="oppProfileBanner" hidden role="region" aria-label="Adapter à ta situation"></div>
             </div>
         </section>
 
@@ -304,6 +321,38 @@
     <script defer src="js/main.js?v=20261107-2"></script>
     <script defer src="js/opportunity-common.js?v=20261106-1"></script>
     <script defer src="js/opportunites.js?v=20261106-1"></script>
+<script>
+  // Adapter la page à la situation du membre (choisie dans Mon espace) : proposition, jamais d'office
+  document.addEventListener('DOMContentLoaded', function () {
+    var LEVEL = { LYCEEN: 'LYCEE', ETUDIANT: 'ETUDIANT', DIPLOME: 'DIPLOME', EMPLOI: 'DIPLOME' };
+    var NAME = { LYCEEN: 'lycéen·ne', ETUDIANT: 'étudiant·e', DIPLOME: 'jeune diplômé·e', EMPLOI: 'en recherche d\'emploi' };
+    var type; try { type = localStorage.getItem('mdt_profile_type'); } catch (e) { type = null; }
+    var dismissed; try { dismissed = sessionStorage.getItem('oppProfileBannerNo') === '1'; } catch (e) { dismissed = false; }
+    if (!type || !LEVEL[type] || dismissed) return;
+    var tries = 0;
+    var timer = setInterval(function () {
+      var select = document.getElementById('oppLevel');
+      if (!select && ++tries < 40) return;
+      clearInterval(timer);
+      if (!select || select.value) return;
+      var option = Array.prototype.find.call(select.options, function (o) { return o.value === LEVEL[type]; });
+      if (!option) return;
+      var banner = document.getElementById('oppProfileBanner');
+      banner.innerHTML = '<span>Tu es <strong>' + NAME[type] + '</strong> ? Affiche seulement les annonces de ton niveau (' + option.textContent.trim() + ').</span><button type="button" class="opp-pb-go">Afficher</button><button type="button" class="opp-pb-no">Non merci</button>';
+      banner.hidden = false;
+      banner.querySelector('.opp-pb-go').addEventListener('click', function () {
+        select.value = LEVEL[type];
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        banner.hidden = true;
+        var r = document.getElementById('oppResults'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      banner.querySelector('.opp-pb-no').addEventListener('click', function () {
+        banner.hidden = true;
+        try { sessionStorage.setItem('oppProfileBannerNo', '1'); } catch (e) { /* stockage indisponible */ }
+      });
+    }, 500);
+  });
+</script>
 <script defer src="js/pwa.js?v=20261028-1"></script>
 <script defer src="js/guide-hint.js?v=20261029-4"></script>
 <script defer src="js/account-sync.js?v=20261029-1"></script>
