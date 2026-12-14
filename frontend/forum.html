@@ -30,6 +30,16 @@
     <link rel="stylesheet" href="css/forum-advanced.css?v=20261028-2">
     <script src="js/theme-engine.js"></script>
     <script src="js/wow-brand.js?v=20261024-1"></script>
+<style>
+        .fr-ideas { margin: 0 0 1.6rem; padding: 1.2rem 1.3rem; border-radius: 16px; background: #fff7e6; border: 1px solid #f5d9a0; }
+        .fr-ideas h2 { margin: 0 0 0.3rem; font-size: 1.15rem; color: #0f2b46; }
+        .fr-ideas p { margin: 0 0 0.8rem; color: #475569; font-size: 0.93rem; }
+        .fr-ideas-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .fr-ideas-list a { padding: 0.5rem 0.95rem; border-radius: 999px; background: #fff; border: 1.5px solid #e2c07a; color: #0f2b46; font-weight: 600; font-size: 0.88rem; text-decoration: none; }
+        .fr-ideas-list a:hover, .fr-ideas-list a:focus-visible { background: #0f2b46; border-color: #0f2b46; color: #fff; }
+        .fr-ideas .fr-ideas-mentor { margin: 0.9rem 0 0; font-size: 0.88rem; }
+        .fr-ideas .fr-ideas-mentor a { color: #0f2b46; font-weight: 700; }
+    </style>
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
@@ -128,6 +138,19 @@
 
                 <div class="forum-layout">
                     <div class="forum-main">
+                        <section class="fr-ideas" aria-labelledby="frIdeasTitle">
+                            <h2 id="frIdeasTitle">Une question en tête ? Pars d'une idée</h2>
+                            <p>Pas besoin d'être sûr(e) de la bonne formulation : choisis une idée, adapte-la, et la communauté te répond.</p>
+                            <div class="fr-ideas-list">
+                                <a href="forum-create.html?category=Orientation%20%26%20m%C3%A9tiers&amp;title=Comment%20choisir%20entre%20deux%20fili%C3%A8res%20%3F">Comment choisir entre deux filières ?</a>
+                                <a href="forum-create.html?category=Concours%20%26%20bourses&amp;title=Comment%20pr%C3%A9parer%20le%20dossier%20d%27une%20bourse%20%3F">Comment préparer le dossier d'une bourse ?</a>
+                                <a href="forum-create.html?category=%C3%89tudes%20%26%20lyc%C3%A9e&amp;title=Comment%20m%27organiser%20pour%20r%C3%A9viser%20%3F">Comment m'organiser pour réviser ?</a>
+                                <a href="forum-create.html?category=Stages%20%26%20premier%20emploi&amp;title=Comment%20trouver%20un%20premier%20stage%20%3F">Comment trouver un premier stage ?</a>
+                                <a href="forum-create.html?category=Formations%20du%20club&amp;title=Quelle%20formation%20choisir%20pour%20commencer%20%3F">Quelle formation choisir pour commencer ?</a>
+                            </div>
+                            <p class="fr-ideas-mentor">Besoin d'une réponse personnalisée ? <a href="mentors.html">Parle à un mentor</a>.</p>
+                        </section>
+
                         <div id="categoriesSection">
                             <div class="forum-section-title">
                                 <h2>Catégories du forum</h2>
@@ -377,7 +400,7 @@
           }
           if (topic.tags && topic.tags.length) {
             topic.tags.slice(0, 3).forEach(tag => {
-              badges.push(`<span class="forum-badge">#${escapeHtml(tag)}</span>`);
+              badges.push(`<span class="forum-badge">#${escapeHtml(String(tag).replace(/^#+/, ''))}</span>`);
             });
           }
           return badges.join('');
@@ -505,7 +528,7 @@
 
             container.innerHTML = tags.map(t => `
               <button class="forum-tag-pill ${currentTag === t.name ? 'active' : ''}" data-tag="${escapeHtml(t.name)}" type="button">
-                <span>#${escapeHtml(t.name)}</span>
+                <span>#${escapeHtml(String(t.name).replace(/^#+/, ''))}</span>
                 <span class="tag-count">${t.count}</span>
               </button>
             `).join('');

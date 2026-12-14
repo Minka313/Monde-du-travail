@@ -385,6 +385,12 @@
         if (categoryParam) {
           categorySelect.value = categoryParam;
         }
+        // Idée de question proposée depuis le forum : titre pré-rempli, à compléter
+        const titleParam = (params.get('title') || '').trim().slice(0, 150);
+        if (titleParam && !params.get('contextType')) {
+          const titleInput = document.getElementById('topicTitle');
+          if (titleInput && !titleInput.value) titleInput.value = titleParam;
+        }
 
         // Question posée depuis une fiche (concours, métier, formation) : titre et catégorie pré-remplis
         const CONTEXT_LABELS = { opportunity: ['ce concours', 'Concours & bourses'], job: ['ce métier', 'Orientation & métiers'], formation: ['cette formation', 'Formations du club'] };

@@ -362,7 +362,7 @@
           if (topic.isLocked) badges.push('<span class="forum-badge forum-badge--locked">🔒 Verrouillé</span>');
           if (topic.category) badges.push(`<span class="forum-badge forum-badge--category">${escapeHtml(topic.category)}</span>`);
           if (topic.tags && topic.tags.length) {
-            topic.tags.forEach(tag => badges.push(`<span class="forum-badge">#${escapeHtml(tag)}</span>`));
+            topic.tags.forEach(tag => badges.push(`<span class="forum-badge">#${escapeHtml(String(tag).replace(/^#+/, ''))}</span>`));
           }
           return badges.join('');
         }
