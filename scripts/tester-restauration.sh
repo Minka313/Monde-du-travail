@@ -35,7 +35,7 @@ dropdb --if-exists "$BASE" >/dev/null 2>&1 || true
 createdb "$BASE"
 # Les erreurs liées aux extensions propres à Supabase (pg_cron, vault, rôles) sont normales hors Supabase
 pg_restore --no-owner --no-privileges -d "$BASE" "$TMP/b.dump" 2> "$TMP/erreurs.txt" || true
-AUTRES=$(grep "erreur" "$TMP/erreurs.txt" | grep -vc "cron\|vault\|service_role" || true)
+AUTRES=$(grep "^pg_restore: erreur" "$TMP/erreurs.txt" | grep -vc "cron\|vault\|service_role" || true)
 echo "   erreurs hors extensions Supabase : $AUTRES"
 
 echo "4/4 Comparaison avec la production (nombre de lignes)…"

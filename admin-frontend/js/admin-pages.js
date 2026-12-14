@@ -1888,11 +1888,13 @@
 
     // Interrupteur général des inscriptions (formations)
     let globalRegistrationsOpen = true;
+    let waitingAlerts = null;
     if (!isJob) {
       try {
         const pub = await window.AdminApi.formations.publicSettings();
         globalRegistrationsOpen = pub?.data?.['formations.registrationsOpen'] !== false;
       } catch (_) { /* par défaut : ouvert */ }
+      try { waitingAlerts = (await window.AdminApi.formations.alertCount())?.data || null; } catch (_) { /* compteur facultatif */ }
     }
 
     // Filtrage complémentaire local pour une réactivité instantanée
@@ -1986,6 +1988,8 @@
             <button class="btn btn-primary" id="btn-create-content" data-content-module="${moduleKey}">${isJob ? '+ Ajouter un métier' : '+ Ajouter une formation'}</button>
           </div>
         </div>
+
+        ${!isJob && waitingAlerts ? `<div style="margin:-0.25rem 0 1rem;padding:0.7rem 1rem;border-radius:10px;background:#fff7e6;border:1px solid #f0d49a;font-size:0.9rem;color:#5b4300;">🔔 <strong>${waitingAlerts.confirmed}</strong> personne${waitingAlerts.confirmed > 1 ? 's' : ''} attend${waitingAlerts.confirmed > 1 ? 'ent' : ''} la prochaine session${waitingAlerts.waiting ? ` (${waitingAlerts.waiting} adresse${waitingAlerts.waiting > 1 ? 's' : ''} pas encore confirmée${waitingAlerts.waiting > 1 ? 's' : ''})` : ''}. Elles sont prévenues par e-mail dès que tu rouvres les inscriptions. Le message affiché aux visiteurs se modifie dans Paramètres.</div>` : ''}
 
         <!-- Bannière KPI & Recherche rapide -->
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.75rem;background:#f8fafc;padding:0.75rem 1rem;border-radius:8px;border:1px solid #e2e8f0;">

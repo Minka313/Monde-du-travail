@@ -400,6 +400,10 @@ return headers;
 
     // Formations
     formations: {
+      // Alerte « prochaine session » : adresse confirmée par un lien reçu par e-mail
+      subscribeAlert: (email) => apiRequest('/formations/alerts', { method: 'POST', body: JSON.stringify({ email }) }),
+      confirmAlert: (token) => apiRequest('/formations/alerts/confirm', { method: 'POST', body: JSON.stringify({ token }) }),
+      unsubscribeAlert: (token) => apiRequest('/formations/alerts/unsubscribe', { method: 'POST', body: JSON.stringify({ token }) }),
       // Les inscriptions sont-elles ouvertes ? Interrupteur général (réglages publics) + celui de la formation.
       // En cas de doute (réseau), on laisse ouvert : le serveur refuse de toute façon une inscription fermée.
       isRegistrationOpen: async (formation) => {

@@ -7,6 +7,7 @@ const { requireModulePermission } = require('../middleware/moduleScope');
 const requireReauth = require('../middleware/reauth');
 const validate = require('../middleware/validate');
 const { z } = require('zod');
+const rateLimit = require('express-rate-limit');
 
 const formationSchema = z.object({
   body: z.object({
@@ -55,11 +56,28 @@ const registrationToggleSchema = z.object({
   body: z.object({ open: z.boolean() }).strict(),
 });
 
+const alertEmailSchema = z.object({ body: z.object({ email: z.string().trim().email('Adresse e-mail invalide').max(200) }).strict() });
+const alertTokenSchema = z.object({ body: z.object({ token: z.string().regex(/^[a-f0-9]{48}$/, 'Lien invalide') }).strict() });
+// Alerte « prochaine session » : quelques demandes par heure et par adresse IP
+const alertLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Trop de demandes. Réessaie dans une heure.' },
+});
+
 const adminGate = [authenticate, AdminApprovalMiddleware.middleware, requireModulePermission('formation')];
 
 // Routes publiques : uniquement le contenu publié
 router.get('/', formationController.getPublishedFormations);
 router.get('/categories', formationController.getCategories);
+
+// Alerte « prochaine session » (publique, double confirmation par e-mail) — avant les routes avec :id
+router.post('/alerts', alertLimiter, validate(alertEmailSchema), formationController.subscribeAlert);
+router.post('/alerts/confirm', alertLimiter, validate(alertTokenSchema), formationController.confirmAlert);
+router.post('/alerts/unsubscribe', alertLimiter, validate(alertTokenSchema), formationController.unsubscribeAlert);
+router.get('/alerts/count', ...adminGate, authorize('formation.read'), formationController.alertCounts);
 
 // Inscription publique à une session de formation
 // Formations réservées aux adhérents du club (pas aux comptes visiteurs ni aux anonymes)

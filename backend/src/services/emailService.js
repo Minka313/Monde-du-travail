@@ -626,6 +626,30 @@ class EmailService {
     return this.sendMail({ to, subject, html });
   }
 
+  static async notifyFormationAlertConfirm({ to, confirmUrl }) {
+    const html = this.opportunityMail({
+      kicker: 'Formations',
+      heading: 'Confirme ton alerte 🔔',
+      body: '<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0;">Tu as demandé à être prévenu(e) dès que les inscriptions aux formations du club rouvriront. Confirme ton adresse pour recevoir l\'alerte.</p>',
+      ctaLabel: 'Confirmer mon alerte',
+      ctaUrl: confirmUrl,
+      footer: "Tu n'as rien demandé ? Ignore simplement cet e-mail : aucune alerte ne sera envoyée.",
+    });
+    return this.sendMail({ to, subject: 'Confirme ton alerte : prochaine session de formation', html });
+  }
+
+  static async notifyFormationOpening({ to, url, unsubscribeUrl }) {
+    const html = this.opportunityMail({
+      kicker: 'Formations',
+      heading: 'Les inscriptions sont ouvertes 🟢',
+      body: '<p style="color:#334155;font-size:0.95rem;line-height:1.6;margin:0;">Bonne nouvelle : les inscriptions aux formations du club viennent de rouvrir. Les places peuvent être limitées, ne tarde pas.</p>',
+      ctaLabel: 'Voir les formations',
+      ctaUrl: url,
+      footer: `Tu reçois cet e-mail car tu as demandé à être prévenu(e) de la prochaine session.<br><a href="${unsubscribeUrl}" style="color:#64748b;">Ne plus recevoir d'alerte</a>`,
+    });
+    return this.sendMail({ to, subject: 'Les inscriptions aux formations sont ouvertes', html });
+  }
+
   static async notifyForumDigest({ to, firstName, topics, unanswered }) {
     const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const base = (process.env.FRONTEND_URL || 'https://lemondedutravail.org').replace(/\/$/, '');

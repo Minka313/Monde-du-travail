@@ -309,12 +309,13 @@ class FormationService {
   // 1. Inscription d'un apprenant à une formation avec notification email
   // Ouvre ou ferme les inscriptions d'une formation
   static async setRegistrationOpen(id, open) {
-    await this.getFormationOrThrow(id);
-    return prisma.formation.update({
+    const before = await this.getFormationOrThrow(id);
+    const updated = await prisma.formation.update({
       where: { id },
       data: { registrationOpen: Boolean(open) },
       select: { id: true, title: true, registrationOpen: true },
     });
+    return { ...updated, wasClosed: before.registrationOpen === false };
   }
 
   static async registerCandidate({ formationId, name, email, phone, motivation, userId }) {

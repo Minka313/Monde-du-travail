@@ -49,6 +49,17 @@
         .fm-state-open { background: #dcfce7; color: #166534; }
         .fm-state-closed { background: #e2e8f0; color: #475569; }
         .fm-state-mine { background: #dbeafe; color: #1e3a8a; }
+        .fm-notice { margin: 0 0 1.2rem; padding: .9rem 1.1rem; border-radius: 14px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-weight: 600; }
+        .fm-notice.is-error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+        .fm-alert { margin: 0 0 1.6rem; padding: 1.3rem 1.5rem; border-radius: 20px; background: linear-gradient(135deg, #fff7e6, #eaf2fb); border: 1px solid #f0d49a; display: grid; gap: .9rem; }
+        .fm-alert-body { display: flex; gap: .9rem; align-items: flex-start; }
+        .fm-alert-ico { font-size: 1.8rem; line-height: 1; }
+        .fm-alert h3 { margin: 0 0 .25rem; font-size: 1.15rem; color: #0f172a; }
+        .fm-alert p { margin: 0; color: #334155; line-height: 1.6; }
+        .fm-alert-form { display: flex; gap: .6rem; flex-wrap: wrap; }
+        .fm-alert-form input { flex: 1 1 240px; min-width: 0; padding: .75rem 1rem; border-radius: 999px; border: 1.5px solid #cbd5e1; font: inherit; background: #fff; }
+        .fm-alert-form input:focus { border-color: #0f2b46; outline: 3px solid rgba(245, 166, 35, .45); }
+        .fm-alert-status { min-height: 1.2em; font-size: .9rem; font-weight: 600; }
         .fm-unsure { padding-top: 1rem; }
         .fm-unsure-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 1000px; margin: 0 auto; }
         .fm-unsure-card { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.2rem; border-radius: 16px; background: #fff; border: 1px solid #e2e8f0; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
@@ -141,6 +152,24 @@
 
         <section class="section scene" id="scene-catalogue" style="padding-top: var(--space-8);">
             <div class="container page-content">
+                <!-- Inscriptions fermées : message du club + alerte « prochaine session » (double confirmation par e-mail) -->
+                <div class="fm-notice" id="fmNotice" role="status" aria-live="polite" hidden></div>
+                <section class="fm-alert" id="fmAlert" hidden aria-labelledby="fmAlertTitle">
+                    <div class="fm-alert-body">
+                        <span class="fm-alert-ico" aria-hidden="true">🔔</span>
+                        <div>
+                            <h3 id="fmAlertTitle">Les inscriptions sont fermées pour le moment</h3>
+                            <p id="fmAlertMsg"></p>
+                        </div>
+                    </div>
+                    <form class="fm-alert-form" id="fmAlertForm" novalidate>
+                        <label class="sr-only" for="fmAlertEmail">Ton adresse e-mail</label>
+                        <input type="email" id="fmAlertEmail" placeholder="Ton adresse e-mail" autocomplete="email" maxlength="200" required>
+                        <button type="submit" class="btn btn-primary" id="fmAlertBtn">Me prévenir</button>
+                    </form>
+                    <p class="fm-alert-status" id="fmAlertStatus" role="status" aria-live="polite"></p>
+                </section>
+
                 <div class="section-header reveal-up">
                     <span class="section-label">Catalogue des formations</span>
                     <h2>Choisis ta formation</h2>
@@ -409,7 +438,7 @@
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script defer src="js/scrollytelling-engine.js?v=20261028-1"></script>
     <script defer src="js/config.js"></script>
-    <script defer src="js/frontend-api.js?v=20261214-1"></script>
+    <script defer src="js/frontend-api.js?v=20261214-2"></script>
     <script defer src="js/analytics-tracker.js"></script>
     <script defer src="js/layout.js"></script>
     <script defer src="js/main.js?v=20261107-2"></script>
@@ -1388,10 +1417,39 @@
           window.AnalyticsTracker?.track('formation_intent_click', 'training', chip.dataset.q);
         }));
 
-        // Interrupteur général des inscriptions
-        window.Api?.formations?.isRegistrationOpen?.({}).then((open) => {
-          if (!open) { registrationsGloballyOpen = false; renderCards(); }
-        });
+        // Message de fermeture + alerte « prochaine session » ; traitement des liens reçus par e-mail
+        (function initClosedBanner() {
+          const params = new URLSearchParams(location.search);
+          const notice = document.getElementById('fmNotice');
+          const show = (text, error) => { notice.textContent = text; notice.classList.toggle('is-error', Boolean(error)); notice.hidden = false; notice.scrollIntoView({ block: 'center' }); };
+          const confirmToken = params.get('alerte_confirmer'); const stopToken = params.get('alerte_arreter');
+          if (confirmToken) window.Api.formations.confirmAlert(confirmToken).then((r) => show('✅ ' + r.message)).catch((e) => show(e.message || 'Lien invalide ou déjà utilisé.', true));
+          if (stopToken) window.Api.formations.unsubscribeAlert(stopToken).then((r) => show('✅ ' + r.message)).catch((e) => show(e.message || 'Lien invalide ou déjà utilisé.', true));
+          const box = document.getElementById('fmAlert');
+          const allClosed = () => registrationsGloballyOpen === false || (allFormations.some((f) => f.createdAt) && allFormations.filter((f) => f.createdAt).every((f) => f.registrationOpen === false));
+          window.Api.settings.getPublic().then((res) => {
+            const cfg = (res && res.data) || {};
+            registrationsGloballyOpen = cfg['formations.registrationsOpen'] !== false;
+            if (!registrationsGloballyOpen) renderCards();
+            if (!allClosed()) return;
+            document.getElementById('fmAlertMsg').textContent = cfg['formations.closedMessage'] || "Aucune session n'est prévue pour le moment. Laisse ton adresse e-mail : tu seras prévenu(e) dès que les inscriptions rouvriront.";
+            box.hidden = false;
+          }).catch(() => {});
+          document.getElementById('fmAlertForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const status = document.getElementById('fmAlertStatus'); const btn = document.getElementById('fmAlertBtn'); const email = document.getElementById('fmAlertEmail').value.trim();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.style.color = '#b91c1c'; status.textContent = 'Écris une adresse e-mail valide.'; return; }
+            btn.disabled = true; status.style.color = '#475569'; status.textContent = 'Envoi…';
+            try {
+              const r = await window.Api.formations.subscribeAlert(email);
+              status.style.color = '#065f46'; status.textContent = '✅ ' + (r.message || 'Vérifie ta boîte mail.');
+              window.AnalyticsTracker?.track('formation_alert_subscribe', 'training', 'closed');
+            } catch (err) { status.style.color = '#b91c1c'; status.textContent = err.message || 'Inscription impossible pour le moment.'; }
+            btn.disabled = false;
+          });
+        })();
+
+
         checkInitialUrlParams();
       });
     </script>

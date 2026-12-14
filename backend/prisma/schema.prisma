@@ -1550,3 +1550,19 @@ model ListeningMessage {
   @@index([threadId, createdAt])
   @@map("listening_messages")
 }
+
+// Alerte « prochaine session » : une personne laisse son e-mail (confirmé par lien) et est prévenue à la réouverture des inscriptions aux formations
+model FormationAlert {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  token         String    @unique
+  confirmedAt   DateTime?
+  confirmSentAt DateTime?
+  // À prévenir : mis à vrai à la réouverture des inscriptions, remis à faux une fois l'e-mail parti
+  pendingNotify Boolean   @default(false)
+  notifiedAt    DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([pendingNotify])
+  @@map("formation_alerts")
+}

@@ -385,7 +385,7 @@
         <button type="button" class="fd-modal-close" data-close aria-label="Fermer">&times;</button>
         <p class="fd-modal-kicker">${esc(f.icon)} Inscription</p>
         <h2 id="fdRegTitle">${esc(f.title)}</h2>
-        ${state.registrationOpen === false ? '<p>Les inscriptions à cette formation sont <strong>fermées</strong> pour le moment. Pose ta question sur le forum ou suis le club pour être prévenu(e) de la prochaine session.</p><a href="forum.html" class="btn btn-primary">Aller au forum</a>' : db && access !== 'member' ? window.Api.membersOnlyHtml(access, `formation-detail.html${location.search}`) : db ? `
+        ${state.registrationOpen === false ? '<p>Les inscriptions à cette formation sont <strong>fermées</strong> pour le moment. Laisse ton e-mail pour être prévenu(e) de la prochaine session.</p><a href="formations.html#fmAlert" class="btn btn-primary">Me prévenir à la prochaine session</a>' : db && access !== 'member' ? window.Api.membersOnlyHtml(access, `formation-detail.html${location.search}`) : db ? `
           <form class="fd-reg-form" novalidate>
             <label>Nom complet<input name="name" required minlength="2" autocomplete="name" value="${esc(user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() : '')}"></label>
             <label>E-mail<input name="email" type="email" required autocomplete="email" value="${esc(user?.email || '')}"></label>

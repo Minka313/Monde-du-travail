@@ -421,6 +421,7 @@
       unpublish: (id) => apiRequestWithRefresh(`/formations/${id}/unpublish`, { method: 'POST' }),
       archive: (id) => apiRequestWithRefresh(`/formations/${id}/archive`, { method: 'POST' }),
       publicSettings: () => apiRequestWithRefresh('/settings/public'),
+      alertCount: () => apiRequestWithRefresh('/formations/alerts/count'),
       setRegistrationOpen: (id, open) => apiRequestWithRefresh(`/formations/${id}/registration-open`, {
         method: 'PATCH',
         body: JSON.stringify({ open }),

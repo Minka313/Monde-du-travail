@@ -1,5 +1,6 @@
 const formationService = require('../services/formationService');
 const SettingsService = require('../services/settingsService');
+const FormationAlertService = require('../services/formationAlertService');
 const AuditService = require('../services/auditService');
 const ApprovalService = require('../services/approvalService');
 const RbacService = require('../services/rbacService');
@@ -310,10 +311,49 @@ class FormationController {
   }
 
   // Mise à jour du statut d'une inscription (Espace Admin)
+  // ----- Alerte « prochaine session » -----
+  static async subscribeAlert(req, res, next) {
+    try {
+      const data = await FormationAlertService.subscribe(req.body.email);
+      res.json({ success: true, message: data.status === 'ALREADY' ? 'Tu es déjà inscrit(e) à cette alerte.' : 'Vérifie ta boîte mail : un lien te permet de confirmer ton alerte.', data });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  static async confirmAlert(req, res, next) {
+    try {
+      res.json({ success: true, message: 'Alerte confirmée : tu seras prévenu(e) par e-mail à la prochaine session.', data: await FormationAlertService.confirm(req.body.token) });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  static async unsubscribeAlert(req, res, next) {
+    try {
+      res.json({ success: true, message: "C'est noté : tu ne recevras plus d'alerte.", data: await FormationAlertService.unsubscribe(req.body.token) });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  static async alertCounts(req, res, next) {
+    try {
+      res.json({ success: true, data: await FormationAlertService.counts() });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   // Ouvre ou ferme les inscriptions d'une formation
   static async setRegistrationOpen(req, res, next) {
     try {
       const result = await formationService.setRegistrationOpen(req.params.id, req.body.open);
+      // Réouverture d'une formation alors que les inscriptions générales sont ouvertes : on prévient les personnes en attente
+      if (result.registrationOpen && result.wasClosed && await SettingsService.formationRegistrationsOpen()) {
+        await FormationAlertService.markOpening();
+        await FormationAlertService.sendPending().catch(() => {});
+      }
       await AuditService.log({
         userId: req.user.id,
         action: result.registrationOpen ? 'formation.registrations_opened' : 'formation.registrations_closed',
@@ -333,7 +373,13 @@ class FormationController {
   // Interrupteur général des inscriptions aux formations
   static async setGlobalRegistrationsOpen(req, res, next) {
     try {
+      const wasOpen = await SettingsService.formationRegistrationsOpen();
       const open = await SettingsService.setFormationRegistrationsOpen(req.body.open);
+      // Les inscriptions rouvrent : les personnes qui attendaient la prochaine session sont prévenues
+      if (open && !wasOpen) {
+        await FormationAlertService.markOpening();
+        await FormationAlertService.sendPending().catch(() => {});
+      }
       await AuditService.log({
         userId: req.user.id,
         action: open ? 'formation.registrations_all_opened' : 'formation.registrations_all_closed',

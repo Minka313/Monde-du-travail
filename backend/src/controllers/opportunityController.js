@@ -174,7 +174,9 @@ class OpportunityController {
       const outcomes = await require('../services/outcomeService').sendFollowUps();
       // Rappel hebdomadaire (lundi) des ressources non vérifiées depuis plus de 60 jours
       const freshness = await require('../services/opportunityFreshnessService').sendWeeklyReminder();
-      res.json({ success: true, data: { sessions, alerts, forumDigest, mentoring, meetings, outcomes, freshness } });
+      // Alertes « prochaine session » des formations restées en attente (plafond d'envois par passage)
+      const formationAlerts = await require('../services/formationAlertService').sendPending();
+      res.json({ success: true, data: { sessions, alerts, forumDigest, mentoring, meetings, outcomes, freshness, formationAlerts } });
     } catch (error) {
       next(error);
     }
