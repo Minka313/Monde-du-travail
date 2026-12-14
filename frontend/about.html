@@ -31,6 +31,30 @@
     <script src="js/theme-engine.js"></script>
     <script src="js/wow-brand.js?v=20261024-1"></script>
     <style>.about-contact-card{display:flex;flex-direction:column;align-items:center;gap:.75rem;text-align:center}.about-contact-card p{margin:0;color:var(--text-muted)}.mentor-photo{width:84px;height:84px;margin:0 auto 1rem;border-radius:50%;overflow:hidden}.mentor-photo .user-avatar{width:84px!important;height:84px!important;font-size:1.6rem!important}.mentor-quote{margin:1rem 0 0;padding:.85rem 1rem;border-left:3px solid var(--color-secondary);background:var(--surface-soft);border-radius:0 var(--radius-md) var(--radius-md) 0;font-style:italic;color:var(--text-secondary);text-align:left;line-height:1.6}.mentor-quote span{display:block;font-style:normal;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.3rem}.mentor-linkedin{display:inline-block;margin-top:.75rem;font-size:.85rem;font-weight:600}#aboutMentorsGrid .mentor-card{text-align:center}#aboutMentorsGrid .mentor-name{text-align:center}</style>
+<style>
+        .hero.about-hero { min-height: 0 !important; height: auto !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+        .about-hero .hero-inner { padding: 3rem 1.25rem 3.4rem; min-height: 0 !important; }
+        .am-wrap { padding: 2.5rem 1.5rem 0.5rem; max-width: 1100px; }
+        .am-wrap .am-head, .am-wrap .am-head h2, .am-wrap .am-head p { text-align: center; }
+        .am-head { margin-bottom: 1.4rem; }
+        .am-wrap { margin-bottom: 2rem; }
+        .am-head h2 { margin: 0.3rem 0 0.4rem; color: #0f172a; font-size: clamp(1.5rem, 3vw, 2rem); }
+        .am-head p { margin: 0 auto; max-width: 62ch; color: #475569; line-height: 1.6; }
+        .am-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+        .am-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.4rem; border-radius: 18px; background: #fff; border: 1px solid #e2e8f0; text-decoration: none; color: inherit; box-shadow: 0 4px 14px rgba(15,43,70,.06); }
+        .am-card .am-icon { font-size: 1.8rem; }
+        .am-card h3 { margin: 0; font-size: 1.2rem; color: #0f172a; }
+        .am-card p { margin: 0; color: #475569; line-height: 1.6; font-size: 0.93rem; flex: 1; }
+        .am-btn { align-self: flex-start; margin-top: 0.5rem; display: inline-flex; padding: 0.55rem 1.05rem; border-radius: 999px; border: 2px solid #0f2b46; color: #0f2b46; font-weight: 700; font-size: 0.88rem; text-decoration: none; background: transparent; }
+        .am-btn:hover, .am-btn:focus-visible { background: #0f2b46; color: #fff; }
+        a.am-card:hover { border-color: #0f2b46; }
+        .am-join { padding-bottom: 1rem; }
+        [data-theme="dark"] .am-card { background: #14202e; border-color: #26364a; }
+        [data-theme="dark"] .am-card h3, [data-theme="dark"] .am-head h2 { color: #f1f5f9; }
+        [data-theme="dark"] .am-card p, [data-theme="dark"] .am-head p { color: #cbd5e1; }
+        [data-theme="dark"] .am-btn { color: #f1f5f9; border-color: #94a3b8; }
+        @media (max-width: 800px) { .am-grid { grid-template-columns: 1fr; } .am-wrap { padding: 2rem 1rem 0.5rem; } }
+    </style>
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
@@ -88,7 +112,7 @@
 </nav>
 
     <main id="main-content">
-        <section class="hero hero-visual hero-scene scene" data-scene="about-hero">
+        <section class="hero hero-visual hero-scene scene about-hero" data-scene="about-hero">
             <img src="images/hero_senegalese_youth_960.webp"
                  srcset="images/hero_senegalese_youth_480.webp 480w,
                          images/hero_senegalese_youth_960.webp 960w,
@@ -114,34 +138,34 @@
                     <div class="impact-item">
                         <div class="impact-num-wrapper">
                             <span class="impact-prefix">+</span>
-                            <span class="impact-number" data-stat-key="totalTraining" data-count-to="12">12</span>
+                            <span class="impact-number" data-stat-key="totalTraining" data-count-to="18">18</span>
                         </div>
                         <div class="impact-label">Formations & Ateliers Pratiques</div>
                     </div>
                     <div class="impact-item">
                         <div class="impact-num-wrapper">
-                            <span class="impact-number" data-stat-key="totalOrientationGuides" data-count-to="535">535</span>
+                            <span class="impact-number" data-stat-key="totalOrientationGuides" data-count-to="541">541</span>
                             <span class="impact-suffix">+</span>
                         </div>
                         <div class="impact-label">Fiches Métiers & Guides Référencés</div>
                     </div>
                     <div class="impact-item">
                         <div class="impact-num-wrapper">
-                            <span class="impact-number" data-stat-key="totalInteractions" data-count-to="5">5</span>
+                            <span class="impact-number" data-stat-key="totalInteractions" data-count-to="6">6</span>
                             <span class="impact-suffix">+</span>
                         </div>
                         <div class="impact-label">Discussions & Retours d'Expérience</div>
                     </div>
                     <div class="impact-item">
                         <div class="impact-num-wrapper">
-                            <span class="impact-number" data-stat-key="community" data-count-to="1">1</span>
+                            <span class="impact-number" data-stat-key="community" data-count-to="52">52</span>
                             <span class="impact-suffix">+</span>
                         </div>
                         <div class="impact-label">Membres de la communauté</div>
                     </div>
                     <div class="impact-item">
                         <div class="impact-num-wrapper">
-                            <span class="impact-number" data-stat-key="mentors" data-count-to="0">0</span>
+                            <span class="impact-number" data-stat-key="mentors" data-count-to="8">8</span>
                             <span class="impact-suffix">+</span>
                         </div>
                         <div class="impact-label">Mentors & Experts Partenaires</div>
@@ -151,6 +175,19 @@
         </div>
 
         <!-- Section 1 & 2 : Contexte & Notre Mission (Format Split-Section avec les 2 Images d'Origine) -->
+        <section class="am-wrap container" aria-labelledby="amWhatTitle">
+            <div class="am-head">
+                <span class="section-label">Ce que nous faisons</span>
+                <h2 id="amWhatTitle">Orienter, former, accompagner</h2>
+                <p>Trois missions, un seul but : que chaque jeune arrive au monde du travail préparé, informé et entouré.</p>
+            </div>
+            <div class="am-grid">
+                <a class="am-card" href="job.html"><span class="am-icon" aria-hidden="true">🧭</span><h3>Orienter</h3><p>Plus de 500 fiches métiers réparties en 21 familles, un test d'orientation (RIASEC) et des ressources vérifiées, avec lien officiel : concours, bourses, admissions.</p><span class="am-btn">Explorer l'orientation</span></a>
+                <a class="am-card" href="formations.html"><span class="am-icon" aria-hidden="true">🎓</span><h3>Former</h3><p>Des formations pratiques du club pour développer des compétences utiles tout de suite : prise de parole, CV et entretien, entrepreneuriat, leadership…</p><span class="am-btn">Voir les formations</span></a>
+                <a class="am-card" href="mentors.html"><span class="am-icon" aria-hidden="true">🤝</span><h3>Accompagner</h3><p>Des mentors du club suivent des jeunes avec des objectifs et des étapes, que chacun retrouve dans son espace personnel.</p><span class="am-btn">Découvrir le mentorat</span></a>
+            </div>
+        </section>
+
         <section class="section section-editorial scene" data-scene="about-mission">
             <div class="container page-content">
                 <!-- Contexte de création (Image 1 : Équipe et collaboration) -->
@@ -389,6 +426,19 @@
             </div>
         </section>
         <div class="scene-divider" aria-hidden="true"></div>
+
+        <section class="am-wrap am-join container" aria-labelledby="amJoinTitle">
+            <div class="am-head">
+                <span class="section-label">Nous rejoindre</span>
+                <h2 id="amJoinTitle">Il y a une place pour toi</h2>
+                <p>Jeune, professionnel ou organisation : voici comment participer.</p>
+            </div>
+            <div class="am-grid">
+                <article class="am-card"><span class="am-icon" aria-hidden="true">🎒</span><h3>Je suis un jeune</h3><p>Crée ton compte gratuit, passe le test d'orientation et demande ton adhésion pour accéder aux formations et au mentorat.</p><a class="am-btn" href="login.html">Créer mon compte</a></article>
+                <article class="am-card"><span class="am-icon" aria-hidden="true">🌟</span><h3>Je veux transmettre</h3><p>Professionnel, entrepreneur, enseignant ou étudiant avancé : accompagne un ou deux jeunes, environ une séance par mois.</p><a class="am-btn" href="devenir-mentor.html">Devenir mentor</a></article>
+                <article class="am-card"><span class="am-icon" aria-hidden="true">🏛️</span><h3>Je représente une organisation</h3><p>École, entreprise, association : proposons ensemble un atelier, une conférence ou un partenariat.</p><a class="am-btn" href="#contact">Nous écrire</a></article>
+            </div>
+        </section>
 
         <!-- Contact & Partenariats -->
         <section class="section scene" id="contact" data-scene="about-contact">
