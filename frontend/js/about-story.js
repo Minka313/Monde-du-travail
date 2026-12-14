@@ -21,13 +21,15 @@
   }
 
   // ---------- Frise : carte de progression + courbe ----------
-  function initTrail() {
+  function buildTrail() {
     const list = $('asSteps');
     const chartBox = $('asChart');
     if (!list || !chartBox) return;
     const steps = Array.from(list.querySelectorAll('.as-step'));
     const N = steps.length;
-    const current = Math.max(0, steps.findIndex((s) => s.dataset.s === 'current'));
+    // Dernière étape déjà atteinte (les étapes datées dans le futur restent « à venir »)
+    let current = 0;
+    steps.forEach((s, i) => { if (s.dataset.s !== 'next') current = i; });
 
     // Courbe qualitative : elle monte avec les phases, sans valeur chiffrée
     const W = 460; const H = 250; const padL = 24; const padR = 24; const top = 28; const bottom = 40;
@@ -39,7 +41,7 @@
     const area = `${xs[0].toFixed(1)},${H - bottom} ${done} ${xs[current].toFixed(1)},${H - bottom}`;
     const grid = [0.25, 0.5, 0.75, 1].map((f) => `<line class="grid" x1="${padL}" x2="${W - padR}" y1="${(top + (H - bottom - top) * (1 - f)).toFixed(1)}" y2="${(top + (H - bottom - top) * (1 - f)).toFixed(1)}"/>`).join('');
     chartBox.innerHTML = `
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe de progression du club en cinq phases">
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe de progression du club, étape par étape">
         <defs><linearGradient id="asArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a4568" stop-opacity=".28"/><stop offset="1" stop-color="#1a4568" stop-opacity="0"/></linearGradient></defs>
         ${grid}
         <polygon class="area" points="${area}"/>
@@ -66,7 +68,8 @@
       $('asNum').textContent = String(i + 1);
       $('asMeterTitle').textContent = s.dataset.title || '';
       $('asMeterOut').textContent = s.dataset.out || '';
-      $('asFoot').textContent = `Phase ${i + 1}/${N}`;
+      $('asFoot').textContent = `Étape ${i + 1}/${N}`;
+      $('asTotal').textContent = `/ ${N}`;
       const st = $('asStatus'); st.dataset.s = s.dataset.s; st.textContent = STATUS[s.dataset.s] || '';
       dots.forEach((d, k) => d.classList.toggle('on', k === i));
       labels.forEach((l, k) => l.classList.toggle('on', k === i));
@@ -74,7 +77,7 @@
       // Infobulle positionnée en pourcentage de la zone du graphique
       tip.style.left = `${Math.min(76, Math.max(24, (xs[i] / W) * 100))}%`;
       tip.style.top = `${(ys[i] / H) * 100}%`;
-      tip.querySelector('b').textContent = `Phase ${i + 1} · ${s.dataset.title || ''}`;
+      tip.querySelector('b').textContent = `Étape ${i + 1} · ${s.dataset.title || ''}`;
       tip.querySelector('span').textContent = STATUS[s.dataset.s] || '';
     }
     setActive(0);
@@ -88,6 +91,63 @@
     }
     // Clic sur un point de la courbe : on glisse vers la phase
     dots.forEach((d) => d.addEventListener('click', () => steps[Number(d.dataset.i)].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' })));
+  }
+
+
+  // ---------- Grandes étapes : le contenu vient de l'admin (Vitrine & Éditorial › À propos) ----------
+  const shortOut = (t) => { const m = String(t || '').match(/^(.{40,130}?[.!?])(\s|$)/); return m ? m[1] : String(t || '').slice(0, 120); };
+  const yearOf = (y) => { const m = String(y || '').match(/\d{4}/); return m ? Number(m[0]) : null; };
+  function statusOf(i, n, list) {
+    const now = new Date().getFullYear();
+    const y = yearOf(list[i].year);
+    if (y && y > now) return 'next';
+    return i === n - 1 ? 'current' : 'done';
+  }
+  const LIVE = `<div class="as-live" aria-label="Le club aujourd'hui">
+      <div><strong data-stat-key="community">–</strong><small>membres de la communauté</small></div>
+      <div><strong data-stat-key="mentors">–</strong><small>mentors et experts partenaires</small></div>
+      <div><strong data-stat-key="totalTraining">–</strong><small>formations et ateliers</small></div>
+      <div><strong data-stat-key="totalOrientationGuides">–</strong><small>fiches métiers et guides</small></div>
+    </div><p class="as-live-note">Chiffres réels, mis à jour en direct.</p>`;
+  function stepsHtml(list) {
+    const n = list.length;
+    return list.map((st, i) => {
+      const status = statusOf(i, n, list);
+      const pill = status === 'done' ? 'Fait' : status === 'current' ? 'En cours' : 'À venir';
+      return `<li class="as-step is-in" data-s="${status}" data-title="${esc(st.title)}" data-label="${i + 1}" data-out="${esc(shortOut(st.description))}">
+        <span class="as-step-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+        <article class="as-card" data-n="${i + 1}">
+          <div class="as-card-head"><span class="as-year">${esc(st.year || '')}</span><span class="as-pill">Étape ${i + 1} · ${pill}</span></div>
+          <h3>${esc(st.title)}</h3>
+          <p>${esc(st.description || '')}</p>
+          ${status === 'current' ? LIVE : ''}
+        </article></li>`;
+    }).join('');
+  }
+  async function fillLiveStats() {
+    const tiles = document.querySelectorAll('.as-live [data-stat-key]');
+    if (!tiles.length) return;
+    try {
+      const base = (window.AppConfig && window.AppConfig.API_BASE) || '/api';
+      const res = await fetch(`${base}/public-stats`);
+      const json = await res.json();
+      const stats = json && json.success ? json.data : null;
+      if (!stats) return;
+      tiles.forEach((el) => { const v = stats[el.dataset.statKey]; if (v != null) el.textContent = Number(v).toLocaleString('fr-FR'); });
+    } catch (_) { /* on garde les valeurs affichées */ }
+  }
+  async function initTrail() {
+    const list = $('asSteps');
+    if (!list) return;
+    try {
+      const res = await window.Api.settings.getPublic();
+      const admin = res && res.data && res.data['about.timeline_steps'];
+      if (Array.isArray(admin) && admin.length >= 2 && admin.every((s) => s && s.title)) {
+        list.innerHTML = stepsHtml(admin.slice(0, 12));
+      }
+    } catch (_) { /* repli : les étapes déjà présentes dans la page */ }
+    buildTrail();
+    fillLiveStats();
   }
 
   // ---------- Prochain samedi ----------
