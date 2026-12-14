@@ -123,7 +123,7 @@
                          images/formations_hero_960.webp 960w,
                          images/formations_hero.webp 1200w"
                  sizes="(max-width: 768px) 100vw, 1100px"
-                 alt="Atelier pratique et masterclass professionnelle à Dakar" fetchpriority="high" decoding="async" width="1200" height="675" data-scrolly-scale="true">
+                 alt="Atelier pratique et masterclass professionnelle" fetchpriority="high" decoding="async" width="1200" height="675" data-scrolly-scale="true">
             <div class="hero-aurora" aria-hidden="true"></div>
             <div class="hero-inner">
                 <div class="hero-content">
@@ -134,7 +134,6 @@
                         <a class="btn btn-primary" href="#scene-catalogue" id="fmHeroCatalogue">Voir les formations</a>
                         <a class="btn fm-hero-ghost" href="profile.html#formations" id="fmHeroMine">Mes inscriptions</a>
                     </div>
-                    <p class="fm-hero-facts" id="fmHeroFacts" aria-live="polite"></p>
                 </div>
             </div>
             <div class="scene-divider" aria-hidden="true"></div>
@@ -157,7 +156,7 @@
                     </div>
                     <div class="formation-search-meta">
                         <span id="formationResultsCount" class="formation-results-badge">6 formations disponibles</span>
-                        <span style="font-size:0.8rem;color:#64748b;">Les formations du club ne sont pas certifiantes pour le moment.</span>
+                        
                     </div>
                 </div>
 
@@ -520,8 +519,8 @@
           const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
 
           const calTitle = encodeURIComponent(`Formation Le Monde du Travail : ${f.title}`);
-          const calDetails = encodeURIComponent(`${f.description || ''}\n\nLieu : ${f.location || 'Dakar / En ligne'}\nOrganisé par Le Monde du Travail`);
-          const calLocation = encodeURIComponent(f.location || 'Dakar, Sénégal');
+          const calDetails = encodeURIComponent(`${f.description || ''}${f.location ? `\n\nLieu : ${f.location}` : ''}\n\nOrganisé par Le Monde du Travail`);
+          const calLocation = encodeURIComponent(f.location || '');
           const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&details=${calDetails}&location=${calLocation}`;
 
           // Normalize syllabus if string or object
@@ -1183,7 +1182,6 @@
             title: 'Prise de parole en public',
             category: 'Soft Skills & Communication',
             duration: '4 semaines (30h)',
-            location: 'Dakar & En ligne',
             icon: '🗣️',
             description: 'Maîtrise l\'art de la présentation et de l\'éloquence pour convaincre et captiver ton audience en toute sérénité.',
             objectives: 'Maîtriser la gestion du stress, structurer un pitch percutant, captiver son auditoire par la voix et remporter l\'adhésion.',
@@ -1202,7 +1200,6 @@
             title: 'Leadership & Management',
             category: 'Management & Direction',
             duration: '6 semaines (45h)',
-            location: 'Hybride (Dakar / Zoom)',
             icon: '🤝',
             description: 'Développe ta capacité à inspirer, à fédérer et à piloter des équipes vers des objectifs communs avec bienveillance.',
             objectives: 'Développer un leadership inclusif, animer des réunions productives, déléguer avec confiance et piloter la performance collective.',
@@ -1240,7 +1237,6 @@
             title: 'Énergies renouvelables',
             category: 'Transition Écologique & Climat',
             duration: '5 semaines (40h)',
-            location: 'Atelier Pratique & Terrain Dakar',
             icon: '🌱',
             description: 'Sensibilise-toi aux enjeux énergétiques majeurs et aux métiers d\'avenir du photovoltaïque sur le continent africain.',
             objectives: 'Comprendre les principes du photovoltaïque, dimensionner une installation solaire autonome et maîtriser les normes de sécurité.',
@@ -1276,7 +1272,6 @@
             title: 'Communication efficace',
             category: 'Soft Skills & Communication',
             duration: '3 semaines (25h)',
-            location: 'Dakar & En ligne',
             icon: '💬',
             description: 'Améliore tes interactions professionnelles, pratique l\'écoute active et apprends à négocier des solutions gagnant-gagnant.',
             objectives: 'Adopter une écoute active bienveillante, formuler des critiques constructives et négocier des accords gagnant-gagnant.',
@@ -1344,7 +1339,7 @@
           bySlug.forEach(sheet => merged.push({
             id: sheet.slug, slug: sheet.slug, title: sheet.title, category: sheet.category, icon: sheet.icon, image: sheet.image,
             duration: sheet.duration, description: sheet.tagline, tagline: sheet.tagline, objectives: (sheet.outcomes || []).join(' '),
-            modulesCount: sheet.modulesCount, lessonsCount: sheet.lessonsCount, location: 'Dakar & En ligne',
+            modulesCount: sheet.modulesCount, lessonsCount: sheet.lessonsCount,
           }));
           return merged;
         }
@@ -1379,10 +1374,6 @@
         await loadCategories();
         initSearchInput();
         renderCards();
-
-        // Bandeau : chiffres réels du catalogue chargé
-        const facts = document.getElementById('fmHeroFacts');
-        if (facts) facts.textContent = `${allFormations.length} formations · de 3 à 8 semaines · Dakar et en ligne · non certifiantes pour le moment`;
 
         // Puces « Je veux… » : lancent la recherche, un second clic l'annule
         const chips = document.querySelectorAll('#formationIntentChips .fm-chip');
