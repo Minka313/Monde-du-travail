@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="css/profile-riasec.css?v=20261109-1">
     <script src="js/theme-engine.js"></script>
     <script src="js/wow-brand.js?v=20261024-1"></script>
-    <link rel="stylesheet" href="css/my-space.css?v=20261214-2">
+    <link rel="stylesheet" href="css/my-space.css?v=20261214-5">
 <link rel="stylesheet" href="css/a11y.css?v=20261214-1">
 </head>
 <body>
@@ -254,6 +254,17 @@
                             <div><strong>Statut :</strong> <span id="sideStatusText">Adhérent</span></div>
                             <div><strong>Rôle :</strong> <span id="sideRoleText">Membre</span></div>
                             <div><strong>Email :</strong> <span id="sideEmailText">-</span></div>
+                            <div style="margin-top:0.4rem;">
+                                <button type="button" class="ms-btn" id="msNameToggle" aria-expanded="false" aria-controls="msNameForm" style="width:100%;justify-content:center;">✏️ Modifier mon nom</button>
+                                <form id="msNameForm" hidden novalidate style="margin-top:0.6rem;display:none;gap:0.5rem;flex-direction:column;">
+                                    <label for="msFirstName"><strong>Prénom</strong></label>
+                                    <input type="text" id="msFirstName" maxlength="60" autocomplete="given-name" style="width:100%;min-height:44px;padding:0.4rem 0.6rem;border-radius:8px;border:1px solid var(--color-gray-200);font:inherit;">
+                                    <label for="msLastName"><strong>Nom</strong></label>
+                                    <input type="text" id="msLastName" maxlength="60" autocomplete="family-name" style="width:100%;min-height:44px;padding:0.4rem 0.6rem;border-radius:8px;border:1px solid var(--color-gray-200);font:inherit;">
+                                    <button type="submit" class="ms-btn ms-btn-gold" id="msNameSave" style="width:100%;justify-content:center;">Enregistrer</button>
+                                </form>
+                                <small id="msNameMsg" role="status" aria-live="polite" style="display:block;min-height:1.1em;font-size:0.8rem;"></small>
+                            </div>
                             <div style="margin-top:0.4rem;">
                                 <label for="sideProfileType"><strong>Ma situation :</strong></label>
                                 <select id="sideProfileType" style="width:100%;margin-top:0.2rem;padding:0.4rem 0.5rem;border-radius:8px;border:1px solid var(--color-gray-200);font:inherit;background:transparent;color:inherit;">
@@ -1228,7 +1239,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
-<script defer src="js/my-space.js?v=20261214-2"></script>
+<script defer src="js/my-space.js?v=20261214-5"></script>
 <script defer src="js/pwa.js?v=20261028-1"></script>
 <script>
   // Situation du membre (facultative) : adapte l'accueil et les recommandations

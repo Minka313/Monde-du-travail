@@ -16,6 +16,39 @@ async function safely(label, promise, fallback) {
   try { return await promise; } catch (error) { logger.warn(`[Fil communauté] ${label} indisponible : ${error.message}`); return fallback; }
 }
 
+/**
+ * Badges de la communauté : calculés à la volée à partir de l'activité réelle (rien n'est stocké ni inventé).
+ * Ils sont privés : seule la personne concernée les voit. Chaque badge non obtenu indique comment l'obtenir.
+ */
+const BADGES = [
+  { id: 'member', icon: '🎓', label: 'Membre du club', hint: 'Rejoins le club depuis « Mon espace » pour accéder aux groupes, rencontres et au salon.', url: 'profile.html#accueil', test: (f) => f.adherent },
+  { id: 'first-question', icon: '🌱', label: 'Première question', hint: 'Pose ta première question : la communauté te répond.', url: 'forum-create.html', test: (f) => f.questions >= 1 },
+  { id: 'first-help', icon: '🙌', label: 'Premier coup de main', hint: 'Réponds à la question de quelqu\'un.', url: 'forum.html?status=unanswered', test: (f) => f.helps >= 1 },
+  { id: 'recognized', icon: '✅', label: 'Réponse reconnue', hint: 'Une de tes réponses validée par un mentor ou choisie comme solution.', url: 'forum.html?status=unanswered', test: (f) => f.recognized >= 1 },
+  { id: 'solidarity', icon: '🤝', label: 'Esprit d\'entraide', hint: 'Réponds à 5 questions pour l\'obtenir.', url: 'forum.html?status=unanswered', test: (f) => f.helps >= 5, progress: (f) => `${Math.min(f.helps, 5)}/5` },
+  { id: 'group', icon: '👥', label: 'En groupe', hint: 'Rejoins un groupe de mentors de ton domaine.', url: 'groupes.html', test: (f) => f.groups >= 1 },
+  { id: 'mentor', icon: '🧑‍🏫', label: 'Mentor du club', hint: 'Tu veux transmettre ? Deviens mentor du club.', url: 'devenir-mentor.html', test: (f) => f.mentor },
+];
+
+async function badgeFacts(user, member) {
+  const [questions, helpRows, recognized, groups, mentorRole] = await Promise.all([
+    prisma.topic.count({ where: { authorId: user.id } }),
+    // Réponses données à d'autres : répondre à sa propre question ne compte pas
+    prisma.reply.count({ where: { authorId: user.id, topic: { authorId: { not: user.id } } } }),
+    prisma.reply.count({ where: { authorId: user.id, OR: [{ endorsedAt: { not: null } }, { isSolution: true }] } }),
+    member ? prisma.mentorGroupMember.count({ where: { userId: user.id, status: 'ACTIVE' } }) : 0,
+    prisma.userAdminRole.count({ where: { userId: user.id, isActive: true, status: 'APPROVED', role: { name: 'MENTOR_EXPERT' }, OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }] } }),
+  ]);
+  return { adherent: member, questions, helps: helpRows, recognized, groups, mentor: mentorRole > 0 };
+}
+
+function buildBadges(facts) {
+  return BADGES.map((b) => {
+    const earned = Boolean(b.test(facts));
+    return { id: b.id, icon: b.icon, label: b.label, earned, hint: earned ? null : b.hint, progress: !earned && b.progress ? b.progress(facts) : null, url: earned ? null : b.url };
+  }).sort((a, b) => Number(b.earned) - Number(a.earned));
+}
+
 class CommunityFeedService {
   static async feed(user) {
     const member = isAdherent(user);
@@ -84,7 +117,7 @@ class CommunityFeedService {
    */
   static async activity(user) {
     const member = isAdherent(user);
-    const [topics, meetings, groups, profile] = await Promise.all([
+    const [topics, meetings, groups, profile, facts] = await Promise.all([
       safely('mes questions', prisma.topic.findMany({
         where: { authorId: user.id },
         orderBy: { lastActivityAt: 'desc' },
@@ -93,7 +126,8 @@ class CommunityFeedService {
       }), []),
       member ? safely('mes rencontres', require('./meetingService').list(user), []) : [],
       member ? safely('mes groupes', require('./mentorGroupService').list(user).then((r) => r.groups), []) : [],
-      safely('préférences', prisma.user.findUnique({ where: { id: user.id }, select: { forumDigestOptIn: true } }), null),
+      safely('préférences', prisma.user.findUnique({ where: { id: user.id }, select: { forumDigestOptIn: true, forumDisplayName: true, forumSpotlightOptIn: true } }), null),
+      safely('badges', badgeFacts(user, member), null),
     ]);
     return {
       audience: member ? 'member' : 'visitor',
@@ -113,6 +147,12 @@ class CommunityFeedService {
       groups: (groups || []).filter((g) => g.myStatus === 'ACTIVE' || g.myStatus === 'PENDING' || (g.canManage && g.mentor?.id === user.id)).slice(0, 4)
         .map((g) => ({ title: g.title, role: g.canManage && g.mentor?.id === user.id ? 'mentor' : 'member', pending: g.myStatus === 'PENDING', pendingCount: g.pendingCount || 0, url: 'groupes.html' })),
       digestOptIn: Boolean(profile?.forumDigestOptIn),
+      profile: {
+        displayName: profile?.forumDisplayName || null,
+        spotlightOptIn: Boolean(profile?.forumSpotlightOptIn),
+        counts: facts ? { questions: facts.questions, helps: facts.helps, recognized: facts.recognized } : null,
+        badges: facts ? buildBadges(facts) : [],
+      },
     };
   }
 

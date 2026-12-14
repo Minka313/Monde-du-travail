@@ -209,6 +209,30 @@ class AuthController {
     }
   }
 
+  // Changer son propre nom (prénom et nom) depuis Mon espace. L'adresse e-mail et le rôle ne passent jamais par ici.
+  static async updateName(req, res, next) {
+    try {
+      const clean = (v) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+      const firstName = clean(req.body && req.body.firstName);
+      const lastName = clean(req.body && req.body.lastName);
+      const ok = (v) => v.length >= 2 && v.length <= 60 && !/[<>{}\[\]\\\/@=\d]/.test(v);
+      if (!ok(firstName) || !ok(lastName)) {
+        return res.status(400).json({ success: false, message: 'Prénom et nom : 2 à 60 caractères, sans chiffres ni symboles.' });
+      }
+      const before = await prisma.user.findUnique({ where: { id: req.user.id }, select: { firstName: true, lastName: true } });
+      const updatedUser = await prisma.user.update({ where: { id: req.user.id }, data: { firstName, lastName }, select: AVATAR_USER_FIELDS });
+      if (before && (before.firstName !== firstName || before.lastName !== lastName)) {
+        await require('../services/auditService').log({
+          userId: req.user.id, action: 'account.rename', module: 'account', resource: 'User', resourceId: req.user.id,
+          ipAddress: req.ip, userAgent: req.get('user-agent'), metadata: { from: `${before.firstName} ${before.lastName}`, to: `${firstName} ${lastName}` },
+        }).catch(() => {});
+      }
+      return res.json({ success: true, message: 'Ton nom a été mis à jour.', data: updatedUser });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   // Avatar illustré (SVG généré par la page profil), adresse d'image, ou null pour revenir aux initiales.
   // Les photos personnelles passent par uploadAvatar (fichier envoyé au stockage).
   static async updateAvatar(req, res, next) {

@@ -365,7 +365,7 @@
     slot('ecoute').innerHTML = '<div id="msEcoute"></div>';
     // Communauté
     const c = slot('communaute');
-    c.innerHTML = `<div id="msActivity"></div><div class="ms-tiles">
+    c.innerHTML = `<div id="msCProfile"></div><div id="msActivity"></div><div class="ms-tiles">
       <a class="ms-tile" href="communaute.html"><span class="ms-tile-icon" aria-hidden="true">🏠</span><strong>Le fil de la communauté</strong><small>Tout ce qui se passe, au même endroit.</small></a>
       <a class="ms-tile" href="forum-create.html"><span class="ms-tile-icon" aria-hidden="true">✍️</span><strong>Poser une question</strong><small>La communauté te répond.</small></a>
       <a class="ms-tile" href="forum.html"><span class="ms-tile-icon" aria-hidden="true">💬</span><strong>Discussions actives</strong><small>Lis et participe.</small></a>
@@ -378,6 +378,82 @@
     slot('espaces').insertAdjacentHTML('beforeend', '<div id="msAdminTile"></div>');
     // Compte
     move('profileAccountBox', 'compte');
+  }
+
+  // ---------- Modifier son nom (Mon compte) ----------
+  function initNameEdit() {
+    const toggle = $('msNameToggle'); const form = $('msNameForm');
+    if (!toggle || !form) return;
+    const msg = (t, bad) => { const el = $('msNameMsg'); el.style.color = bad ? '#b91c1c' : '#166534'; el.textContent = t; };
+    const setOpen = (open) => { form.hidden = !open; form.style.display = open ? 'flex' : 'none'; toggle.setAttribute('aria-expanded', String(open)); };
+    toggle.addEventListener('click', () => {
+      const open = form.hidden;
+      if (open) { $('msFirstName').value = state.user.firstName || ''; $('msLastName').value = state.user.lastName || ''; }
+      setOpen(open);
+      if (open) $('msFirstName').focus();
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const firstName = $('msFirstName').value.trim(); const lastName = $('msLastName').value.trim();
+      if (firstName.length < 2 || lastName.length < 2) { msg('Le prénom et le nom doivent contenir au moins 2 caractères.', true); return; }
+      const btn = $('msNameSave'); btn.disabled = true;
+      try {
+        const r = await window.Api.request('/auth/me/name', { method: 'PUT', body: JSON.stringify({ firstName, lastName }) });
+        const u = (r && r.data) || { firstName, lastName };
+        state.user = Object.assign({}, state.user, { firstName: u.firstName, lastName: u.lastName });
+        const cached = readJson('currentUser', null);
+        if (cached) { try { localStorage.setItem('currentUser', JSON.stringify(Object.assign({}, cached, { firstName: u.firstName, lastName: u.lastName }))); } catch (_) { /* stockage */ } }
+        const h = $('profileFullName'); if (h) h.textContent = `${u.firstName} ${u.lastName}`.trim();
+        setOpen(false); msg('Ton nom a été mis à jour.'); toggle.focus();
+      } catch (err) { msg((err && err.message) || 'Enregistrement impossible, réessaie.', true); }
+      btn.disabled = false;
+    });
+  }
+
+  // ---------- Mon profil communautaire : une seule identité pour le forum, les groupes et le salon ----------
+  function renderCommunityProfile() {
+    const box = $('msCProfile');
+    if (!box) return;
+    const p = state.activity && state.activity.profile;
+    if (!p) { box.innerHTML = ''; return; }
+    const earned = p.badges.filter((b) => b.earned);
+    const todo = p.badges.filter((b) => !b.earned);
+    const stat = p.counts ? `<ul class="ms-cp-stats" aria-label="Mon activité en chiffres"><li><b>${p.counts.questions}</b><span>question${p.counts.questions > 1 ? 's' : ''} posée${p.counts.questions > 1 ? 's' : ''}</span></li><li><b>${p.counts.helps}</b><span>coup${p.counts.helps > 1 ? 's' : ''} de main</span></li><li><b>${p.counts.recognized}</b><span>réponse${p.counts.recognized > 1 ? 's' : ''} reconnue${p.counts.recognized > 1 ? 's' : ''}</span></li></ul>` : '';
+    box.innerHTML = `<div class="ms-card ms-cp">
+      <div class="ms-card-head"><h3>Mon profil communautaire</h3></div>
+      <p class="ms-hint" style="margin:0 0 0.8rem;">Le même pseudonyme te représente au forum et dans les échanges de la communauté. Tes badges ne sont visibles que par toi.</p>
+      <form class="ms-cp-form" id="msCpForm" novalidate>
+        <label for="msCpName"><strong>Mon pseudonyme</strong></label>
+        <div class="ms-cp-row"><input type="text" id="msCpName" maxlength="32" minlength="2" autocomplete="nickname" placeholder="Ex. : Étoile du Sahel" value="${esc(p.displayName || '')}"><button type="submit" class="ms-btn" id="msCpSave">Enregistrer</button></div>
+        <p class="ms-hint">Il remplace ton nom et ta photo sur tes publications du forum. Laisse vide pour utiliser ton prénom.</p>
+        <label class="ms-cp-check"><input type="checkbox" id="msCpSpot"${p.spotlightOptIn ? ' checked' : ''}> <span>Autoriser l'affichage d'un « membre de la semaine » sur la page d'accueil (si mes réponses sont reconnues)</span></label>
+        <p class="ms-hint" id="msCpStatus" role="status" aria-live="polite"></p>
+      </form>
+      ${stat}
+      <h4 class="ms-cp-h">Mes badges <small>${earned.length}/${p.badges.length}</small></h4>
+      <ul class="ms-badges">${earned.map((b) => `<li class="ms-badge is-earned"><span class="ms-badge-ico" aria-hidden="true">${b.icon}</span><span><strong>${esc(b.label)}</strong><small>Obtenu</small></span></li>`).join('')}${todo.map((b) => `<li class="ms-badge"><span class="ms-badge-ico" aria-hidden="true">${b.icon}</span><span><strong>${esc(b.label)}${b.progress ? ` <em>${esc(b.progress)}</em>` : ''}</strong><small>${b.url ? `<a href="${esc(b.url)}">${esc(b.hint)}</a>` : esc(b.hint)}</small></span></li>`).join('')}</ul>
+    </div>`;
+    const status = (msg, bad) => { const el = $('msCpStatus'); el.style.color = bad ? '#b91c1c' : ''; el.textContent = msg; };
+    const save = async (fields, okMsg) => {
+      try {
+        const r = await window.Api.request('/forum/profile', { method: 'PUT', body: JSON.stringify(fields) });
+        if (r && r.data) { p.displayName = r.data.forumDisplayName || null; p.spotlightOptIn = Boolean(r.data.forumSpotlightOptIn); }
+        status(okMsg); return true;
+      } catch (err) { status((err && err.message) || 'Enregistrement impossible, réessaie.', true); return false; }
+    };
+    $('msCpForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const v = $('msCpName').value.trim();
+      if (v && v.length < 2) { status('Le pseudonyme doit contenir au moins 2 caractères.', true); return; }
+      const btn = $('msCpSave'); btn.disabled = true;
+      await save({ forumDisplayName: v || null }, v ? 'Pseudonyme enregistré.' : 'Pseudonyme retiré : ton prénom sera utilisé.');
+      btn.disabled = false;
+    });
+    $('msCpSpot').addEventListener('change', async (e) => {
+      const want = e.target.checked; e.target.disabled = true;
+      if (!(await save({ forumSpotlightOptIn: want }, want ? 'Merci, c\'est noté.' : 'Affichage désactivé.'))) e.target.checked = !want;
+      e.target.disabled = false;
+    });
   }
 
   // ---------- Mon activité (communauté) ----------
@@ -590,7 +666,7 @@
     const safe = (p) => p.catch(() => null);
     const jobs = [
       reloadEcoute(),
-      safe(A.request('/community/me')).then((r) => { state.activity = (r && r.data) || null; state.loaded.activity = true; renderActivity(); }),
+      safe(A.request('/community/me')).then((r) => { state.activity = (r && r.data) || null; state.loaded.activity = true; renderCommunityProfile(); renderActivity(); }),
       safe(A.request('/me/profile')).then((r) => { if (r && r.data) { state.profileType = r.data.profileType || state.profileType; if (r.data.profileType) { try { localStorage.setItem('mdt_profile_type', r.data.profileType); } catch (_) { /* stockage */ } } } state.loaded.profile = true; renderHome(); }),
       safe(A.request('/me/outcomes')).then((r) => { state.outcomes = (r && r.data) || []; state.loaded.outcomes = true; renderHome(); }),
       safe(A.request('/notifications?limit=30')).then((r) => { state.notifs = (r && r.data) || []; state.unread = (r && r.pagination && r.pagination.unreadCount) != null ? r.pagination.unreadCount : state.notifs.filter((n) => !n.isRead).length; state.loaded.notifs = true; renderNotifs(); renderAlerts(); }),
@@ -617,6 +693,7 @@
     renderNotifs();
     renderEcoute();
     renderActivity();
+    initNameEdit();
     $('msLegacy').hidden = true; // toutes les boîtes ont été rangées dans leurs panneaux
     const legacyMentor = $('profileMentorshipBox');
     if (legacyMentor && window.MutationObserver) new MutationObserver(renderMentorFallback).observe(legacyMentor, { attributes: true, attributeFilter: ['hidden'] });

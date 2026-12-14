@@ -120,5 +120,37 @@ describe('Fil d\'activité de la Communauté', () => {
         expect(spy.mock.calls[0][0].subject).toMatch(/résumé de la semaine/);
       } finally { spy.mockRestore(); }
     });
+
+    it('calcule des badges privés à partir de l\'activité réelle, avec la piste pour obtenir les autres', async () => {
+      const res = await request(app).get('/api/community/me').set({ Authorization: `Bearer ${authorToken}` });
+      const badges = Object.fromEntries(res.body.data.profile.badges.map((b) => [b.id, b]));
+      expect(badges['first-question'].earned).toBe(true);
+      expect(badges.member.earned).toBe(true);
+      expect(badges['first-help']).toMatchObject({ earned: false, url: 'forum.html?status=unanswered' });
+      expect(badges.solidarity).toMatchObject({ earned: false, progress: '0/5' });
+      expect(res.body.data.profile.counts).toEqual({ questions: 1, helps: 0, recognized: 0 });
+      // obtenus d'abord
+      const order = res.body.data.profile.badges.map((b) => b.earned);
+      expect(order).toEqual([...order].sort((a, b) => Number(b) - Number(a)));
+    });
+
+    it('compte les coups de main (pas ses propres fils) et les réponses reconnues', async () => {
+      const helper = await prisma.user.findUnique({ where: { email: EMAILS[1] } });
+      const mine = await prisma.topic.create({ data: { title: 'Ma propre question', content: 'Contenu de test suffisamment long.', category: 'Orientation & métiers', authorId: helper.id } });
+      const r1 = await prisma.reply.create({ data: { content: 'Réponse sur le fil de quelqu\'un', topicId: topic.id, authorId: helper.id, endorsedAt: new Date() } });
+      const r2 = await prisma.reply.create({ data: { content: 'Réponse sur son propre fil', topicId: mine.id, authorId: helper.id } });
+      try {
+        const res = await me('member');
+        expect(res.body.data.profile.counts).toEqual({ questions: 1, helps: 1, recognized: 1 });
+        const badges = Object.fromEntries(res.body.data.profile.badges.map((b) => [b.id, b.earned]));
+        expect(badges).toMatchObject({ 'first-question': true, 'first-help': true, recognized: true, solidarity: false });
+        // le compte gratuit n'obtient pas « Membre du club »
+        const vis = await me('visitor');
+        expect(vis.body.data.profile.badges.find((b) => b.id === 'member').earned).toBe(false);
+      } finally {
+        await prisma.reply.deleteMany({ where: { id: { in: [r1.id, r2.id] } } });
+        await prisma.topic.deleteMany({ where: { id: mine.id } });
+      }
+    });
   });
 });

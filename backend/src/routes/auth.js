@@ -133,6 +133,7 @@ router.post('/reset-password', validate(resetPasswordSchema), authController.res
 router.post('/refresh', validate(refreshSchema), authController.refresh);
 router.post('/logout', authenticate, authController.logout);
 router.get('/me', authenticate, authController.me);
+router.put('/me/name', authenticate, authController.updateName);
 router.put('/me/avatar', authenticate, authController.updateAvatar);
 router.post('/me/avatar/upload', authenticate, receiveAvatar, authController.uploadAvatar);
 
