@@ -14,8 +14,8 @@
      "label": "Dossier d'aide (CSS Profile, IDOC), Regular Decision"
     }
    ],
-   "applyMode": "Dépose la Common Application avec le supplément de Harvard avant le 1er janvier 2027 (Regular Decision ; l'échéance Restrictive Early Action du 1er novembre 2026 est passée). Indique que tu veux une aide financière. Pour l'aide, tout candidat, étranger compris, remplit le CSS Profile (code de Harvard : 3434) et envoie ses justificatifs via IDOC avant le 1er février 2027 ; si tes parents déclarent leurs revenus dans ton pays, fournis ce document traduit en anglais (une traduction faite par toi-même sur le document suffit). Les traductions de bulletins n'ont pas besoin d'être professionnelles (un professeur d'anglais convient), mais le traducteur doit être nommé et l'original joint. Si tu ne peux pas payer les frais du CSS Profile, Harvard prévoit une procédure de remplacement indiquée sur sa page d'aide.",
-   "tips": "Prépare le SAT ou l'ACT tôt, car il est exigé. Fais traduire tes bulletins et garde l'original. Passe par EducationUSA Dakar pour être guidé sur les formulaires d'aide. Au 14 décembre 2026, Harvard indique que le CSS Profile et IDOC sont temporairement indisponibles (panne du College Board) et qu'il ne pénalisera pas les retards qui en découlent : reste attentif aux consignes. Ne paie jamais un intermédiaire pour obtenir une admission.",
+   "applyMode": "Déposez la Common Application avec le supplément de Harvard avant le 1er janvier 2027 (Regular Decision ; l'échéance Restrictive Early Action du 1er novembre 2026 est passée). Indiquez que vous voulez une aide financière. Pour l'aide, tout candidat, étranger compris, remplit le CSS Profile (code de Harvard : 3434) et envoyez ses justificatifs via IDOC avant le 1er février 2027 ; si vos parents déclarent leurs revenus dans votre pays, fournis ce document traduit en anglais (une traduction faite par vous-même sur le document suffit). Les traductions de bulletins n'ont pas besoin d'être professionnelles (un professeur d'anglais convient), mais le traducteur doit être nommé et l'original joint. Si vous ne pouvez pas payer les frais du CSS Profile, Harvard prévoit une procédure de remplacement indiquée sur sa page d'aide.",
+   "tips": "Préparez le SAT ou l'ACT tôt, car il est exigé. Faites traduire vos bulletins et gardez l'original. Passe par EducationUSA Dakar pour être guidé sur les formulaires d'aide. Au 14 décembre 2026, Harvard indique que le CSS Profile et IDOC sont temporairement indisponibles (panne du College Board) et qu'il ne pénalisera pas les retards qui en découlent : restez attentif aux consignes. Ne paiez jamais un intermédiaire pour obtenir une admission.",
    "sourceNote": "Source : college.harvard.edu (candidature, aide financière 2027-2028), consultée le 14 décembre 2026.",
    "_source": "https://college.harvard.edu/financial-aid/how-aid-works ; https://college.harvard.edu/admissions/apply/application-requirements ; https://college.harvard.edu/financial-aid/apply-financial-aid/prospective-students",
    "_note": "Dates précisées pour le cycle en cours : Regular Decision 1er janvier, aide 1er février (CSS Profile code 3434, IDOC). REA du 1er novembre passée. Page d'aide : CSS Profile et IDOC indisponibles, pas de pénalité."
@@ -35,7 +35,7 @@
      "label": "Dossier d'aide financière, Regular Action"
     }
    ],
-   "tips": "Fais traduire tes bulletins en anglais bien avant la date limite et demande à ton lycée de s'occuper du rapport de l'établissement. Passe le SAT ou l'ACT avant le 31 décembre 2026 pour la Regular Action, et tout test d'anglais avant le 31 janvier. MIT annonce prolonger la date de l'aide pour les candidats touchés par les pannes du système du College Board. Vérifie sur le site de MIT les formulaires d'aide exacts.",
+   "tips": "Faites traduire vos bulletins en anglais bien avant la date limite et demandez à votre lycée de s'occuper du rapport de l'établissement. Passez le SAT ou l'ACT avant le 31 décembre 2026 pour la Regular Action, et tout test d'anglais avant le 31 janvier. MIT annonce prolonger la date de l'aide pour les candidats touchés par les pannes du système du College Board. Vérifiez sur le site de MIT les formulaires d'aide exacts.",
    "sourceNote": "Source : mitadmissions.org (Deadlines & requirements), consultée le 14 décembre 2026.",
    "_source": "https://mitadmissions.org/apply/firstyear/deadlines-requirements/",
    "_note": "Regular Action : candidature 4 janvier, aide 15 février ; EA 1er novembre / aide 30 novembre passées ; SAT/ACT requis avant le 31 décembre ; frais 75 $ ou dispense. Prolongation de la date d'aide pour les candidats touchés par la panne du College Board."
@@ -73,7 +73,7 @@
      "label": "Date prioritaire du dossier d'aide, Regular Decision (page datée 2025 : à reconfirmer)"
     }
    ],
-   "tips": "Sois clair sur ta situation financière dès la candidature, car la case d'aide est définitive : si tu ne la coches pas, tu ne pourras plus demander d'aide pendant tes études. Stanford précise que les fonds pour les étrangers sont limités et que la demande d'aide pèse dans l'admission : prépare aussi d'autres pistes de financement. Passe par EducationUSA Dakar pour t'aider. Ne paie jamais un intermédiaire pour obtenir une admission.",
+   "tips": "Soyez clair sur votre situation financière dès la candidature, car la case d'aide est définitive : si vous ne la coches pas, vous ne pourrez plus demander d'aide pendant vos études. Stanford précise que les fonds pour les étrangers sont limités et que la demande d'aide pèse dans l'admission : préparez aussi d'autres pistes de financement. Passe par EducationUSA Dakar pour vous aider. Ne paiez jamais un intermédiaire pour obtenir une admission.",
    "sourceNote": "Source : admission.stanford.edu et financialaid.stanford.edu, consultée le 14 décembre 2026.",
    "_source": "https://admission.stanford.edu/apply/international/index.html ; https://admission.stanford.edu/apply/first-year/index.html ; https://financialaid.stanford.edu/undergrad/how/international.html ; https://financialaid.stanford.edu/undergrad/apply/index.html",
    "_note": "Regular Decision 5 janvier, frais 100 $ ; page d'aide : « montant limité d'aide pour les étudiants internationaux », la demande d'aide est prise en compte dans l'admission. Date d'aide RD (15 février) issue d'une page mise à jour en août 2025 : marquée à reconfirmer. SAT/ACT requis."
@@ -81,7 +81,7 @@
   {
    "slug": "admission-yale-aide-financiere-etudiants-internationaux",
    "deadline": "2027-01-02",
-   "eligibility": "Candidats à une première année de licence à Yale College, dont les élèves étrangers qui demandent une aide fondée sur le besoin. Il faut indiquer son intérêt pour l'aide sur la candidature (Common App, Coalition App ou QuestBridge). Les candidats internationaux passent les mêmes tests que les autres : le SAT ou l'ACT est exigé et un résultat d'examen national ou de test d'anglais ne le remplace pas. Si tu n'as pas suivi au moins deux ans d'études secondaires en anglais, un test d'anglais (TOEFL, IELTS, Cambridge, Duolingo ou InitialView) est exigé. Les documents non anglais doivent être traduits par un traducteur certifié (tu ne peux pas traduire toi-même). Pour 2027-2028, Yale demande les justificatifs de revenus de 2025.",
+   "eligibility": "Candidats à une première année de licence à Yale College, dont les élèves étrangers qui demandent une aide fondée sur le besoin. Il faut indiquer son intérêt pour l'aide sur la candidature (Common App, Coalition App ou QuestBridge). Les candidats internationaux passent les mêmes tests que les autres : le SAT ou l'ACT est exigé et un résultat d'examen national ou de test d'anglais ne le remplace pas. Si vous n'avez pas suivi au moins deux ans d'études secondaires en anglais, un test d'anglais (TOEFL, IELTS, Cambridge, Duolingo ou InitialView) est exigé. Les documents non anglais doivent être traduits par un traducteur certifié (vous ne pouvez pas traduire vous-même). Pour 2027-2028, Yale demande les justificatifs de revenus de 2025.",
    "keyDates": [
     {
      "date": "2026-12-01",
@@ -105,7 +105,7 @@
    "sessionLabel": "Entrée automne 2027",
    "deadline": "2027-01-01",
    "usualPeriod": "Annuel : Early Decision au 1er novembre, Regular Decision au 1er janvier ; dossier d'aide au 1er novembre ou au 1er février",
-   "eligibility": "Candidats à une première année de licence, quelle que soit leur nationalité. Le SAT ou l'ACT est exigé pour les deux tours. Si l'anglais n'est pas ta langue maternelle et que ton cursus n'a pas été enseigné en anglais pendant au moins deux ans, un test d'anglais est exigé. Pour l'aide : CSS Profile (code de Dartmouth : 3351) ou, si les frais du CSS Profile te posent un vrai problème, le formulaire ISFAA envoyé au bureau d'aide ; relevés de revenus des parents de 2025, traduits en anglais (par toi-même si besoin) et gardés dans la monnaie de ton pays.",
+   "eligibility": "Candidats à une première année de licence, quelle que soit leur nationalité. Le SAT ou l'ACT est exigé pour les deux tours. Si l'anglais n'est pas votre langue maternelle et que votre cursus n'a pas été enseigné en anglais pendant au moins deux ans, un test d'anglais est exigé. Pour l'aide : CSS Profile (code de Dartmouth : 3351) ou, si les frais du CSS Profile vous posent un vrai problème, le formulaire ISFAA envoyé au bureau d'aide ; relevés de revenus des parents de 2025, traduits en anglais (par vous-même si besoin) et gardés dans la monnaie de votre pays.",
    "keyDates": [
     {
      "date": "2027-01-01",
@@ -116,7 +116,7 @@
      "label": "Dossier d'aide (CSS Profile, justificatifs), Regular Decision"
     }
    ],
-   "tips": "Utilise le calculateur MyinTuition de Dartmouth pour estimer ton coût. Les tours Early Decision (1er novembre) sont passés : vise la Regular Decision. Au 14 décembre 2026, Dartmouth indique que le CSS Profile et IDOC sont indisponibles : cela n'affecte pas l'admission mais peut retarder les offres d'aide. Passe par EducationUSA Dakar pour t'aider. Ne paie jamais un intermédiaire pour obtenir une admission.",
+   "tips": "Utilisez le calculateur MyinTuition de Dartmouth pour estimer votre coût. Les tours Early Decision (1er novembre) sont passés : vise la Regular Decision. Au 14 décembre 2026, Dartmouth indique que le CSS Profile et IDOC sont indisponibles : cela n'affecte pas l'admission mais peut retarder les offres d'aide. Passe par EducationUSA Dakar pour vous aider. Ne paiez jamais un intermédiaire pour obtenir une admission.",
    "sourceNote": "Source : admissions.dartmouth.edu (dates, aide, international), consultée le 14 décembre 2026.",
    "_source": "https://admissions.dartmouth.edu/apply-dartmouth ; https://admissions.dartmouth.edu/estimate-your-cost/apply-financial-aid ; https://admissions.dartmouth.edu/affordability-dartmouth",
    "_note": "Les dates manquaient : ED 1er novembre / RD 1er janvier (une page dit le 2) ; aide ED 1er novembre / RD 1er février ; CSS code 3351 ; SAT/ACT exigé ; need-blind pour tous, 100 % du besoin couvert. Année non écrite sur les pages mais l'aide parle de 2027-2028. CSS Profile et IDOC indisponibles."
@@ -135,7 +135,7 @@
      "label": "Décisions d'admission au plus tard"
     }
    ],
-   "tips": "La date limite du 30 novembre 2026 est passée et Berea n'accorde aucune prolongation : si tu n'as pas déposé de dossier complet, vise la session suivante (la date n'est pas encore publiée ; compte sur un dépôt vers la fin novembre, comme d'habitude). Prépare dès maintenant le test d'anglais et les relevés. Garde de la place dans ton budget pour le dépôt de 2 200 dollars, même si une aide existe. Participe aux séances en ligne « Worldwide Wednesdays » quand elles sont proposées.",
+   "tips": "La date limite du 30 novembre 2026 est passée et Berea n'accorde aucune prolongation : si vous n'avez pas déposé de dossier complet, vise la session suivante (la date n'est pas encore publiée ; compte sur un dépôt vers la fin novembre, comme d'habitude). Préparez dès maintenant le test d'anglais et les relevés. Garde de la place dans votre budget pour le dépôt de 2 200 dollars, même si une aide existe. Participez aux séances en ligne « Worldwide Wednesdays » quand elles sont proposées.",
    "sourceNote": "Source : berea.edu (FAQ candidats internationaux), consultée le 14 décembre 2026. Session 2027 close ; prochaine date à confirmer.",
    "_source": "https://www.berea.edu/admissions/admission-information/apply/checklist-items/international-faqs",
    "_note": "La date limite internationale du 30 novembre 2026 est dépassée (aucune prolongation selon Berea) : session close, prochaine non publiée. Conditions confirmées (100 % scolarité, hébergement, repas, frais ; dépôt 2 200 $ ; test TOEFL 68 iBT, IELTS 6, SAT 980, ACT 19, Duolingo 95 ; décisions avant le 31 mars)."
@@ -164,7 +164,7 @@
      "label": "Candidature au logement UBC (après les résultats)"
     }
    ],
-   "tips": "Les candidatures pour l'entrée 2027 sont closes. Pour la session suivante, commence par ta demande d'admission : elle est obligatoire avant la bourse. Préviens ton nominateur et ton enseignant référent tôt, car leurs recommandations doivent arriver quelques jours avant la date limite. Rassemble les justificatifs financiers de ta famille à l'avance. Vérifie la date limite sur le site : elle a été repoussée du 15 novembre au 2 décembre en 2026.",
+   "tips": "Les candidatures pour l'entrée 2027 sont closes. Pour la session suivante, commencez par votre demande d'admission : elle est obligatoire avant la bourse. Préviens votre nominateur et votre enseignant référent tôt, car leurs recommandations doivent arriver quelques jours avant la date limite. Rassemblez les justificatifs financiers de votre famille à l'avance. Vérifiez la date limite sur le site : elle a été repoussée du 15 novembre au 2 décembre en 2026.",
    "sourceNote": "Source : you.ubc.ca (International Scholars Program), consultée le 14 décembre 2026. Candidatures 2027 closes.",
    "_source": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
    "_note": "Changement : la page indique « Applications for September 2027 are now closed » et une date limite finale repoussée au 2 décembre 2026 à midi (heure du Pacifique) ; la fiche disait 25 novembre (la page de décembre ne mentionne plus que le 15 novembre initial et le 2 décembre). Documents d'admission avant le 31 janvier, résultats février-avril inchangés."
@@ -174,7 +174,7 @@
    "openingDate": "2026-11-17",
    "deadline": "2027-06-30",
    "sessionLabel": "Cycle 2026-2027 (entrée 2027)",
-   "usualPeriod": "Entrance Bursary : demande de mi-novembre à fin juin ; bourses majeures : candidature dès le 1er octobre",
+   "usualPeriod": "Entrance Bursary : demandez de mi-novembre à fin juin ; bourses majeures : candidature dès le 1er octobre",
    "keyDates": [
     {
      "date": "2026-10-01",
@@ -197,7 +197,7 @@
      "label": "Clôture de l'Entrance Bursary"
     }
    ],
-   "tips": "Envoie toutes tes notes dès la candidature, car l'examen automatique en dépend. Candidate aux bourses majeures avant le 21 janvier 2027 si tu viens d'une école hors du Canada, sans attendre ton admission. Prépare le profil CSS tôt : la page indique au 14 décembre 2026 que le CSS Profile est temporairement indisponible, donc surveille le site du College Board.",
+   "tips": "Envoyez toutes vos notes dès la candidature, car l'examen automatique en dépend. Candidate aux bourses majeures avant le 21 janvier 2027 si vous venez d'une école hors du Canada, sans attendre votre admission. Préparez le profil CSS tôt : la page indique au 14 décembre 2026 que le CSS Profile est temporairement indisponible, donc surveille le site du College Board.",
    "faq": [
     {
      "question": "Les bourses de 12 000 dollars sont-elles ouvertes aux Sénégalais ?",
@@ -209,7 +209,7 @@
     },
     {
      "question": "Puis-je demander l'Entrance Bursary quand je veux ?",
-     "answer": "Pour 2026-2027, la demande est ouverte du 17 novembre 2026 au 30 juin 2027. Les fonds étant limités et attribués au fil de l'eau, McGill conseille de demander dans les 30 jours qui suivent ton admission formelle. Les décisions commencent en février."
+     "answer": "Pour 2026-2027, la demande est ouverte du 17 novembre 2026 au 30 juin 2027. Les fonds étant limités et attribués au fil de l'eau, McGill conseille de demander dans les 30 jours qui suivent votre admission formelle. Les décisions commencent en février."
     },
     {
      "question": "Quelles sont les dates pour les bourses majeures si je viens du Sénégal ?",
@@ -245,12 +245,12 @@
     },
     {
      "date": "2027-02-01",
-     "label": "Date à laquelle tu dois résider dans ton pays d'Afrique subsaharienne"
+     "label": "Date à laquelle vous devez résider dans votre pays d'Afrique subsaharienne"
     }
    ],
    "usualPeriod": "Candidatures de fin septembre à mi-octobre ; entretiens à l'ambassade d'octobre à janvier ; début du programme en juin",
    "details": "Le Mandela Washington Fellowship est le programme d'échange de l'initiative YALI du Département d'État des États-Unis, administré par IREX. La promotion 2027 doit accueillir jusqu'à 550 jeunes leaders africains aux États-Unis à partir de mi-juin 2027. Le cœur du programme est un institut de six semaines dans une université américaine, avec cours, visites de sites, mise en réseau et service communautaire, autour de trois thèmes : affaires et commerce, technologies émergentes, gouvernance et sécurité. Un stage professionnel facultatif de quatre semaines est proposé à 50 boursiers au plus. Les candidatures 2027 ont fermé le 13 octobre 2026.",
-   "applyMode": "Candidature en ligne en anglais sur apply.mandelawashingtonfellowship.org pendant la période d'ouverture (du 22 septembre au 13 octobre 2026 pour la promotion 2027). Tu peux enregistrer ton travail et le reprendre, mais plus rien n'est modifiable après l'envoi. Les réponses doivent être de toi ; l'usage d'outils d'aide (dont l'IA) doit être déclaré dans le formulaire. Les demi-finalistes sont ensuite interrogés par l'ambassade des États-Unis.",
+   "applyMode": "Candidature en ligne en anglais sur apply.mandelawashingtonfellowship.org pendant la période d'ouverture (du 22 septembre au 13 octobre 2026 pour la promotion 2027). Vous pouvez enregistrer votre travail et le reprendre, mais plus rien n'est modifiable après l'envoi. Les réponses doivent être de vous ; l'usage d'outils d'aide (dont l'IA) doit être déclaré dans le formulaire. Les demi-finalistes sont ensuite interrogés par l'ambassade des États-Unis.",
    "selectionSteps": [
     {
      "title": "Candidature en ligne",
@@ -276,18 +276,18 @@
     },
     {
      "question": "Y a-t-il des frais de candidature ?",
-     "answer": "Non. Si tu es sélectionné, le gouvernement américain couvre les coûts du programme : appui pour le visa J-1, voyage aller-retour, institut de six semaines, logement, repas et assurance accident et maladie limitée. Aucun salaire de remplacement n'est versé."
+     "answer": "Non. Si vous êtes sélectionné, le gouvernement américain couvre les coûts du programme : appui pour le visa J-1, voyage aller-retour, institut de six semaines, logement, repas et assurance accident et maladie limitée. Aucun salaire de remplacement n'est versé."
     },
     {
      "question": "Peut-on encore candidater pour 2027 ?",
-     "answer": "Non, l'appel 2027 a fermé le 13 octobre 2026. Surveille le site officiel pour l'ouverture de l'appel suivant, qui avait lieu fin septembre cette année."
+     "answer": "Non, l'appel 2027 a fermé le 13 octobre 2026. Surveillez le site officiel pour l'ouverture de l'appel suivant, qui avait lieu fin septembre cette année."
     },
     {
      "question": "Quel âge faut-il avoir ?",
      "answer": "Entre 25 et 35 ans à la date limite ; des candidats exceptionnels de 21 à 24 ans peuvent être considérés."
     }
    ],
-   "tips": "Ce programme s'adresse à des jeunes déjà engagés dans la vie professionnelle ou associative : si tu es encore lycéen ou étudiant, construis dès maintenant ton parcours de leadership (projets, associations, entreprise). Entraîne ton anglais à l'écrit comme à l'oral. Les réponses doivent être personnelles : ne recopie rien. Vérifie que ton profil respecte l'âge et la résidence avant la prochaine ouverture.",
+   "tips": "Ce programme s'adresse à des jeunes déjà engagés dans la vie professionnelle ou associative : si vous êtes encore lycéen ou étudiant, construis dès maintenant votre parcours de leadership (projets, associations, entreprise). Entraînez votre anglais à l'écrit comme à l'oral. Les réponses doivent être personnelles : ne recopiez rien. Vérifiez que votre profil respecte l'âge et la résidence avant la prochaine ouverture.",
    "resources": [
     {
      "label": "Site officiel du programme",
@@ -307,7 +307,7 @@
    "title": "Columbia University (États-Unis) — admission en licence avec aide financière pour étudiants internationaux",
    "summary": "Columbia College et Columbia Engineering (New York) accueillent des étudiants du monde entier. Pour les candidats étrangers, l'admission tient compte du besoin d'aide, mais Columbia couvre 100 % du besoin démontré des admis, sans prêt. Candidature pour l'entrée 2027 jusqu'au 1er janvier 2027.",
    "details": "Columbia University propose deux voies d'entrée en licence, Columbia College et Columbia Engineering, avec une même candidature. Toute l'aide est fondée sur le besoin : il n'y a pas de bourse au mérite, d'étude ou de sport. Pour les étudiants internationaux, Columbia ne fonctionne pas en admission « need-blind » : le comité regarde l'aide demandée au moment de l'admission, ce qui rend la sélection plus difficile pour ceux qui en ont besoin. En contrepartie, l'université s'engage à couvrir 100 % du besoin démontré de tous les admis, avec ses fonds propres et sans prêt dans le dossier d'aide ; le montant moyen d'aide des étudiants internationaux aidés est indiqué à environ 79 000 dollars par an. Attention : un étudiant international admis sans avoir demandé d'aide ne pourra plus la demander ensuite, sauf changement grave et imprévu de la situation de sa famille, examiné au cas par cas.",
-   "eligibility": "Candidats à une première année de licence, de toute nationalité, y compris sénégalaise. Le dossier comprend la candidature (Common Application, Coalition Application sur Scoir ou QuestBridge) avec les questions propres à Columbia, un rapport de l'établissement avec relevés de notes, une recommandation du conseiller d'orientation et deux recommandations d'enseignants de matières académiques. Les documents qui ne sont pas en anglais doivent être traduits officiellement et envoyés avec l'original. Pour l'entrée de l'automne 2027, les tests SAT ou ACT sont facultatifs ; ils seront obligatoires à partir du cycle suivant. Preuve de niveau d'anglais : elle est dispensée si l'anglais est ta langue maternelle, si tu as étudié en anglais pendant tout le secondaire ou si tu as au moins 700 à la partie Reading and Writing du SAT (ou 29 en English ou Reading à l'ACT). Sinon : TOEFL iBT (minimum 5,5 sur la nouvelle échelle pour les tests passés à partir du 21 janvier 2026), IELTS Academic 7,5, Duolingo 135 ou Cambridge C1/C2 191. Tu dois cocher que tu demandes une aide financière dès la candidature.",
+   "eligibility": "Candidats à une première année de licence, de toute nationalité, y compris sénégalaise. Le dossier comprend la candidature (Common Application, Coalition Application sur Scoir ou QuestBridge) avec les questions propres à Columbia, un rapport de l'établissement avec relevés de notes, une recommandation du conseiller d'orientation et deux recommandations d'enseignants de matières académiques. Les documents qui ne sont pas en anglais doivent être traduits officiellement et envoyés avec l'original. Pour l'entrée de l'automne 2027, les tests SAT ou ACT sont facultatifs ; ils seront obligatoires à partir du cycle suivant. Preuve de niveau d'anglais : elle est dispensée si l'anglais est votre langue maternelle, si vous avez étudié en anglais pendant tout le secondaire ou si vous avez au moins 700 à la partie Reading and Writing du SAT (ou 29 en English ou Reading à l'ACT). Sinon : TOEFL iBT (minimum 5,5 sur la nouvelle échelle pour les tests passés à partir du 21 janvier 2026), IELTS Academic 7,5, Duolingo 135 ou Cambridge C1/C2 191. Vous devez cocher que vous demandez une aide financière dès la candidature.",
    "levels": [
     "LYCEE",
     "BACHELIER"
@@ -321,7 +321,7 @@
    "funding": "FULL",
    "benefits": "Aide fondée sur le besoin démontré, couvrant 100 % du besoin des étudiants internationaux admis, avec des fonds de Columbia et sans prêt (en général une bourse non remboursable et un emploi étudiant). Pas de bourse au mérite.",
    "fees": "Frais de candidature de 85 dollars, non remboursables ; dispense possible sur demande dans la candidature.",
-   "applyMode": "Dépose la Common Application, la Coalition Application sur Scoir ou la candidature QuestBridge avant le 1er janvier 2027 (Regular Decision), avec les questions spécifiques de Columbia. Coche l'option « je demande une aide financière ». Ton lycée envoie les pièces scolaires et les recommandations (elles peuvent arriver après la date limite). Dépose ensuite le dossier d'aide du bureau Financial Aid and Educational Financing avant le 15 février 2027 ; les instructions pour candidats internationaux sont sur cc-seas.financialaid.columbia.edu/howtoapply. Les décisions et les offres d'aide sont publiées fin mars sur le portail du candidat. Les candidats peuvent aussi envoyer une vidéo de langue (InitialView ou Vericant) avant le 15 janvier pour la Regular Decision.",
+   "applyMode": "Déposez la Common Application, la Coalition Application sur Scoir ou la candidature QuestBridge avant le 1er janvier 2027 (Regular Decision), avec les questions spécifiques de Columbia. Cochez l'option « je demande une aide financière ». Votre lycée envoie les pièces scolaires et les recommandations (elles peuvent arriver après la date limite). Déposez ensuite le dossier d'aide du bureau Financial Aid and Educational Financing avant le 15 février 2027 ; les instructions pour candidats internationaux sont sur cc-seas.financialaid.columbia.edu/howtoapply. Les décisions et les offres d'aide sont publiées fin mars sur le portail du candidat. Les candidats peuvent aussi envoyer une vidéo de langue (InitialView ou Vericant) avant le 15 janvier pour la Regular Decision.",
    "documents": [
     "Candidature (Common App, Coalition App sur Scoir ou QuestBridge) et réponses aux questions de Columbia",
     "Rapport de l'établissement : relevés de notes, recommandation du conseiller, relevé de mi-année",
@@ -364,11 +364,11 @@
     },
     {
      "title": "Dossier scolaire",
-     "detail": "Relevés de notes, recommandation du conseiller et de deux enseignants, envoyés par ton lycée."
+     "detail": "Relevés de notes, recommandation du conseiller et de deux enseignants, envoyés par votre lycée."
     },
     {
      "title": "Preuve d'anglais",
-     "detail": "Résultat à un test reconnu, sauf si tu remplis un des critères de dispense."
+     "detail": "Résultat à un test reconnu, sauf si vous remplissez un des critères de dispense."
     },
     {
      "title": "Dossier d'aide financière",
@@ -382,7 +382,7 @@
    "faq": [
     {
      "question": "Columbia est-elle « need-blind » pour les étrangers ?",
-     "answer": "Non. Les candidats internationaux sont examinés avec connaissance de leur besoin d'aide, ce qui pèse dans la décision. En revanche, si tu es admis, Columbia couvre 100 % de ton besoin démontré."
+     "answer": "Non. Les candidats internationaux sont examinés avec connaissance de leur besoin d'aide, ce qui pèse dans la décision. En revanche, si vous êtes admis, Columbia couvre 100 % de votre besoin démontré."
     },
     {
      "question": "Puis-je demander l'aide plus tard si je ne la demande pas à la candidature ?",
@@ -397,7 +397,7 @@
      "answer": "Oui, mais la date du 1er novembre 2026 est passée. Columbia précise que des candidats internationaux demandant de l'aide peuvent être reportés à la Regular Decision."
     }
    ],
-   "tips": "Décide dès maintenant si tu demandes une aide : la case est définitive. Prépare une preuve d'anglais si tu n'es pas dispensé, et fais traduire officiellement tes bulletins. Prépare les justificatifs de revenus de ta famille avant le 15 février. Passe par EducationUSA Dakar pour t'accompagner. Ne paie jamais un intermédiaire : Columbia déclare ne travailler avec aucun agent indépendant.",
+   "tips": "Décide dès maintenant si vous demandez une aide : la case est définitive. Préparez une preuve d'anglais si vous n'êtes pas dispensé, et faites traduire officiellement vos bulletins. Préparez les justificatifs de revenus de votre famille avant le 15 février. Passe par EducationUSA Dakar pour vous accompagner. Ne paiez jamais un intermédiaire : Columbia déclare ne travailler avec aucun agent indépendant.",
    "resources": [
     {
      "label": "Candidats internationaux (Columbia)",
@@ -425,8 +425,8 @@
    "slug": "admission-amherst-aide-financiere-internationaux",
    "title": "Amherst College (États-Unis) — admission en licence, sans prise en compte des moyens financiers, avec aide couvrant 100 % du besoin",
    "summary": "Amherst College (Massachusetts) admet les étudiants internationaux sans tenir compte de leur besoin financier et couvre 100 % du besoin démontré des admis, sans prêt. Candidature pour l'entrée 2027 jusqu'au 5 janvier 2027, dossier d'aide jusqu'au 15 janvier 2027.",
-   "details": "Amherst est une université d'arts libéraux de petite taille, située à Amherst (Massachusetts). Elle suit une politique d'admission « need-blind » pour tous les candidats, étrangers compris : ta situation financière ne joue pas contre toi. Elle couvre 100 % du besoin financier calculé des étudiants internationaux admis qui demandent une aide, sans prêt. D'après le site, 82 % des étudiants internationaux reçoivent une aide, avec une aide moyenne de plus de 84 000 dollars en 2025-2026. L'université n'organise pas d'entretiens ; si tu as déjà passé un entretien vidéo InitialView, tu peux l'envoyer. Amherst n'accepte pas les personnes qui ont déjà un diplôme de licence.",
-   "eligibility": "Candidats à une première année de licence, de toute nationalité. Le dossier comprend une candidature (Common App, Apply Coalition avec Scoir ou QuestBridge), le supplément d'écriture d'Amherst, les frais de candidature ou une dispense, le rapport de l'établissement avec relevé de notes, la recommandation du conseiller, deux recommandations d'enseignants et le relevé de mi-année. Les tests SAT ou ACT sont facultatifs pour le cycle 2026-2027. Si l'anglais n'est pas ta langue maternelle, un test d'anglais (TOEFL iBT, Duolingo ou IELTS Academic) est exigé, sauf si tu as suivi les deux dernières années du secondaire dans une école où l'anglais est la langue d'enseignement ; scores recommandés : TOEFL 5,5 (nouvelle échelle), Duolingo 130, IELTS 7,5. Pour l'aide : CSS Profile (code d'Amherst : 3003), ou le formulaire ISFAA si les frais du CSS Profile sont un vrai obstacle, plus les justificatifs de revenus 2025 de tes parents.",
+   "details": "Amherst est une université d'arts libéraux de petite taille, située à Amherst (Massachusetts). Elle suit une politique d'admission « need-blind » pour tous les candidats, étrangers compris : votre situation financière ne joue pas contre vous. Elle couvre 100 % du besoin financier calculé des étudiants internationaux admis qui demandent une aide, sans prêt. D'après le site, 82 % des étudiants internationaux reçoivent une aide, avec une aide moyenne de plus de 84 000 dollars en 2025-2026. L'université n'organise pas d'entretiens ; si vous avez déjà passé un entretien vidéo InitialView, vous pouvez l'envoyer. Amherst n'accepte pas les personnes qui ont déjà un diplôme de licence.",
+   "eligibility": "Candidats à une première année de licence, de toute nationalité. Le dossier comprend une candidature (Common App, Apply Coalition avec Scoir ou QuestBridge), le supplément d'écriture d'Amherst, les frais de candidature ou une dispense, le rapport de l'établissement avec relevé de notes, la recommandation du conseiller, deux recommandations d'enseignants et le relevé de mi-année. Les tests SAT ou ACT sont facultatifs pour le cycle 2026-2027. Si l'anglais n'est pas votre langue maternelle, un test d'anglais (TOEFL iBT, Duolingo ou IELTS Academic) est exigé, sauf si vous avez suivi les deux dernières années du secondaire dans une école où l'anglais est la langue d'enseignement ; scores recommandés : TOEFL 5,5 (nouvelle échelle), Duolingo 130, IELTS 7,5. Pour l'aide : CSS Profile (code d'Amherst : 3003), ou le formulaire ISFAA si les frais du CSS Profile sont un vrai obstacle, plus les justificatifs de revenus 2025 de vos parents.",
    "levels": [
     "LYCEE",
     "BACHELIER"
@@ -440,7 +440,7 @@
    "funding": "FULL",
    "benefits": "Aide financière fondée sur le besoin couvrant 100 % du besoin calculé des admis internationaux qui la demandent, sans prêt. Pas de bourse au mérite mentionnée.",
    "fees": "Frais de candidature de 75 dollars, non remboursables ; dispense possible (Common App, Apply Coalition ou formulaire Quick Pass d'Amherst).",
-   "applyMode": "Dépose ta candidature avant le 5 janvier 2027 (Regular Decision) via la Common App, Apply Coalition avec Scoir ou QuestBridge, avec le supplément d'écriture d'Amherst. L'Early Decision du 9 novembre 2026 est passée. Ton lycée envoie le rapport de l'établissement, le relevé de notes, la recommandation du conseiller et deux recommandations d'enseignants (par la plateforme de candidature ou par e-mail à admission@amherst.edu ; Amherst n'accepte pas les documents officiels envoyés par le candidat lui-même). Pour l'aide, envoie le CSS Profile avant le 15 janvier 2027 (revenus exprimés dans la monnaie de ton pays), puis téléverse sur le portail d'aide les justificatifs de 2025 : documents en PDF, dans ta langue d'origine avec une traduction anglaise (une traduction faite par toi suffit), signatures originales exigées. La réponse arrive fin mars et tu dois répondre avant le 1er mai 2027.",
+   "applyMode": "Déposez votre candidature avant le 5 janvier 2027 (Regular Decision) via la Common App, Apply Coalition avec Scoir ou QuestBridge, avec le supplément d'écriture d'Amherst. L'Early Decision du 9 novembre 2026 est passée. Votre lycée envoie le rapport de l'établissement, le relevé de notes, la recommandation du conseiller et deux recommandations d'enseignants (par la plateforme de candidature ou par e-mail à admission@amherst.edu ; Amherst n'accepte pas les documents officiels envoyés par le candidat lui-même). Pour l'aide, envoyez le CSS Profile avant le 15 janvier 2027 (revenus exprimés dans la monnaie de votre pays), puis téléverse sur le portail d'aide les justificatifs de 2025 : documents en PDF, dans votre langue d'origine avec une traduction anglaise (une traduction faite par vous suffit), signatures originales exigées. La réponse arrive fin mars et vous devez répondre avant le 1er mai 2027.",
    "documents": [
     "Candidature (Common App, Apply Coalition ou QuestBridge) et supplément d'écriture d'Amherst",
     "Rapport de l'établissement, relevé de notes et relevé de mi-année",
@@ -473,7 +473,7 @@
     },
     {
      "title": "Dossier scolaire",
-     "detail": "Rapport de l'établissement, notes, recommandations, relevé de mi-année envoyés par ton lycée."
+     "detail": "Rapport de l'établissement, notes, recommandations, relevé de mi-année envoyés par votre lycée."
     },
     {
      "title": "Preuve d'anglais",
@@ -495,18 +495,18 @@
     },
     {
      "question": "Faut-il passer le SAT ou l'ACT ?",
-     "answer": "Pas obligatoirement : ces tests sont facultatifs pour le cycle 2026-2027. Un test d'anglais est en revanche exigé si l'anglais n'est pas ta langue maternelle, sauf si tes deux dernières années du secondaire étaient en anglais."
+     "answer": "Pas obligatoirement : ces tests sont facultatifs pour le cycle 2026-2027. Un test d'anglais est en revanche exigé si l'anglais n'est pas votre langue maternelle, sauf si vos deux dernières années du secondaire étaient en anglais."
     },
     {
      "question": "Que faire si je ne peux pas payer le CSS Profile ?",
-     "answer": "Demande à remplir l'ISFAA depuis ton compte de candidature : Amherst le considère comme équivalent au CSS Profile et il ne change pas ton éligibilité à l'aide."
+     "answer": "Demandez à remplir l'ISFAA depuis votre compte de candidature : Amherst le considère comme équivalent au CSS Profile et il ne change pas votre éligibilité à l'aide."
     },
     {
      "question": "Puis-je encore candidater en Early Decision ?",
      "answer": "Non, la date du 9 novembre 2026 est passée. Il reste la Regular Decision, jusqu'au 5 janvier 2027."
     }
    ],
-   "tips": "Prépare tes justificatifs de revenus de 2025 et leur traduction anglaise avant le 15 janvier. Demande à ton lycée d'envoyer les pièces par la plateforme ou par e-mail à admission@amherst.edu : celles que tu envoies toi-même ne sont pas acceptées. Si tu doutes de ton niveau d'anglais, passe un test dès maintenant. Passe par EducationUSA Dakar pour t'accompagner. Ne paie jamais un intermédiaire pour obtenir une admission.",
+   "tips": "Préparez vos justificatifs de revenus de 2025 et leur traduction anglaise avant le 15 janvier. Demandez à votre lycée d'envoyer les pièces par la plateforme ou par e-mail à admission@amherst.edu : celles que vous envoyez vous-même ne sont pas acceptées. Si vous doutez de votre niveau d'anglais, passe un test dès maintenant. Passe par EducationUSA Dakar pour vous accompagner. Ne paiez jamais un intermédiaire pour obtenir une admission.",
    "resources": [
     {
      "label": "Candidats internationaux (Amherst)",
@@ -530,8 +530,8 @@
    "slug": "bourse-fulbright-foreign-student",
    "title": "Fulbright Foreign Student Program (États-Unis) — master ou doctorat, candidature par l'ambassade des États-Unis au Sénégal",
    "summary": "Le programme Fulbright finance des études de master ou de doctorat et des recherches aux États-Unis pour des étudiants étrangers, dont le Sénégal fait partie. La candidature se fait auprès de l'ambassade des États-Unis à Dakar, qui fixe ses propres conditions et son calendrier.",
-   "details": "Le Fulbright Foreign Student Program accorde environ 4 000 bourses par an à des étudiants étrangers qui préparent un master ou un doctorat, ou mènent des recherches, dans des universités américaines. Il est géré aux États-Unis par l'IIE pour l'Afrique et la candidature est traitée dans chaque pays par une commission Fulbright ou par l'ambassade des États-Unis ; au Sénégal, c'est l'ambassade. Les conditions et la sélection varient beaucoup selon les pays : ce sont donc les règles de l'ambassade qui comptent. Il existe deux modes de placement : le placement par l'IIE (qui candidate aux universités et négocie le financement pour toi) ou le placement individuel (tu candidates toi-même aux universités). Les formations à exigences cliniques (médecine, dentaire, pharmacie, soins infirmiers) ne sont pas acceptées, mais la santé publique et la gestion des soins le sont. Cette fiche ne donne pas de dates, car je n'ai pas pu lire la page de l'ambassade : consulte-la pour l'appel en cours.",
-   "eligibility": "Selon le site officiel du programme : résider dans le pays de nomination (le Sénégal) au moment de la candidature ; avoir à la date de début l'équivalent d'une licence américaine avec un bon dossier académique ; avoir un bon niveau d'anglais (niveau conseillé : TOEFL papier 550, TOEFL iBT 79-80 ou IELTS 6,5 ; code IIE pour envoyer le score : 2326) ; ne pas avoir la nationalité américaine, la double nationalité n'étant pas acceptée. Les critères propres au Sénégal (limite d'âge, expérience, niveau d'études exact) sont fixés par l'ambassade : vérifie-les dans son appel à candidatures.",
+   "details": "Le Fulbright Foreign Student Program accorde environ 4 000 bourses par an à des étudiants étrangers qui préparent un master ou un doctorat, ou mènent des recherches, dans des universités américaines. Il est géré aux États-Unis par l'IIE pour l'Afrique et la candidature est traitée dans chaque pays par une commission Fulbright ou par l'ambassade des États-Unis ; au Sénégal, c'est l'ambassade. Les conditions et la sélection varient beaucoup selon les pays : ce sont donc les règles de l'ambassade qui comptent. Il existe deux modes de placement : le placement par l'IIE (qui candidate aux universités et négocie le financement pour vous) ou le placement individuel (vous candidatez vous-même aux universités). Les formations à exigences cliniques (médecine, dentaire, pharmacie, soins infirmiers) ne sont pas acceptées, mais la santé publique et la gestion des soins le sont. Cette fiche ne donne pas de dates, car je n'ai pas pu lire la page de l'ambassade : consultez-la pour l'appel en cours.",
+   "eligibility": "Selon le site officiel du programme : résider dans le pays de nomination (le Sénégal) au moment de la candidature ; avoir à la date de début l'équivalent d'une licence américaine avec un bon dossier académique ; avoir un bon niveau d'anglais (niveau conseillé : TOEFL papier 550, TOEFL iBT 79-80 ou IELTS 6,5 ; code IIE pour envoyer le score : 2326) ; ne pas avoir la nationalité américaine, la double nationalité n'étant pas acceptée. Les critères propres au Sénégal (limite d'âge, expérience, niveau d'études exact) sont fixés par l'ambassade : vérifiez-les dans son appel à candidatures.",
    "levels": [
     "ETUDIANT",
     "DIPLOME"
@@ -543,15 +543,15 @@
     "PLURIDISCIPLINAIRE"
    ],
    "funding": "PARTIAL",
-   "benefits": "D'après le site officiel : parrainage du visa J-1, aide financière, assurance santé et activités d'enrichissement. Le montant et ce qui est couvert dépendent du pays et du mode de placement : renseigne-toi auprès de l'ambassade.",
+   "benefits": "D'après le site officiel : parrainage du visa J-1, aide financière, assurance santé et activités d'enrichissement. Le montant et ce qui est couvert dépendent du pays et du mode de placement : renseignez-vous auprès de l'ambassade.",
    "fees": "Aucun frais de candidature n'est indiqué sur le site Fulbright ; une inscription dans une université américaine en placement individuel peut avoir ses propres frais.",
-   "applyMode": "Candidature auprès de la Section des affaires publiques de l'ambassade des États-Unis à Dakar (Route des Almadies), qui gère le programme pour le Sénégal ; l'adresse indiquée par le site Fulbright pour le Sénégal est FulbrightSenegal@state.gov. Suis les annonces de l'ambassade pour l'appel à candidatures, ses dates et les pièces demandées. Ne candidate pas directement sur le site foreign.fulbrightonline.org : il redirige vers l'ambassade.",
+   "applyMode": "Candidature auprès de la Section des affaires publiques de l'ambassade des États-Unis à Dakar (Route des Almadies), qui gère le programme pour le Sénégal ; l'adresse indiquée par le site Fulbright pour le Sénégal est FulbrightSenegal@state.gov. Suivez les annonces de l'ambassade pour l'appel à candidatures, ses dates et les pièces demandées. Ne candidatez pas directement sur le site foreign.fulbrightonline.org : il redirige vers l'ambassade.",
    "contact": "Section des affaires publiques, ambassade des États-Unis, Route des Almadies, BP 49, Dakar ; FulbrightSenegal@state.gov (adresse indiquée par le site Fulbright pour le Sénégal)",
    "recurring": true,
    "selectionSteps": [
     {
      "title": "Appel de l'ambassade",
-     "detail": "L'ambassade des États-Unis au Sénégal annonce son appel et ses règles ; tu candidates auprès d'elle."
+     "detail": "L'ambassade des États-Unis au Sénégal annonce son appel et ses règles ; vous candidatez auprès d'elle."
     },
     {
      "title": "Sélection par l'ambassade",
@@ -559,11 +559,11 @@
     },
     {
      "title": "Placement",
-     "detail": "Soit l'IIE candidate aux universités à ta place, soit tu le fais toi-même (placement individuel)."
+     "detail": "Soit l'IIE candidate aux universités à votre place, soit vous le fais vous-même (placement individuel)."
     },
     {
      "title": "Visa J-1",
-     "detail": "Le programme parraine ton visa d'échange J-1."
+     "detail": "Le programme parraine votre visa d'échange J-1."
     }
    ],
    "faq": [
@@ -584,7 +584,7 @@
      "answer": "Le niveau conseillé est un TOEFL papier de 550, un TOEFL iBT de 79 à 80 ou un IELTS de 6,5. L'ambassade peut fixer des règles propres au Sénégal."
     }
    ],
-   "tips": "Surveille les annonces de l'ambassade des États-Unis au Sénégal : elle publie l'appel et fixe les dates. Prépare ton niveau d'anglais et ton projet d'études à l'avance. Évite toute personne qui demande de l'argent pour t'obtenir une bourse Fulbright : la candidature est gratuite et passe par l'ambassade. EducationUSA Dakar peut t'aider à préparer ton dossier universitaire.",
+   "tips": "Surveillez les annonces de l'ambassade des États-Unis au Sénégal : elle publie l'appel et fixe les dates. Préparez votre niveau d'anglais et votre projet d'études à l'avance. Évitez toute personne qui demande de l'argent pour vous obtenir une bourse Fulbright : la candidature est gratuite et passe par l'ambassade. EducationUSA Dakar peut vous aider à préparer votre dossier universitaire.",
    "resources": [
     {
      "label": "Comment candidater (site Fulbright)",
@@ -605,8 +605,8 @@
    "title": "PEC-G (Brésil) — licence gratuite dans une université publique brésilienne pour étudiants de pays partenaires",
    "organization": "Gouvernement brésilien (MEC / MRE)",
    "summary": "Le Programme d'étudiants-convention de licence (PEC-G) offre une place gratuite en licence dans une université brésilienne aux jeunes de pays partenaires, dont le Sénégal. La sélection 2026 pour une entrée en 2027 a clos les préinscriptions le 9 mai 2026 ; le prochain appel n'est pas encore annoncé.",
-   "details": "Le PEC-G est géré par le ministère brésilien des Relations extérieures et le ministère de l'Éducation, avec des universités du pays. Il offre une place sans frais de scolarité ni concours d'entrée dans une licence, dans tous les domaines. Ce n'est pas une bourse de vie : les aides financières éventuelles ne sont pas garanties et ton garant doit assurer ton séjour. La sélection 2026 (entrée en 2027) prévoit jusqu'à 1 400 places au total, réparties entre 700 places en PEC-G seul (pour ceux qui ont déjà un certificat de portugais) et 700 places en parcours PEC-PLE puis PEC-G. Si tu ne parles pas portugais, tu candidates au PEC-PLE et au PEC-G à la fois : tu suis d'abord un cours de portugais langue étrangère au Brésil, passes l'examen Celpe-Bras, puis tu entres en licence (début des licences en 2028 pour ce parcours). L'inscription est gratuite et se fait dans un poste diplomatique ou consulaire du Brésil d'un pays participant. Le Sénégal figure dans la liste des pays participants publiée avec l'appel du 25 mars 2026.",
-   "eligibility": "D'après l'appel de 2026 : avoir la nationalité d'un pays participant au PEC-G (le Sénégal en fait partie), résider hors du Brésil sans visa ni titre de séjour brésilien (sauf visa touristique), avoir au moins 18 ans au 1er janvier 2027, ne pas avoir la nationalité brésilienne ni le droit de l'obtenir (un parent brésilien exclut aussi), avoir terminé des études équivalentes au lycée hors du Brésil avec au moins 60 % de moyenne générale et 60 % dans la matière de langue d'origine (les candidats qui terminent fin 2026 peuvent candidater et fournir le diplôme à l'inscription), fournir un accord de responsabilité financière signé par un garant s'engageant à verser au moins 300 dollars par mois pour ton logement et ta vie au Brésil, et signer l'engagement de respecter les règles du programme. Pour candidater seulement au PEC-G, il faut en plus un certificat Celpe-Bras ou un certificat de niveau intermédiaire d'un cours de l'Institut Guimarães Rosa. Les personnes déjà sélectionnées par le passé mais non inscrites sans justification, ou exclues du programme, ne peuvent pas candidater.",
+   "details": "Le PEC-G est géré par le ministère brésilien des Relations extérieures et le ministère de l'Éducation, avec des universités du pays. Il offre une place sans frais de scolarité ni concours d'entrée dans une licence, dans tous les domaines. Ce n'est pas une bourse de vie : les aides financières éventuelles ne sont pas garanties et votre garant doit assurer votre séjour. La sélection 2026 (entrée en 2027) prévoit jusqu'à 1 400 places au total, réparties entre 700 places en PEC-G seul (pour ceux qui ont déjà un certificat de portugais) et 700 places en parcours PEC-PLE puis PEC-G. Si vous ne parlez pas portugais, vous candidatez au PEC-PLE et au PEC-G à la fois : vous suivez d'abord un cours de portugais langue étrangère au Brésil, passes l'examen Celpe-Bras, puis vous entrez en licence (début des licences en 2028 pour ce parcours). L'inscription est gratuite et se fait dans un poste diplomatique ou consulaire du Brésil d'un pays participant. Le Sénégal figure dans la liste des pays participants publiée avec l'appel du 25 mars 2026.",
+   "eligibility": "D'après l'appel de 2026 : avoir la nationalité d'un pays participant au PEC-G (le Sénégal en fait partie), résider hors du Brésil sans visa ni titre de séjour brésilien (sauf visa touristique), avoir au moins 18 ans au 1er janvier 2027, ne pas avoir la nationalité brésilienne ni le droit de l'obtenir (un parent brésilien exclut aussi), avoir terminé des études équivalentes au lycée hors du Brésil avec au moins 60 % de moyenne générale et 60 % dans la matière de langue d'origine (les candidats qui terminent fin 2026 peuvent candidater et fournir le diplôme à l'inscription), fournir un accord de responsabilité financière signé par un garant s'engageant à verser au moins 300 dollars par mois pour votre logement et votre vie au Brésil, et signer l'engagement de respecter les règles du programme. Pour candidater seulement au PEC-G, il faut en plus un certificat Celpe-Bras ou un certificat de niveau intermédiaire d'un cours de l'Institut Guimarães Rosa. Les personnes déjà sélectionnées par le passé mais non inscrites sans justification, ou exclues du programme, ne peuvent pas candidater.",
    "levels": [
     "LYCEE",
     "BACHELIER"
@@ -619,9 +619,9 @@
     "PLURIDISCIPLINAIRE"
    ],
    "funding": "PARTIAL",
-   "benefits": "Place gratuite en licence à temps plein, sans frais de scolarité ni concours d'entrée ; accès au système public de santé du Brésil ; diplôme et relevés légalisés gratuitement par l'ambassade ou le consulat du Brésil où tu as candidaté ; des aides financières du ministère ou de l'université existent parfois mais ne sont pas garanties. Ta vie quotidienne reste à ta charge (garant : au moins 300 dollars par mois).",
-   "fees": "Inscription gratuite ; pas de frais de scolarité. Ton garant doit s'engager à au moins 300 dollars par mois pour ta vie au Brésil.",
-   "applyMode": "Pour la sélection 2026, la préinscription se faisait en ligne sur pec.mec.gov.br du 31 mars au 9 mai 2026 : choix du pays et du poste diplomatique, adresse e-mail et téléphone, moyenne du secondaire et relevé de notes en un seul PDF de 10 Mo au plus. Les candidats présélectionnés (liste publiée le 2 juin) déposaient ensuite leurs documents à l'ambassade ou au consulat du 2 au 30 juin, dont les accords signés. Le comité de sélection se réunit au Brésil en août, puis les résultats sont publiés par tours à partir du 14 septembre. Le prochain appel n'est pas encore publié : surveille le site officiel et contacte l'ambassade du Brésil à Dakar pour les modalités locales.",
+   "benefits": "Place gratuite en licence à temps plein, sans frais de scolarité ni concours d'entrée ; accès au système public de santé du Brésil ; diplôme et relevés légalisés gratuitement par l'ambassade ou le consulat du Brésil où vous avez candidaté ; des aides financières du ministère ou de l'université existent parfois mais ne sont pas garanties. Votre vie quotidienne reste à votre charge (garant : au moins 300 dollars par mois).",
+   "fees": "Inscription gratuite ; pas de frais de scolarité. Votre garant doit s'engager à au moins 300 dollars par mois pour votre vie au Brésil.",
+   "applyMode": "Pour la sélection 2026, la préinscription se faisait en ligne sur pec.mec.gov.br du 31 mars au 9 mai 2026 : choix du pays et du poste diplomatique, adresse e-mail et téléphone, moyenne du secondaire et relevé de notes en un seul PDF de 10 Mo au plus. Les candidats présélectionnés (liste publiée le 2 juin) déposaient ensuite leurs documents à l'ambassade ou au consulat du 2 au 30 juin, dont les accords signés. Le comité de sélection se réunit au Brésil en août, puis les résultats sont publiés par tours à partir du 14 septembre. Le prochain appel n'est pas encore publié : surveillez le site officiel et contactez l'ambassade du Brésil à Dakar pour les modalités locales.",
    "documents": [
     "Relevé de notes complet du secondaire et certificat de fin d'études",
     "Certificat Celpe-Bras ou de portugais intermédiaire (PEC-G seul)",
@@ -685,11 +685,11 @@
    "faq": [
     {
      "question": "Le Sénégal participe-t-il au PEC-G ?",
-     "answer": "Oui. L'appel du 25 mars 2026 liste le Sénégal parmi les pays participants. La liste peut changer : vérifie-la sur la page officielle du programme."
+     "answer": "Oui. L'appel du 25 mars 2026 liste le Sénégal parmi les pays participants. La liste peut changer : vérifiez-la sur la page officielle du programme."
     },
     {
      "question": "Dois-je parler portugais pour candidater ?",
-     "answer": "Pas forcément. Si tu n'as ni certificat Celpe-Bras ni cours de portugais au secondaire, tu candidates à la fois au PEC-PLE et au PEC-G : tu suis d'abord une formation en portugais au Brésil, puis tu passes l'examen Celpe-Bras avant d'entrer en licence."
+     "answer": "Pas forcément. Si vous n'avez ni certificat Celpe-Bras ni cours de portugais au secondaire, vous candidatez à la fois au PEC-PLE et au PEC-G : vous suivez d'abord une formation en portugais au Brésil, puis vous passez l'examen Celpe-Bras avant d'entrer en licence."
     },
     {
      "question": "Est-ce que le PEC-G paie mes frais de vie ?",
@@ -700,7 +700,7 @@
      "answer": "Non, les préinscriptions de la sélection 2026 ont fermé le 9 mai 2026. Le prochain appel n'est pas encore publié : en 2026, il est sorti le 25 mars."
     }
    ],
-   "tips": "Garde ton relevé de notes du secondaire complet et lisible, avec la moyenne générale et celle de ta langue d'origine : il faut au moins 60 %. Trouve un garant qui peut prouver un revenu suffisant (au moins trois fois le montant promis). Renseigne-toi sur un cours de portugais ou le certificat Celpe-Bras avant l'appel suivant. Ne paie jamais un intermédiaire : l'inscription au PEC-G est gratuite.",
+   "tips": "Gardez votre relevé de notes du secondaire complet et lisible, avec la moyenne générale et celle de votre langue d'origine : il faut au moins 60 %. Trouvez un garant qui peut prouver un revenu suffisant (au moins trois fois le montant promis). Renseignez-vous sur un cours de portugais ou le certificat Celpe-Bras avant l'appel suivant. Ne paiez jamais un intermédiaire : l'inscription au PEC-G est gratuite.",
    "resources": [
     {
      "label": "Page officielle du processus de sélection (MRE)",

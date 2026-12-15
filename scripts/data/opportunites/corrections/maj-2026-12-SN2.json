@@ -6,7 +6,7 @@
       "eligibility": "Jeune fille de nationalité sénégalaise, figurant parmi les 200 premières élèves au CFEE de l'année, âgée d'au moins 10 ans et de moins de 14 ans l'année du concours. En cas d'égalité de points au CFEE, la candidate la moins âgée est retenue. Une liste d'attente égale à un tiers du nombre d'admises est établie : désistements et dossiers non déposés à temps libèrent des places.",
       "ageLimit": "Au moins 10 ans et moins de 14 ans l'année du concours.",
       "fees": "10 000 FCFA de frais d'inscription.",
-      "applyMode": "Tu n'as pas de démarche à faire avant les résultats du CFEE : la Direction des examens et concours (DEXCO) présélectionne les candidates et transmet la liste aux IEF. L'IEF informe l'école (sous 72 h) et ton parent ou tuteur dépose le dossier à l'IEF de ton école, dans le délai indiqué, faute de quoi tu es considérée comme désistée. Le Ministre arrête la liste définitive des candidates autorisées et fixe la date et le lieu du concours ; les dates d'ouverture et de clôture et le nombre de places sont publiés chaque année par communiqué.",
+      "applyMode": "Vous n'avez pas de démarche à faire avant les résultats du CFEE : la Direction des examens et concours (DEXCO) présélectionne les candidates et transmet la liste aux IEF. L'IEF informe l'école (sous 72 h) et votre parent ou tuteur dépose le dossier à l'IEF de votre école, dans le délai indiqué, faute de quoi vous êtes considérée comme désistée. Le Ministre arrête la liste définitive des candidates autorisées et fixe la date et le lieu du concours ; les dates d'ouverture et de clôture et le nombre de places sont publiés chaque année par communiqué.",
       "documents": [
         "Demande d'inscription signée par la candidate et contresignée par la mère, le père ou le tuteur (avec adresse et numéro de téléphone)",
         "Photocopie légalisée de la CNI du parent ou tuteur qui a la garde de la candidate",
@@ -47,7 +47,7 @@
         },
         {
           "title": "Dépôt du dossier à l'IEF",
-          "detail": "Ton parent ou tuteur dépose le dossier complet à l'IEF de ton école dans le délai fixé. Un dossier incomplet ou non conforme est classé sans suite."
+          "detail": "Votre parent ou tuteur dépose le dossier complet à l'IEF de votre école dans le délai fixé. Un dossier incomplet ou non conforme est classé sans suite."
         },
         {
           "title": "Liste définitive et convocation",
@@ -62,9 +62,9 @@
           "detail": "Les admises sont classées par ordre de mérite dans la limite des places mises en compétition, avec une liste d'attente d'un tiers. Le certificat de nationalité sénégalaise est à remettre au plus tard à l'inscription."
         }
       ],
-      "details": "Depuis le décret n° 2026-1112 du 21 mai 2026 (création du CFEE unique et suppression du concours d'entrée en classe de Sixième), l'entrée à Mariama Ba ne passe plus par un concours national d'entrée en Sixième : le Ministère organise un concours propre à l'école, réservé aux 200 premières élèves au CFEE, selon l'arrêté n° 030448 du 11 septembre 2026. Les épreuves portent sur le programme du CM2 (Étape 3 de l'élémentaire). Chaque année, un communiqué précise les dates de dépôt, le nombre de places, la date et le lieu du concours. Pour t'y préparer : vise un excellent résultat au CFEE, lis chaque jour, entraîne-toi à la dictée, à la production d'écrits et au calcul, et fais-toi aider par ta famille pour suivre les communiqués du Ministère et de ton IEF.",
+      "details": "Depuis le décret n° 2026-1112 du 21 mai 2026 (création du CFEE unique et suppression du concours d'entrée en classe de Sixième), l'entrée à Mariama Ba ne passe plus par un concours national d'entrée en Sixième : le Ministère organise un concours propre à l'école, réservé aux 200 premières élèves au CFEE, selon l'arrêté n° 030448 du 11 septembre 2026. Les épreuves portent sur le programme du CM2 (Étape 3 de l'élémentaire). Chaque année, un communiqué précise les dates de dépôt, le nombre de places, la date et le lieu du concours. Pour vous y préparer : vise un excellent résultat au CFEE, lisez chaque jour, entraînez-vous à la dictée, à la production d'écrits et au calcul, et faites-vous aider par votre famille pour suivre les communiqués du Ministère et de votre IEF.",
       "usualPeriod": "Après les résultats du CFEE : présélection par la DEXCO, puis dépôt à l'IEF et concours selon un communiqué annuel du Ministère de l'Éducation nationale",
-      "tips": "Vérifie dès les résultats du CFEE si tu figures sur la liste de présélection (affichée par l'IEF). Prépare à l'avance les pièces du dossier, surtout la légalisation de la CNI du parent et l'extrait de naissance de moins d'un an : un dossier incomplet est écarté. Ne rate pas la date limite de dépôt à l'IEF.",
+      "tips": "Vérifiez dès les résultats du CFEE si vous figurez sur la liste de présélection (affichée par l'IEF). Préparez à l'avance les pièces du dossier, surtout la légalisation de la CNI du parent et l'extrait de naissance de moins d'un an : un dossier incomplet est écarté. Ne ratez pas la date limite de dépôt à l'IEF.",
       "faq": [
         {
           "question": "Le concours d'entrée en Sixième est supprimé : peut-on encore entrer à Mariama Ba ?",
@@ -72,7 +72,7 @@
         },
         {
           "question": "Dois-je m'inscrire moi-même au concours ?",
-          "answer": "Non, la présélection est faite par la DEXCO à partir du CFEE. En revanche, ton parent ou tuteur doit déposer le dossier à l'IEF dans le délai indiqué, sinon tu es considérée comme désistée."
+          "answer": "Non, la présélection est faite par la DEXCO à partir du CFEE. En revanche, votre parent ou tuteur doit déposer le dossier à l'IEF dans le délai indiqué, sinon vous êtes considérée comme désistée."
         },
         {
           "question": "Que se passe-t-il si une admise se désiste ?",
@@ -119,7 +119,7 @@
       "fees": "Concours direct cycle A : 10 800 FCFA · concours direct cycle B : 5 500 FCFA · concours professionnel cycle A : 16 200 FCFA · autres concours : voir le communiqué de l'ENA. Paiement par Orange Money ou Wave après validation de l'inscription en ligne.",
       "applyMode": "Inscription obligatoire en ligne sur la plateforme de l'ENA (liens sur ena.sn) pendant la période ouverte par arrêté, puis paiement des frais par Orange Money ou Wave. Concours professionnels : dossier papier transmis par voie hiérarchique avant la clôture. Concours directs : le dossier physique n'est déposé à l'ENA qu'après la réussite aux épreuves d'admissibilité, au plus tard le 27 janvier 2027.",
       "usualPeriod": "Session ouverte par arrêté du Premier ministre ; en 2026, inscriptions du 25 août au 30 septembre (arrêté n° 022857 du 12 août 2026)",
-      "details": "La session 2026 est fermée aux nouvelles inscriptions depuis le 30 septembre 2026 ; elle se poursuit avec les listes de candidats autorisés, les tests psychotechniques (cycle B direct, 15 novembre 2026), les épreuves d'admissibilité (par exemple culture générale du cycle A direct le 13 décembre 2026) puis l'admission. Surveille ena.sn pour l'arrêté de la prochaine session. Pour réussir : méthode de la synthèse, du résumé et de la dissertation, culture générale nationale et internationale, entraînement régulier aux tests psychotechniques et aux annales.",
+      "details": "La session 2026 est fermée aux nouvelles inscriptions depuis le 30 septembre 2026 ; elle se poursuit avec les listes de candidats autorisés, les tests psychotechniques (cycle B direct, 15 novembre 2026), les épreuves d'admissibilité (par exemple culture générale du cycle A direct le 13 décembre 2026) puis l'admission. Surveillez ena.sn pour l'arrêté de la prochaine session. Pour réussir : méthode de la synthèse, du résumé et de la dissertation, culture générale nationale et internationale, entraînement régulier aux tests psychotechniques et aux annales.",
       "sourceNote": "Source : communiqué d'ouverture, guide des candidats et pages de résultats de l'ENA, session 2026 (arrêté n° 022857 du 12 août 2026), consultés le 14 décembre 2026 sous forme d'extraits des documents ena.sn ; calendrier recoupé avec la presse (Senego).",
       "_source": "https://www.ena.sn/wp-content/uploads/2026/08/Communique-portant-ouverture-des-inscriptions-aux-concours-dentree-a-lecole-nationale-dAdministration-du-Senegal-ENA-session-2026.pdf ; https://www.ena.sn/wp-content/uploads/2026/08/GUIDE-CANDIDATS-2026.pdf ; https://www.ena.sn/types-de-concours/ ; https://www.ena.sn/wp-content/uploads/2026/12/Resultats-des-tests-psychotechniques-Cycle-B-Direct-Session-2026.pdf ; https://www.ena.sn/wp-content/uploads/2026/12/repartition_Direct_A_culture_generale.pdf ; https://senego.com/concours-ena-2026-184-places-ouvertes-voici-les-dates-a-retenir_1995910.html",
       "_note": "Frais 10 000 FCFA (fiche) -> 10 800 / 5 500 / 16 200 selon le concours. Session 2026 documentée : inscriptions 25/08-30/09/2026, dossier physique des directs au plus tard le 27/01/2027, 184 postes annoncés par la presse (74 cycle A dont 51 directs, 110 cycle B dont 72 directs) : chiffre non repris dans `places` faute de lecture directe du texte officiel. Limite : les pages ena.sn n'ont pu être ouvertes directement (erreur de certificat TLS côté ena.sn) ; le contenu vient d'extraits des PDF officiels renvoyés par la recherche web. Conditions d'âge et de diplôme inchangées (cycle A direct maîtrise/A3, cycle B direct bac, 18-33 ans)."

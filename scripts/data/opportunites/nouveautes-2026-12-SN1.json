@@ -52,7 +52,7 @@
       ],
       "benefits": "Admission en cycle ingénieur de 3 ans (diplôme d'ingénieur) dans l'une des 8 écoles publiques du réseau, selon les places de chaque école. Le concours ne garantit pas de bourse.",
       "fees": "10 000 FCFA de frais de dossier, payés par mobile money, non remboursables",
-      "applyMode": "Dépôt du dossier exclusivement en ligne sur e-concours.ucad.sn (lien indiqué par le communiqué officiel du REPFIS). Les dossiers incomplets ou non conformes ne sont pas examinés. Présente-toi avec une pièce d'identité valide.",
+      "applyMode": "Dépôt du dossier exclusivement en ligne sur e-concours.ucad.sn (lien indiqué par le communiqué officiel du REPFIS). Les dossiers incomplets ou non conformes ne sont pas examinés. Présentez-vous avec une pièce d'identité valide.",
       "officialUrl": "https://esp.sn/evenement/concours-dentree-aux-grandes-ecoles-dingenieurs-du-senegal-session-2026/",
       "recurring": true,
       "usualPeriod": "Session 2026 : appel le 20 avril, dépôt jusqu'au 20 mai, épreuves les 1er et 2 juin, résultats le 29 juin (appel 2027 non publié)",
@@ -60,7 +60,7 @@
       "selectionSteps": [
         {
           "title": "Dépôt du dossier en ligne",
-          "detail": "Inscris-toi sur la plateforme indiquée dans le communiqué (e-concours.ucad.sn en 2026) avec les pièces demandées et les 10 000 FCFA de frais."
+          "detail": "Inscrivez-vous sur la plateforme indiquée dans le communiqué (e-concours.ucad.sn en 2026) avec les pièces demandées et les 10 000 FCFA de frais."
         },
         {
           "title": "Choix des écoles et de la spécialité",
@@ -89,7 +89,7 @@
           "answer": "10 000 FCFA de frais de dossier, payés par mobile money et non remboursables."
         }
       ],
-      "tips": "Prépare tôt tes relevés de notes et ton attestation de licence 2, ou l'attestation de parcours pour les classes préparatoires. Révise les quatre épreuves communes à égalité : les mathématiques et la physique durent 4 h chacune. Choisis ton épreuve spécifique (chimie, sciences de l'ingénieur ou informatique) selon la spécialité visée.",
+      "tips": "Préparez tôt vos relevés de notes et votre attestation de licence 2, ou l'attestation de parcours pour les classes préparatoires. Révisez les quatre épreuves communes à égalité : les mathématiques et la physique durent 4 h chacune. Choisissez votre épreuve spécifique (chimie, sciences de l'ingénieur ou informatique) selon la spécialité visée.",
       "resources": [
         {
           "label": "Page officielle du concours REPFIS 2026 (ESP)",
