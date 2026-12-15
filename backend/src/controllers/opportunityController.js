@@ -125,7 +125,7 @@ class OpportunityController {
       const { status } = await OpportunityAlertService.subscribe(req.params.id, req.body.email);
       const message = status === 'ALREADY'
         ? 'Cette adresse suit déjà cette annonce.'
-        : 'Presque fini ! Ouvre l\'e-mail que nous venons d\'envoyer et clique sur le lien pour confirmer ton alerte.';
+        : 'Presque fini ! Ouvrez l\'e-mail que nous venons d\'envoyer et cliquez sur le lien pour confirmer votre alerte.';
       res.status(status === 'ALREADY' ? 200 : 201).json({ success: true, message, data: { status } });
     } catch (error) {
       next(error);
@@ -135,7 +135,7 @@ class OpportunityController {
   static async confirmAlert(req, res, next) {
     try {
       const data = await OpportunityAlertService.confirm(req.body.token);
-      res.json({ success: true, message: 'Alerte confirmée : tu seras prévenu(e) par e-mail.', data });
+      res.json({ success: true, message: 'Alerte confirmée : vous serez prévenu(e) par e-mail.', data });
     } catch (error) {
       next(error);
     }
@@ -144,7 +144,7 @@ class OpportunityController {
   static async unsubscribeAlert(req, res, next) {
     try {
       const data = await OpportunityAlertService.unsubscribe(req.body.token);
-      res.json({ success: true, message: 'C\'est noté : tu ne recevras plus d\'alertes pour cette annonce.', data });
+      res.json({ success: true, message: 'C\'est noté : vous ne recevrez plus d\'alertes pour cette annonce.', data });
     } catch (error) {
       next(error);
     }
@@ -170,7 +170,7 @@ class OpportunityController {
       const mentoring = await require('../services/mentoringService').sendSessionReminders();
       // Rappels des réunions en visio (la veille, puis peu avant)
       const meetings = await require('../services/meetingService').sendReminders();
-      // Relance « ta candidature ? » après la date limite des annonces suivies
+      // Relance « votre candidature ? » après la date limite des annonces suivies
       const outcomes = await require('../services/outcomeService').sendFollowUps();
       // Rappel hebdomadaire (lundi) des ressources non vérifiées depuis plus de 60 jours
       const freshness = await require('../services/opportunityFreshnessService').sendWeeklyReminder();

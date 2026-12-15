@@ -23,7 +23,7 @@ const attachment = z.object({
 const schemas = {
   mentorRequest: z.object({
     body: z.object({
-      goals: z.string().trim().min(10, 'Explique en quelques mots ce que tu attends (10 caractères minimum)').max(2000),
+      goals: z.string().trim().min(10, 'Expliquez en quelques mots ce que vous attendez (10 caractères minimum)').max(2000),
       domain: z.string().trim().max(150).nullable().optional(),
       format: z.string().max(40).nullable().optional(),
       availability: z.string().trim().max(300).nullable().optional(),
@@ -63,7 +63,7 @@ const schemas = {
     }).strict(),
   }),
   feedback: z.object({ body: z.object({ rating: z.number().int().min(1).max(5), comment: z.string().trim().max(1500).nullable().optional() }).strict() }),
-  concern: z.object({ body: z.object({ message: z.string().trim().min(10, 'Explique la situation en quelques mots (10 caractères minimum)').max(3000) }).strict() }),
+  concern: z.object({ body: z.object({ message: z.string().trim().min(10, 'Expliquez la situation en quelques mots (10 caractères minimum)').max(3000) }).strict() }),
   concernResolve: z.object({ body: z.object({ resolution: z.string().trim().min(5, 'Note ce qui a été fait').max(1500) }).strict() }),
   invitation: z.object({
     body: z.object({
@@ -74,7 +74,7 @@ const schemas = {
     }).strict(),
   }),
   applicationDecision: z.object({ body: z.object({ decision: z.enum(['ACCEPTED', 'DECLINED']), response: z.string().trim().max(1500).nullable().optional() }).strict() }),
-  declineRequest: z.object({ body: z.object({ response: z.string().trim().min(5, 'Explique ta réponse').max(1500) }).strict() }),
+  declineRequest: z.object({ body: z.object({ response: z.string().trim().min(5, 'Expliquez votre réponse').max(1500) }).strict() }),
   suggestion: z.object({
     body: z.object({
       targetType: z.enum(['formation', 'job']),
@@ -82,7 +82,7 @@ const schemas = {
       targetTitle: z.string().trim().min(2).max(200).optional(),
       kind: z.enum(['ERREUR', 'MISE_A_JOUR', 'AJOUT', 'AUTRE']),
       section: z.string().trim().max(150).nullable().optional(),
-      message: z.string().trim().min(10, 'Décris le problème en quelques mots (10 caractères minimum)').max(3000),
+      message: z.string().trim().min(10, 'Décrivez le problème en quelques mots (10 caractères minimum)').max(3000),
       proposal: z.string().trim().max(5000).nullable().optional(),
     }).strict(),
   }),

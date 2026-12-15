@@ -69,7 +69,7 @@
           <div class="rn-actions">
             ${active ? `<a class="btn btn-primary btn-sm" href="visio.html?reunion=${esc(m.id)}">${live ? '📹 Rejoindre la réunion' : (m.isHost ? '▶️ Ouvrir la salle' : '🕒 Salle d\'attente')}</a>` : ''}
             ${active ? `<button type="button" class="rn-link" data-act="copy" data-id="${esc(m.id)}">🔗 Copier le lien</button>` : ''}
-            ${m.isHost && active ? `<button type="button" class="rn-link" data-act="remind" data-id="${esc(m.id)}" title="Envoie une notification de rappel à tous les invités">🔔 Envoyer un rappel</button>` : ''}
+            ${m.isHost && active ? `<button type="button" class="rn-link" data-act="remind" data-id="${esc(m.id)}" title="Envoyez une notification de rappel à tous les invités">🔔 Envoyer un rappel</button>` : ''}
             ${m.isHost && active ? `<button type="button" class="rn-link" data-act="edit" data-id="${esc(m.id)}">✏️ Modifier</button><button type="button" class="rn-link rn-danger" data-act="cancel" data-id="${esc(m.id)}">Annuler</button>` : ''}
           </div>
         </div>
@@ -155,7 +155,7 @@
         e.preventDefault();
         const f = e.target;
         const audiences = [...f.querySelectorAll('input[name=aud]:checked')].map((i) => i.value);
-        if (!audiences.length && !chosen.size) { toast('Choisis au moins un groupe ou une personne à inviter', 'error'); return; }
+        if (!audiences.length && !chosen.size) { toast('Choisissez au moins un groupe ou une personne à inviter', 'error'); return; }
         const body = {
           title: f.title.value.trim(), description: f.description.value.trim() || null,
           startsAt: new Date(f.startsAt.value).toISOString(), durationMinutes: Number(f.durationMinutes.value) || 60,

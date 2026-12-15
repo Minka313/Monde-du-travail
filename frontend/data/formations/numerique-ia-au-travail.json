@@ -12,7 +12,7 @@
   "prerequisites": "Savoir utiliser un smartphone. Un accès à un ordinateur est recommandé (salle du club ou cybercafé).",
   "hook": {
     "title": "L'IA ne remplace pas ceux qui savent s'en servir",
-    "text": "Rédiger, résumer, traduire, analyser un tableau, préparer une présentation : les outils numériques et l'IA générative accélèrent ces tâches. Mais ils se trompent, inventent parfois des informations et posent des questions de confidentialité. Cette formation t'apprend à les utiliser efficacement et de façon responsable."
+    "text": "Rédiger, résumer, traduire, analyser un tableau, préparer une présentation : les outils numériques et l'IA générative accélèrent ces tâches. Mais ils se trompent, inventent parfois des informations et posent des questions de confidentialité. Cette formation vous apprend à les utiliser efficacement et de façon responsable."
   },
   "keyFacts": [
     {
@@ -32,13 +32,13 @@
     }
   ],
   "outcomes": [
-    "Organiser tes fichiers et travailler dans le cloud (Google Drive, OneDrive)",
+    "Organiser vos fichiers et travailler dans le cloud (Google Drive, OneDrive)",
     "Produire des documents, tableaux et présentations professionnels",
     "Rédiger des consignes efficaces (prompts) pour un assistant d'IA",
     "Vérifier les réponses d'une IA et repérer les erreurs et inventions",
     "Utiliser l'IA de façon éthique : transparence, plagiat, données personnelles",
-    "Sécuriser tes comptes : mots de passe, double authentification, hameçonnage",
-    "Choisir des outils gratuits adaptés à tes besoins"
+    "Sécuriser vos comptes : mots de passe, double authentification, hameçonnage",
+    "Choisir des outils gratuits adaptés à vos besoins"
   ],
   "modules": [
     {
@@ -87,9 +87,9 @@
       "exercise": {
         "title": "Tableau de suivi",
         "instructions": [
-          "Crée un tableau de suivi (budget, ventes ou inscriptions)",
-          "Ajoute 3 formules et un graphique",
-          "Partage-le en lecture seule"
+          "Créez un tableau de suivi (budget, ventes ou inscriptions)",
+          "Ajoutez 3 formules et un graphique",
+          "Partagez-le en lecture seule"
         ],
         "deliverable": "Fichier tableur partagé"
       }
@@ -110,16 +110,16 @@
         },
         {
           "title": "Écrire une bonne consigne",
-          "content": "Donne un rôle, le contexte, la tâche précise, le format attendu et les contraintes. Puis améliore par itérations : demande une version plus courte, plus simple, avec un exemple.",
+          "content": "Donnez un rôle, le contexte, la tâche précise, le format attendu et les contraintes. Puis améliore par itérations : demande une version plus courte, plus simple, avec un exemple.",
           "keyPoints": [
             "Rôle + contexte + tâche + format + contraintes",
-            "Fournir un exemple de ce que tu attends",
+            "Fournir un exemple de ce que vous attendez",
             "Itérer plutôt que tout attendre du premier essai"
           ]
         },
         {
           "title": "Usages utiles",
-          "content": "Reformuler un texte, proposer un plan, résumer un document que tu as le droit de partager, préparer des questions d'entretien, expliquer une notion difficile, traduire. L'IA est un assistant : le résultat final reste ta responsabilité.",
+          "content": "Reformuler un texte, proposer un plan, résumer un document que vous avez le droit de partager, préparer des questions d'entretien, expliquer une notion difficile, traduire. L'IA est un assistant : le résultat final reste votre responsabilité.",
           "keyPoints": [
             "Brouillon et idées : oui",
             "Copier sans comprendre : non",
@@ -130,9 +130,9 @@
       "method": {
         "name": "Consigne en 5 éléments",
         "steps": [
-          "Rôle : « Tu es un conseiller en orientation… »",
-          "Contexte : ta situation et ton objectif",
-          "Tâche : ce que tu demandes précisément",
+          "Rôle : « Vous êtes un conseiller en orientation… »",
+          "Contexte : votre situation et votre objectif",
+          "Tâche : ce que vous demandez précisément",
           "Format : liste, tableau, 150 mots…",
           "Contraintes : ton, public, ce qu'il faut éviter"
         ]
@@ -140,11 +140,11 @@
       "exercise": {
         "title": "Avant / après",
         "instructions": [
-          "Pose une question vague à un assistant d'IA",
-          "Reformule-la avec la consigne en 5 éléments",
-          "Compare et note les différences"
+          "Posez une question vague à un assistant d'IA",
+          "Reformulez-la avec la consigne en 5 éléments",
+          "Comparez et notez les différences"
         ],
-        "deliverable": "Les deux consignes, les deux réponses et ton analyse"
+        "deliverable": "Les deux consignes, les deux réponses et votre analyse"
       }
     },
     {
@@ -154,7 +154,7 @@
       "lessons": [
         {
           "title": "Vérifier",
-          "content": "Croise chaque fait important avec une source fiable (site officiel, publication reconnue). Vérifie que les références citées existent vraiment. Méfie-toi des chiffres précis sans source.",
+          "content": "Croisez chaque fait important avec une source fiable (site officiel, publication reconnue). Vérifiez que les références citées existent vraiment. Méfiez-vous des chiffres précis sans source.",
           "keyPoints": [
             "Deux sources indépendantes pour un fait clé",
             "Vérifier l'existence des références",
@@ -163,16 +163,16 @@
         },
         {
           "title": "Transparence et plagiat",
-          "content": "Présenter comme tien un texte entièrement produit par une IA peut être considéré comme une fraude dans un cadre scolaire ou professionnel. Respecte les règles de ton établissement ou de ton employeur et indique l'usage de l'IA quand c'est demandé.",
+          "content": "Présenter comme tien un texte entièrement produit par une IA peut être considéré comme une fraude dans un cadre scolaire ou professionnel. Respectez les règles de votre établissement ou de votre employeur et indiquez l'usage de l'IA quand c'est demandé.",
           "keyPoints": [
             "Connaître les règles de son école ou entreprise",
             "Mentionner l'usage de l'IA si nécessaire",
-            "Garder ta voix et tes idées"
+            "Garder votre voix et vos idées"
           ]
         },
         {
           "title": "Données personnelles et confidentialité",
-          "content": "Ne colle pas dans un outil en ligne des données personnelles d'autrui, des documents internes confidentiels ou des informations sensibles. Au Sénégal, la loi 2008-12 encadre le traitement des données personnelles.",
+          "content": "Ne collez pas dans un outil en ligne des données personnelles d'autrui, des documents internes confidentiels ou des informations sensibles. Au Sénégal, la loi 2008-12 encadre le traitement des données personnelles.",
           "keyPoints": [
             "Anonymiser avant de partager",
             "Pas de documents confidentiels dans un outil public",
@@ -191,9 +191,9 @@
       "exercise": {
         "title": "Chasse aux erreurs",
         "instructions": [
-          "Demande à une IA une biographie ou des statistiques sur un sujet sénégalais",
-          "Vérifie chaque fait et chaque référence",
-          "Classe : juste, approximatif, faux, inventé"
+          "Demandez à une IA une biographie ou des statistiques sur un sujet sénégalais",
+          "Vérifiez chaque fait et chaque référence",
+          "Classez : juste, approximatif, faux, inventé"
         ],
         "deliverable": "Tableau de vérification commenté"
       }
@@ -201,7 +201,7 @@
     {
       "title": "Cybersécurité au quotidien",
       "duration": "Semaine 4",
-      "goal": "Protéger tes comptes, tes appareils et tes données.",
+      "goal": "Protéger vos comptes, vos appareils et vos données.",
       "lessons": [
         {
           "title": "Mots de passe et double authentification",
@@ -214,7 +214,7 @@
         },
         {
           "title": "Hameçonnage et arnaques",
-          "content": "Message urgent, lien raccourci, demande de code, fausse offre d'emploi payante : vérifie l'expéditeur, ne clique pas dans l'urgence, passe par le site ou l'application officiels.",
+          "content": "Message urgent, lien raccourci, demande de code, fausse offre d'emploi payante : vérifiez l'expéditeur, ne cliquez pas dans l'urgence, passez par le site ou l'application officiels.",
           "keyPoints": [
             "L'urgence est un signal d'alerte",
             "Ne jamais communiquer un code reçu par SMS",
@@ -244,9 +244,9 @@
       "exercise": {
         "title": "Mon kit de sécurité",
         "instructions": [
-          "Fais ton bilan sécurité",
-          "Installe un gestionnaire de mots de passe gratuit",
-          "Explique à un proche comment repérer un hameçonnage"
+          "Faites votre bilan sécurité",
+          "Installez un gestionnaire de mots de passe gratuit",
+          "Expliquez à un proche comment repérer un hameçonnage"
         ],
         "deliverable": "Check-list de sécurité complétée"
       }
@@ -290,7 +290,7 @@
   ],
   "quiz": [
     {
-      "q": "Une IA cite une étude précise. Que fais-tu ?",
+      "q": "Une IA cite une étude précise. Que faites-vous ?",
       "options": [
         "Je la cite telle quelle",
         "Je vérifie que l'étude existe et dit bien cela",
@@ -302,8 +302,8 @@
     {
       "q": "Quelle consigne est la meilleure ?",
       "options": [
-        "Fais-moi un CV",
-        "Tu es recruteur. À partir de mes expériences ci-dessous, propose 5 lignes de CV avec verbe d'action et résultat, pour un poste d'assistant comptable.",
+        "Faites-moi un CV",
+        "Vous êtes recruteur. À partir de mes expériences ci-dessous, proposez 5 lignes de CV avec verbe d'action et résultat, pour un poste d'assistant comptable.",
         "CV svp"
       ],
       "answer": 1,
@@ -333,19 +333,19 @@
   "actionPlan": [
     {
       "period": "Jours 1 à 7",
-      "action": "Range tes fichiers avec la convention de nommage et active une sauvegarde cloud."
+      "action": "Rangez vos fichiers avec la convention de nommage et activez une sauvegarde cloud."
     },
     {
       "period": "Jours 8 à 14",
-      "action": "Utilise la consigne en 5 éléments pour 3 tâches réelles."
+      "action": "Utilisez la consigne en 5 éléments pour 3 tâches réelles."
     },
     {
       "period": "Jours 15 à 21",
-      "action": "Vérifie systématiquement 2 faits par réponse d'IA utilisée."
+      "action": "Vérifiez systématiquement 2 faits par réponse d'IA utilisée."
     },
     {
       "period": "Jours 22 à 30",
-      "action": "Fais ton bilan sécurité et active la double authentification partout."
+      "action": "Faites votre bilan sécurité et activez la double authentification partout."
     }
   ],
   "resources": [

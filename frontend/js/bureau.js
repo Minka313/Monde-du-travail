@@ -191,9 +191,9 @@
     if (!deadlines && position.reportObligation === 'OPTIONAL') {
       return '<p class="bx-muted">Pour ce poste, le rapport est <strong>facultatif</strong> : rédigez-en un quand vous avez quelque chose à signaler. Si la Présidence vous en demande un, vous êtes prévenu(e) et l\'échéance s\'affiche ici.</p>';
     }
-    if (!deadlines) return '<p class="bx-muted">Aucune échéance fixée pour ce poste : rédige un rapport quand c\'est utile.</p>';
+    if (!deadlines) return '<p class="bx-muted">Aucune échéance fixée pour ce poste : rédigez un rapport quand c\'est utile.</p>';
     const label = { DONE: 'Rendu', LATE: 'En retard', DUE: 'À rendre' };
-    const asks = deadlines.requested ? deadlines.periods.filter((p) => p.message).map((p) => `<p class="bx-card-note">📨 La Présidence te demande un rapport${p.message ? ` : « ${esc(p.message)} »` : ''}</p>`).join('') : '';
+    const asks = deadlines.requested ? deadlines.periods.filter((p) => p.message).map((p) => `<p class="bx-card-note">📨 La Présidence vous demande un rapport${p.message ? ` : « ${esc(p.message)} »` : ''}</p>`).join('') : '';
     return `${asks}
       <div class="bx-deadlines" aria-label="Échéances">
         ${deadlines.periods.map((p) => `
@@ -812,7 +812,7 @@
       $('#bxGreeting').textContent = 'Espace réservé au bureau';
       $('#bxTabs').remove();
       $('#bxContent').innerHTML = emptyState('🔒', 'Cet espace est réservé aux membres du bureau',
-        'Il s\'ouvre automatiquement lorsque la Présidence te confie un poste dans l\'organisation du club.');
+        'Il s\'ouvre automatiquement lorsque la Présidence vous confie un poste dans l\'organisation du club.');
       return;
     }
 

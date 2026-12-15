@@ -51,7 +51,7 @@
     setupEcoToggle();
     if (!formationId) return renderError('Aucune formation indiquée dans le lien.');
     if ((seanceId || reunionId) && !(window.Api && window.Api.getToken && window.Api.getToken())) {
-      return renderError(reunionId ? 'Connecte-toi pour rejoindre la réunion.' : 'Connecte-toi pour rejoindre ta séance de mentorat.');
+      return renderError(reunionId ? 'Connectez-vous pour rejoindre la réunion.' : 'Connectez-vous pour rejoindre votre séance de mentorat.');
     }
     await load();
   });
@@ -64,7 +64,7 @@
     try {
       session = (await API.session()).data;
     } catch (error) {
-      renderError(error.status === 404 ? (reunionId ? 'Cette réunion est introuvable, ou tu n\'y es pas invité(e).' : seanceId ? 'Cette séance est introuvable.' : 'Cette formation est introuvable. Vérifie le lien reçu.') : (error.message || 'Salle indisponible pour le moment.'));
+      renderError(error.status === 404 ? (reunionId ? 'Cette réunion est introuvable, ou vous n\'y es pas invité(e).' : seanceId ? 'Cette séance est introuvable.' : 'Cette formation est introuvable. Vérifiez le lien reçu.') : (error.message || 'Salle indisponible pour le moment.'));
       return;
     }
     renderSidebar(session);
@@ -160,7 +160,7 @@
         <div class="lobby-icon">🕒</div>
         <h2>La salle n'est pas encore ouverte</h2>
         <p>${when ? `Session prévue le <strong>${esc(new Date(when).toLocaleString('fr-FR', { dateStyle: 'full', timeStyle: 'short' }))}</strong>.` : 'L\'animateur ouvrira la salle au début de la session.'}</p>
-        <p class="lobby-muted">Garde cette page ouverte : elle se met à jour toute seule dès que la salle ouvre.</p>
+        <p class="lobby-muted">Gardez cette page ouverte : elle se met à jour toute seule dès que la salle ouvre.</p>
         ${hostBlock(false)}
       </div>`;
     bindActions();
@@ -173,7 +173,7 @@
       <div class="lobby-card lobby-live">
         <div class="lobby-icon">🟢</div>
         <h2>La salle est ouverte</h2>
-        <label class="lobby-field" for="visioNameInput">Ton nom dans la réunion
+        <label class="lobby-field" for="visioNameInput">Votre nom dans la réunion
           <input id="visioNameInput" maxlength="60" value="${esc(displayName())}" placeholder="Prénom Nom">
         </label>
         <label class="lobby-check"><input type="checkbox" id="visioEcoCheck" ${eco ? 'checked' : ''}> 📶 Mode Éco-Data : vidéo réduite, idéal en 4G</label>
@@ -182,9 +182,9 @@
           : '<a class="lobby-btn lobby-btn-join" id="visioJoinBtn" href="#" target="_blank" rel="noopener">Rejoindre la visio ↗</a>'}
         <ul class="lobby-tips">
           <li>${isEmbedded() ? 'La réunion s\'affiche ici, sans quitter le site' : 'La réunion s\'ouvre dans un nouvel onglet sur <strong>meet.jit.si</strong>'} : aucun compte n'est nécessaire pour les participants.</li>
-          <li>Autorise l'accès au micro et à la caméra quand le navigateur le demande.</li>
+          <li>Autorisez l'accès au micro et à la caméra quand le navigateur le demande.</li>
           <li>Sur téléphone, reste dans le navigateur (Chrome ou Safari) : l'application n'est pas obligatoire.</li>
-          <li>Si le message « en attente de l'organisateur » s'affiche, patiente : l'animateur arrive.</li>
+          <li>Si le message « en attente de l'organisateur » s'affiche, patientez : l'animateur arrive.</li>
         </ul>
         ${hostBlock(true)}
       </div>`;
@@ -213,7 +213,7 @@
   function loadScript(src) {
     scripts[src] = scripts[src] || new Promise((resolve, reject) => {
       const el = Object.assign(document.createElement('script'), { src, async: true, onload: resolve });
-      el.onerror = () => { delete scripts[src]; el.remove(); reject(new Error('Le service de visio ne répond pas. Vérifie ta connexion puis réessaie.')); };
+      el.onerror = () => { delete scripts[src]; el.remove(); reject(new Error('Le service de visio ne répond pas. Vérifiez votre connexion puis réessaie.')); };
       document.head.appendChild(el);
     });
     return scripts[src];
@@ -301,7 +301,7 @@
       if (act === 'copy') {
         // Réunion intégrée : on partage cette page (le jeton est délivré à l'entrée)
         const link = isEmbedded() ? window.location.href.split('#')[0] : meetingLink({ withName: false });
-        try { await navigator.clipboard.writeText(link); notify('🔗 Lien copié : partage-le aux participants'); } catch (_) { window.prompt('Lien de la salle :', link); }
+        try { await navigator.clipboard.writeText(link); notify('🔗 Lien copié : partagez-le aux participants'); } catch (_) { window.prompt('Lien de la salle :', link); }
         return;
       }
       if (act === 'stop' && !window.confirm('Fermer la salle ? Le lien actuel ne fonctionnera plus.')) return;

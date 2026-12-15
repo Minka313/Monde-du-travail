@@ -22,11 +22,11 @@
   "outcomes": [
     "Gérer le trac avec des techniques de respiration et d'ancrage utilisables le jour J",
     "Structurer n'importe quelle intervention en 3 parties claires avec une accroche et une conclusion qui marquent",
-    "Raconter une histoire courte qui rend ton message concret et mémorable",
+    "Raconter une histoire courte qui rend votre message concret et mémorable",
     "Utiliser la voix, le regard, les gestes et les silences pour capter l'attention",
     "Concevoir des supports visuels épurés (une idée par diapositive)",
-    "Répondre aux questions difficiles et aux objections sans perdre tes moyens",
-    "Présenter ton projet ou ton profil en 90 secondes"
+    "Répondre aux questions difficiles et aux objections sans perdre vos moyens",
+    "Présenter votre projet ou votre profil en 90 secondes"
   ],
   "modules": [
     {
@@ -37,7 +37,7 @@
         {
           "title": "Comprendre le trac",
           "content": "Le trac est une réaction normale du corps : le cœur accélère, la bouche sèche, les mains tremblent. Ce n'est pas un signe d'incompétence, c'est de l'énergie disponible. Les orateurs expérimentés ont toujours le trac ; ils ont appris à le canaliser.",
-          "keyPoints": ["Le public remarque beaucoup moins ton stress que tu ne le crois", "La préparation réduit la peur de l'inconnu", "Les premières 30 secondes sont les plus difficiles : prépare-les mot à mot"]
+          "keyPoints": ["Le public remarque beaucoup moins votre stress que vous ne le crois", "La préparation réduit la peur de l'inconnu", "Les premières 30 secondes sont les plus difficiles : préparez-les mot à mot"]
         },
         {
           "title": "Respiration et ancrage",
@@ -50,8 +50,8 @@
           "keyPoints": ["Technique du « phare » : balayer la salle par zones", "Éviter de fixer ses notes ou l'écran", "Un déplacement = une transition"]
         }
       ],
-      "method": { "name": "Rituel des 3 minutes avant de parler", "steps": ["Respirer 5 fois lentement (4 s / 6 s)", "Ancrer les pieds et relâcher les épaules", "Répéter mentalement ta phrase d'accroche", "Sourire et chercher un visage bienveillant dans la salle"] },
-      "exercise": { "title": "Le « je me présente » filmé", "instructions": ["Filme-toi 60 secondes en te présentant (qui tu es, ce que tu fais, ce que tu vises)", "Regarde la vidéo une fois sans le son : note ta posture et tes gestes", "Regarde-la une fois en écoutant seulement : note les « euh » et le débit", "Recommence en corrigeant un seul point"], "deliverable": "Deux vidéos (avant / après) et une liste de 3 points d'amélioration" }
+      "method": { "name": "Rituel des 3 minutes avant de parler", "steps": ["Respirer 5 fois lentement (4 s / 6 s)", "Ancrer les pieds et relâcher les épaules", "Répéter mentalement votre phrase d'accroche", "Sourire et chercher un visage bienveillant dans la salle"] },
+      "exercise": { "title": "Le « je me présente » filmé", "instructions": ["Filmez-vous 60 secondes en vous présentant (qui vous êtes, ce que vous faites, ce que vous visez)", "Regardez la vidéo une fois sans le son : notez votre posture et vos gestes", "Regardez-la une fois en écoutant seulement : note les « euh » et le débit", "Recommencez en corrigeant un seul point"], "deliverable": "Deux vidéos (avant / après) et une liste de 3 points d'amélioration" }
     },
     {
       "title": "Structurer un message qui se retient",
@@ -60,22 +60,22 @@
       "lessons": [
         {
           "title": "Une idée centrale",
-          "content": "Avant d'écrire quoi que ce soit, résume ton message en une phrase. Si tu n'y arrives pas, ton public ne la retiendra pas. Tout le reste de l'intervention sert cette idée.",
-          "keyPoints": ["Une intervention = un message principal", "Écris ta phrase clé avant tes diapositives", "Supprime tout ce qui ne la sert pas"]
+          "content": "Avant d'écrire quoi que ce soit, résume votre message en une phrase. Si vous n'y arrives pas, votre public ne la retiendra pas. Tout le reste de l'intervention sert cette idée.",
+          "keyPoints": ["Une intervention = un message principal", "Écrivez votre phrase clé avant vos diapositives", "Supprime tout ce qui ne la sert pas"]
         },
         {
           "title": "Le plan en 3 parties",
-          "content": "Le cerveau retient bien les listes de trois. Structure en trois idées, annonce-les au début, résume-les à la fin. Exemples de plans : problème / solution / bénéfice, hier / aujourd'hui / demain, constat / causes / propositions.",
+          "content": "Le cerveau retient bien les listes de trois. Structurez en trois idées, annonce-les au début, résume-les à la fin. Exemples de plans : problème / solution / bénéfice, hier / aujourd'hui / demain, constat / causes / propositions.",
           "keyPoints": ["Annoncer le plan rassure le public", "Des transitions explicites : « Deuxième point… »", "Conclure en rappelant les 3 idées et un appel à l'action"]
         },
         {
           "title": "Accroche et chute",
-          "content": "Commence par une question, un chiffre frappant, une courte anecdote ou une image ; jamais par « Bonjour, je vais vous parler de… ». Termine par une phrase forte qui dit au public quoi faire ou quoi retenir.",
-          "keyPoints": ["L'accroche dure 10 à 20 secondes", "La dernière phrase est celle qu'on retient", "Prépare l'accroche et la chute mot à mot"]
+          "content": "Commencez par une question, un chiffre frappant, une courte anecdote ou une image ; jamais par « Bonjour, je vais vous parler de… ». Termine par une phrase forte qui dit au public quoi faire ou quoi retenir.",
+          "keyPoints": ["L'accroche dure 10 à 20 secondes", "La dernière phrase est celle qu'on retient", "Préparez l'accroche et la chute mot à mot"]
         }
       ],
-      "method": { "name": "Le plan Problème – Solution – Bénéfice", "steps": ["Problème : de quelle difficulté concrète parle-t-on ?", "Solution : que proposes-tu, simplement ?", "Bénéfice : qu'est-ce que ça change pour le public ?", "Appel à l'action : que doit faire le public maintenant ?"] },
-      "exercise": { "title": "Mon exposé en une page", "instructions": ["Choisis un sujet que tu dois présenter (cours, projet, association)", "Écris ta phrase clé", "Construis le plan en 3 parties avec une accroche et une chute", "Chronomètre : 3 minutes maximum"], "deliverable": "Un plan d'une page et un enregistrement audio de 3 minutes" }
+      "method": { "name": "Le plan Problème – Solution – Bénéfice", "steps": ["Problème : de quelle difficulté concrète parle-t-on ?", "Solution : que proposez-vous, simplement ?", "Bénéfice : qu'est-ce que ça change pour le public ?", "Appel à l'action : que doit faire le public maintenant ?"] },
+      "exercise": { "title": "Mon exposé en une page", "instructions": ["Choisissez un sujet que vous devez présenter (cours, projet, association)", "Écrivez votre phrase clé", "Construisez le plan en 3 parties avec une accroche et une chute", "Chronomètre : 3 minutes maximum"], "deliverable": "Un plan d'une page et un enregistrement audio de 3 minutes" }
     },
     {
       "title": "Raconter des histoires",
@@ -90,11 +90,11 @@
         {
           "title": "La structure Situation – Complication – Résolution",
           "content": "Situation : où et quand, qui. Complication : ce qui se passe mal ou ce qui est en jeu. Résolution : ce qui a été fait et ce qu'on en retient. Cette structure simple fonctionne pour un pitch, un entretien ou une conférence.",
-          "keyPoints": ["Des détails sensoriels rendent la scène vivante", "Le public doit pouvoir s'identifier", "Relier l'histoire à ton idée centrale"]
+          "keyPoints": ["Des détails sensoriels rendent la scène vivante", "Le public doit pouvoir s'identifier", "Relier l'histoire à votre idée centrale"]
         }
       ],
-      "method": { "name": "Banque d'histoires personnelles", "steps": ["Note 5 moments où tu as relevé un défi", "Pour chacun : situation, complication, résolution, leçon", "Associe chaque histoire à une compétence (persévérance, créativité…)", "Entraîne-toi à les raconter en moins d'une minute"] },
-      "exercise": { "title": "L'histoire qui illustre", "instructions": ["Reprends ton exposé de la semaine précédente", "Ajoute une histoire de 45 secondes au début ou au milieu", "Teste-la devant deux personnes et demande ce qu'elles ont retenu"], "deliverable": "Ta banque de 5 histoires rédigées" }
+      "method": { "name": "Banque d'histoires personnelles", "steps": ["Notez 5 moments où vous avez relevé un défi", "Pour chacun : situation, complication, résolution, leçon", "Associez chaque histoire à une compétence (persévérance, créativité…)", "Entraînez-vous à les raconter en moins d'une minute"] },
+      "exercise": { "title": "L'histoire qui illustre", "instructions": ["Reprenez votre exposé de la semaine précédente", "Ajoutez une histoire de 45 secondes au début ou au milieu", "Testez-la devant deux personnes et demande ce qu'elles ont retenu"], "deliverable": "Votre banque de 5 histoires rédigées" }
     },
     {
       "title": "Voix, gestes et supports",
@@ -103,22 +103,22 @@
       "lessons": [
         {
           "title": "La voix : débit, volume, silences",
-          "content": "Le stress fait parler vite et bas. Ralentis volontairement, articule, et ose le silence : une pause de deux secondes après une idée importante lui donne du poids. Varie le ton pour éviter la monotonie.",
+          "content": "Le stress fait parler vite et bas. Ralentis volontairement, articulez, et osez le silence : une pause de deux secondes après une idée importante lui donne du poids. Variez le ton pour éviter la monotonie.",
           "keyPoints": ["Viser environ 130 à 150 mots par minute", "Remplacer les « euh » par un silence", "Parler pour la dernière rangée"]
         },
         {
           "title": "Des gestes qui accompagnent",
-          "content": "Des gestes ouverts, au-dessus de la taille, renforcent le message. Évite de croiser les bras, de jouer avec un stylo ou de garder les mains dans les poches.",
+          "content": "Des gestes ouverts, au-dessus de la taille, renforcent le message. Évitez de croiser les bras, de jouer avec un stylo ou de garder les mains dans les poches.",
           "keyPoints": ["Mains visibles et ouvertes", "Un geste pour souligner un chiffre ou une énumération", "Le visage exprime l'émotion du message"]
         },
         {
           "title": "Des diapositives épurées",
           "content": "Une diapositive n'est pas un document à lire. Une idée par diapositive, peu de texte, des images ou un chiffre en grand. Si la salle lit, elle n'écoute plus.",
-          "keyPoints": ["Règle : une idée, une diapositive", "Taille de police lisible depuis le fond", "Tes notes sont pour toi, pas pour l'écran"]
+          "keyPoints": ["Règle : une idée, une diapositive", "Taille de police lisible depuis le fond", "Vos notes sont pour vous, pas pour l'écran"]
         }
       ],
       "method": { "name": "Check-list d'une diapositive", "steps": ["Peut-on la comprendre en 5 secondes ?", "Y a-t-il moins de 20 mots ?", "L'image ou le chiffre sert-il le message ?", "Le titre dit-il la conclusion (et non le thème) ?"] },
-      "exercise": { "title": "Refaire 3 diapositives", "instructions": ["Prends une présentation existante (cours, exposé)", "Refais 3 diapositives en appliquant la check-list", "Présente-les en 2 minutes en travaillant les silences"], "deliverable": "Les diapositives avant / après" }
+      "exercise": { "title": "Refaire 3 diapositives", "instructions": ["Prenez une présentation existante (cours, exposé)", "Refaites 3 diapositives en appliquant la check-list", "Présente-les en 2 minutes en travaillant les silences"], "deliverable": "Les diapositives avant / après" }
     },
     {
       "title": "Convaincre et répondre aux questions",
@@ -127,17 +127,17 @@
       "lessons": [
         {
           "title": "Le pitch de 90 secondes",
-          "content": "Qui tu es, le problème que tu résous, ta solution, ce qui te distingue, ce que tu demandes. Un bon pitch se termine par une demande claire : un rendez-vous, un stage, un financement, un partenariat.",
+          "content": "Qui vous êtes, le problème que vous résous, votre solution, ce qui vous distingue, ce que vous demandez. Un bon pitch se termine par une demande claire : un rendez-vous, un stage, un financement, un partenariat.",
           "keyPoints": ["Tester le pitch à voix haute au moins 10 fois", "Adapter à l'interlocuteur (jury, recruteur, financeur)", "Finir par une demande précise"]
         },
         {
           "title": "Gérer les questions et les objections",
-          "content": "Écoute la question jusqu'au bout, remercie, reformule pour vérifier que tu as compris, réponds brièvement, puis vérifie que la réponse convient. Si tu ne sais pas, dis-le et propose de revenir vers la personne : c'est une marque de crédibilité.",
+          "content": "Écoutez la question jusqu'au bout, remerciez, reformulez pour vérifier que vous avez compris, répondez brièvement, puis vérifiez que la réponse convient. Si vous ne savez pas, dites-le et proposez de revenir vers la personne : c'est une marque de crédibilité.",
           "keyPoints": ["Reformuler fait gagner du temps de réflexion", "Ne jamais attaquer la personne qui objecte", "Préparer à l'avance les 5 questions les plus probables"]
         }
       ],
       "method": { "name": "Méthode ERRV pour répondre", "steps": ["Écouter sans interrompre", "Reformuler la question", "Répondre en 3 phrases maximum", "Vérifier : « Est-ce que cela répond à votre question ? »"] },
-      "exercise": { "title": "Grand oral devant le groupe", "instructions": ["Présente ton projet en 3 minutes", "Le groupe pose 3 questions, dont une difficile", "Débriefing filmé : points forts, un axe de progrès"], "deliverable": "Vidéo du grand oral et plan de progrès personnel" }
+      "exercise": { "title": "Grand oral devant le groupe", "instructions": ["Présentez votre projet en 3 minutes", "Le groupe pose 3 questions, dont une difficile", "Débriefing filmé : points forts, un axe de progrès"], "deliverable": "Vidéo du grand oral et plan de progrès personnel" }
     }
   ],
   "toolkit": [
@@ -169,15 +169,15 @@
     { "q": "Par quoi doit se terminer un pitch ?", "options": ["Un remerciement", "Une demande claire (rendez-vous, stage, financement)", "Un résumé de son CV"], "answer": 1, "explanation": "Un pitch sert à obtenir quelque chose : il doit finir par une demande précise." }
   ],
   "actionPlan": [
-    { "period": "Jours 1 à 7", "action": "Filme ta présentation de 60 secondes et applique le rituel anti-trac chaque jour." },
-    { "period": "Jours 8 à 14", "action": "Rédige ta banque de 5 histoires et ton pitch de 90 secondes." },
-    { "period": "Jours 15 à 21", "action": "Prends la parole au moins une fois (cours, réunion, association, forum du club)." },
-    { "period": "Jours 22 à 30", "action": "Présente un sujet de 3 minutes devant un petit groupe et recueille deux retours." }
+    { "period": "Jours 1 à 7", "action": "Filmez votre présentation de 60 secondes et appliquez le rituel anti-trac chaque jour." },
+    { "period": "Jours 8 à 14", "action": "Rédigez votre banque de 5 histoires et votre pitch de 90 secondes." },
+    { "period": "Jours 15 à 21", "action": "Prenez la parole au moins une fois (cours, réunion, association, forum du club)." },
+    { "period": "Jours 22 à 30", "action": "Présentez un sujet de 3 minutes devant un petit groupe et recueille deux retours." }
   ],
   "resources": [
-    { "type": "Vidéos", "title": "Conférences TED et TEDx", "org": "TED", "url": "https://www.ted.com/talks", "free": true, "note": "Observe les accroches et les conclusions des orateurs." },
+    { "type": "Vidéos", "title": "Conférences TED et TEDx", "org": "TED", "url": "https://www.ted.com/talks", "free": true, "note": "Observez les accroches et les conclusions des orateurs." },
     { "type": "Livre", "title": "Talk Like TED (Parler comme TED)", "org": "Carmine Gallo", "free": false, "note": "Les techniques des meilleures conférences analysées." },
-    { "type": "Pratique", "title": "Forum et ateliers du club", "org": "Le Monde du Travail", "url": "forum.html", "free": true, "note": "Pose tes questions et entraîne-toi avec la communauté." }
+    { "type": "Pratique", "title": "Forum et ateliers du club", "org": "Le Monde du Travail", "url": "forum.html", "free": true, "note": "Posez vos questions et entraînez-vous avec la communauté." }
   ],
   "sources": [
     { "title": "The Future of Jobs Report 2025", "org": "Forum économique mondial", "year": 2025, "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/" },
@@ -186,6 +186,6 @@
   "relatedJobs": ["attache-de-presse", "charge-de-communication", "journaliste", "formateur-professionnel-adultes", "directeur-de-la-communication"],
   "faq": [
     { "q": "Je suis très timide, est-ce pour moi ?", "a": "Oui. La formation avance par petites étapes, en petit groupe, et le trac se travaille comme une compétence." },
-    { "q": "Faut-il un ordinateur ?", "a": "Un téléphone suffit pour te filmer et t'entraîner. Les ateliers fournissent le reste." }
+    { "q": "Faut-il un ordinateur ?", "a": "Un téléphone suffit pour vous filmer et vous entraîner. Les ateliers fournissent le reste." }
   ]
 }

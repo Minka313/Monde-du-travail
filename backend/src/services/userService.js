@@ -260,7 +260,7 @@ class UserService {
     if (!['VISITOR', 'MEMBER'].includes(user.role)) {
       throw new ForbiddenError('Ce compte a un rôle d\'administration : son rôle se gère depuis « Rôles »');
     }
-    if (user.id === requesterId) throw new ForbiddenError('Tu ne peux pas changer ton propre rôle');
+    if (user.id === requesterId) throw new ForbiddenError('Vous ne pouvez pas changer votre propre rôle');
 
     const target = isMember ? 'MEMBER' : 'VISITOR';
     if (!isMember) {

@@ -61,7 +61,7 @@ class OutcomeService {
   }
 
   /**
-   * Relance (passage horaire) : « Alors, ta candidature ? » une seule fois par personne et par annonce,
+   * Relance (passage horaire) : « Alors, votre candidature ? » une seule fois par personne et par annonce,
    * à ceux qui suivaient l'annonce en favori et n'ont encore rien déclaré.
    */
   static async sendFollowUps(now = new Date()) {
@@ -84,8 +84,8 @@ class OutcomeService {
         await NotificationService.createNotification({
           userId: r.userId,
           type: 'SYSTEM',
-          title: '🎯 Alors, ta candidature ?',
-          message: `Tu suivais « ${r.title} ». Dis-nous où tu en es : ça nous aide à savoir ce que le club t'apporte, et ça reste privé.`,
+          title: '🎯 Alors, votre candidature ?',
+          message: `Vous suiviez « ${r.title} ». Dites-nous où vous en êtes : ça nous aide à savoir ce que le club vous apporte, et ça reste privé.`,
           url: `/ressource?slug=${encodeURIComponent(r.slug || r.opportunityId)}#outcome`,
           dedupeKey: `outcome-followup:${r.userId}:${r.opportunityId}`,
         });

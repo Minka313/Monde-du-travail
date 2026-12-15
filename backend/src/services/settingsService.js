@@ -9,7 +9,7 @@ const DEFAULT_SETTINGS = [
   { key: 'platform.maintenanceMessage', value: 'Notre équipe effectue actuellement une mise à niveau technique programmée pour optimiser la plateforme. Nous serons de retour très rapidement !', category: 'plateforme', label: 'Message public de maintenance', isSensitive: false },
   { key: 'platform.maintenanceEstimatedReturn', value: 'Bientôt de retour', category: 'plateforme', label: 'Heure de retour estimée (ex: Aujourd\'hui à 15h00 GMT)', isSensitive: false },
   { key: 'platform.allowRegistrations', value: 'true', category: 'membres', label: 'Inscriptions ouvertes (demandes d\'adhésion depuis le site)', isSensitive: true },
-  { key: 'formations.closedMessage', value: "Aucune session n'est prévue pour le moment. Laisse ton adresse e-mail : tu seras prévenu(e) dès que les inscriptions rouvriront.", category: 'membres', label: 'Message affiché sur la page Formations quand les inscriptions sont fermées', isSensitive: false },
+  { key: 'formations.closedMessage', value: "Aucune session n'est prévue pour le moment. Laissez votre adresse e-mail : vous serez prévenu(e) dès que les inscriptions rouvriront.", category: 'membres', label: 'Message affiché sur la page Formations quand les inscriptions sont fermées', isSensitive: false },
   { key: 'formations.registrationsOpen', value: 'true', category: 'membres', label: 'Inscriptions aux formations ouvertes (interrupteur général ; chaque formation a aussi le sien)', isSensitive: false },
   {
     key: 'home.featured_monthly',

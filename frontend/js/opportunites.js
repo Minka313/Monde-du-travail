@@ -20,9 +20,9 @@
   ];
   const WITHIN = [['', 'Peu importe'], ['7', 'Dans 7 jours'], ['30', 'Dans 30 jours'], ['90', 'Dans 3 mois']];
   const GROUPS = [
-    { key: 'OPEN', title: 'Candidatures ouvertes', icon: '🟢', hint: 'Dépose ton dossier avant la date limite.' },
-    { key: 'SOON', title: 'Ouvrent bientôt', icon: '🔵', hint: 'Les dates sont annoncées : prépare ton dossier dès maintenant.' },
-    { key: 'NEXT', title: 'Prochaine session attendue', icon: '🔁', hint: "La dernière session est passée : voici le calendrier habituel pour t'organiser." },
+    { key: 'OPEN', title: 'Candidatures ouvertes', icon: '🟢', hint: 'Dépose votre dossier avant la date limite.' },
+    { key: 'SOON', title: 'Ouvrent bientôt', icon: '🔵', hint: 'Les dates sont annoncées : préparez votre dossier dès maintenant.' },
+    { key: 'NEXT', title: 'Prochaine session attendue', icon: '🔁', hint: "La dernière session est passée : voici le calendrier habituel pour vous organiser." },
     { key: 'REFERENCE', title: 'Guides et documents', icon: '📘', hint: 'À consulter à tout moment : sources vérifiées par le club.' },
     { key: 'CLOSED', title: 'Clôturées et résultats', icon: '⚪', hint: 'Pour information et pour préparer la session suivante.' },
   ];
@@ -306,7 +306,7 @@
     });
     const waiting = results.filter((o) => o.nextSession || (O.isActive(o) && !O.events(o).length));
     return `
-      <p class="opp-calendar-note">Toutes les dates à venir des annonces filtrées, sur les 12 prochains mois. Ajoute une fiche à ton agenda depuis sa page (bouton « Ajouter à mon agenda »).</p>
+      <p class="opp-calendar-note">Toutes les dates à venir des annonces filtrées, sur les 12 prochains mois. Ajoutez une fiche à votre agenda depuis sa page (bouton « Ajouter à mon agenda »).</p>
       ${months.size ? [...months.entries()].map(([key, entries]) => `
         <section class="opp-month">
           <h2>${esc(O.toDate(`${key}-01`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' }))}</h2>
@@ -316,7 +316,7 @@
       ${waiting.length ? `
         <section class="opp-month opp-month--waiting">
           <h2>🔁 Dates pas encore publiées</h2>
-          <p class="opp-calendar-note">La session précédente est passée ou le calendrier n'est pas encore annoncé. Période habituelle, pour t'organiser :</p>
+          <p class="opp-calendar-note">La session précédente est passée ou le calendrier n'est pas encore annoncé. Période habituelle, pour vous organiser :</p>
           <ul class="opp-waiting">${waiting
             .map((o) => [O.expectedNext(o), o])
             .sort((a, b) => (a[0] ? a[0].date : '9999').localeCompare(b[0] ? b[0].date : '9999'))
@@ -342,7 +342,7 @@
           <span class="opp-empty-icon" aria-hidden="true">🔎</span>
           ${total === 0
             ? "<strong>Aucune annonce pour le moment.</strong><br>L'équipe du club publie ici les concours, bourses et admissions dès qu'ils sont vérifiés."
-            : `<strong>Aucune annonce ne correspond à ces filtres.</strong><br>${state.filters.favorites ? 'Ajoute des annonces à tes favoris avec l\'étoile ☆.' : 'Retire un filtre ou choisis le statut « Toutes ».'}
+            : `<strong>Aucune annonce ne correspond à ces filtres.</strong><br>${state.filters.favorites ? 'Ajoutez des annonces à vos favoris avec l\'étoile ☆.' : 'Retire un filtre ou choisissez le statut « Toutes ».'}
                <div style="margin-top:1rem;"><button type="button" class="btn btn-outline btn-sm" data-reset>Réinitialiser les filtres</button></div>`}
         </div>`;
       return;
@@ -578,7 +578,7 @@
       els.results.innerHTML = `
         <div class="opp-empty">
           <span class="opp-empty-icon" aria-hidden="true">⚠️</span>
-          <strong>Impossible de charger les annonces pour le moment.</strong><br>Vérifie ta connexion puis recharge la page.
+          <strong>Impossible de charger les annonces pour le moment.</strong><br>Vérifiez votre connexion puis recharge la page.
         </div>`;
       return;
     }

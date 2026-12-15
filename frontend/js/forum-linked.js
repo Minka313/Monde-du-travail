@@ -71,7 +71,7 @@
         ? 'Impossible de charger les discussions pour le moment.'
         : data.total
         ? `${data.total} discussion${data.total > 1 ? 's' : ''} sur le forum du club. Les mentors et les membres y répondent.`
-        : `Une question sur ${esc(label.what)} ? Pose-la sur le forum : les mentors et les membres du club te répondent.`}</p>
+        : `Une question sur ${esc(label.what)} ? Posez-la sur le forum : les mentors et les membres du club vous répondent.`}</p>
       ${list}
       <div class="forum-linked-actions">
         <a class="btn btn-primary" href="${esc(askUrl(ctx))}">Poser une question sur ${esc(label.what)}</a>

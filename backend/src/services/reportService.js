@@ -778,7 +778,7 @@ class ReportService {
     });
     const when = request.dueAt.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
     await notify(position.assignments.map((a) => a.userId), {
-      title: `📄 La Présidence te demande un rapport : ${position.title}`,
+      title: `📄 La Présidence vous demande un rapport : ${position.title}`,
       message: `${periodKey ? `Période : ${parsePeriod(periodKey).label}. ` : ''}À remettre avant le ${when}.${note ? ` « ${note} »` : ''}`.slice(0, 250),
       url: '/bureau.html',
       dedupeKey: `report-request:${request.id}`,

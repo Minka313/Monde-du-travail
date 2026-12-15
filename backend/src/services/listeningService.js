@@ -48,8 +48,8 @@ async function notify(userIds, payload) {
 
 function cleanBody(value) {
   const text = String(value || '').trim();
-  if (text.length < MIN_LENGTH) throw new BadRequestError(`Écris au moins ${MIN_LENGTH} caractères pour que nous puissions te répondre.`);
-  if (text.length > MAX_LENGTH) throw new BadRequestError(`Ton message est trop long (${MAX_LENGTH} caractères maximum).`);
+  if (text.length < MIN_LENGTH) throw new BadRequestError(`Écrivez au moins ${MIN_LENGTH} caractères pour que nous puissions vous répondre.`);
+  if (text.length > MAX_LENGTH) throw new BadRequestError(`Votre message est trop long (${MAX_LENGTH} caractères maximum).`);
   return text;
 }
 
@@ -80,14 +80,14 @@ class ListeningService {
   static get TOPICS() { return TOPICS; }
 
   static async createThread(user, { topic, message }) {
-    if (!TOPICS[topic]) throw new BadRequestError('Choisis un sujet dans la liste.');
+    if (!TOPICS[topic]) throw new BadRequestError('Choisissez un sujet dans la liste.');
     const body = cleanBody(message);
     const [open, recent] = await Promise.all([
       prisma.listeningThread.count({ where: { userId: user.id, status: { in: ['OPEN', 'ANSWERED'] } } }),
       prisma.listeningThread.count({ where: { userId: user.id, createdAt: { gte: day() } } }),
     ]);
-    if (open >= MAX_OPEN_THREADS) throw new BadRequestError(`Tu as déjà ${MAX_OPEN_THREADS} conversations en cours : poursuis l'une d'elles ou attends la réponse du club.`);
-    if (recent >= MAX_NEW_THREADS_PER_DAY) throw new BadRequestError('Tu as écrit plusieurs fois aujourd\'hui : réessaie demain, nous te répondrons dès que possible.');
+    if (open >= MAX_OPEN_THREADS) throw new BadRequestError(`Vous avez déjà ${MAX_OPEN_THREADS} conversations en cours : poursuivez l'une d'elles ou attendez la réponse du club.`);
+    if (recent >= MAX_NEW_THREADS_PER_DAY) throw new BadRequestError('Vous avez écrit plusieurs fois aujourd\'hui : réessaie demain, nous vous répondrons dès que possible.');
 
     const thread = await prisma.listeningThread.create({
       data: { userId: user.id, topic, status: 'OPEN', messages: { create: { authorId: user.id, fromStaff: false, body } } },
@@ -137,13 +137,13 @@ class ListeningService {
     const staff = isPresident(user);
     if (!staff && thread.userId !== user.id) throw new ForbiddenError('Cette conversation est privée');
     const today = await prisma.listeningMessage.count({ where: { threadId: id, authorId: user.id, createdAt: { gte: day() } } });
-    if (!staff && today >= MAX_MESSAGES_PER_THREAD_PER_DAY) throw new BadRequestError('Tu as beaucoup écrit aujourd\'hui : laisse-nous le temps de te répondre.');
+    if (!staff && today >= MAX_MESSAGES_PER_THREAD_PER_DAY) throw new BadRequestError('Vous avez beaucoup écrit aujourd\'hui : laissez-nous le temps de vous répondre.');
 
     const created = await prisma.listeningMessage.create({ data: { threadId: id, authorId: user.id, fromStaff: staff, body } });
     // Réponse du club : « répondu » ; nouveau message du jeune : de nouveau « en attente » (même si la conversation était close)
     await prisma.listeningThread.update({ where: { id }, data: { status: staff ? 'ANSWERED' : 'OPEN', lastMessageAt: new Date() } });
     if (staff) {
-      await notify([thread.userId], { title: '💬 Le club t\'a répondu', message: body.slice(0, 140), url: '/profile.html#ecoute' });
+      await notify([thread.userId], { title: '💬 Le club vous a répondu', message: body.slice(0, 140), url: '/profile.html#ecoute' });
       await AuditService.log({ userId: user.id, action: 'listening.reply', module: 'ecoute', resource: 'ListeningThread', resourceId: id, metadata: { topic: thread.topic } }).catch(() => {});
     } else {
       await notify(await presidentIds(), { title: '💬 Nouveau message d\'un jeune', message: `${fullName(thread.user)} · ${TOPICS[thread.topic] || thread.topic}`, url: '/admin-frontend/#ecoute' });

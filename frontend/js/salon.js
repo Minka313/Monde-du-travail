@@ -161,7 +161,7 @@
             <legend>Qui peut y accéder ?</legend>
             <label class="sl-kind"><input type="radio" name="kind" value="open" checked><span><strong>Tous les adhérents</strong><small>Tout le monde lit et écrit.</small></span></label>
             <label class="sl-kind"><input type="radio" name="kind" value="news"><span><strong>Annonces du bureau</strong><small>Tous lisent, seul le bureau écrit.</small></span></label>
-            <label class="sl-kind"><input type="radio" name="kind" value="private"><span><strong>🔒 Groupe privé</strong><small>Invisible pour les autres : seules les personnes que tu choisis y accèdent.</small></span></label>
+            <label class="sl-kind"><input type="radio" name="kind" value="private"><span><strong>🔒 Groupe privé</strong><small>Invisible pour les autres : seules les personnes que vous choisissez y accèdent.</small></span></label>
           </fieldset>
           <div id="slPickBox" hidden></div>
           <div class="sl-modal-actions"><button type="button" class="btn btn-outline" data-close>Annuler</button><button type="submit" class="btn btn-primary">Créer le salon</button></div>
@@ -178,7 +178,7 @@
         if (String(f.get('description')).trim()) payload.description = String(f.get('description')).trim();
         if (kind === 'private') {
           payload.memberIds = pick.ids();
-          if (!payload.memberIds.length) { toast('Choisis au moins une personne pour le groupe privé', 'error'); return; }
+          if (!payload.memberIds.length) { toast('Choisissez au moins une personne pour le groupe privé', 'error'); return; }
         }
         try {
           const { data } = await api('/channels', json('POST', payload));
@@ -200,7 +200,7 @@
       // Les membres déjà dans le groupe restent proposés même s'ils ne sont plus dans la liste (ex. compte désactivé)
       const known = new Set(candidates.map((c) => c.id));
       current.forEach((m) => { if (!known.has(m.id)) candidates.push(m); });
-      const overlay = modal(`<h3>Membres de « ${esc(channel.name)} »</h3><p class="sl-hint">Coche les personnes qui ont accès à ce groupe. Celles que tu retires ne le voient plus ; leurs messages restent.</p><div id="slPickBox"></div><div class="sl-modal-actions"><button type="button" class="btn btn-outline" data-close>Annuler</button><button type="button" class="btn btn-primary" id="slSaveMembers">Enregistrer</button></div>`, 'Membres du groupe');
+      const overlay = modal(`<h3>Membres de « ${esc(channel.name)} »</h3><p class="sl-hint">Coche les personnes qui ont accès à ce groupe. Celles que vous retirez ne le voient plus ; leurs messages restent.</p><div id="slPickBox"></div><div class="sl-modal-actions"><button type="button" class="btn btn-outline" data-close>Annuler</button><button type="button" class="btn btn-primary" id="slSaveMembers">Enregistrer</button></div>`, 'Membres du groupe');
       const pick = picker(overlay.querySelector('#slPickBox'), candidates, current.map((m) => m.id));
       overlay.querySelector('#slSaveMembers').addEventListener('click', async () => {
         const ids = pick.ids();
@@ -269,7 +269,7 @@
         await api(`/channels/${encodeURIComponent(c.id)}/mute`, json('POST', { muted: !c.muted }));
         c.muted = !c.muted;
         renderHead();
-        toast(c.muted ? 'Notifications coupées pour ce salon (les @mentions te sont toujours signalées)' : 'Notifications réactivées');
+        toast(c.muted ? 'Notifications coupées pour ce salon (les @mentions vous sont toujours signalées)' : 'Notifications réactivées');
       } catch (error) { toast(error.message, 'error'); }
     }
 
@@ -363,7 +363,7 @@
       const el = root.querySelector('#slScroll');
       if (!el) return;
       if (!state.messages.length) {
-        el.innerHTML = `<div class="sl-empty"><div>${esc(state.current.icon)}</div><strong>Aucun message pour l'instant</strong><p>${state.current.canPost ? 'Lance la conversation, présente-toi, pose une question.' : 'Le bureau y publiera les informations du club.'}</p></div>`;
+        el.innerHTML = `<div class="sl-empty"><div>${esc(state.current.icon)}</div><strong>Aucun message pour l'instant</strong><p>${state.current.canPost ? 'Lancez la conversation, présentez-vous, posez une question.' : 'Le bureau y publiera les informations du club.'}</p></div>`;
         return;
       }
       let html = state.hasMore ? '<button type="button" class="sl-older" id="slOlder">Voir les messages précédents</button>' : '';
@@ -409,11 +409,11 @@
         renderComposer();
         root.querySelector('#slInput')?.focus({ preventScroll: true });
       } else if (action === 'edit') {
-        const text = prompt('Modifier ton message :', message.body);
+        const text = prompt('Modifier votre message :', message.body);
         if (text === null || !text.trim() || text.trim() === message.body) return;
         try { const { data } = await api(`/messages/${encodeURIComponent(id)}`, json('PATCH', { body: text })); mergeMessages([data]); } catch (error) { toast(error.message, 'error'); }
       } else if (action === 'delete') {
-        if (!confirm(message.mine ? 'Supprimer ton message ?' : `Retirer ce message de ${message.author.name} ?`)) return;
+        if (!confirm(message.mine ? 'Supprimer votre message ?' : `Retirer ce message de ${message.author.name} ?`)) return;
         try { await api(`/messages/${encodeURIComponent(id)}`, { method: 'DELETE' }); mergeMessages([{ ...message, deleted: true, body: '', canEdit: false, canDelete: false }]); } catch (error) { toast(error.message, 'error'); }
       }
     }
@@ -424,7 +424,7 @@
       const box = root.querySelector('#slComposer');
       if (!box || !state.current) return;
       if (!state.current.canPost) {
-        box.innerHTML = '<p class="sl-readonly">🔔 Ce salon est réservé aux annonces du bureau. Tu peux le lire, pas y écrire.</p>';
+        box.innerHTML = '<p class="sl-readonly">🔔 Ce salon est réservé aux annonces du bureau. Vous pouvez le lire, pas y écrire.</p>';
         return;
       }
       const draft = box.querySelector('#slInput')?.value || '';
@@ -432,13 +432,13 @@
         <div class="sl-pending" id="slPending"></div>
         <div class="sl-mention-box" id="slMentionBox" hidden role="listbox" aria-label="Mentionner un adhérent"></div>
         <form class="sl-form" id="slForm">
-          <label class="sl-sr" for="slInput">Ton message</label>
+          <label class="sl-sr" for="slInput">Votre message</label>
           <button type="button" class="sl-attach" id="slAttach" title="Joindre une image ou un PDF (4 Mo max, les photos sont réduites automatiquement)" aria-label="Joindre un fichier">📎</button>
           <input type="file" id="slFile" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" multiple hidden>
-          <textarea id="slInput" rows="1" maxlength="2000" placeholder="Écris un message pour ${esc(state.current.name)}…" autocomplete="off"></textarea>
+          <textarea id="slInput" rows="1" maxlength="2000" placeholder="Écrivez un message pour ${esc(state.current.name)}…" autocomplete="off"></textarea>
           <button type="submit" class="sl-send" id="slSend" aria-label="Envoyer">Envoyer</button>
         </form>
-        <p class="sl-tip">Entrée pour envoyer · Maj + Entrée pour aller à la ligne · @ pour mentionner quelqu'un. Reste respectueux : le bureau peut retirer un message.</p>`;
+        <p class="sl-tip">Entrée pour envoyer · Maj + Entrée pour aller à la ligne · @ pour mentionner quelqu'un. Restez respectueux : le bureau peut retirer un message.</p>`;
       const input = box.querySelector('#slInput');
       input.value = draft;
       const grow = () => { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 160)}px`; };
@@ -488,7 +488,7 @@
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Image illisible'))), 'image/jpeg', 0.82);
         };
-        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(`« ${file.name} » : format d'image non pris en charge (envoie plutôt un JPEG ou un PNG)`)); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(`« ${file.name} » : format d'image non pris en charge (envoyez plutôt un JPEG ou un PNG)`)); };
         img.src = url;
       });
     }
@@ -520,7 +520,7 @@
           const { data } = await api('/upload', { method: 'POST', body: form });
           state.files.push(data);
         } catch (error) {
-          toast(error.message || 'Fichier non envoyé : vérifie ta connexion et réessaie', 'error');
+          toast(error.message || 'Fichier non envoyé : vérifiez votre connexion et réessaie', 'error');
         }
         state.uploading -= 1;
         renderPending();
@@ -580,7 +580,7 @@
     async function send(event) {
       event.preventDefault();
       if (state.sending) return;
-      if (state.uploading) { toast('Patiente : un fichier est en cours d\'envoi', 'error'); return; }
+      if (state.uploading) { toast('Patientez : un fichier est en cours d\'envoi', 'error'); return; }
       const input = root.querySelector('#slInput');
       const body = input.value.trim();
       if (!body && !state.files.length) return;

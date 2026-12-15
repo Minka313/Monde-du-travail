@@ -1076,7 +1076,7 @@
         ? topics.slice(0, 3).map((t) => {
           const replies = t.replyCount ?? t._count?.replies ?? 0;
           const author = t.author ? `${t.author.firstName || ''} ${t.author.lastName ? t.author.lastName[0] + '.' : ''}`.trim() : 'Membre';
-          const snippet = t.content ? `${escapeHtml(t.content.substring(0, 110))}${t.content.length > 110 ? '…' : ''}` : 'Rejoins la discussion pour échanger avec la communauté.';
+          const snippet = t.content ? `${escapeHtml(t.content.substring(0, 110))}${t.content.length > 110 ? '…' : ''}` : 'Rejoignez la discussion pour échanger avec la communauté.';
           return `
               <a href="forum-topic.html?id=${encodeURIComponent(t.id)}" class="home-topic-card">
                 <div class="home-topic-top">
@@ -1092,17 +1092,17 @@
         }).join('') + (topics.length < 3 ? `
               <a href="forum-create.html" class="home-topic-card" style="align-items:center;justify-content:center;text-align:center;border-style:dashed;">
                 <div class="home-topic-top">
-                  <span class="home-topic-badge">À toi de jouer</span>
-                  <h4 class="home-topic-title">Pose la première question</h4>
-                  <p class="home-topic-snippet">Orientation, concours, premier emploi : la communauté te répond, et ta question aidera aussi ceux qui se la posent.</p>
+                  <span class="home-topic-badge">À vous de jouer</span>
+                  <h4 class="home-topic-title">Posez la première question</h4>
+                  <p class="home-topic-snippet">Orientation, concours, premier emploi : la communauté vous répond, et votre question aidera aussi ceux qui se la posent.</p>
                 </div>
                 <div class="home-topic-footer"><span class="home-topic-replies">Poser une question →</span></div>
               </a>` : '')
         : `
               <div class="home-topic-card" style="grid-column:1/-1;text-align:center;align-items:center;">
                 <div class="home-topic-top">
-                  <h4 class="home-topic-title">Le forum t'attend</h4>
-                  <p class="home-topic-snippet">Pose la première question ou partage ton expérience : orientation, concours, premier emploi…</p>
+                  <h4 class="home-topic-title">Le forum vous attend</h4>
+                  <p class="home-topic-snippet">Posez la première question ou partagez votre expérience : orientation, concours, premier emploi…</p>
                 </div>
                 <a href="forum-create.html" class="btn btn-primary">Lancer une discussion</a>
               </div>`;
@@ -1119,7 +1119,7 @@
           <div class="home-topic-top">
             <span class="home-topic-badge">⭐ Membre de la semaine</span>
             <h4 class="home-topic-title">${escapeHtml(spotlight.displayName || 'Membre actif')}</h4>
-            <p class="home-topic-snippet">${escapeHtml(spotlight.displayName || 'Membre actif')} a reçu ${spotlight.endorsementsCount ?? 0} réponse${(spotlight.endorsementsCount ?? 0) > 1 ? 's' : ''} validée${(spotlight.endorsementsCount ?? 0) > 1 ? 's' : ''} cette semaine. Merci pour ton aide précieuse à la communauté !</p>
+            <p class="home-topic-snippet">${escapeHtml(spotlight.displayName || 'Membre actif')} a reçu ${spotlight.endorsementsCount ?? 0} réponse${(spotlight.endorsementsCount ?? 0) > 1 ? 's' : ''} validée${(spotlight.endorsementsCount ?? 0) > 1 ? 's' : ''} cette semaine. Merci pour votre aide précieuse à la communauté !</p>
           </div>
         `;
         forumContainer.appendChild(spotlightCard);
@@ -1362,7 +1362,7 @@
     banner.className = 'progressive-profile-banner vp-survey';
     banner.id = 'progressiveProfileBanner';
     banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-label', 'Mieux te connaître');
+    banner.setAttribute('aria-label', 'Mieux vous connaître');
     document.body.appendChild(banner);
 
     const chip = (value, label, selected, attr) => `<button type="button" class="prog-profile-chip${selected ? ' is-selected' : ''}" ${attr}="${escapeHtml(value)}" aria-pressed="${selected}">${label}</button>`;
@@ -1378,16 +1378,16 @@
       const foot = '<p class="vp-note">🔒 Anonyme et facultatif : sert à adapter le site et à mieux comprendre nos visiteurs.</p>';
       if (n === 1) {
         banner.innerHTML = `${head}
-          <h3 class="prog-profile-title">Pour t'orienter au mieux, tu es…</h3>
+          <h3 class="prog-profile-title">Pour vous orienter au mieux, vous êtes…</h3>
           <div class="prog-profile-chips vp-chips">${SURVEY_OPTIONS.statuses.map(([v, e]) => chip(v, `<span class="chip-emoji">${e}</span><span>${escapeHtml(v)}</span>`, answers.status === v, 'data-status')).join('')}</div>${foot}`;
       } else if (n === 2) {
         banner.innerHTML = `${head}
-          <h3 class="prog-profile-title">Ton niveau d'études actuel</h3>
+          <h3 class="prog-profile-title">Votre niveau d'études actuel</h3>
           <div class="prog-profile-chips vp-chips">${SURVEY_OPTIONS.levels.map((v) => chip(v, escapeHtml(v), answers.educationLevel === v, 'data-level')).join('')}</div>
           <div class="vp-actions"><button type="button" class="vp-link" data-vp="back1">← Retour</button><button type="button" class="vp-link" data-vp="skip2">Passer</button></div>${foot}`;
       } else {
         banner.innerHTML = `${head}
-          <h3 class="prog-profile-title">Ce qui t'intéresse <small>(3 au maximum)</small></h3>
+          <h3 class="prog-profile-title">Ce qui vous intéresse <small>(3 au maximum)</small></h3>
           <div class="prog-profile-chips vp-chips vp-interests">${SURVEY_OPTIONS.interests.map((v) => chip(v, escapeHtml(v), answers.interests.includes(v), 'data-interest')).join('')}</div>
           <div class="vp-actions"><button type="button" class="vp-link" data-vp="back2">← Retour</button><button type="button" class="vp-submit" data-vp="finish">Terminer</button></div>${foot}`;
       }
@@ -1397,7 +1397,7 @@
       const btn = banner.querySelector('[data-vp="finish"]');
       if (btn) btn.disabled = true;
       await persist();
-      banner.innerHTML = '<div class="prog-profile-success" style="display:flex;"><span>✨</span><span>Merci ! Le site s\'adapte désormais à ton profil.</span></div>';
+      banner.innerHTML = '<div class="prog-profile-success" style="display:flex;"><span>✨</span><span>Merci ! Le site s\'adapte désormais à votre profil.</span></div>';
       document.dispatchEvent(new CustomEvent('visitor-profile:saved', { detail: answers }));
       setTimeout(() => { banner.classList.remove('visible'); setTimeout(() => banner.remove(), 350); }, 1800);
     }

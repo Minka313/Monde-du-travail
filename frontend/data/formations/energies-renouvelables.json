@@ -86,9 +86,9 @@
       "exercise": {
         "title": "Le bilan de ma maison",
         "instructions": [
-          "Fais le bilan de consommation de ta maison ou de ta chambre",
-          "Identifie les 3 appareils qui consomment le plus",
-          "Compare avec ta facture si tu y as accès"
+          "Faites le bilan de consommation de votre maison ou de votre chambre",
+          "Identifiez les 3 appareils qui consomment le plus",
+          "Comparez avec votre facture si vous y avez accès"
         ],
         "deliverable": "Tableau de consommation journalière"
       }
@@ -139,8 +139,8 @@
         "title": "Kit solaire pour une boutique",
         "instructions": [
           "Une boutique utilise 4 ampoules de 10 W pendant 5 h, un ventilateur de 50 W pendant 6 h et un téléphone (10 Wh)",
-          "Calcule le besoin journalier",
-          "Dimensionne panneaux et batterie avec 5 h de plein soleil, 1 jour d'autonomie, batterie lithium (80 %)"
+          "Calculez le besoin journalier",
+          "Dimensionnez panneaux et batterie avec 5 h de plein soleil, 1 jour d'autonomie, batterie lithium (80 %)"
         ],
         "deliverable": "Fiche de dimensionnement commentée"
       }
@@ -190,9 +190,9 @@
       "exercise": {
         "title": "Défi -15 %",
         "instructions": [
-          "Applique un plan d'économies pendant un mois",
-          "Relève la consommation (compteur ou facture)",
-          "Calcule l'économie obtenue"
+          "Appliquez un plan d'économies pendant un mois",
+          "Relevez la consommation (compteur ou facture)",
+          "Calculez l'économie obtenue"
         ],
         "deliverable": "Bilan avant / après"
       }
@@ -224,7 +224,7 @@
       "method": {
         "name": "Choisir sa voie",
         "steps": [
-          "Lister ce qui t'attire : terrain, calcul, vente, gestion",
+          "Lister ce qui vous attire : terrain, calcul, vente, gestion",
           "Explorer 3 fiches métiers liées",
           "Identifier la formation d'accès et sa durée",
           "Contacter un professionnel du secteur"
@@ -233,10 +233,10 @@
       "exercise": {
         "title": "Projet solaire de quartier",
         "instructions": [
-          "Choisis un lieu (case de santé, école, boutique)",
-          "Fais son bilan de consommation",
-          "Dimensionne un kit et estime son coût auprès de fournisseurs",
-          "Présente le projet en 3 minutes"
+          "Choisissez un lieu (case de santé, école, boutique)",
+          "Faites son bilan de consommation",
+          "Dimensionnez un kit et estimez son coût auprès de fournisseurs",
+          "Présentez le projet en 3 minutes"
         ],
         "deliverable": "Mini-dossier de projet solaire"
       }
@@ -323,19 +323,19 @@
   "actionPlan": [
     {
       "period": "Jours 1 à 7",
-      "action": "Fais le bilan de consommation de ta maison."
+      "action": "Faites le bilan de consommation de votre maison."
     },
     {
       "period": "Jours 8 à 14",
-      "action": "Applique 3 gestes d'économie et relève le compteur."
+      "action": "Appliquez 3 gestes d'économie et relevez le compteur."
     },
     {
       "period": "Jours 15 à 21",
-      "action": "Dimensionne un kit solaire pour un lieu que tu connais."
+      "action": "Dimensionnez un kit solaire pour un lieu que vous connaissez."
     },
     {
       "period": "Jours 22 à 30",
-      "action": "Explore 3 fiches métiers de la filière et contacte un professionnel."
+      "action": "Explorez 3 fiches métiers de la filière et contactez un professionnel."
     }
   ],
   "resources": [
@@ -352,7 +352,7 @@
       "org": "Commission européenne, Centre commun de recherche",
       "url": "https://re.jrc.ec.europa.eu/pvg_tools/fr/",
       "free": true,
-      "note": "Couvre l'Afrique : choisis ton lieu sur la carte."
+      "note": "Couvre l'Afrique : choisissez votre lieu sur la carte."
     },
     {
       "type": "Fiches métiers",
@@ -392,7 +392,7 @@
   "faq": [
     {
       "q": "Pourrai-je installer des panneaux après la formation ?",
-      "a": "Tu sauras dimensionner et comprendre une installation. Pour installer, il faut une formation technique et une habilitation électrique : la formation t'oriente vers ces parcours."
+      "a": "Vous saurez dimensionner et comprendre une installation. Pour installer, il faut une formation technique et une habilitation électrique : la formation vous oriente vers ces parcours."
     },
     {
       "q": "Faut-il être fort en physique ?",

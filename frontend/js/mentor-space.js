@@ -159,7 +159,7 @@
         <h3 style="margin:0 0 0.4rem;">⏳ Mentors acceptés, en attente de leur compte (${list.length})</h3>
         <p class="ms-hint" style="margin:0 0 0.75rem;">Ces personnes sont acceptées mais n'ont pas encore leur Espace mentor. <strong>« Créer son compte maintenant »</strong> ouvre son compte avec l'adresse e-mail de sa candidature et lui envoie un e-mail pour choisir son mot de passe : elle apparaît aussitôt dans la liste des mentors.</p>
         <ul class="ms-sessions">${list.map((m) => `<li><span><strong>${esc(m.fullName)}</strong> · ${esc(m.profession)}${m.invited ? ' · ✉️ invité' : ''}<br><em>${esc(m.email)} — ${esc(STATE[m.accountState] || m.accountState)}</em></span>
-          <span class="ms-actions"><button type="button" class="ms-btn ms-btn-primary" data-act="pending-activate" data-id="${esc(m.id)}">✅ Créer son compte maintenant</button><button type="button" class="ms-btn ms-btn-ghost" data-act="pending-copy" data-link="${esc(signup)}">📋 Copier le lien de création de compte</button><a class="ms-btn ms-btn-ghost" href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Ton Espace mentor — Le Monde du Travail')}&body=${encodeURIComponent(`Bonjour ${m.fullName},\n\nTu es accepté(e) comme mentor du club. Pour ouvrir ton Espace mentor, crée ton compte avec cette adresse e-mail (${m.email}) : ${signup}\n\nÀ bientôt !`)}">✉️ Lui écrire</a></span></li>`).join('')}</ul></section>`;
+          <span class="ms-actions"><button type="button" class="ms-btn ms-btn-primary" data-act="pending-activate" data-id="${esc(m.id)}">✅ Créer son compte maintenant</button><button type="button" class="ms-btn ms-btn-ghost" data-act="pending-copy" data-link="${esc(signup)}">📋 Copier le lien de création de compte</button><a class="ms-btn ms-btn-ghost" href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Votre Espace mentor — Le Monde du Travail')}&body=${encodeURIComponent(`Bonjour ${m.fullName},\n\nTu es accepté(e) comme mentor du club. Pour ouvrir votre Espace mentor, créez votre compte avec cette adresse e-mail (${m.email}) : ${signup}\n\nÀ bientôt !`)}">✉️ Lui écrire</a></span></li>`).join('')}</ul></section>`;
     }
 
     async function viewOverview() {
@@ -438,7 +438,7 @@
     function invitationCard(i, { highlight = false } = {}) {
       const active = i.status === 'PENDING';
       return `<article class="ms-card${highlight ? ' ms-invite-new' : ''}">
-        <div class="ms-card-head"><span class="ms-avatar">${esc((i.inviteeName || '✉')[0])}</span><div><strong>${esc(i.inviteeName || 'Invitation sans nom')}</strong><span>${i.inviteeEmail ? esc(i.inviteeEmail) : 'Lien à envoyer toi-même'}</span></div>${pill(INV_STATUS[i.status] || [i.status, 'muted'])}</div>
+        <div class="ms-card-head"><span class="ms-avatar">${esc((i.inviteeName || '✉')[0])}</span><div><strong>${esc(i.inviteeName || 'Invitation sans nom')}</strong><span>${i.inviteeEmail ? esc(i.inviteeEmail) : 'Lien à envoyer vous-même'}</span></div>${pill(INV_STATUS[i.status] || [i.status, 'muted'])}</div>
         ${active ? `<div class="ms-invite-link"><input type="text" readonly value="${esc(i.link)}" aria-label="Lien d'invitation" onclick="this.select()"></div>
           <div class="ms-actions">
             <button type="button" class="ms-btn ms-btn-primary" data-act="invitation-copy" data-id="${esc(i.id)}">📋 Copier le lien</button>
@@ -457,20 +457,20 @@
       return `
         <section class="ms-card">
           <h3 style="margin:0 0 0.35rem;">✉️ Inviter un professionnel à devenir mentor</h3>
-          <p class="ms-hint" style="margin:0 0 0.75rem;">Crée un lien personnel : le professionnel l'ouvre, saisit lui-même ses coordonnées, son métier et ses disponibilités, sans créer de compte. Sa réponse arrive dans « Candidatures » et tu décides ensuite. Tu peux copier le lien, l'envoyer par WhatsApp, ou le faire partir par e-mail depuis le site.</p>
+          <p class="ms-hint" style="margin:0 0 0.75rem;">Créez un lien personnel : le professionnel l'ouvre, saisit lui-même ses coordonnées, son métier et ses disponibilités, sans créer de compte. Sa réponse arrive dans « Candidatures » et vous décidez ensuite. Vous pouvez copier le lien, l'envoyer par WhatsApp, ou le faire partir par e-mail depuis le site.</p>
           <form class="ms-form" data-form="invitation">
             <div class="ms-form-2">
               <label>Nom du professionnel <small>(facultatif)</small><input name="inviteeName" maxlength="150" placeholder="Ex. : Mamadou Diop"></label>
               <label>Adresse e-mail <small>(facultatif)</small><input name="inviteeEmail" type="email" maxlength="200" placeholder="pour l'envoi par e-mail"></label>
             </div>
-            <label>Un mot personnel <small>(facultatif, affiché sur sa page et dans l'e-mail)</small><textarea name="message" rows="3" maxlength="800" placeholder="Ex. : Ton parcours dans le BTP intéresserait beaucoup nos jeunes de terminale…"></textarea></label>
+            <label>Un mot personnel <small>(facultatif, affiché sur sa page et dans l'e-mail)</small><textarea name="message" rows="3" maxlength="800" placeholder="Ex. : Votre parcours dans le BTP intéresserait beaucoup nos jeunes de terminale…"></textarea></label>
             <label class="ms-check"><input type="checkbox" name="sendEmail" checked> <span>Envoyer aussi l'invitation par e-mail (si une adresse est indiquée)</span></label>
             <div class="ms-actions"><button type="submit" class="ms-btn ms-btn-primary">Créer le lien d'invitation</button></div>
           </form>
         </section>
-        ${fresh ? `<h3 class="ms-h3">Ton nouveau lien</h3><div class="ms-grid">${invitationCard(fresh, { highlight: true })}</div>` : ''}
+        ${fresh ? `<h3 class="ms-h3">Votre nouveau lien</h3><div class="ms-grid">${invitationCard(fresh, { highlight: true })}</div>` : ''}
         <h3 class="ms-h3">Invitations envoyées</h3>
-        ${others.length ? `<div class="ms-grid">${others.map((i) => invitationCard(i)).join('')}</div>` : empty('✉️', 'Aucune autre invitation', 'Les liens que tu crées apparaissent ici, avec leur état.')}`;
+        ${others.length ? `<div class="ms-grid">${others.map((i) => invitationCard(i)).join('')}</div>` : empty('✉️', 'Aucune autre invitation', 'Les liens que vous créez apparaissent ici, avec leur état.')}`;
     }
 
     async function copyText(text) {
@@ -540,7 +540,7 @@
           <div class="ms-actions"><button type="button" class="ms-btn ms-btn-primary" data-file-save>Enregistrer la note</button><button type="button" class="ms-btn ms-btn-ghost" data-file-write>💬 Lui écrire</button><button type="button" class="ms-btn ms-btn-ghost" data-file-print>🖨️ Imprimer la fiche</button></div>
         </div>`, { wide: true, label: `Fiche de ${f.fullName}` });
       overlay.querySelector('[data-file-save]').addEventListener('click', async (e) => {
-        const res = await run(e.currentTarget, () => api(`/mentors/${encodeURIComponent(id)}/note`, json('PUT', { content: overlay.querySelector('.ms-file-note').value })), 'Note enregistrée');
+        const res = await run(e.currentTarget, () => api(`/mentors/${encodeURIComponent(id)}/note`, json('PUT', { content: overlay.querySelector('.ms-file-note').value })), 'Notez enregistrée');
         if (res) f.note = res.data.note;
       });
       overlay.querySelector('[data-file-print]').addEventListener('click', () => {
@@ -638,14 +638,14 @@
           <label>Format<select name="format">${formats.map((f) => `<option>${esc(f)}</option>`).join('')}</select></label>
           <label>Lieu, numéro ou lien <span class="ms-hint">(inutile pour « Visio du club » : la salle est sur le site)</span><input name="place" maxlength="300"></label>
           <label>Thème de la séance (facultatif)<input name="topic" maxlength="300" placeholder="Ex. : préparer l'oral du concours"></label>
-          <p class="ms-hint">Ton mentoré est prévenu tout de suite, puis vous recevez tous les deux un rappel la veille.</p>
+          <p class="ms-hint">Votre mentoré est prévenu tout de suite, puis vous recevez tous les deux un rappel la veille.</p>
           <button type="submit" class="ms-btn ms-btn-primary">Planifier</button>
         </form>`, { label: 'Planifier une séance' });
       el.querySelector('form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const f = e.target;
         const when = new Date(f.scheduledAt.value);
-        if (Number.isNaN(when.getTime())) { toast('Choisis une date', 'error'); return; }
+        if (Number.isNaN(when.getTime())) { toast('Choisissez une date', 'error'); return; }
         const body = { scheduledAt: when.toISOString(), durationMinutes: Number(f.durationMinutes.value), format: f.format.value, place: f.place.value.trim() || null, topic: f.topic.value.trim() || null };
         if (await run(f.querySelector('button[type=submit]'), () => api(`/mentorships/${mentorshipId}/sessions`, json('POST', body)), 'Séance planifiée : votre mentoré est prévenu')) {
           closeModal();
@@ -674,7 +674,7 @@
       return `
         <section class="ms-card ms-suggest-form">
           <h3 style="margin:0 0 0.35rem;">✏️ Signaler une erreur ou proposer une modification</h3>
-          <p class="ms-hint" style="margin:0 0 0.75rem;">Ta proposition est examinée par les responsables des fiches (admins Formations ou Métiers) ou la Présidence, qui l'appliquent. Tu es prévenu de leur décision.</p>
+          <p class="ms-hint" style="margin:0 0 0.75rem;">Votre proposition est examinée par les responsables des fiches (admins Formations ou Métiers) ou la Présidence, qui l'appliquent. Vous êtes prévenu de leur décision.</p>
           <form class="ms-form" data-form="suggestion">
             <label>Type de fiche<select name="targetType"><option value="job" ${preset.type === 'job' ? 'selected' : ''}>Fiche métier</option><option value="formation" ${preset.type === 'formation' ? 'selected' : ''}>Fiche formation</option></select></label>
             <label>Fiche concernée <span class="ms-hint">(tape quelques lettres du titre)</span><input type="search" name="targetSearch" autocomplete="off" value="${esc(preset.title || '')}" placeholder="Ex. : géomètre, prise de parole…"></label>
@@ -694,7 +694,7 @@
             <p class="ms-goals">${esc(x.message)}</p>
             ${x.response ? `<p class="ms-meta"><strong>Réponse${x.resolvedBy ? ` de ${esc(x.resolvedBy)}` : ''} :</strong> ${esc(x.response)}</p>` : ''}
             <p class="ms-meta">Envoyée le ${esc(frDate(x.createdAt))}</p>
-          </article>`).join('')}</div>` : '<p class="ms-hint">Tu n\'as encore envoyé aucune proposition.</p>'}
+          </article>`).join('')}</div>` : '<p class="ms-hint">Vous n\'avez encore envoyé aucune proposition.</p>'}
         ${state.ctx.isPresident ? `<p class="ms-hint" style="margin-top:1rem;">Les propositions de tous les mentors se traitent dans l'administration, page « Propositions des mentors »${state.ctx.openSuggestions ? ` (${state.ctx.openSuggestions} à traiter)` : ''}.</p>` : ''}`;
     }
 
@@ -749,7 +749,7 @@
           <div class="ms-suggest" data-suggest></div>
           <input type="hidden" name="menteeId" value="${esc(preset.menteeId || '')}">
           <input type="hidden" name="requestId" value="${esc(preset.requestId || '')}">
-          ${preset.requestId ? `<p class="ms-hint">🙋 Demande de <strong>${esc(preset.menteeName)}</strong> : choisis le mentor qui lui correspond.</p>` : ''}
+          ${preset.requestId ? `<p class="ms-hint">🙋 Demande de <strong>${esc(preset.menteeName)}</strong> : choisissez le mentor qui lui correspond.</p>` : ''}
           <label>Ou nom du mentoré (sans compte)<input name="menteeName" maxlength="150" value="${esc(preset.menteeName || '')}"></label>
           <label>Contact (téléphone, e-mail)<input name="menteeContact" maxlength="200" value="${esc(preset.menteeContact || '')}"></label>
           <label>Objectifs de l'accompagnement<textarea name="goals" rows="3" maxlength="3000" placeholder="Orientation, recherche de stage, projet entrepreneurial…">${esc(preset.goals || '')}</textarea></label>
@@ -1068,7 +1068,7 @@
       }
       if (act === 'session-done' || act === 'session-cancel') {
         const cancel = act === 'session-cancel';
-        if (!cancel || window.confirm('Annuler cette séance ? Ton mentoré sera prévenu.')) {
+        if (!cancel || window.confirm('Annuler cette séance ? Votre mentoré sera prévenu.')) {
           if (await run(btn, () => api(`/sessions/${id}`, json('PUT', { status: cancel ? 'CANCELLED' : 'DONE' })), cancel ? 'Séance annulée' : 'Séance marquée comme faite')) refresh();
         }
       }
@@ -1077,10 +1077,10 @@
         const res = await run(btn, () => api(`/mentors/pending/${id}/activate`, json('POST')));
         if (res) { toast(res.data?.accountCreated ? 'Compte créé : un e-mail lui est envoyé pour choisir son mot de passe' : 'Espace mentor ouvert'); refresh(); }
       }
-      if (act === 'pending-copy') toast((await copyText(btn.dataset.link)) ? 'Lien copié : envoie-le à la personne' : 'Copie impossible', 'success');
+      if (act === 'pending-copy') toast((await copyText(btn.dataset.link)) ? 'Lien copié : envoyez-le à la personne' : 'Copie impossible', 'success');
       if (act === 'invitation-copy') {
         const inv = (state.invitations || []).find((x) => x.id === id);
-        if (inv) toast((await copyText(inv.link)) ? 'Lien copié : colle-le dans un message' : 'Copie impossible : sélectionne le lien et copie-le à la main', 'success');
+        if (inv) toast((await copyText(inv.link)) ? 'Lien copié : colle-le dans un message' : 'Copie impossible : sélectionnez le lien et copiez-le à la main', 'success');
       }
       if (act === 'invitation-email') {
         if (await run(btn, () => api(`/invitations/${id}/resend`, json('POST')), 'E-mail envoyé')) refresh();
@@ -1094,7 +1094,7 @@
         if (res) { toast(res.data?.accountCreated ? 'Mentor accepté : son compte est créé, il reçoit un e-mail pour choisir son mot de passe' : 'Candidature acceptée : son Espace mentor est ouvert'); refresh(); }
       }
       if (act === 'application-decline') {
-        const response = window.prompt('Ta réponse au candidat (elle lui sera envoyée par e-mail) :');
+        const response = window.prompt('Votre réponse au candidat (elle lui sera envoyée par e-mail) :');
         if (response && response.trim() && await run(btn, () => api(`/applications/${id}/decision`, json('POST', { decision: 'DECLINED', response: response.trim() })), 'Réponse envoyée')) refresh();
       }
       if (act === 'request-match') {
@@ -1102,7 +1102,7 @@
         if (r) openPairForm(null, { requestId: r.id, menteeId: r.user.id, menteeName: r.user.fullName, menteeContact: r.user.email, goals: [r.goals, r.domain && `Domaine : ${r.domain}`, r.format && r.format !== 'Peu importe' && `Format souhaité : ${r.format}`, r.availability && `Disponibilités : ${r.availability}`].filter(Boolean).join('\n') });
       }
       if (act === 'request-decline') {
-        const response = window.prompt('Ta réponse à l\'adhérent (ex. : pas de mentor disponible dans ce domaine pour le moment, nous revenons vers toi en janvier) :');
+        const response = window.prompt('Votre réponse à l\'adhérent (ex. : pas de mentor disponible dans ce domaine pour le moment, nous revenons vers vous en janvier) :');
         if (response && response.trim() && await run(btn, () => api(`/requests/${id}/decline`, json('POST', { response: response.trim() })), 'Réponse envoyée')) refresh();
       }
       if (act === 'open-thread') {
@@ -1146,12 +1146,12 @@
       if (sugForm) {
         e.preventDefault();
         const f = sugForm;
-        if (!f.targetId.value) { toast('Choisis la fiche concernée dans la liste', 'error'); return; }
+        if (!f.targetId.value) { toast('Choisissez la fiche concernée dans la liste', 'error'); return; }
         const body = {
           targetType: f.targetType.value, targetId: f.targetId.value, targetTitle: f.targetTitle.value,
           kind: f.kind.value, section: f.section.value.trim() || null, message: f.message.value.trim(), proposal: f.proposal.value.trim() || null,
         };
-        if (body.message.length < 10) { toast('Décris le problème en quelques mots (10 caractères minimum)', 'error'); return; }
+        if (body.message.length < 10) { toast('Décrivez le problème en quelques mots (10 caractères minimum)', 'error'); return; }
         if (await run(f.querySelector('button[type=submit]'), () => api('/suggestions', json('POST', body)), 'Merci ! Proposition transmise aux responsables des fiches')) {
           state.suggestPreset = null;
           go('suggestions');

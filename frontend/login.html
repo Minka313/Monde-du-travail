@@ -137,12 +137,12 @@
 
                     <div class="info-box" id="infoBox" role="tabpanel" aria-labelledby="tabBtnRegister">
                         <h2>Pas encore de compte ?</h2>
-                        <p>Deux façons de nous rejoindre, selon ce que tu cherches.</p>
+                        <p>Deux façons de nous rejoindre, selon ce que vous cherchez.</p>
                         <ul class="mission-list">
-                            <li><strong>Compte gratuit</strong>, actif dès que ton e-mail est confirmé : retrouver tes favoris, ton profil RIASEC et tes dossiers de concours sur tous tes appareils, poser tes questions au forum, suivre des discussions.</li>
+                            <li><strong>Compte gratuit</strong>, actif dès que votre e-mail est confirmé : retrouver vos favoris, votre profil RIASEC et vos dossiers de concours sur tous vos appareils, poser vos questions au forum, suivre des discussions.</li>
                             <li><strong>Adhésion au club</strong>, validée par le bureau : en plus, les formations et le mentorat.</li>
                         </ul>
-                        <p><small>Tu peux commencer par le compte gratuit et demander l'adhésion plus tard, depuis « Mon espace ».</small></p>
+                        <p><small>Vous pouvez commencer par le compte gratuit et demander l'adhésion plus tard, depuis « Mon espace ».</small></p>
                         <button type="button" id="btnRegister" class="btn btn-register">Créer mon compte</button>
 
                         <form id="registerForm" novalidate autocomplete="off" style="display:none; margin-top:1rem; text-align:left;">
@@ -169,7 +169,7 @@
                                 <small>8 caractères minimum, avec au moins une lettre et un chiffre.</small>
                             </div>
                             <div class="form-group">
-                                <label for="regProfileType" class="form-label">Ta situation (facultatif)</label>
+                                <label for="regProfileType" class="form-label">Votre situation (facultatif)</label>
                                 <select id="regProfileType" class="form-input">
                                     <option value="">Je préfère ne pas répondre</option>
                                     <option value="LYCEEN">Lycéen·ne ou élève</option>
@@ -179,11 +179,11 @@
                                     <option value="ENTREPRENEUR">Entrepreneur·e ou porteur·se de projet</option>
                                     <option value="AUTRE">Autre</option>
                                 </select>
-                                <small>Cela nous aide à te proposer des contenus adaptés. Tu pourras la changer à tout moment.</small>
+                                <small>Cela nous aide à vous proposer des contenus adaptés. Vous pourrez la changer à tout moment.</small>
                             </div>
                             <div class="form-group" id="regMotivationGroup" hidden>
-                                <label for="regMotivation" class="form-label">Ta motivation (facultatif)</label>
-                                <textarea id="regMotivation" class="form-input" rows="3" placeholder="Pourquoi souhaites-tu rejoindre le club ?"></textarea>
+                                <label for="regMotivation" class="form-label">Votre motivation (facultatif)</label>
+                                <textarea id="regMotivation" class="form-input" rows="3" placeholder="Pourquoi souhaitez-vous rejoindre le club ?"></textarea>
                             </div>
                             <div class="form-group">
                                 <label for="regTerms" style="display:flex;gap:0.6rem;align-items:flex-start;font-size:0.88rem;line-height:1.5;cursor:pointer;">
@@ -212,13 +212,13 @@
                         <div style="width:48px;height:48px;background:#e0f2fe;color:#0284c7;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:12px;">🔑</div>
                         <h3 style="margin:0;color:#0f172a;font-size:1.25rem;font-weight:700;">Mot de passe oublié ?</h3>
                         <p style="margin:8px 0 0;color:#64748b;font-size:0.88rem;line-height:1.5;">
-                            Saisis ton adresse email. Nous t'enverrons un lien sécurisé valable 15 minutes pour réinitialiser ton mot de passe.
+                            Saisissez votre adresse email. Nous vous enverrons un lien sécurisé valable 15 minutes pour réinitialiser votre mot de passe.
                         </p>
                     </div>
 
                     <form id="forgotPasswordForm" novalidate>
                         <div class="form-group" style="margin-bottom:16px;">
-                            <label for="forgotEmail" class="form-label" style="font-size:0.85rem;font-weight:600;color:#334155;margin-bottom:6px;display:block;">Ton adresse email</label>
+                            <label for="forgotEmail" class="form-label" style="font-size:0.85rem;font-weight:600;color:#334155;margin-bottom:6px;display:block;">Votre adresse email</label>
                             <input type="email" id="forgotEmail" class="form-input" placeholder="ton@email.com" required style="width:100%;box-sizing:border-box;">
                             <span id="forgotEmailError" class="form-error" role="alert" style="color:#ef4444;font-size:0.8rem;margin-top:4px;display:none;"></span>
                         </div>
@@ -524,8 +524,8 @@
               <div style="font-size:2rem;margin-bottom:0.4rem;">🛡️</div>
               <h3 style="margin:0 0 0.5rem;font-size:1.1rem;">Vérification en deux étapes</h3>
               <p style="margin:0 0 1rem;font-size:0.9rem;line-height:1.5;color:var(--text-secondary);">${byEmail
-                ? `Un code à 6 chiffres vient d'être envoyé à <strong>${escapeHtml(challenge.sentTo || 'ton adresse e-mail')}</strong>. Il est valable 10 minutes (regarde aussi les courriers indésirables).`
-                : "Saisis le code à 6 chiffres affiché dans ton application d'authentification."}</p>
+                ? `Un code à 6 chiffres vient d'être envoyé à <strong>${escapeHtml(challenge.sentTo || 'ton adresse e-mail')}</strong>. Il est valable 10 minutes (regardez aussi les courriers indésirables).`
+                : "Saisissez le code à 6 chiffres affiché dans votre application d'authentification."}</p>
               <input type="text" id="login2faCode" class="form-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-label="Code à 6 chiffres" style="text-align:center;letter-spacing:0.3em;font-size:1.35rem;font-weight:700;max-width:220px;margin:0 auto;">
               <p id="login2faError" role="alert" style="min-height:1.2em;margin:0.6rem 0 0;font-size:0.86rem;color:#b91c1c;"></p>
               <button type="button" class="btn btn-primary btn-full" id="login2faSubmit" style="margin-top:0.5rem;">Valider</button>
@@ -539,7 +539,7 @@
             input.focus();
             const submit = async () => {
               const code = input.value.replace(/\s/g, '');
-              if (!/^\d{6}$/.test(code)) { err.textContent = 'Saisis le code à 6 chiffres.'; return; }
+              if (!/^\d{6}$/.test(code)) { err.textContent = 'Saisissez le code à 6 chiffres.'; return; }
               const btn = box.querySelector('#login2faSubmit');
               btn.disabled = true;
               err.textContent = '';
@@ -571,7 +571,7 @@
 
         async function handleLogin(email, password) {
           if (!window.Api || !window.Api.auth || typeof window.Api.auth.login !== 'function') {
-            showLoginError('Le service est temporairement indisponible. Vérifie ta connexion et réessaie.');
+            showLoginError('Le service est temporairement indisponible. Vérifiez votre connexion et réessaie.');
             return;
           }
 
@@ -623,7 +623,7 @@
             const msg = error.message || '';
 
             if (msg.includes('Confirme')) {
-              showLoginError("✉️ Confirme d'abord ton adresse e-mail : clique sur le lien « Activer mon compte » reçu par e-mail (pense aux spams).");
+              showLoginError("✉️ Confirmez d'abord votre adresse e-mail : cliquez sur le lien « Activer mon compte » reçu par e-mail (pensez aux spams).");
               const errorBox = document.querySelector('#loginForm .form-error');
               if (errorBox) {
                 const resend = document.createElement('button');
@@ -644,15 +644,15 @@
                 errorBox.appendChild(resend);
               }
             } else if (status === 403 || msg.includes('pas encore activé') || msg.includes('attente')) {
-              showLoginError("⏳ Ton compte n'est pas encore activé. Ta demande d'adhésion est en cours d'examen par notre équipe d'administration. Tu recevras un email dès son approbation.");
+              showLoginError("⏳ Votre compte n'est pas encore activé. Votre demande d'adhésion est en cours d'examen par notre équipe d'administration. Vous recevrez un email dès son approbation.");
             } else if (status === 429 || msg.includes('Trop de tentatives') || msg.includes('patienter')) {
-              showLoginError("🛡️ Trop de tentatives de connexion infructueuses. Par mesure de sécurité, patiente quelques minutes avant de réessayer.");
+              showLoginError("🛡️ Trop de tentatives de connexion infructueuses. Par mesure de sécurité, patientez quelques minutes avant de réessayer.");
             } else if (status === 401 || msg.includes('incorrect') || msg.includes('invalide')) {
-              showLoginError("Email ou mot de passe incorrect. Vérifie tes identifiants ou clique sur « Mot de passe oublié ? ».");
+              showLoginError("Email ou mot de passe incorrect. Vérifiez vos identifiants ou cliquez sur « Mot de passe oublié ? ».");
             } else if (status >= 500) {
               showLoginError("⚠️ Une erreur technique temporaire est survenue côté serveur. Nos équipes sont informées, réessaie dans un instant.");
             } else {
-              showLoginError(msg || "Impossible de joindre le serveur. Vérifie ta connexion Internet et réessaie.");
+              showLoginError(msg || "Impossible de joindre le serveur. Vérifiez votre connexion Internet et réessaie.");
             }
           } finally {
             submitBtn.disabled = false;
@@ -722,11 +722,11 @@
               successDiv.style.cssText = 'background:#f0fdf4;border:1px solid #86efac;border-radius:0.75rem;padding:1.25rem;margin-top:1rem;text-align:center;';
               successDiv.innerHTML = `
                 <div style="font-size:2rem;margin-bottom:0.5rem;">✅</div>
-                <h3 style="margin:0 0 0.5rem 0;color:#15803d;font-size:1rem;">${isVisitor ? 'Compte créé !' : 'Demande envoyée !'}</h3>
+                <h3 style="margin:0 0 0.5rem 0;color:#15803d;font-size:1rem;">${isVisitor ? 'Compte créé !' : 'Demandez envoyée !'}</h3>
                 <p style="margin:0;color:#166534;font-size:0.875rem;line-height:1.5;">
                   ${isVisitor
-                    ? 'Ouvre l\'e-mail que nous venons de t\'envoyer et clique sur « Activer mon compte » (pense à regarder dans les spams). Tu pourras ensuite te connecter.'
-                    : 'Ta demande d\'adhésion a bien été reçue.<br>Un administrateur l\'examinera et tu pourras te connecter dès qu\'elle sera validée.'}
+                    ? 'Ouvrez l\'e-mail que nous venons de vous envoyer et cliquez sur « Activer mon compte » (pensez à regarder dans les spams). Vous pourrez ensuite vous connecter.'
+                    : 'Votre demande d\'adhésion a bien été reçue.<br>Un administrateur l\'examinera et vous pourrez vous connecter dès qu\'elle sera validée.'}
                 </p>
               `;
               infoBox.appendChild(successDiv);
@@ -744,7 +744,7 @@
               errorEl.style.fontSize = '0.88rem';
               errorEl.style.lineHeight = '1.45';
 
-              const errMsg = error.message || "Erreur lors de l'envoi de ta demande.";
+              const errMsg = error.message || "Erreur lors de l'envoi de votre demande.";
 
               if (errMsg.includes('déjà utilisé')) {
                 errorEl.innerHTML = `
@@ -752,7 +752,7 @@
                     <span style="font-size:1.1rem;">⚠️</span>
                     <div>
                       <strong>Cette adresse email est déjà enregistrée.</strong><br>
-                      Ta candidature a déjà été déposée ou ton compte existe déjà.<br>
+                      Votre candidature a déjà été déposée ou votre compte existe déjà.<br>
                       <div style="margin-top:8px;">
                         <a href="login.html" style="color:#0284c7;font-weight:600;text-decoration:underline;margin-right:12px;">Se connecter</a>
                         <button type="button" id="btnForgotFromRegister" style="background:none;border:none;color:#0284c7;font-weight:600;cursor:pointer;padding:0;text-decoration:underline;">Mot de passe oublié ?</button>
@@ -771,7 +771,7 @@
                     <div>
                       <strong>Impossible de finaliser l'inscription :</strong><br>
                       ${escapeHtml(errMsg)}<br>
-                      <span style="display:inline-block;margin-top:4px;color:#7f1d1d;font-size:0.84rem;">Tu peux corriger tes informations ci-dessus et cliquer à nouveau sur « Envoyer ma demande ».</span>
+                      <span style="display:inline-block;margin-top:4px;color:#7f1d1d;font-size:0.84rem;">Vous pouvez corriger vos informations ci-dessus et cliquer à nouveau sur « Envoyer ma demande ».</span>
                     </div>
                   </div>
                 `;
@@ -841,7 +841,7 @@
             const email = (emailInput.value || '').trim();
             const password = passwordInput.value || '';
             if (!email || !password) {
-              showLoginError('Remplis tous les champs.');
+              showLoginError('Remplissez tous les champs.');
               return;
             }
             isSubmitting = true;
@@ -900,7 +900,7 @@
               e.preventDefault();
               transferCredentialsToRegister(
                 true,
-                "👋 Bienvenue ! Tes informations saisies ont été transférées. Renseigne ton prénom et ton nom pour finaliser ta demande d'adhésion."
+                "👋 Bienvenue ! Vos informations saisies ont été transférées. Renseignez votre prénom et votre nom pour finaliser votre demande d'adhésion."
               );
             });
           }
@@ -931,7 +931,7 @@
                 notice.className = 'registrations-closed-notice';
                 notice.setAttribute('role', 'status');
                 notice.style.cssText = 'margin:1rem 0;padding:0.9rem 1rem;border-radius:0.75rem;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);font-weight:600;text-align:center;';
-                notice.textContent = 'Les inscriptions sont momentanément fermées. Reviens bientôt !';
+                notice.textContent = 'Les inscriptions sont momentanément fermées. Revenez bientôt !';
                 btnRegister.replaceWith(notice);
               }
             }).catch(function() {});
@@ -961,7 +961,7 @@
             window.Api.auth.verifyEmail(verifyToken).then((res) => {
               const el = document.querySelector('#loginForm .form-error');
               if (el) {
-                el.innerHTML = `<span>✅ ${escapeHtml((res && res.message) || 'Adresse confirmée : tu peux te connecter.')}</span>`;
+                el.innerHTML = `<span>✅ ${escapeHtml((res && res.message) || 'Adresse confirmée : vous pouvez vous connecter.')}</span>`;
                 el.style.cssText = 'display:block;background:#f0fdf4;border:1px solid #86efac;color:#166534;padding:10px 14px;border-radius:8px;margin-top:10px;font-size:0.88rem;line-height:1.4;';
               }
               document.getElementById('loginEmail')?.focus();
@@ -1023,15 +1023,15 @@
               }
 
               if (!data.firstName) {
-                showRegFieldError('Renseigne ton prénom.', document.getElementById('regFirstName'));
+                showRegFieldError('Renseignez votre prénom.', document.getElementById('regFirstName'));
                 return;
               }
               if (!data.lastName) {
-                showRegFieldError('Renseigne ton nom.', document.getElementById('regLastName'));
+                showRegFieldError('Renseignez votre nom.', document.getElementById('regLastName'));
                 return;
               }
               if (!data.email || !data.email.includes('@')) {
-                showRegFieldError('Renseigne une adresse email valide (ex : nom@exemple.com).', document.getElementById('regEmail'));
+                showRegFieldError('Renseignez une adresse email valide (ex : nom@exemple.com).', document.getElementById('regEmail'));
                 return;
               }
               if (!data.password || data.password.length < 8) {
@@ -1112,7 +1112,7 @@
               const email = (forgotEmailInput?.value || '').trim();
               if (!email || !email.includes('@')) {
                 if (forgotError) {
-                  forgotError.textContent = 'Saisis une adresse email valide.';
+                  forgotError.textContent = 'Saisissez une adresse email valide.';
                   forgotError.style.display = 'block';
                 }
                 return;
@@ -1131,7 +1131,7 @@
                   forgotFeedback.style.background = '#f0fdf4';
                   forgotFeedback.style.border = '1px solid #86efac';
                   forgotFeedback.style.color = '#166534';
-                  forgotFeedback.textContent = res.message || 'Si cette adresse correspond à un compte actif, un lien de réinitialisation vient de t\'être envoyé.';
+                  forgotFeedback.textContent = res.message || 'Si cette adresse correspond à un compte actif, un lien de réinitialisation vient de vous être envoyé.';
                 }
                 if (forgotEmailInput) forgotEmailInput.value = '';
               } catch (err) {

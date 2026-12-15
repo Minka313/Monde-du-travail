@@ -382,7 +382,7 @@
           </div>
 
           <div data-panel="enrichi" style="display:none;flex-direction:column;gap:0.85rem;">
-            <label>Conseils du club pour réussir ${hint('(un conseil par ligne ; vide = conseils généraux selon le type et le domaine)')}<textarea name="tips" maxlength="3000" rows="5" placeholder="Procure-toi les annales des 5 dernières sessions&#10;Commence l'entraînement physique dès janvier">${esc(v.tips)}</textarea></label>
+            <label>Conseils du club pour réussir ${hint('(un conseil par ligne ; vide = conseils généraux selon le type et le domaine)')}<textarea name="tips" maxlength="3000" rows="5" placeholder="Procurez-vous les annales des 5 dernières sessions&#10;Commence l'entraînement physique dès janvier">${esc(v.tips)}</textarea></label>
             ${fs('Liens utiles (plateforme, annales, brochure, communiqué)', rowList('resource', v.resources, '+ Ajouter un lien'))}
             ${fs('Questions fréquentes', rowList('faq', v.faq, '+ Ajouter une question'))}
           </div>

@@ -279,7 +279,7 @@
       if (job.sourceEvoluPeches) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : Référentiel ÉvoluPêches">🌊 Référence ÉvoluPêches</span>`;
       if (job.sourceEnergierecrute) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : Energierecrute">⚡ Référence Energierecrute</span>`;
       if (job.sourceLetudiant) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : L'Étudiant">🎓 Référence L'Étudiant</span>`;
-      if (job.sourceImagineTonFutur) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : Imagine ton Futur">📚 Référence Imagine ton Futur</span>`;
+      if (job.sourceImagineTonFutur) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : Imaginez ton Futur">📚 Référence Imagine ton Futur</span>`;
       if (job.sourceOnisep) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : Onisep">⚙️ Référence Onisep</span>`;
       if (job.sourceBRGM) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : BRGM Géosciences">⛏️ Référence BRGM</span>`;
       if (job.sourcePoitiers) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : Univ. Poitiers">🌍 Univ. Poitiers</span>`;
@@ -409,7 +409,7 @@
       btnShare.addEventListener('click', async () => {
         const shareData = {
           title: `${job.title} — Le Monde du Travail`,
-          text: `Découvre la fiche métier détaillée de ${job.title} : formations au Sénégal, compétences et salaires !`,
+          text: `Découvrez la fiche métier détaillée de ${job.title} : formations au Sénégal, compétences et salaires !`,
           url: window.location.href
         };
 
@@ -898,11 +898,11 @@
     card.className = 'metric-ribbon-card metric-ribbon-link';
     card.id = 'metricCardRiasec';
     card.href = affinity != null ? 'test-riasec.html?resultat' : 'test-riasec.html';
-    card.title = affinity != null ? `Ton profil ${saved.code} comparé au code de ce métier` : `Profil d'intérêts du métier : ${names}. Fais le test pour comparer avec le tien.`;
+    card.title = affinity != null ? `Votre profil ${saved.code} comparé au code de ce métier` : `Profil d'intérêts du métier : ${names}. Faites le test pour comparer avec le tien.`;
     card.innerHTML = `<span class="metric-icon" aria-hidden="true">🧭</span>
       <div class="metric-text-group">
         <span class="metric-label">Profil RIASEC</span>
-        <strong class="metric-val">${job.riasec.split('').join(' · ')}${affinity != null ? ` — ${affinity} % avec toi` : ''}</strong>
+        <strong class="metric-val">${job.riasec.split('').join(' · ')}${affinity != null ? ` — ${affinity} % avec vous` : ''}</strong>
       </div>`;
     ribbon.appendChild(card);
   }

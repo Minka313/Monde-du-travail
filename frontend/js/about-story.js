@@ -1,7 +1,7 @@
 /**
  * À propos : la trajectoire du club en mouvement.
  * - frise des 5 phases pilotée par le défilement (carte de progression collante + courbe),
- * - apparition douce des blocs, prochain samedi calculé, « Choisis ta place », citations.
+ * - apparition douce des blocs, prochain samedi calculé, « Choisissez votre place », citations.
  * Aucun chiffre n'est inventé : les compteurs viennent de /api/public-stats (voir main.js) et la courbe est qualitative.
  */
 (function () {
@@ -217,7 +217,7 @@
     if (!DAYS[weekday]) { const nb = $('asNextBox'); if (nb) nb.style.display = 'none'; }
   }
 
-  // ---------- Choisis ta place ----------
+  // ---------- Choisissez votre place ----------
   const MAIL = 'lemondedutravailsen@gmail.com';
   const PLACES = [
     { key: 'comm', label: '🎬 Communication', title: 'Communication', text: 'Faire connaître le club, présenter ses projets et montrer ses résultats : un travail régulier, pas seulement des affiches.', roles: ['Rédaction : articles, messages, scripts de vidéos', 'Graphisme : affiches, infographies, miniatures', 'Audiovisuel : tournages, interviews, montage', 'Réseaux sociaux : publier, animer, suivre les statistiques', 'Relations publiques : partenaires et médias', 'Stratégie éditoriale : thèmes et calendrier'] },
@@ -225,7 +225,7 @@
     { key: 'sens', label: '📣 Sensibilisation', title: 'Sensibilisation', text: 'Informer la population avec des contenus utiles, compréhensibles et fiables : travail et emploi, éducation, entrepreneuriat, numérique, société.', roles: ['Choisir les thèmes et faire des recherches', 'Vérifier les informations', 'Préparer les messages et les campagnes', 'Proposer un calendrier de publication', 'Travailler avec la Communication'] },
     { key: 'site', label: '💻 Site internet', title: 'Site internet', text: 'Le site est un projet permanent : il demande une équipe organisée pour le faire vivre.', roles: ['Responsable des contenus : recevoir, vérifier, organiser', 'Responsable technique : fonctionnement et sécurité', 'Administration numérique : inscriptions, accès, aide aux utilisateurs', 'Proposer des améliorations'] },
     { key: 'form', label: '🎓 Formation', title: 'Formation et pédagogie', text: 'Concevoir des programmes d\'ateliers et accompagner les apprenants.', roles: ['Concevoir les programmes d\'ateliers', 'Coordonner les formateurs et les mentors', 'Suivre le parcours des apprenants'], link: ['Voir les formations', 'formations.html'] },
-    { key: 'ment', label: '🤝 Mentorat', title: 'Mentorat', text: 'Permettre aux débutants d\'apprendre auprès de personnes expérimentées. Que tu aies de l\'expérience à transmettre ou un chemin à construire, il y a une place.', roles: ['Transmettre : accompagner un ou deux jeunes', 'Apprendre : demander un mentor', 'Animer un groupe de mentorat'], link: ['Devenir mentor', 'devenir-mentor.html'] },
+    { key: 'ment', label: '🤝 Mentorat', title: 'Mentorat', text: 'Permettre aux débutants d\'apprendre auprès de personnes expérimentées. Que vous ayez de l\'expérience à transmettre ou un chemin à construire, il y a une place.', roles: ['Transmettre : accompagner un ou deux jeunes', 'Apprendre : demander un mentor', 'Animer un groupe de mentorat'], link: ['Devenir mentor', 'devenir-mentor.html'] },
     { key: 'part', label: '🏛️ Partenariats', title: 'Partenariats et relations extérieures', text: 'Le club souhaite travailler avec les entreprises, agriculteurs, établissements scolaires, universités, associations, institutions et collectivités.', roles: ['Prospecter des sponsors et partenaires', 'Nouer des relations avec universités et entreprises', 'Organiser des événements et rencontres'] },
   ];
 
@@ -257,7 +257,7 @@
   async function initQuotes() {
     const stage = $('asQuoteStage');
     if (!stage) return;
-    // Les citations se modifient dans l'admin (Vitrine & Éditorial › Citations). Liste vide : la bande est masquée.
+    // Les citations se modifient dans l'admin (Vitrine & Éditorial › Citations). Listez vide : la bande est masquée.
     const admin = (await getSettings())['about.quotes'];
     if (Array.isArray(admin)) {
       const valid = admin.filter((q) => q && q.text && q.author);

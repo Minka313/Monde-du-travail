@@ -1,5 +1,5 @@
 /**
- * Admin — « Écoute » : les messages que les jeunes écrivent à la Présidence depuis leur espace.
+ * Admin — « Écoutez » : les messages que les jeunes écrivent à la Présidence depuis leur espace.
  * On répond dans le fil (le jeune reçoit une notification), puis on clôt la conversation.
  * Réservé à la Présidence : ces échanges peuvent être personnels.
  */
@@ -56,8 +56,8 @@
             </div>`).join('')}
         </div>
         <form id="ec-reply" style="display:flex;flex-direction:column;gap:0.5rem;">
-          <label for="ec-reply-text" style="font-weight:600;">Ta réponse <span style="font-weight:400;color:#64748b;">(le jeune est prévenu par notification)</span></label>
-          <textarea id="ec-reply-text" class="form-input" rows="4" maxlength="2000" placeholder="Écris avec bienveillance : le jeune te lira dans son espace." style="width:100%;"></textarea>
+          <label for="ec-reply-text" style="font-weight:600;">Votre réponse <span style="font-weight:400;color:#64748b;">(le jeune est prévenu par notification)</span></label>
+          <textarea id="ec-reply-text" class="form-input" rows="4" maxlength="2000" placeholder="Écrivez avec bienveillance : le jeune vous lira dans son espace." style="width:100%;"></textarea>
           <div style="display:flex;justify-content:flex-end;"><button type="submit" class="btn btn-primary" id="ec-send">Envoyer la réponse</button></div>
         </form>
       </div>`;
@@ -82,7 +82,7 @@
         <div class="card-header" style="flex-wrap:wrap;gap:0.75rem;">
           <div>
             <h2 style="margin:0 0 0.25rem;">🗨️ Écoute</h2>
-            <p style="margin:0;font-size:0.85rem;color:#64748b;">Les messages que les jeunes écrivent à la Présidence depuis « Parler au club ». Réponds dans le fil : ils sont prévenus. Ces échanges sont privés.</p>
+            <p style="margin:0;font-size:0.85rem;color:#64748b;">Les messages que les jeunes écrivent à la Présidence depuis « Parler au club ». Répondez dans le fil : ils sont prévenus. Ces échanges sont privés.</p>
           </div>
           <div class="vz-filters" role="group" aria-label="Statut">${tabs}</div>
         </div>
@@ -105,7 +105,7 @@
     document.getElementById('ec-reply')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const text = document.getElementById('ec-reply-text').value.trim();
-      if (text.length < 10) { toast('Écris au moins 10 caractères.', 'warning'); return; }
+      if (text.length < 10) { toast('Écrivez au moins 10 caractères.', 'warning'); return; }
       const btn = document.getElementById('ec-send');
       btn.disabled = true;
       try {

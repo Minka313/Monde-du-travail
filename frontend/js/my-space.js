@@ -1,7 +1,7 @@
 /**
  * Mon espace (profile.html) : le centre de la plateforme.
  * - barre latérale + panneaux (navigation par #ancre) ;
- * - Accueil guidé : prochaine étape, parcours, besoin du jour, à venir, notifications, pistes pour toi ;
+ * - Accueil guidé : prochaine étape, parcours, besoin du jour, à venir, notifications, pistes pour vous ;
  * - range les anciennes boîtes du profil (qui gardent leur logique) dans les bons panneaux.
  * Rien n'est inventé : chaque carte vient des données réelles du compte (profil, test RIASEC, favoris,
  * mentorat, réunions, notifications, suivi de candidatures).
@@ -18,16 +18,16 @@
 
   const PANELS = {
     accueil: { title: 'Accueil' },
-    parcours: { title: 'Mon parcours', lead: 'Ce que tu sais de toi, ce que tu as déjà fait, et ce qu\'il te reste à explorer.' },
-    formations: { title: 'Mes formations', lead: 'Tes inscriptions aux formations et ateliers du club.' },
-    mentor: { title: 'Mon mentor', lead: 'Un professionnel ou un étudiant avancé qui t\'accompagne, avec des objectifs et des étapes clairs.' },
-    favoris: { title: 'Mes favoris', lead: 'Les métiers et les ressources que tu as gardés de côté, et ce que tu en fais.' },
-    agenda: { title: 'Agenda', lead: 'Tes prochaines séances de mentorat et réunions, au même endroit.' },
-    notifications: { title: 'Notifications', lead: 'Les nouvelles qui te concernent : réponses, rappels, invitations.' },
-    ecoute: { title: 'Parler au club', lead: 'Une question, un doute, un coup de moins bien, une idée : écris à la Présidence du club. Ton message est privé et nous te répondons.' },
-    communaute: { title: 'Communauté', lead: 'Pose tes questions, partage ton expérience et rencontre d\'autres jeunes comme toi.' },
-    espaces: { title: 'Mes espaces', lead: 'Les outils liés à ta fonction au sein du club.' },
-    compte: { title: 'Mon compte', lead: 'Tes informations, ta situation et ta session.' },
+    parcours: { title: 'Mon parcours', lead: 'Ce que vous savez de vous, ce que vous avez déjà fait, et ce qu\'il vous reste à explorer.' },
+    formations: { title: 'Mes formations', lead: 'Vos inscriptions aux formations et ateliers du club.' },
+    mentor: { title: 'Mon mentor', lead: 'Un professionnel ou un étudiant avancé qui vous accompagne, avec des objectifs et des étapes clairs.' },
+    favoris: { title: 'Mes favoris', lead: 'Les métiers et les ressources que vous avez gardés de côté, et ce que vous en faites.' },
+    agenda: { title: 'Agenda', lead: 'Vos prochaines séances de mentorat et réunions, au même endroit.' },
+    notifications: { title: 'Notifications', lead: 'Les nouvelles qui vous concernent : réponses, rappels, invitations.' },
+    ecoute: { title: 'Parler au club', lead: 'Une question, un doute, un coup de moins bien, une idée : écrivez à la Présidence du club. Votre message est privé et nous vous répondons.' },
+    communaute: { title: 'Communauté', lead: 'Posez vos questions, partagez votre expérience et rencontre d\'autres jeunes comme vous.' },
+    espaces: { title: 'Mes espaces', lead: 'Les outils liés à votre fonction au sein du club.' },
+    compte: { title: 'Mon compte', lead: 'Vos informations, votre situation et votre session.' },
   };
 
   const TYPES = [
@@ -42,46 +42,46 @@
   // Pistes proposées selon la situation (liens vers des pages qui existent)
   const SUGGEST = {
     LYCEEN: [
-      ['🧭', 'Choisis ta filière', 'Compare les métiers et les parcours pour savoir quoi viser après le bac.', 'job.html'],
+      ['🧭', 'Choisissez votre filière', 'Compare les métiers et les parcours pour savoir quoi viser après le bac.', 'job.html'],
       ['🎯', 'Concours et bourses', 'Les concours à préparer, avec dates limites et liens officiels.', 'ressources.html'],
-      ['🤝', 'Parle à un mentor', 'Un regard extérieur pour avancer plus sûr(e) de toi.', 'mentors.html'],
+      ['🤝', 'Parlez à un mentor', 'Un regard extérieur pour avancer plus sûr(e) de vous.', 'mentors.html'],
     ],
     ETUDIANT: [
       ['🌍', 'Bourses et programmes', 'Bourses d\'études et programmes ouverts aux étudiants.', 'ressources.html'],
-      ['📚', 'Développe tes compétences', 'Les formations et ateliers du club, à ton rythme.', 'formations.html'],
-      ['🤝', 'Trouve un mentor', 'Des aînés qui ont déjà fait le chemin.', 'mentors.html'],
+      ['📚', 'Développe vos compétences', 'Les formations et ateliers du club, à votre rythme.', 'formations.html'],
+      ['🤝', 'Trouvez un mentor', 'Des aînés qui ont déjà fait le chemin.', 'mentors.html'],
     ],
     DIPLOME: [
       ['📣', 'Appels à candidatures', 'Concours et programmes ouverts, avec les conditions.', 'ressources.html'],
       ['📚', 'Monte en compétences', 'Formations utiles pour entrer sur le marché du travail.', 'formations.html'],
-      ['💼', 'Explore les métiers', 'Fiches détaillées : compétences et débouchés.', 'job.html'],
+      ['💼', 'Explorez les métiers', 'Fiches détaillées : compétences et débouchés.', 'job.html'],
     ],
     EMPLOI: [
       ['📣', 'Opportunités à saisir', 'Concours, programmes et appels à candidatures.', 'ressources.html'],
-      ['📚', 'Développe tes compétences', 'Formations et ateliers pour te démarquer.', 'formations.html'],
-      ['💬', 'Échange avec la communauté', 'Partage ton expérience et pose tes questions.', 'forum.html'],
+      ['📚', 'Développe vos compétences', 'Formations et ateliers pour vous démarquer.', 'formations.html'],
+      ['💬', 'Échangez avec la communauté', 'Partagez votre expérience et posez vos questions.', 'forum.html'],
     ],
     ENTREPRENEUR: [
-      ['💡', 'Appels pour projets', 'Programmes et appels à surveiller pour faire avancer ton projet.', 'ressources.html'],
-      ['📚', 'Formations', 'Ateliers pour structurer et présenter ton projet.', 'formations.html'],
+      ['💡', 'Appels pour projets', 'Programmes et appels à surveiller pour faire avancer votre projet.', 'ressources.html'],
+      ['📚', 'Formations', 'Ateliers pour structurer et présenter votre projet.', 'formations.html'],
       ['🤝', 'Mentors', 'Quelqu\'un qui connaît le terrain.', 'mentors.html'],
     ],
     DEFAULT: [
-      ['🧭', 'Découvre ton profil', 'Le test RIASEC t\'aide à repérer les métiers qui te correspondent.', 'test-riasec.html'],
-      ['💼', 'Explore les métiers', 'Fiches détaillées : études, compétences, débouchés.', 'job.html'],
+      ['🧭', 'Découvrez votre profil', 'Le test RIASEC vous aide à repérer les métiers qui vous correspondent.', 'test-riasec.html'],
+      ['💼', 'Explorez les métiers', 'Fiches détaillées : études, compétences, débouchés.', 'job.html'],
       ['🎯', 'Concours et bourses', 'Les opportunités à saisir, avec leurs dates limites.', 'ressources.html'],
     ],
   };
 
-  // « De quoi as-tu besoin aujourd'hui ? » : chaque réponse mène à une aide réelle
+  // « De quoi avez-vous besoin aujourd'hui ? » : chaque réponse mène à une aide réelle
   const NEEDS = [
-    { id: 'choisir', label: 'Je ne sais pas quoi choisir', text: 'C\'est très courant, et ça se travaille. Commence par mieux te connaître : le test RIASEC te donne tes centres d\'intérêt dominants et des métiers adaptés, puis tu pourras comparer des pistes concrètes.', actions: [['Passer le test RIASEC', 'test-riasec.html', true], ['Explorer les métiers', 'job.html']] },
-    { id: 'bourse', label: 'Je cherche une bourse ou un concours', text: 'Les fiches de la rubrique Ressources indiquent les conditions, les dates limites et le lien officiel pour candidater. Garde celles qui t\'intéressent en favori pour ne rien manquer.', actions: [['Voir les ressources', 'ressources.html', true]] },
-    { id: 'accompagne', label: 'Je veux être accompagné(e)', text: 'Un mentor t\'aide à fixer des objectifs, à avancer étape par étape et à garder le cap. Tu peux voir les mentors du club et faire ta demande.', actions: [['Demander un mentor', '#mentor', true], ['Voir les mentors', 'mentors.html']] },
-    { id: 'question', label: 'J\'ai une question', text: 'Pose-la à la communauté : d\'autres jeunes et des membres du club répondent, et ta question aidera aussi ceux qui se la posent.', actions: [['Poser une question', 'forum-create.html', true], ['Lire les discussions', 'forum.html']] },
+    { id: 'choisir', label: 'Je ne sais pas quoi choisir', text: 'C\'est très courant, et ça se travaille. Commencez par mieux vous connaître : le test RIASEC vous donne vos centres d\'intérêt dominants et des métiers adaptés, puis vous pourrez comparer des pistes concrètes.', actions: [['Passer le test RIASEC', 'test-riasec.html', true], ['Explorer les métiers', 'job.html']] },
+    { id: 'bourse', label: 'Je cherche une bourse ou un concours', text: 'Les fiches de la rubrique Ressources indiquent les conditions, les dates limites et le lien officiel pour candidater. Gardez celles qui vous intéressent en favori pour ne rien manquer.', actions: [['Voir les ressources', 'ressources.html', true]] },
+    { id: 'accompagne', label: 'Je veux être accompagné(e)', text: 'Un mentor vous aide à fixer des objectifs, à avancer étape par étape et à garder le cap. Vous pouvez voir les mentors du club et faire votre demande.', actions: [['Demander un mentor', '#mentor', true], ['Voir les mentors', 'mentors.html']] },
+    { id: 'question', label: 'J\'ai une question', text: 'Posez-la à la communauté : d\'autres jeunes et des membres du club répondent, et votre question aidera aussi ceux qui se la posent.', actions: [['Poser une question', 'forum-create.html', true], ['Lire les discussions', 'forum.html']] },
     { id: 'former', label: 'Je veux me former', text: 'Le club propose des formations et ateliers pour développer des compétences utiles : prise de parole, CV, entretien, méthode de travail…', actions: [['Voir les formations', 'formations.html', true]] },
-    { id: 'perdu', label: 'Je me sens perdu(e)', text: 'Merci de le dire : ce n\'est pas un échec, c\'est le point de départ de beaucoup de parcours. Fais une chose à la fois. Le test RIASEC prend quelques minutes, et un mentor ou la communauté peuvent t\'écouter et te conseiller.', actions: [['Écrire au club', '#ecoute', true], ['Faire le test (5 min)', 'test-riasec.html'], ['Parler à un mentor', '#mentor']] },
-    { id: 'ecrire', label: 'Je veux écrire au club', text: 'Une question, une idée, un souci ou simplement besoin de parler : écris à la Présidence. Ton message est privé, nous te répondons ici, dans ton espace.', actions: [['Écrire au club', '#ecoute', true]] },
+    { id: 'perdu', label: 'Je me sens perdu(e)', text: 'Merci de le dire : ce n\'est pas un échec, c\'est le point de départ de beaucoup de parcours. Faites une chose à la fois. Le test RIASEC prend quelques minutes, et un mentor ou la communauté peuvent vous écouter et vous conseiller.', actions: [['Écrire au club', '#ecoute', true], ['Faire le test (5 min)', 'test-riasec.html'], ['Parler à un mentor', '#mentor']] },
+    { id: 'ecrire', label: 'Je veux écrire au club', text: 'Une question, une idée, un souci ou simplement besoin de parler : écrivez à la Présidence. Votre message est privé, nous vous répondons ici, dans votre espace.', actions: [['Écrire au club', '#ecoute', true]] },
   ];
 
   const state = {
@@ -140,12 +140,12 @@
       <div class="ms-hello" role="region" aria-label="Bienvenue">
         <span class="ms-hello-kicker" id="msHelloKicker">Mon espace</span>
         <h2 id="msHelloTitle" tabindex="-1">Bonjour</h2>
-        <p id="msHelloText">On prépare ton espace…</p>
+        <p id="msHelloText">On prépare votre espace…</p>
       </div>
       <div id="msAlerts"></div>
       <div id="msNext"></div>
       <div id="msJoinSlot"></div>
-      <div class="ms-card" id="msProgressCard"><div class="ms-card-head"><h3>Ton parcours</h3></div><div id="msProgress"></div></div>
+      <div class="ms-card" id="msProgressCard"><div class="ms-card-head"><h3>Votre parcours</h3></div><div id="msProgress"></div></div>
       <div class="ms-grid-2">
         <div class="ms-card" id="msNeeds"></div>
         <div class="ms-card" id="msSoon"></div>
@@ -162,14 +162,14 @@
   }
 
   function renderHello() {
-    const first = (state.user && state.user.firstName) || 'toi';
+    const first = (state.user && state.user.firstName) || 'vous';
     $('msHelloTitle').textContent = `${greeting()} ${first}`;
     const steps = computeSteps();
     const done = steps.filter((s) => s.done).length;
     let text;
-    if (done === steps.length) text = 'Tu as parcouru toutes les étapes. Continue d\'explorer, de poser des questions et de saisir les opportunités.';
-    else if (done === 0) text = 'Bienvenue dans ton espace. Il te guide pas à pas : on t\'indique toujours la prochaine étape, tu avances à ton rythme.';
-    else text = `Tu as déjà fait ${done} étape${done > 1 ? 's' : ''} sur ${steps.length}. Voici la suite.`;
+    if (done === steps.length) text = 'Vous avez parcouru toutes les étapes. Continue d\'explorer, de poser des questions et de saisir les opportunités.';
+    else if (done === 0) text = 'Bienvenue dans votre espace. Il vous guide pas à pas : on vous indique toujours la prochaine étape, vous avancez à votre rythme.';
+    else text = `Vous avez déjà fait ${done} étape${done > 1 ? 's' : ''} sur ${steps.length}. Voici la suite.`;
     $('msHelloText').textContent = text;
   }
 
@@ -178,7 +178,7 @@
     const mentoring = state.mentoring || {};
     const hasMentor = (mentoring.mentorships || []).length > 0;
     const steps = [
-      { id: 'situation', label: 'Dire qui tu es', done: Boolean(state.profileType) },
+      { id: 'situation', label: 'Dire qui vous êtes', done: Boolean(state.profileType) },
       { id: 'riasec', label: 'Passer le test RIASEC', done: Boolean(state.riasec), href: 'test-riasec.html' },
       { id: 'metiers', label: 'Garder des métiers en favori', done: state.favJobs.length > 0, href: state.riasec ? 'test-riasec.html?resultat' : 'job.html' },
       { id: 'ressource', label: 'Suivre une opportunité', done: state.outcomes.length > 0 || state.oppFavs.length > 0, href: 'ressources.html' },
@@ -194,17 +194,17 @@
     const next = steps.find((s) => !s.done);
     const box = $('msNext');
     if (!next) {
-      box.innerHTML = `<div class="ms-next"><div class="ms-next-icon" aria-hidden="true">🌟</div><div><div class="ms-next-label">Bravo</div><h3>Tu as fait le tour des étapes</h3><p>Continue sur ta lancée : pose une question à la communauté, partage ton expérience ou aide un autre jeune.</p></div><a class="ms-btn ms-btn-gold" href="forum.html">Aller au forum</a></div>`;
+      box.innerHTML = `<div class="ms-next"><div class="ms-next-icon" aria-hidden="true">🌟</div><div><div class="ms-next-label">Bravo</div><h3>Vous avez fait le tour des étapes</h3><p>Continue sur votre lancée : posez une question à la communauté, partagez votre expérience ou aide un autre jeune.</p></div><a class="ms-btn ms-btn-gold" href="forum.html">Aller au forum</a></div>`;
       return;
     }
     const COPY = {
-      situation: ['🙋', 'Dis-nous qui tu es', 'Ta situation nous permet d\'adapter les pistes qu\'on te propose. Choisis ce qui te ressemble :'],
-      riasec: ['🧭', 'Découvre ton profil d\'intérêts', 'Le test RIASEC prend 5 à 10 minutes. Tu obtiens ton code de Holland et des métiers classés pour toi.'],
-      metiers: ['💼', state.riasec ? 'Explore les métiers qui te correspondent' : 'Explore les métiers', state.riasec ? 'Ton profil est prêt : vois les métiers classés par affinité et garde ceux qui t\'inspirent en favori.' : 'Parcours les 21 familles professionnelles et garde en favori les métiers qui t\'inspirent.'],
-      ressource: ['🎯', 'Repère une opportunité à saisir', 'Concours, bourses, programmes : garde une fiche en favori ou suis ta candidature pour ne rien manquer.'],
-      formation: ['📚', 'Développe une compétence', 'Choisis une formation ou un atelier du club et inscris-toi.'],
-      mentor: ['🤝', 'Fais-toi accompagner par un mentor', 'Un mentor t\'aide à fixer des objectifs et à avancer étape par étape. Il suffit de faire une demande.'],
-      adhesion: ['🏛️', 'Rejoins le club pour être accompagné(e)', 'En devenant adhérent·e, tu accèdes aux formations, au mentorat, au salon et aux réunions.'],
+      situation: ['🙋', 'Dites-nous qui vous êtes', 'Votre situation nous permet d\'adapter les pistes qu\'on vous propose. Choisissez ce qui vous ressemble :'],
+      riasec: ['🧭', 'Découvrez votre profil d\'intérêts', 'Le test RIASEC prend 5 à 10 minutes. Vous obtenez votre code de Holland et des métiers classés pour vous.'],
+      metiers: ['💼', state.riasec ? 'Explorez les métiers qui vous correspondent' : 'Explorez les métiers', state.riasec ? 'Votre profil est prêt : voyez les métiers classés par affinité et gardez ceux qui vous inspirent en favori.' : 'Parcourez les 21 familles professionnelles et gardez en favori les métiers qui vous inspirent.'],
+      ressource: ['🎯', 'Repérez une opportunité à saisir', 'Concours, bourses, programmes : gardez une fiche en favori ou suivez votre candidature pour ne rien manquer.'],
+      formation: ['📚', 'Développe une compétence', 'Choisissez une formation ou un atelier du club et inscrivez-vous.'],
+      mentor: ['🤝', 'Faites-vous accompagner par un mentor', 'Un mentor vous aide à fixer des objectifs et à avancer étape par étape. Il suffit de faire une demande.'],
+      adhesion: ['🏛️', 'Rejoignez le club pour être accompagné(e)', 'En devenant adhérent·e, vous accèdez aux formations, au mentorat, au salon et aux réunions.'],
     };
     const [icon, title, text] = COPY[next.id];
     let action = '';
@@ -215,7 +215,7 @@
     } else {
       action = `<a class="ms-btn ms-btn-gold" href="${next.href}" data-next="${next.id}">Commencer →</a>`;
     }
-    box.innerHTML = `<div class="ms-next" role="region" aria-label="Ta prochaine étape"><div class="ms-next-icon" aria-hidden="true">${icon}</div><div><div class="ms-next-label">Ta prochaine étape</div><h3>${esc(title)}</h3><p>${esc(text)}</p>${next.id === 'situation' ? action : ''}</div>${next.id === 'situation' ? '<span></span>' : action}</div>`;
+    box.innerHTML = `<div class="ms-next" role="region" aria-label="Votre prochaine étape"><div class="ms-next-icon" aria-hidden="true">${icon}</div><div><div class="ms-next-label">Votre prochaine étape</div><h3>${esc(title)}</h3><p>${esc(text)}</p>${next.id === 'situation' ? action : ''}</div>${next.id === 'situation' ? '<span></span>' : action}</div>`;
     box.querySelectorAll('#msSituationChips .ms-chip').forEach((b) => b.addEventListener('click', () => saveSituation(b.dataset.type, b)));
     const jg = $('msJoinGo');
     if (jg) jg.addEventListener('click', () => { const j = $('profileJoinBox'); if (j) { j.scrollIntoView({ behavior: 'smooth', block: 'center' }); const t = $('profileJoinMotivation'); if (t) t.focus({ preventScroll: true }); } });
@@ -245,7 +245,7 @@
       const inner = `<b class="ms-step-dot" aria-hidden="true">${s.done ? '✓' : ''}</b><span>${esc(s.label)}${s.done ? '<span class="sr-only"> (fait)</span>' : ''}</span>`;
       return s.done || !s.href ? `<li class="ms-step${s.done ? ' done' : ''}">${inner}</li>` : `<li><a class="ms-step" href="${s.href}">${inner}</a></li>`;
     }).join('');
-    const html = `<div class="ms-progress"><div class="ms-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Avancement de ton parcours"><div class="ms-bar-fill" style="width:${pct}%">&nbsp;</div></div><strong>${done} / ${steps.length}</strong></div><ul class="ms-steps" style="list-style:none;padding:0;margin:0;">${list}</ul>`;
+    const html = `<div class="ms-progress"><div class="ms-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Avancement de votre parcours"><div class="ms-bar-fill" style="width:${pct}%">&nbsp;</div></div><strong>${done} / ${steps.length}</strong></div><ul class="ms-steps" style="list-style:none;padding:0;margin:0;">${list}</ul>`;
     $('msProgress').innerHTML = html;
     const full = slot('parcours') && $('msParcoursProgress');
     if (full) full.innerHTML = html;
@@ -253,7 +253,7 @@
 
   function renderNeeds() {
     const box = $('msNeeds');
-    box.innerHTML = `<div class="ms-card-head"><h3>De quoi as-tu besoin aujourd'hui ?</h3></div><div class="ms-chips" role="group" aria-label="Mon besoin du jour">${NEEDS.map((n) => `<button type="button" class="ms-chip" data-need="${n.id}" aria-pressed="false">${esc(n.label)}</button>`).join('')}</div><div id="msNeedAnswer" aria-live="polite"></div>`;
+    box.innerHTML = `<div class="ms-card-head"><h3>De quoi avez-vous besoin aujourd'hui ?</h3></div><div class="ms-chips" role="group" aria-label="Mon besoin du jour">${NEEDS.map((n) => `<button type="button" class="ms-chip" data-need="${n.id}" aria-pressed="false">${esc(n.label)}</button>`).join('')}</div><div id="msNeedAnswer" aria-live="polite"></div>`;
     box.querySelectorAll('[data-need]').forEach((b) => b.addEventListener('click', () => {
       const need = NEEDS.find((n) => n.id === b.dataset.need);
       box.querySelectorAll('[data-need]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -283,7 +283,7 @@
     const items = agendaItems().slice(0, 3);
     $('msSoon').innerHTML = `<div class="ms-card-head"><h3>À venir</h3><a class="ms-link" href="#agenda">Tout l'agenda</a></div>` + (items.length
       ? `<div class="ms-list">${items.map(itemHtml).join('')}</div>`
-      : '<p class="ms-empty">Rien de prévu pour le moment. Quand tu auras une séance de mentorat ou une réunion, elle apparaîtra ici.</p>');
+      : '<p class="ms-empty">Rien de prévu pour le moment. Quand vous aurez une séance de mentorat ou une réunion, elle apparaîtra ici.</p>');
   }
 
   function renderAgenda() {
@@ -291,7 +291,7 @@
     const items = agendaItems();
     s.innerHTML = items.length
       ? `<div class="ms-list">${items.map(itemHtml).join('')}</div>`
-      : '<div class="ms-card"><p class="ms-empty">Aucune séance ni réunion à venir. Les séances planifiées avec ton mentor et les réunions auxquelles tu es invité(e) s\'afficheront ici.</p></div>';
+      : '<div class="ms-card"><p class="ms-empty">Aucune séance ni réunion à venir. Les séances planifiées avec votre mentor et les réunions auxquelles vous êtes invité(e) s\'afficheront ici.</p></div>';
   }
 
   function alerts() {
@@ -306,9 +306,9 @@
         const day = when.toDateString() === new Date().toDateString() ? 'aujourd\'hui' : when.toDateString() === tomorrow.toDateString() ? 'demain' : fmtDay(when);
         out.push(['📅', `Séance avec ${m.mentor.fullName} ${day} à ${fmtHour(when)}`, 'Voir', '#mentor']);
       }
-      if ((m.toReview || []).length) out.push(['✍️', 'Donne ton avis sur ta dernière séance : ça aide ton mentor', 'Donner mon avis', '#mentor']);
+      if ((m.toReview || []).length) out.push(['✍️', 'Donne votre avis sur votre dernière séance : ça aide votre mentor', 'Donner mon avis', '#mentor']);
     });
-    if (state.listen.unread > 0) out.push(['🗨️', `Le club t'a répondu (${state.listen.unread} message${state.listen.unread > 1 ? 's' : ''})`, 'Lire', '#ecoute']);
+    if (state.listen.unread > 0) out.push(['🗨️', `Le club vous a répondu (${state.listen.unread} message${state.listen.unread > 1 ? 's' : ''})`, 'Lire', '#ecoute']);
     if (state.unread > 0) out.push(['🔔', `${state.unread} notification${state.unread > 1 ? 's' : ''} non lue${state.unread > 1 ? 's' : ''}`, 'Lire', '#notifications']);
     return out.slice(0, 3);
   }
@@ -321,17 +321,17 @@
   function renderForYou() {
     const picks = SUGGEST[state.profileType] || SUGGEST.DEFAULT;
     const label = (TYPES.find((t) => t.value === state.profileType) || {}).label;
-    $('msForYou').innerHTML = `<div class="ms-card-head"><h3>Pour toi</h3>${label ? `<small class="ms-empty">${esc(label)}</small>` : ''}</div><div class="ms-tiles">${picks.map(([i, t, d, h]) => `<a class="ms-tile" href="${h}"><span class="ms-tile-icon" aria-hidden="true">${i}</span><strong>${esc(t)}</strong><small>${esc(d)}</small></a>`).join('')}</div>`;
+    $('msForYou').innerHTML = `<div class="ms-card-head"><h3>Pour vous</h3>${label ? `<small class="ms-empty">${esc(label)}</small>` : ''}</div><div class="ms-tiles">${picks.map(([i, t, d, h]) => `<a class="ms-tile" href="${h}"><span class="ms-tile-icon" aria-hidden="true">${i}</span><strong>${esc(t)}</strong><small>${esc(d)}</small></a>`).join('')}</div>`;
   }
 
   function renderShortcuts() {
     const tiles = [
-      ['🧭', 'Test RIASEC', state.riasec ? `Ton profil : ${state.riasec.code}` : 'Découvre ton profil', state.riasec ? 'test-riasec.html?resultat' : 'test-riasec.html'],
+      ['🧭', 'Test RIASEC', state.riasec ? `Votre profil : ${state.riasec.code}` : 'Découvrez votre profil', state.riasec ? 'test-riasec.html?resultat' : 'test-riasec.html'],
       ['💼', 'Métiers', '21 familles, plus de 500 métiers', 'job.html'],
       ['🎓', 'Formations', 'Ateliers et programmes', 'formations.html'],
       ['🎯', 'Ressources', 'Concours, bourses, guides', 'ressources.html'],
-      ['🤝', 'Mentors', 'Ils t\'accompagnent', 'mentors.html'],
-      ['💬', 'Forum', 'Pose ta question', 'forum.html'],
+      ['🤝', 'Mentors', 'Ils vous accompagnent', 'mentors.html'],
+      ['💬', 'Forum', 'Posez votre question', 'forum.html'],
     ];
     if (!state.isVisitor) tiles.push(['🗨️', 'Salon des membres', 'Discute avec les adhérents', 'salon.html']);
     $('msShortcuts').innerHTML = `<div class="ms-card-head"><h3>Raccourcis</h3></div><div class="ms-tiles">${tiles.map(([i, t, d, h]) => `<a class="ms-tile" href="${h}"><span class="ms-tile-icon" aria-hidden="true">${i}</span><strong>${esc(t)}</strong><small>${esc(d)}</small></a>`).join('')}</div>`;
@@ -367,9 +367,9 @@
     const c = slot('communaute');
     c.innerHTML = `<div id="msCProfile"></div><div id="msActivity"></div><div class="ms-tiles">
       <a class="ms-tile" href="communaute.html"><span class="ms-tile-icon" aria-hidden="true">🏠</span><strong>Le fil de la communauté</strong><small>Tout ce qui se passe, au même endroit.</small></a>
-      <a class="ms-tile" href="forum-create.html"><span class="ms-tile-icon" aria-hidden="true">✍️</span><strong>Poser une question</strong><small>La communauté te répond.</small></a>
-      <a class="ms-tile" href="forum.html"><span class="ms-tile-icon" aria-hidden="true">💬</span><strong>Discussions actives</strong><small>Lis et participe.</small></a>
-      <a class="ms-tile" href="groupes.html"><span class="ms-tile-icon" aria-hidden="true">👥</span><strong>Groupes de mentors</strong><small>Rejoins un groupe de ton domaine.</small></a>
+      <a class="ms-tile" href="forum-create.html"><span class="ms-tile-icon" aria-hidden="true">✍️</span><strong>Poser une question</strong><small>La communauté vous répond.</small></a>
+      <a class="ms-tile" href="forum.html"><span class="ms-tile-icon" aria-hidden="true">💬</span><strong>Discussions actives</strong><small>Lisez et participez.</small></a>
+      <a class="ms-tile" href="groupes.html"><span class="ms-tile-icon" aria-hidden="true">👥</span><strong>Groupes de mentors</strong><small>Rejoignez un groupe de votre domaine.</small></a>
       <a class="ms-tile" href="blog.html"><span class="ms-tile-icon" aria-hidden="true">📰</span><strong>Blog</strong><small>Conseils et témoignages.</small></a>
       <a class="ms-tile" href="communaute.html"><span class="ms-tile-icon" aria-hidden="true">🌍</span><strong>Toute la communauté</strong><small>Salon, réunions, salon annuel.</small></a></div>`;
     move('profileForumBox', 'communaute');
@@ -404,7 +404,7 @@
         const cached = readJson('currentUser', null);
         if (cached) { try { localStorage.setItem('currentUser', JSON.stringify(Object.assign({}, cached, { firstName: u.firstName, lastName: u.lastName }))); } catch (_) { /* stockage */ } }
         const h = $('profileFullName'); if (h) h.textContent = `${u.firstName} ${u.lastName}`.trim();
-        setOpen(false); msg('Ton nom a été mis à jour.'); toggle.focus();
+        setOpen(false); msg('Votre nom a été mis à jour.'); toggle.focus();
       } catch (err) { msg((err && err.message) || 'Enregistrement impossible, réessaie.', true); }
       btn.disabled = false;
     });
@@ -421,11 +421,11 @@
     const stat = p.counts ? `<ul class="ms-cp-stats" aria-label="Mon activité en chiffres"><li><b>${p.counts.questions}</b><span>question${p.counts.questions > 1 ? 's' : ''} posée${p.counts.questions > 1 ? 's' : ''}</span></li><li><b>${p.counts.helps}</b><span>coup${p.counts.helps > 1 ? 's' : ''} de main</span></li><li><b>${p.counts.recognized}</b><span>réponse${p.counts.recognized > 1 ? 's' : ''} reconnue${p.counts.recognized > 1 ? 's' : ''}</span></li></ul>` : '';
     box.innerHTML = `<div class="ms-card ms-cp">
       <div class="ms-card-head"><h3>Mon profil communautaire</h3></div>
-      <p class="ms-hint" style="margin:0 0 0.8rem;">Le même pseudonyme te représente au forum et dans les échanges de la communauté. Tes badges d'entraide s'affichent à côté de tes réponses ; les autres restent privés.</p>
+      <p class="ms-hint" style="margin:0 0 0.8rem;">Le même pseudonyme vous représente au forum et dans les échanges de la communauté. Vos badges d'entraide s'affichent à côté de vos réponses ; les autres restent privés.</p>
       <form class="ms-cp-form" id="msCpForm" novalidate>
         <label for="msCpName"><strong>Mon pseudonyme</strong></label>
         <div class="ms-cp-row"><input type="text" id="msCpName" maxlength="32" minlength="2" autocomplete="nickname" placeholder="Ex. : Étoile du Sahel" value="${esc(p.displayName || '')}"><button type="submit" class="ms-btn" id="msCpSave">Enregistrer</button></div>
-        <p class="ms-hint">Il remplace ton nom et ta photo sur tes publications du forum. Laisse vide pour utiliser ton prénom.</p>
+        <p class="ms-hint">Il remplace votre nom et votre photo sur vos publications du forum. Laissez vide pour utiliser votre prénom.</p>
         <label class="ms-cp-check"><input type="checkbox" id="msCpSpot"${p.spotlightOptIn ? ' checked' : ''}> <span>Autoriser l'affichage d'un « membre de la semaine » sur la page d'accueil (si mes réponses sont reconnues)</span></label>
         <p class="ms-hint" id="msCpStatus" role="status" aria-live="polite"></p>
       </form>
@@ -446,7 +446,7 @@
       const v = $('msCpName').value.trim();
       if (v && v.length < 2) { status('Le pseudonyme doit contenir au moins 2 caractères.', true); return; }
       const btn = $('msCpSave'); btn.disabled = true;
-      await save({ forumDisplayName: v || null }, v ? 'Pseudonyme enregistré.' : 'Pseudonyme retiré : ton prénom sera utilisé.');
+      await save({ forumDisplayName: v || null }, v ? 'Pseudonyme enregistré.' : 'Pseudonyme retiré : votre prénom sera utilisé.');
       btn.disabled = false;
     });
     $('msCpSpot').addEventListener('change', async (e) => {
@@ -463,22 +463,22 @@
     const a = state.activity;
     if (!state.loaded.activity) { box.innerHTML = '<div class="ms-card"><h3>Mon activité</h3><p class="ms-empty">Chargement…</p></div>'; return; }
     if (!a) { box.innerHTML = ''; return; }
-    const stateLabel = { solved: ['✓ Résolue', 'ok'], 'to-close': ['Des réponses : choisis la meilleure', 'todo'], waiting: ['En attente de réponse', ''] };
+    const stateLabel = { solved: ['✓ Résolue', 'ok'], 'to-close': ['Des réponses : choisissez la meilleure', 'todo'], waiting: ['En attente de réponse', ''] };
     const rows = [];
     a.meetings.forEach((m) => rows.push(`<a class="ms-act-row" href="${esc(m.url)}"><span aria-hidden="true">📅</span><span><strong>${esc(m.title)}${m.live ? '<span class="ms-live">EN DIRECT</span>' : ''}</strong><small>${esc(fmtDay(m.at))} à ${esc(fmtHour(m.at))}</small></span></a>`));
-    a.groups.forEach((g) => rows.push(`<a class="ms-act-row" href="${esc(g.url)}"><span aria-hidden="true">👥</span><span><strong>${esc(g.title)}</strong><small>${g.role === 'mentor' ? `Tu animes ce groupe${g.pendingCount ? ` · ${g.pendingCount} demande${g.pendingCount > 1 ? 's' : ''} à traiter` : ''}` : (g.pending ? 'Demande envoyée, en attente de validation' : 'Tu es membre de ce groupe')}</small></span></a>`));
+    a.groups.forEach((g) => rows.push(`<a class="ms-act-row" href="${esc(g.url)}"><span aria-hidden="true">👥</span><span><strong>${esc(g.title)}</strong><small>${g.role === 'mentor' ? `Vous animez ce groupe${g.pendingCount ? ` · ${g.pendingCount} demande${g.pendingCount > 1 ? 's' : ''} à traiter` : ''}` : (g.pending ? 'Demandez envoyée, en attente de validation' : 'Vous êtes membre de ce groupe')}</small></span></a>`));
     a.topics.forEach((t) => { const l = stateLabel[t.status] || ['', '']; rows.push(`<a class="ms-act-row" href="${esc(t.url)}"><span aria-hidden="true">💬</span><span><strong>${esc(t.title)}</strong><small class="${l[1] ? 'ms-act-' + l[1] : ''}">${esc(l[0])}${t.replyCount ? ` · ${t.replyCount} réponse${t.replyCount > 1 ? 's' : ''}` : ''}</small></span></a>`); });
     box.innerHTML = `<div class="ms-card ms-act">
       <div class="ms-card-head"><h3>Mon activité</h3><a class="ms-link" href="communaute.html">Le fil du club →</a></div>
-      ${rows.length ? `<div class="ms-act-list">${rows.join('')}</div>` : '<p class="ms-empty">Rien pour le moment. Pose une question, rejoins un groupe ou inscris-toi à une rencontre : tout ce qui te concerne apparaîtra ici.</p>'}
-      <label class="ms-act-digest"><input type="checkbox" id="msDigest"${a.digestOptIn ? ' checked' : ''}> <span><strong>Recevoir le résumé de la semaine</strong><small>Un seul e-mail le lundi : discussions, nouveaux articles et rencontres à venir. Tu peux l'arrêter à tout moment.</small></span></label>
+      ${rows.length ? `<div class="ms-act-list">${rows.join('')}</div>` : '<p class="ms-empty">Rien pour le moment. Posez une question, rejoignez un groupe ou inscrivez-vous à une rencontre : tout ce qui vous concerne apparaîtra ici.</p>'}
+      <label class="ms-act-digest"><input type="checkbox" id="msDigest"${a.digestOptIn ? ' checked' : ''}> <span><strong>Recevoir le résumé de la semaine</strong><small>Un seul e-mail le lundi : discussions, nouveaux articles et rencontres à venir. Vous pouvez l'arrêter à tout moment.</small></span></label>
       <p class="ms-hint" id="msDigestStatus" role="status" aria-live="polite"></p>
     </div>`;
     $('msDigest').addEventListener('change', async (e) => {
       const st = $('msDigestStatus'); const want = e.target.checked; e.target.disabled = true;
       try {
         await window.Api.request('/forum/profile', { method: 'PUT', body: JSON.stringify({ forumDigestOptIn: want }) });
-        a.digestOptIn = want; st.textContent = want ? 'C\'est noté : tu recevras le résumé chaque lundi.' : 'Résumé désactivé.';
+        a.digestOptIn = want; st.textContent = want ? 'C\'est noté : vous recevrez le résumé chaque lundi.' : 'Résumé désactivé.';
       } catch (err) { e.target.checked = !want; st.textContent = (err && err.message) || 'Enregistrement impossible, réessaie.'; }
       e.target.disabled = false;
     });
@@ -495,8 +495,8 @@
     if (legacyShown) { box.innerHTML = ''; return; }
     if (!state.loaded.mentoring) { box.innerHTML = '<div class="ms-card"><p class="ms-empty">Chargement…</p></div>'; return; }
     box.innerHTML = state.isVisitor || !(m && m.isAdherent)
-      ? '<div class="ms-card"><h3>Le mentorat est réservé aux adhérents</h3><p class="ms-empty">En rejoignant le club, tu peux demander un mentor qui t\'accompagne avec des objectifs et des étapes. En attendant, tu peux découvrir les mentors du club.</p><p style="margin:0.8rem 0 0;display:flex;gap:0.5rem;flex-wrap:wrap;"><a class="ms-btn ms-btn-gold" href="#accueil">Rejoindre le club</a><a class="ms-btn" href="mentors.html">Voir les mentors</a></p></div>'
-      : '<div class="ms-card"><p class="ms-empty">Ton suivi de mentorat apparaîtra ici.</p></div>';
+      ? '<div class="ms-card"><h3>Le mentorat est réservé aux adhérents</h3><p class="ms-empty">En rejoignant le club, vous pouvez demander un mentor qui vous accompagne avec des objectifs et des étapes. En attendant, vous pouvez découvrir les mentors du club.</p><p style="margin:0.8rem 0 0;display:flex;gap:0.5rem;flex-wrap:wrap;"><a class="ms-btn ms-btn-gold" href="#accueil">Rejoindre le club</a><a class="ms-btn" href="mentors.html">Voir les mentors</a></p></div>'
+      : '<div class="ms-card"><p class="ms-empty">Votre suivi de mentorat apparaîtra ici.</p></div>';
   }
 
   function renderFavoris() {
@@ -504,7 +504,7 @@
     if (!box) return;
     const STATUS = { APPLIED: 'Candidature envoyée', SUCCEEDED: 'Retenu·e 🎉', NOT_SELECTED: 'Non retenu·e', DID_NOT_APPLY: 'Pas candidaté' };
     const outcomes = state.outcomes.map((o) => `<a class="ms-item" href="ressource.html?${o.opportunity && o.opportunity.slug ? 'slug=' + encodeURIComponent(o.opportunity.slug) : 'id=' + encodeURIComponent(o.opportunityId || '')}"><span class="ms-item-body"><strong>${esc((o.opportunity && o.opportunity.title) || 'Opportunité')}</strong><small>${esc(STATUS[o.status] || o.status)}</small></span><span class="ms-link">Ouvrir →</span></a>`).join('');
-    box.innerHTML = `<div class="ms-card"><div class="ms-card-head"><h3>🎯 Mes candidatures et opportunités suivies</h3><a class="ms-link" href="ressources.html">Voir les ressources</a></div>${outcomes ? `<div class="ms-list">${outcomes}</div>` : '<p class="ms-empty">Tu ne suis encore aucune opportunité. Ouvre une fiche de la rubrique Ressources pour indiquer où tu en es : on te relancera au bon moment.</p>'}${state.oppFavs.length ? `<p class="ms-empty" style="margin-top:0.7rem;">Tu as aussi ${state.oppFavs.length} fiche${state.oppFavs.length > 1 ? 's' : ''} gardée${state.oppFavs.length > 1 ? 's' : ''} en favori dans <a href="ressources.html">Ressources</a>.</p>` : ''}</div>`;
+    box.innerHTML = `<div class="ms-card"><div class="ms-card-head"><h3>🎯 Mes candidatures et opportunités suivies</h3><a class="ms-link" href="ressources.html">Voir les ressources</a></div>${outcomes ? `<div class="ms-list">${outcomes}</div>` : '<p class="ms-empty">Vous ne suivez encore aucune opportunité. Ouvrez une fiche de la rubrique Ressources pour indiquer où vous en êtes : on vous relancera au bon moment.</p>'}${state.oppFavs.length ? `<p class="ms-empty" style="margin-top:0.7rem;">Vous avez aussi ${state.oppFavs.length} fiche${state.oppFavs.length > 1 ? 's' : ''} gardée${state.oppFavs.length > 1 ? 's' : ''} en favori dans <a href="ressources.html">Ressources</a>.</p>` : ''}</div>`;
   }
 
   // ---------- Notifications ----------
@@ -514,7 +514,7 @@
     const box = $('msNotifList');
     if (!box) return;
     if (!state.loaded.notifs) { box.innerHTML = '<div class="ms-card"><p class="ms-empty">Chargement…</p></div>'; return; }
-    if (!state.notifs.length) { box.innerHTML = '<div class="ms-card"><p class="ms-empty">Aucune notification pour le moment. Les réponses à tes questions, les rappels et les invitations arriveront ici.</p></div>'; return; }
+    if (!state.notifs.length) { box.innerHTML = '<div class="ms-card"><p class="ms-empty">Aucune notification pour le moment. Les réponses à vos questions, les rappels et les invitations arriveront ici.</p></div>'; return; }
     box.innerHTML = `<div class="ms-card-head" style="margin-bottom:0.6rem"><span class="ms-empty">${state.unread ? state.unread + ' non lue' + (state.unread > 1 ? 's' : '') : 'Tout est lu'}</span>${state.unread ? '<button type="button" class="ms-link" id="msReadAll">Tout marquer comme lu</button>' : ''}</div><div class="ms-list">${state.notifs.map((n) => {
       const date = new Date(n.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
       const tag = n.url ? 'a' : 'div';
@@ -548,19 +548,19 @@
     const threads = L.threads || [];
     box.innerHTML = `
       <div class="ms-card">
-        <div class="ms-private"><span aria-hidden="true">🔒</span><span>Ton message est lu <strong>uniquement par la Présidence du club</strong>. Nous te répondons ici, dans ton espace, et tu reçois une notification.</span></div>
+        <div class="ms-private"><span aria-hidden="true">🔒</span><span>Votre message est lu <strong>uniquement par la Présidence du club</strong>. Nous vous répondons ici, dans votre espace, et vous recevez une notification.</span></div>
         <form class="ms-form" id="msEcouteForm" novalidate>
-          <label for="msEcouteTopic">De quoi veux-tu parler ?</label>
+          <label for="msEcouteTopic">De quoi voulez-vous parler ?</label>
           <select id="msEcouteTopic" required>${topics.length ? topics.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('') : '<option value="AUTRE">Autre sujet</option>'}</select>
-          <label for="msEcouteMsg">Ton message</label>
-          <textarea id="msEcouteMsg" maxlength="2000" placeholder="Explique-nous avec tes mots. Il n'y a pas de mauvaise question." required></textarea>
+          <label for="msEcouteMsg">Votre message</label>
+          <textarea id="msEcouteMsg" maxlength="2000" placeholder="Explique-nous avec vos mots. Il n'y a pas de mauvaise question." required></textarea>
           <div class="ms-form-row"><span class="ms-hint" id="msEcouteCount2">0 / 2000</span><button type="submit" class="ms-btn ms-btn-gold" id="msEcouteSend">Envoyer au club</button></div>
           <p class="ms-hint" id="msEcouteMsgStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
       <div class="ms-card">
         <div class="ms-card-head"><h3>Mes conversations</h3></div>
-        ${threads.length ? `<div class="ms-list">${threads.map((t) => `<button type="button" class="ms-thread${t.unread ? ' unread' : ''}" data-thread="${esc(t.id)}"><span class="ms-thread-body"><strong>${esc(t.topicLabel)}</strong><small>${esc(t.preview)}</small></span><span class="ms-state" data-s="${esc(t.status)}">${esc(ECOUTE_STATE[t.status] || t.status)}</span></button>`).join('')}</div>` : '<p class="ms-empty">Tu n\'as pas encore écrit au club. Ta première conversation apparaîtra ici.</p>'}
+        ${threads.length ? `<div class="ms-list">${threads.map((t) => `<button type="button" class="ms-thread${t.unread ? ' unread' : ''}" data-thread="${esc(t.id)}"><span class="ms-thread-body"><strong>${esc(t.topicLabel)}</strong><small>${esc(t.preview)}</small></span><span class="ms-state" data-s="${esc(t.status)}">${esc(ECOUTE_STATE[t.status] || t.status)}</span></button>`).join('')}</div>` : '<p class="ms-empty">Vous n\'avez pas encore écrit au club. Votre première conversation apparaîtra ici.</p>'}
       </div>`;
     const ta = $('msEcouteMsg');
     ta.addEventListener('input', () => { $('msEcouteCount2').textContent = `${ta.value.length} / 2000`; });
@@ -580,7 +580,7 @@
   async function sendThread(e) {
     e.preventDefault();
     const status = $('msEcouteMsgStatus'); const btn = $('msEcouteSend'); const msg = $('msEcouteMsg').value.trim();
-    if (msg.length < 10) { status.textContent = 'Écris au moins 10 caractères pour que nous puissions te répondre.'; status.style.color = '#b91c1c'; return; }
+    if (msg.length < 10) { status.textContent = 'Écrivez au moins 10 caractères pour que nous puissions vous répondre.'; status.style.color = '#b91c1c'; return; }
     btn.disabled = true; status.style.color = '#475569'; status.textContent = 'Envoi…';
     try {
       const r = await window.Api.request('/listening/threads', { method: 'POST', body: JSON.stringify({ topic: $('msEcouteTopic').value, message: msg }) });
@@ -613,12 +613,12 @@
       <div class="ms-card">
         <button type="button" class="ms-link" id="msThreadBack">← Toutes mes conversations</button>
         <div class="ms-card-head" style="margin-top:.6rem"><h3>${esc(t.topicLabel)}</h3><span class="ms-state" data-s="${esc(t.status)}">${esc(ECOUTE_STATE[t.status] || t.status)}</span></div>
-        ${state.justSent ? '<div class="ms-private" role="status"><span aria-hidden="true">✅</span><span>Message envoyé. La Présidence te répondra ici ; tu seras prévenu(e) par une notification.</span></div>' : ''}
-        <div class="ms-chat" aria-live="polite">${t.messages.map((m) => `<div class="ms-bubble ${m.fromStaff ? 'staff' : 'mine'}">${esc(m.body)}<small>${m.fromStaff ? 'Le club' : 'Toi'} · ${esc(fmtDate(m.createdAt))}</small></div>`).join('')}</div>
-        ${closed ? '<p class="ms-hint">Cette conversation est close. Si tu écris à nouveau, elle sera rouverte.</p>' : ''}
+        ${state.justSent ? '<div class="ms-private" role="status"><span aria-hidden="true">✅</span><span>Message envoyé. La Présidence vous répondra ici ; vous serez prévenu(e) par une notification.</span></div>' : ''}
+        <div class="ms-chat" aria-live="polite">${t.messages.map((m) => `<div class="ms-bubble ${m.fromStaff ? 'staff' : 'mine'}">${esc(m.body)}<small>${m.fromStaff ? 'Le club' : 'Vous'} · ${esc(fmtDate(m.createdAt))}</small></div>`).join('')}</div>
+        ${closed ? '<p class="ms-hint">Cette conversation est close. Si vous écrivez à nouveau, elle sera rouverte.</p>' : ''}
         <form class="ms-form" id="msReplyForm" novalidate>
-          <label for="msReplyMsg">Ta réponse</label>
-          <textarea id="msReplyMsg" maxlength="2000" placeholder="Écris ici…" style="min-height:90px"></textarea>
+          <label for="msReplyMsg">Votre réponse</label>
+          <textarea id="msReplyMsg" maxlength="2000" placeholder="Écrivez ici…" style="min-height:90px"></textarea>
           <div class="ms-form-row"><span class="ms-hint" id="msReplyStatus" role="status" aria-live="polite"></span><button type="submit" class="ms-btn ms-btn-gold" id="msReplySend">Envoyer</button></div>
         </form>
       </div>`;
@@ -643,7 +643,7 @@
     $('msNavEspaces').hidden = !any;
     if (isAdmin) {
       const adminUrl = location.protocol === 'file:' ? '../admin-frontend/index.html' : '/admin-frontend/index.html';
-      $('msAdminTile').innerHTML = `<div class="ms-card" style="margin-top:1rem"><h3>🛡️ Administration</h3><p class="ms-empty" style="margin-bottom:0.7rem">Gère les contenus et les accès qui relèvent de ton rôle.</p><a class="ms-btn ms-btn-gold" href="${adminUrl}">Ouvrir l'administration →</a></div>`;
+      $('msAdminTile').innerHTML = `<div class="ms-card" style="margin-top:1rem"><h3>🛡️ Administration</h3><p class="ms-empty" style="margin-bottom:0.7rem">Gérez les contenus et les accès qui relèvent de votre rôle.</p><a class="ms-btn ms-btn-gold" href="${adminUrl}">Ouvrir l'administration →</a></div>`;
     }
   }
 

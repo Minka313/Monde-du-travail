@@ -404,7 +404,7 @@
   function print(reports, templates, opts = {}) {
     const win = window.open('', '_blank');
     if (!win) {
-      window.alert('Autorise l\'ouverture de fenêtres pour télécharger le PDF.');
+      window.alert('Autorisez l\'ouverture de fenêtres pour télécharger le PDF.');
       return;
     }
     const title = fileTitle(reports, opts);
@@ -432,7 +432,7 @@
       <title>${esc(title)}</title>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap">
       <style>${PRINT_CSS}</style></head><body>
-      <div class="toolbar"><button type="button" onclick="window.print()">⬇️ Télécharger en PDF</button><small>Dans la fenêtre qui s'ouvre, choisis « Enregistrer au format PDF ».</small></div>
+      <div class="toolbar"><button type="button" onclick="window.print()">⬇️ Télécharger en PDF</button><small>Dans la fenêtre qui s'ouvre, choisissez « Enregistrer au format PDF ».</small></div>
       <main class="sheet">
         ${cover}
         ${reports.map((r) => printReport(r, templates[r.templateKey] || { sections: [] })).join('')}

@@ -1221,8 +1221,8 @@ class ForumService {
         await require('./notificationService').createNotification({
           userId: reply.authorId,
           type: 'FORUM',
-          title: '🌟 Ta réponse a été validée par un mentor',
-          message: `Ta réponse à « ${reply.topic.title} » a été validée par un mentor du club.`,
+          title: '🌟 Votre réponse a été validée par un mentor',
+          message: `Votre réponse à « ${reply.topic.title} » a été validée par un mentor du club.`,
           url: `/frontend/forum-topic.html?id=${reply.topic.id}#reply-${reply.id}`,
           dedupeKey: `FORUM_ENDORSE:${reply.id}`,
         });

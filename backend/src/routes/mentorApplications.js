@@ -18,18 +18,18 @@ const applyLimiter = rateLimit({
 
 const schema = z.object({
   body: z.object({
-    fullName: z.string().trim().min(3, 'Indique ton nom complet').max(150),
+    fullName: z.string().trim().min(3, 'Indiquez votre nom complet').max(150),
     email: z.string().trim().email('Adresse e-mail invalide').max(200),
     phone: z.string().trim().max(40).nullable().optional(),
-    profession: z.string().trim().min(2, 'Indique ton métier ou tes études').max(150),
+    profession: z.string().trim().min(2, 'Indiquez votre métier ou vos études').max(150),
     organization: z.string().trim().max(150).nullable().optional(),
-    domains: z.string().trim().min(2, 'Indique tes domaines d\'expertise').max(300),
+    domains: z.string().trim().min(2, 'Indiquez vos domaines d\'expertise').max(300),
     experience: z.string().trim().max(1500).nullable().optional(),
-    motivation: z.string().trim().min(30, 'Explique ta motivation en quelques phrases (30 caractères minimum)').max(3000),
+    motivation: z.string().trim().min(30, 'Expliquez votre motivation en quelques phrases (30 caractères minimum)').max(3000),
     availability: z.string().trim().max(300).nullable().optional(),
     linkedinUrl: z.string().trim().url('Lien invalide').max(300).refine((u) => /^https?:\/\//.test(u), 'Lien invalide').nullable().optional().or(z.literal('')),
     invitation: z.string().max(80).optional(),
-    consent: z.literal(true, { errorMap: () => ({ message: 'Accepte que le club conserve ta candidature pour l\'examiner' }) }),
+    consent: z.literal(true, { errorMap: () => ({ message: 'Acceptez que le club conserve votre candidature pour l\'examiner' }) }),
   }).strict(),
 });
 
@@ -56,11 +56,11 @@ router.post('/', applyLimiter, optionalAuth, validate(schema), async (req, res, 
       success: true,
       message: result.accepted
         ? (result.accountCreated
-          ? 'Merci et bienvenue parmi les mentors du club ! Ta candidature est acceptée et ton compte est créé : un e-mail t\'est envoyé pour choisir ton mot de passe.'
-          : 'Merci et bienvenue parmi les mentors du club ! Ta candidature est acceptée : la Présidence en est prévenue et tu reçois un e-mail de confirmation.')
+          ? 'Merci et bienvenue parmi les mentors du club ! Votre candidature est acceptée et votre compte est créé : un e-mail vous est envoyé pour choisir votre mot de passe.'
+          : 'Merci et bienvenue parmi les mentors du club ! Votre candidature est acceptée : la Présidence en est prévenue et vous recevez un e-mail de confirmation.')
         : result.alreadyPending
-          ? 'Ta candidature est déjà en cours d\'examen : la Présidence te répondra par e-mail.'
-          : 'Merci ! Ta candidature est transmise à la Présidence du club, qui te répondra par e-mail.',
+          ? 'Votre candidature est déjà en cours d\'examen : la Présidence vous répondra par e-mail.'
+          : 'Merci ! Votre candidature est transmise à la Présidence du club, qui vous répondra par e-mail.',
       data: result,
     });
   } catch (error) {

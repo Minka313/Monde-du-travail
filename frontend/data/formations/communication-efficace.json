@@ -12,7 +12,7 @@
   "prerequisites": "Aucun.",
   "hook": {
     "title": "Le message envoyé n'est pas toujours le message reçu",
-    "text": "La plupart des tensions au travail viennent de malentendus : une consigne floue, un mail sec, une écoute distraite. Bien communiquer, c'est s'assurer que l'autre a compris ce que tu voulais dire, et comprendre vraiment ce qu'il te dit. Cela s'apprend avec des techniques simples."
+    "text": "La plupart des tensions au travail viennent de malentendus : une consigne floue, un mail sec, une écoute distraite. Bien communiquer, c'est s'assurer que l'autre a compris ce que vous vouliez dire, et comprendre vraiment ce qu'il vous dit. Cela s'apprend avec des techniques simples."
   },
   "keyFacts": [
     {
@@ -34,7 +34,7 @@
   "outcomes": [
     "Pratiquer l'écoute active : reformuler, questionner, vérifier",
     "Exprimer une demande ou un désaccord sans agressivité grâce à la CNV",
-    "Adapter ton message à ton interlocuteur (professeur, client, collègue, responsable)",
+    "Adapter votre message à votre interlocuteur (professeur, client, collègue, responsable)",
     "Rédiger des e-mails et des messages WhatsApp professionnels clairs",
     "Animer un échange en groupe et faire circuler la parole",
     "Communiquer à distance : visio, messagerie, réseaux professionnels"
@@ -47,7 +47,7 @@
       "lessons": [
         {
           "title": "Émetteur, message, récepteur",
-          "content": "Chaque message passe par des filtres : vocabulaire, culture, humeur, attentes. Ce que tu dis n'est pas forcément ce que l'autre entend. La seule façon de le savoir est de vérifier.",
+          "content": "Chaque message passe par des filtres : vocabulaire, culture, humeur, attentes. Ce que vous dites n'est pas forcément ce que l'autre entend. La seule façon de le savoir est de vérifier.",
           "keyPoints": [
             "Le sens d'un message est celui qui est compris",
             "Vérifier plutôt que supposer",
@@ -65,7 +65,7 @@
         },
         {
           "title": "Le registre adapté",
-          "content": "On ne s'adresse pas de la même façon à un ami, à un professeur ou à un recruteur. Le vouvoiement, les formules de politesse et un vocabulaire précis montrent ton professionnalisme.",
+          "content": "On ne s'adresse pas de la même façon à un ami, à un professeur ou à un recruteur. Le vouvoiement, les formules de politesse et un vocabulaire précis montrent votre professionnalisme.",
           "keyPoints": [
             "Vouvoyer par défaut dans un cadre professionnel",
             "Éviter le langage SMS dans les écrits professionnels",
@@ -77,7 +77,7 @@
         "name": "Vérifier la compréhension",
         "steps": [
           "Dire l'essentiel en une phrase",
-          "Demander : « Qu'est-ce que tu retiens ? »",
+          "Demander : « Qu'est-ce que vous retenez ? »",
           "Corriger si besoin",
           "Confirmer par écrit les points importants"
         ]
@@ -85,8 +85,8 @@
       "exercise": {
         "title": "Le dessin dicté",
         "instructions": [
-          "En binôme, décris une figure sans la montrer",
-          "Ton partenaire la dessine sans poser de questions, puis avec questions",
+          "En binôme, décrivez une figure sans la montrer",
+          "Votre partenaire la dessine sans poser de questions, puis avec questions",
           "Comparez les deux résultats"
         ],
         "deliverable": "Les deux dessins et 3 enseignements"
@@ -119,16 +119,16 @@
       "method": {
         "name": "Reformulation en 3 temps",
         "steps": [
-          "« Si je comprends bien, tu dis que… »",
-          "« Et ce qui te préoccupe, c'est… »",
+          "« Si je comprends bien, vous dites que… »",
+          "« Et ce qui vous préoccupe, c'est… »",
           "« C'est bien ça ? »"
         ]
       },
       "exercise": {
         "title": "3 minutes d'écoute",
         "instructions": [
-          "Ton partenaire raconte un problème pendant 3 minutes",
-          "Tu n'as le droit que de reformuler et de poser des questions ouvertes",
+          "Votre partenaire raconte un problème pendant 3 minutes",
+          "Vous n'avez le droit que de reformuler et de poser des questions ouvertes",
           "Il évalue s'il s'est senti compris"
         ],
         "deliverable": "Grille d'auto-évaluation de l'écoute"
@@ -141,16 +141,16 @@
       "lessons": [
         {
           "title": "La Communication NonViolente (CNV)",
-          "content": "Développée par Marshall Rosenberg, elle propose quatre étapes : décrire l'observation sans jugement, exprimer ton sentiment, nommer ton besoin, formuler une demande concrète et négociable.",
+          "content": "Développée par Marshall Rosenberg, elle propose quatre étapes : décrire l'observation sans jugement, exprimer votre sentiment, nommer votre besoin, formuler une demande concrète et négociable.",
           "keyPoints": [
             "Observation : des faits, pas des reproches",
-            "Parler en « je » plutôt qu'en « tu »",
+            "Parler en « je » plutôt qu'en « vous »",
             "Une demande précise et réalisable"
           ]
         },
         {
           "title": "Dire non et poser des limites",
-          "content": "Refuser poliment protège ton temps et ta crédibilité. Un non clair, accompagné d'une raison courte et si possible d'une alternative, est mieux reçu qu'un oui non tenu.",
+          "content": "Refuser poliment protège votre temps et votre crédibilité. Un non clair, accompagné d'une raison courte et si possible d'une alternative, est mieux reçu qu'un oui non tenu.",
           "keyPoints": [
             "Remercier, refuser, proposer une alternative",
             "Ne pas se justifier longuement",
@@ -164,14 +164,14 @@
           "Quand je vois / j'entends… (fait observable)",
           "je me sens… (sentiment)",
           "parce que j'ai besoin de… (besoin)",
-          "est-ce que tu serais d'accord pour… ? (demande)"
+          "est-ce que vous seriez d'accord pour… ? (demande)"
         ]
       },
       "exercise": {
         "title": "Transformer des reproches",
         "instructions": [
-          "Écris 3 reproches que tu as déjà faits ou reçus",
-          "Réécris-les en phrases CNV",
+          "Écrivez 3 reproches que vous avez déjà faits ou reçus",
+          "Réécrivez-les en phrases CNV",
           "Joue-les en binôme"
         ],
         "deliverable": "Tes 3 phrases CNV"
@@ -184,7 +184,7 @@
       "lessons": [
         {
           "title": "L'e-mail professionnel",
-          "content": "Un objet explicite, une formule d'appel, le message principal dès la première phrase, une demande claire avec une échéance, une formule de politesse et une signature complète. Relis toujours avant d'envoyer.",
+          "content": "Un objet explicite, une formule d'appel, le message principal dès la première phrase, une demande claire avec une échéance, une formule de politesse et une signature complète. Relisez toujours avant d'envoyer.",
           "keyPoints": [
             "Objet : action + sujet + date (« Demande de stage – juin 2026 »)",
             "L'essentiel dans les deux premières lignes",
@@ -216,18 +216,18 @@
           "Objet explicite",
           "Formule d'appel adaptée",
           "Contexte en une phrase",
-          "Demande précise avec échéance",
+          "Demandez précise avec échéance",
           "Remerciement et signature (nom, téléphone)"
         ]
       },
       "exercise": {
         "title": "Trois messages professionnels",
         "instructions": [
-          "Rédige un e-mail de demande de stage",
-          "Rédige un message WhatsApp pour relancer un partenaire",
-          "Rédige une demande de contact LinkedIn personnalisée"
+          "Rédigez un e-mail de demande de stage",
+          "Rédigez un message WhatsApp pour relancer un partenaire",
+          "Rédigez une demande de contact LinkedIn personnalisée"
         ],
-        "deliverable": "Les 3 messages relus par ton binôme"
+        "deliverable": "Les 3 messages relus par votre binôme"
       }
     }
   ],
@@ -257,23 +257,23 @@
     "title": "Le stage de Khadija",
     "context": "Khadija, stagiaire, reçoit des consignes rapides de son tuteur entre deux réunions.",
     "challenge": "Elle livre un travail qui ne correspond pas à l'attente et se sent injustement critiquée.",
-    "solution": "Elle prend l'habitude de reformuler chaque consigne et de l'envoyer par écrit (« Pour résumer, tu attends… pour vendredi »), et utilise la CNV pour exprimer son besoin de consignes plus précises.",
+    "solution": "Elle prend l'habitude de reformuler chaque consigne et de l'envoyer par écrit (« Pour résumer, vous attendez… pour vendredi »), et utilise la CNV pour exprimer son besoin de consignes plus précises.",
     "lesson": "Les malentendus disparaissent presque et son tuteur apprécie sa rigueur : la reformulation écrite protège les deux parties."
   },
   "pitfalls": [
     "Préparer sa réponse au lieu d'écouter",
     "Répondre par écrit sous le coup de la colère",
     "Envoyer un e-mail sans objet ou un long message vocal",
-    "Généraliser (« tu fais toujours… », « tu ne fais jamais… »)",
+    "Généraliser (« vous faites toujours… », « vous ne faites jamais… »)",
     "Accepter une consigne floue sans la reformuler"
   ],
   "quiz": [
     {
       "q": "Quelle phrase est une observation au sens de la CNV ?",
       "options": [
-        "Tu es toujours en retard",
-        "Tu es arrivé à 9 h 40 pour une réunion prévue à 9 h",
-        "Tu te moques de l'équipe"
+        "Vous êtes toujours en retard",
+        "Vous êtes arrivé à 9 h 40 pour une réunion prévue à 9 h",
+        "Vous vous moquez de l'équipe"
       ],
       "answer": 1,
       "explanation": "Une observation décrit un fait vérifiable, sans jugement ni généralisation."
@@ -312,19 +312,19 @@
   "actionPlan": [
     {
       "period": "Jours 1 à 7",
-      "action": "Reformule au moins une consigne par jour."
+      "action": "Reformulez au moins une consigne par jour."
     },
     {
       "period": "Jours 8 à 14",
-      "action": "Pratique 3 minutes d'écoute active avec un proche chaque jour."
+      "action": "Pratiquez 3 minutes d'écoute active avec un proche chaque jour."
     },
     {
       "period": "Jours 15 à 21",
-      "action": "Exprime une demande délicate avec une phrase CNV."
+      "action": "Exprimez une demande délicate avec une phrase CNV."
     },
     {
       "period": "Jours 22 à 30",
-      "action": "Envoie 3 messages professionnels (stage, réseau, partenaire) structurés en 5 blocs."
+      "action": "Envoyez 3 messages professionnels (stage, réseau, partenaire) structurés en 5 blocs."
     }
   ],
   "resources": [

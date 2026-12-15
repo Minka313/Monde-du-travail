@@ -376,7 +376,7 @@ class ForumController {
   static async toggleFollow(req, res, next) {
     try {
       const data = await forumService.toggleFollow(req.params.id, req.user.id);
-      res.json({ success: true, message: data.following ? 'Tu suis cette discussion' : 'Tu ne suis plus cette discussion', data });
+      res.json({ success: true, message: data.following ? 'Vous suivez cette discussion' : 'Vous ne suivez plus cette discussion', data });
     } catch (error) {
       next(error);
     }

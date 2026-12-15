@@ -330,7 +330,7 @@
 
     if (AppState.localSearchQuery && AppState.localSearchQuery.trim()) {
       pills.push({
-        label: `Filtre texte : "${AppState.localSearchQuery}"`,
+        label: `Filtrez texte : "${AppState.localSearchQuery}"`,
         onRemove: () => {
           AppState.localSearchQuery = '';
           if (dom.localJobsFilterInput) dom.localJobsFilterInput.value = '';
@@ -420,7 +420,7 @@
 
         if (dom.viewSectionLabel) dom.viewSectionLabel.textContent = 'Exploration Progressive';
         if (dom.viewSectionTitle) dom.viewSectionTitle.textContent = 'Les 21 Grandes Familles Professionnelles';
-        if (dom.viewSectionSubtitle) dom.viewSectionSubtitle.textContent = 'Explore les domaines d’avenir, découvre leurs sous-disciplines et identifie les métiers clés';
+        if (dom.viewSectionSubtitle) dom.viewSectionSubtitle.textContent = 'Explorez les domaines d’avenir, découvrez leurs sous-disciplines et identifiez les métiers clés';
 
         if (dom.familiesGridContainer) {
           dom.familiesGridContainer.style.display = 'grid';
@@ -533,7 +533,7 @@
 
         if (dom.viewSectionLabel) dom.viewSectionLabel.textContent = 'Porte C • Orientation par affinités';
         if (dom.viewSectionTitle) dom.viewSectionTitle.textContent = 'Boussole des Affinités & Centres d’Intérêt';
-        if (dom.viewSectionSubtitle) dom.viewSectionSubtitle.textContent = 'Sélectionne ce qui t’attire pour découvrir les univers professionnels correspondants';
+        if (dom.viewSectionSubtitle) dom.viewSectionSubtitle.textContent = 'Sélectionnez ce qui vous attire pour découvrir les univers professionnels correspondants';
 
         renderBreadcrumbs([
           { label: 'Accueil', url: 'index.html' },
@@ -1014,7 +1014,7 @@
             <span style="font-size:2.5rem;display:block;margin-bottom:0.75rem;">🧭</span>
             <h4 style="font-size:1.15rem;color:#0f172a;margin-bottom:0.5rem;">Dossiers en cours de documentation pour cette sélection</h4>
             <p style="color:#64748b;max-width:550px;margin:0 auto 1.25rem auto;font-size:0.92rem;line-height:1.6;">
-              Nos mentors et professionnels partenaires enrichissent continuellement les fiches métiers. Tu peux explorer l'ensemble des métiers de cette famille ou réinitialiser les filtres.
+              Nos mentors et professionnels partenaires enrichissent continuellement les fiches métiers. Vous pouvez explorer l'ensemble des métiers de cette famille ou réinitialiser les filtres.
             </p>
             <button type="button" class="btn btn-outline-dark btn-sm" id="btnShowAllFamilyJobs" style="background:#ffffff;color:#0284c7;border:1.5px solid #0284c7;font-weight:650;padding:0.6rem 1.25rem;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:0.4rem;">
               <span>Voir tous les métiers de cette famille</span>
@@ -1106,7 +1106,7 @@
           <span style="font-size:2.5rem;display:block;margin-bottom:0.75rem;">🔍</span>
           <h4 style="font-size:1.15rem;color:#0f172a;margin-bottom:0.5rem;">Aucun métier ne correspond à « ${escapeHtml(AppState.localSearchQuery)} »</h4>
           <p style="color:#64748b;max-width:550px;margin:0 auto 1.25rem auto;font-size:0.92rem;line-height:1.6;">
-            Essaie d'autres termes clés (ex : Python, IA, Dev, Cloud, UX, Chef de projet) ou réinitialise ce filtre.
+            Essayez d'autres termes clés (ex : Python, IA, Dev, Cloud, UX, Chef de projet) ou réinitialise ce filtre.
           </p>
           <button type="button" class="btn btn-outline-dark btn-sm" id="btnResetLocalFilter" style="background:#ffffff;color:#0284c7;border:1.5px solid #0284c7;font-weight:650;padding:0.6rem 1.25rem;border-radius:8px;cursor:pointer;">
             Réinitialiser le filtre
@@ -1157,7 +1157,7 @@
               <span class="job-card-level-badge">🎓 ${escapeHtml(job.level || 'Bac +3 / +5')}</span>
               ${isEmerging ? '<span class="job-badge-emerging" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-size:0.72rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:4px;" title="Métier d’avenir émergent">✨ Émergent</span>' : ''}
               ${isESD ? '<span class="job-badge-esd" style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:0.72rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:4px;" title="Source de référence : École Supérieure du Digital">🎓 ESD</span>' : ''}
-              ${job.sourceImagineTonFutur ? '<span class="job-badge-itf" style="background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe;font-size:0.72rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:4px;" title="Source de référence : Imagine ton Futur">📚 Imagine ton Futur</span>' : ''}
+              ${job.sourceImagineTonFutur ? '<span class="job-badge-itf" style="background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe;font-size:0.72rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:4px;" title="Source de référence : Imaginez ton Futur">📚 Imagine ton Futur</span>' : ''}
               ${job.sourceLetudiant ? '<span class="job-badge-letudiant" style="background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;font-size:0.72rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:4px;" title="Source de référence : L\'Étudiant">🎓 L\'Étudiant</span>' : ''}
               ${job.sourceOnisep ? '<span class="job-badge-onisep" style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;font-size:0.72rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:4px;" title="Source de référence : Onisep Mécanique">⚙️ Onisep</span>' : ''}
               ${job.sourcePoitiers ? '<span class="job-badge-poitiers" style="background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;font-size:0.72rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:4px;" title="Source de référence académique : Univ. Poitiers Géosciences">🌍 Univ. Poitiers</span>' : ''}
@@ -1457,7 +1457,7 @@
     if (dom.wheelStatusNotice) {
       dom.wheelStatusNotice.innerHTML = `
         <span class="wheel-suspense-pulse">
-          🎡 Analyse psychométrique terminée ! La roue de l'orientation révèle ton profil dominant...
+          🎡 Analyse psychométrique terminée ! La roue de l'orientation révèle votre profil dominant...
         </span>
       `;
     }
@@ -1564,7 +1564,7 @@
         if (recommendedJobs.length === 0) {
           dom.quizRecommendedJobsGrid.innerHTML = `
             <p class="text-muted text-center" style="grid-column:1 / -1;padding:1.5rem;">
-              Consulte le catalogue complet des 21 familles pour découvrir l'ensemble des métiers de ce profil.
+              Consultez le catalogue complet des 21 familles pour découvrir l'ensemble des métiers de ce profil.
             </p>
           `;
         } else {
@@ -1654,7 +1654,7 @@
       if (dom.affinityResultsNotice) {
         dom.affinityResultsNotice.innerHTML = `
           <p class="text-muted text-center" style="font-size:0.92rem;padding:1rem 0;">
-            Sélectionne un ou plusieurs centres d'intérêt ci-dessus pour faire apparaître les univers et métiers correspondants.
+            Sélectionnez un ou plusieurs centres d'intérêt ci-dessus pour faire apparaître les univers et métiers correspondants.
           </p>
         `;
       }
@@ -1672,7 +1672,7 @@
         dom.affinityResultsNotice.innerHTML = `
           <div class="affinity-results-banner">
             <p style="margin:0;font-weight:600;color:#0f172a;">
-              ✨ Ces univers professionnels résonnent avec tes affinités :
+              ✨ Ces univers professionnels résonnent avec vos affinités :
               <span style="color:#0284c7;">${matchedFamilies.map(f => f.icon + ' ' + f.name).join(' • ')}</span>
             </p>
             <span style="font-size:0.85rem;color:#64748b;display:block;margin-top:0.3rem;">
@@ -1934,7 +1934,7 @@
             <span style="font-size:2.5rem;display:block;margin-bottom:0.75rem;">🔍</span>
             <h4 style="font-size:1.15rem;color:#0f172a;margin-bottom:0.5rem;">Aucun métier ne correspond exactement à "${escapeHtml(q)}"</h4>
             <p style="color:#64748b;max-width:500px;margin:0 auto 1.25rem auto;font-size:0.92rem;line-height:1.6;">
-              Essaie avec d’autres mots-clés (ex: "code", "langues", "lettres", "histoire", "psychologie", "finance") ou explore nos 21 grandes familles.
+              Essayez avec d’autres mots-clés (ex: "code", "langues", "lettres", "histoire", "psychologie", "finance") ou explorez nos 21 grandes familles.
             </p>
             <button type="button" class="btn btn-primary btn-sm" id="btnEmptyResetSearch">
               Voir les 21 familles professionnelles

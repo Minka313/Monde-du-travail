@@ -17,7 +17,7 @@ const wrap = (fn, status = 200, message) => async (req, res, next) => {
 const meta = (req) => ({ ipAddress: req.ip, userAgent: req.get('user-agent') });
 
 const body = z.object({
-  title: z.string().trim().min(3, 'Donne un titre à la réunion').max(120),
+  title: z.string().trim().min(3, 'Donnez un titre à la réunion').max(120),
   description: z.string().trim().max(1500).nullable().optional(),
   startsAt: z.string().max(40),
   durationMinutes: z.number().int().min(15).max(480).optional(),

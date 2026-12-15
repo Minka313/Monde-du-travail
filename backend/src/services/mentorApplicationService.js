@@ -70,7 +70,7 @@ class MentorApplicationService {
     const email = normalizeEmail(user?.email || data.email);
     const pending = await prisma.mentorApplication.findFirst({ where: { email, status: 'PENDING' } });
     if (pending && !invitation) return { status: 'PENDING', alreadyPending: true };
-    if (user && (user.adminRoles || []).includes(MENTOR_ROLE)) throw new BadRequestError('Tu es déjà mentor du club.');
+    if (user && (user.adminRoles || []).includes(MENTOR_ROLE)) throw new BadRequestError('Vous êtes déjà mentor du club.');
     const fields = {
       userId: user?.id || null,
       fullName: user ? fullName(user) : data.fullName.trim(),
@@ -172,7 +172,7 @@ class MentorApplicationService {
       userId: p.id,
       type: 'SYSTEM',
       title: `🌟 ${application.fullName} rejoint les mentors`,
-      message: `${application.fullName} (${application.profession}) a répondu à ton invitation et est accepté d'office.${detail}`.slice(0, 250),
+      message: `${application.fullName} (${application.profession}) a répondu à votre invitation et est accepté d'office.${detail}`.slice(0, 250),
       url: '/mentor.html?tab=overview',
       dedupeKey: `MENTOR_INVITED_ACCEPTED:${application.id}:${p.id}`,
     })));
@@ -212,7 +212,7 @@ class MentorApplicationService {
     if (!account.created) {
       await NotificationService.createNotification({
         userId: account.id, type: 'SYSTEM', title: '🌟 Bienvenue parmi les mentors',
-        message: 'Ton Espace mentor est ouvert.', url: '/mentor.html',
+        message: 'Votre Espace mentor est ouvert.', url: '/mentor.html',
       }).catch(() => {});
     }
     await AuditService.log({
@@ -271,7 +271,7 @@ class MentorApplicationService {
   static async createInvitation(user, { inviteeName, inviteeEmail, message, sendEmail }, meta = {}) {
     requirePresident(user);
     const email = inviteeEmail ? normalizeEmail(inviteeEmail) : null;
-    if (sendEmail && !email) throw new BadRequestError('Indique une adresse e-mail pour envoyer l\'invitation');
+    if (sendEmail && !email) throw new BadRequestError('Indiquez une adresse e-mail pour envoyer l\'invitation');
     const created = await prisma.mentorInvitation.create({
       data: {
         token: crypto.randomBytes(24).toString('base64url'),
@@ -310,7 +310,7 @@ class MentorApplicationService {
     if (!invitation.inviteeEmail) throw new BadRequestError('Cette invitation n\'a pas d\'adresse e-mail');
     if (invitation.revokedAt || invitation.usedAt || invitation.expiresAt < new Date()) throw new BadRequestError('Cette invitation n\'est plus active');
     const { success } = await MentorApplicationService.emailInvitation(invitation);
-    if (!success) throw new BadRequestError('L\'e-mail n\'a pas pu être envoyé : copie le lien et envoie-le toi-même');
+    if (!success) throw new BadRequestError('L\'e-mail n\'a pas pu être envoyé : copiez le lien et envoyez-le vous-même');
     return { sent: true };
   }
 
@@ -340,7 +340,7 @@ class MentorApplicationService {
     if (!application) throw new NotFoundError('Candidature introuvable');
     if (application.status !== 'PENDING') throw new BadRequestError('Cette candidature a déjà été traitée');
     const note = String(response || '').trim() || null;
-    if (decision === 'DECLINED' && !note) throw new BadRequestError('Explique ta réponse au candidat');
+    if (decision === 'DECLINED' && !note) throw new BadRequestError('Expliquez votre réponse au candidat');
 
     let account = null;
     if (decision === 'ACCEPTED') {

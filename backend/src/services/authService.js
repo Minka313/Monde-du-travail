@@ -18,7 +18,7 @@ class AuthService {
     const { email, password, firstName, lastName, motivation, profileType } = userData;
 
     if (!(await SettingsService.registrationsOpen())) {
-      throw new ForbiddenError('Les inscriptions sont momentanément fermées. Reviens bientôt !');
+      throw new ForbiddenError('Les inscriptions sont momentanément fermées. Revenez bientôt !');
     }
 
     const existingUser = await prisma.user.findUnique({
@@ -118,7 +118,7 @@ class AuthService {
    */
   static async registerVisitor({ email, password, firstName, lastName, profileType }) {
     if (!(await SettingsService.registrationsOpen())) {
-      throw new ForbiddenError('Les inscriptions sont momentanément fermées. Reviens bientôt !');
+      throw new ForbiddenError('Les inscriptions sont momentanément fermées. Revenez bientôt !');
     }
     const normalizedEmail = email.trim().toLowerCase();
     if (await prisma.user.findFirst({ where: { email: { equals: normalizedEmail, mode: 'insensitive' } } })) {
@@ -206,7 +206,7 @@ class AuthService {
   static async requestMembership(userId, motivation) {
     const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, email: true, firstName: true, lastName: true, role: true, createdAt: true } });
     if (!user) throw new BadRequestError('Compte introuvable');
-    if (user.role !== 'VISITOR') throw new BadRequestError('Tu es déjà adhérent du club.');
+    if (user.role !== 'VISITOR') throw new BadRequestError('Vous êtes déjà adhérent du club.');
     const pending = await prisma.membershipRequest.findFirst({ where: { userId, status: 'PENDING' } });
     if (pending) return { status: 'PENDING', alreadyPending: true };
     await prisma.membershipRequest.create({ data: { userId, motivation: motivation || '', status: 'PENDING' } });
@@ -249,7 +249,7 @@ class AuthService {
     }
 
     if (!user.isActive && user.role === 'VISITOR' && !user.isVerified) {
-      throw new ForbiddenError('Confirme d\'abord ton adresse e-mail : clique sur le lien que nous t\'avons envoyé (pense aux spams).');
+      throw new ForbiddenError('Confirmez d\'abord votre adresse e-mail : cliquez sur le lien que nous vous avons envoyé (pensez aux spams).');
     }
 
     if (!user.isActive) {
@@ -341,7 +341,7 @@ class AuthService {
     try {
       payload = jwt.verify(tempToken, process.env.JWT_SECRET);
     } catch (err) {
-      throw new UnauthorizedError('Session expirée : reconnecte-toi avec ton mot de passe');
+      throw new UnauthorizedError('Session expirée : reconnectez-vous avec votre mot de passe');
     }
     if (payload.scope !== '2fa_verification') throw new UnauthorizedError('Jeton invalide');
     const user = await prisma.user.findUnique({ where: { id: payload.id }, select: { id: true, isActive: true, twoFactorMethod: true } });

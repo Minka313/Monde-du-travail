@@ -525,7 +525,7 @@ class EmailService {
 
           <div style="background:#f8fafc;padding:15px;text-align:center;border-top:1px solid #e2e8f0;font-size:0.75rem;color:#94a3b8;">
             Le Monde du Travail &bull; Demain se prépare aujourd'hui !<br>
-            Une question ? Contacte-nous à contact@mondedutravail.com
+            Une question ? Contactez-nous à contact@mondedutravail.com
           </div>
         </div>
       </div>
@@ -707,15 +707,15 @@ class EmailService {
     const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const html = this.opportunityMail({
       kicker: 'Mentorat',
-      heading: `${esc(firstName)}, ta séance de mentorat approche ⏰`,
+      heading: `${esc(firstName)}, votre séance de mentorat approche ⏰`,
       body: `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 12px;">Rendez-vous avec <strong>${esc(mentorName)}</strong> :</p>
         <p style="color:#0f2b46;font-size:1.05rem;font-weight:700;margin:0 0 6px;">${esc(when)}</p>
         <p style="color:#475569;font-size:0.95rem;margin:0 0 ${topic ? '6px' : '0'};">${esc(where)}</p>
         ${topic ? `<p style="color:#475569;font-size:0.95rem;margin:0;">Thème : ${esc(topic)}</p>` : ''}
-        <p style="color:#64748b;font-size:0.85rem;line-height:1.5;margin:14px 0 0;">Prépare tes questions et préviens ton mentor si tu ne peux pas venir.</p>`,
+        <p style="color:#64748b;font-size:0.85rem;line-height:1.5;margin:14px 0 0;">Préparez vos questions et prévenez votre mentor si vous ne pouvez pas venir.</p>`,
       ctaLabel: 'Voir ma séance',
       ctaUrl: url,
-      footer: 'Tu reçois ce rappel car un mentor du club t\'accompagne. Une question ? Écris à lemondedutravailsen@gmail.com.',
+      footer: 'Vous recevez ce rappel car un mentor du club vous accompagne. Une question ? Écrivez à lemondedutravailsen@gmail.com.',
     });
     return this.sendMail({ to, subject: `Rappel : séance de mentorat ${when}`, html });
   }

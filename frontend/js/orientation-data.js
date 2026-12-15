@@ -462,364 +462,364 @@
       id: 'resoudre-problemes',
       icon: '🧩',
       label: 'Résoudre des énigmes & des problèmes logiques',
-      description: 'Tu aimes décortiquer les puzzles, analyser pourquoi quelque chose ne fonctionne pas et concevoir une solution astucieuse.',
+      description: 'Vous aimez décortiquer les puzzles, analyser pourquoi quelque chose ne fonctionne pas et concevoir une solution astucieuse.',
       familyIds: ['numerique-ia', 'finance-fintech', 'industrie-mecanique', 'sciences-biotech']
     },
     {
       id: 'creer-designer',
       icon: '🎨',
       label: 'Créer, dessiner, imaginer & designer',
-      description: 'Tu as une sensibilité visuelle, tu aimes inventer de nouveaux concepts, assembler des formes et des couleurs.',
+      description: 'Vous avez une sensibilité visuelle, vous aimez inventer de nouveaux concepts, assembler des formes et des couleurs.',
       familyIds: ['communication-marketing-medias-creation', 'culture-medias', 'numerique-ia', 'btp-architecture', 'commerce-marketing', 'lettres-langues-sciences-humaines', 'industrie-mecanique']
     },
     {
       id: 'donnees-chiffres',
       icon: '📊',
       label: 'Travailler avec les données & les chiffres',
-      description: 'Tu es à l’aise avec les statistiques, les tableurs, la rentabilité financière et la mise en évidence de tendances.',
+      description: 'Vous êtes à l’aise avec les statistiques, les tableurs, la rentabilité financière et la mise en évidence de tendances.',
       familyIds: ['numerique-ia', 'finance-fintech', 'commerce-marketing', 'droit-management']
     },
     {
       id: 'technologie-code',
       icon: '⚡',
       label: 'Manipuler la technologie, coder & automatiser',
-      description: 'Tu es fasciné par les ordinateurs, les applications mobiles, l’IA, les robots et les objets connectés.',
+      description: 'Vous êtes fasciné par les ordinateurs, les applications mobiles, l’IA, les robots et les objets connectés.',
       familyIds: ['numerique-ia', 'finance-fintech', 'energie-renouvelable', 'metiers-emergents', 'industrie-mecanique']
     },
     {
       id: 'soigner-aider',
       icon: '❤️',
       label: 'Aider, soigner & accompagner les gens',
-      description: 'Tu souhaites avoir un impact direct sur la vie des personnes, leur bien-être, leur santé ou leur éducation.',
+      description: 'Vous souhaitez avoir un impact direct sur la vie des personnes, leur bien-être, leur santé ou leur éducation.',
       familyIds: ['sante-soins-paramedical', 'sante-biomedical', 'education-formation', 'elevage-veterinaire', 'lettres-langues-sciences-humaines']
     },
     {
       id: 'nature-environnement',
       icon: '🌱',
       label: 'Travailler avec la terre, la mer & l’environnement',
-      description: 'Tu aimes le plein air, la biodiversité, les plantes, la météo, la lutte contre le réchauffement climatique.',
+      description: 'Vous aimez le plein air, la biodiversité, les plantes, la météo, la lutte contre le réchauffement climatique.',
       familyIds: ['agriculture-agritech', 'environnement-developpement-durable', 'environnement-climat', 'peche-maritime', 'elevage-veterinaire', 'sciences-terre-geosciences', 'biologie-chimie']
     },
     {
       id: 'proteger-eau-rivieres',
       icon: '💧',
       label: 'Protéger l’eau, les rivières & assainir les réseaux',
-      description: 'Tu veux agir pour préserver les ressources en eau douce, contrôler sa qualité biologique et assainir les réseaux.',
+      description: 'Vous voulez agir pour préserver les ressources en eau douce, contrôler sa qualité biologique et assainir les réseaux.',
       familyIds: ['environnement-developpement-durable', 'environnement-climat', 'sciences-terre-geosciences', 'agriculture-agritech']
     },
     {
       id: 'recycler-reduire-dechets',
       icon: '♻️',
       label: 'Lutter contre la pollution, trier & recycler les déchets',
-      description: 'Tu veux valoriser les matières, promouvoir l’économie circulaire, le zéro déchet et les recycleries.',
+      description: 'Vous voulez valoriser les matières, promouvoir l’économie circulaire, le zéro déchet et les recycleries.',
       familyIds: ['environnement-developpement-durable', 'environnement-climat', 'industrie-mecanique']
     },
     {
       id: 'preserver-biodiversite-nature',
       icon: '🌿',
       label: 'Préserver la biodiversité, les forêts & les parcs naturels',
-      description: 'Tu aimes observer les animaux et les plantes sur le terrain, sauvegarder les espèces menacées et animer des sorties nature.',
+      description: 'Vous aimez observer les animaux et les plantes sur le terrain, sauvegarder les espèces menacées et animer des sorties nature.',
       familyIds: ['environnement-developpement-durable', 'environnement-climat', 'biologie-chimie', 'agriculture-agritech']
     },
     {
       id: 'transition-energies-durables',
       icon: '⚡',
       label: 'Accélérer la transition écologique & l’efficacité énergétique',
-      description: 'Tu veux développer les énergies renouvelables, décarboner les usines et réduire le gaspillage énergétique.',
+      description: 'Vous voulez développer les énergies renouvelables, décarboner les usines et réduire le gaspillage énergétique.',
       familyIds: ['environnement-developpement-durable', 'environnement-climat', 'energie-renouvelable', 'btp-architecture']
     },
     {
       id: 'conseiller-entreprises-rse',
       icon: '🌍',
       label: 'Guider les organisations vers la RSE & le droit vert',
-      description: 'Tu aimes la stratégie responsable, le calcul d’empreinte carbone et la sécurisation juridique de la transition.',
+      description: 'Vous aimez la stratégie responsable, le calcul d’empreinte carbone et la sécurisation juridique de la transition.',
       familyIds: ['environnement-developpement-durable', 'environnement-climat', 'droit-management', 'finance-fintech']
     },
     {
       id: 'etudier-climat-meteo',
       icon: '🌦️',
       label: 'Analyser le climat, l’atmosphère & prévoir la météo',
-      description: 'Tu es fasciné par les cartes satellites, les modèles numériques d’orages et l’anticipation des risques climatiques.',
+      description: 'Vous êtes fasciné par les cartes satellites, les modèles numériques d’orages et l’anticipation des risques climatiques.',
       familyIds: ['environnement-developpement-durable', 'environnement-climat', 'sciences-terre-geosciences', 'numerique-ia']
     },
     {
       id: 'construire-fabriquer',
       icon: '🏗️',
       label: 'Construire des édifices ou fabriquer des objets',
-      description: 'Tu aimes voir du concret sortir de terre, coordonner des chantiers, comprendre le fonctionnement des ponts et machines.',
+      description: 'Vous aimez voir du concret sortir de terre, coordonner des chantiers, comprendre le fonctionnement des ponts et machines.',
       familyIds: ['btp-architecture', 'industrie-mecanique', 'mines-geosciences', 'energie-renouvelable', 'sciences-terre-geosciences']
     },
     {
       id: 'negocier-convaincre',
       icon: '🤝',
       label: 'Négocier, convaincre, entreprendre & vendre',
-      description: 'Tu aimes le contact humain, le challenge commercial, conclure des partenariats et pitcher des projets.',
+      description: 'Vous aimez le contact humain, le challenge commercial, conclure des partenariats et pitcher des projets.',
       familyIds: ['commerce-marketing', 'finance-fintech', 'tourisme-hotellerie', 'droit-management']
     },
     {
       id: 'proteger-defendre',
       icon: '🛡️',
       label: 'Protéger, faire respecter les règles & défendre',
-      description: 'Tu as un sens aigu de la justice, de l’éthique, de la protection des biens, des données ou des citoyens.',
+      description: 'Vous avez un sens aigu de la justice, de l’éthique, de la protection des biens, des données ou des citoyens.',
       familyIds: ['numerique-ia', 'finance-fintech', 'droit-management', 'metiers-emergents', 'lettres-langues-sciences-humaines', 'biologie-chimie']
     },
     {
       id: 'explorer-decouvrir',
       icon: '🧭',
       label: 'Rechercher en labo & explorer de nouvelles frontières',
-      description: 'Tu as une insatiable curiosité scientifique, tu aimes tester des hypothèses et manipuler des microscopes ou télescopes.',
+      description: 'Vous avez une insatiable curiosité scientifique, vous aimez tester des hypothèses et manipuler des microscopes ou télescopes.',
       familyIds: ['biologie-chimie', 'sciences-biotech', 'sante-soins-paramedical', 'sante-biomedical', 'mines-geosciences', 'environnement-climat', 'sciences-terre-geosciences']
     },
     {
       id: 'lire-ecrire-litterature',
       icon: '✍️',
       label: 'Lire, écrire, rédiger & analyser les textes',
-      description: 'Tu as la passion des mots, du style, de la nuance littéraire, de la correction éditoriale et de l’argumentation écrite.',
+      description: 'Vous avez la passion des mots, du style, de la nuance littéraire, de la correction éditoriale et de l’argumentation écrite.',
       familyIds: ['lettres-langues-sciences-humaines', 'culture-medias', 'education-formation', 'droit-management']
     },
     {
       id: 'langues-traduire',
       icon: '🌍',
       label: 'Pratiquer les langues étrangères & traduire',
-      description: 'Tu aimes passer d’une langue à une autre, explorer la grammaire comparée, la terminologie et faciliter le dialogue multilingue.',
+      description: 'Vous aimez passer d’une langue à une autre, explorer la grammaire comparée, la terminologie et faciliter le dialogue multilingue.',
       familyIds: ['lettres-langues-sciences-humaines', 'tourisme-hotellerie', 'commerce-marketing', 'culture-medias']
     },
     {
       id: 'comprendre-humain-societe',
       icon: '🧠',
       label: 'Comprendre l’humain, son esprit & la société',
-      description: 'Tu t’intéresses à la psychologie humaine, aux comportements collectifs, à l’histoire des civilisations et à la philosophie.',
+      description: 'Vous vous intéressez à la psychologie humaine, aux comportements collectifs, à l’histoire des civilisations et à la philosophie.',
       familyIds: ['lettres-langues-sciences-humaines', 'sante-soins-paramedical', 'sante-biomedical', 'education-formation', 'droit-management']
     },
     {
       id: 'transmettre-animer-culture',
       icon: '🏛️',
       label: 'Transmettre le savoir, valoriser le patrimoine & animer la culture',
-      description: 'Tu es passionné par les musées, les archives, la vulgarisation scientifique, l’enseignement et l’action culturelle citoyenne.',
+      description: 'Vous êtes passionné par les musées, les archives, la vulgarisation scientifique, l’enseignement et l’action culturelle citoyenne.',
       familyIds: ['lettres-langues-sciences-humaines', 'education-formation', 'culture-medias', 'tourisme-hotellerie']
     },
     {
       id: 'fabriquer-machines',
       icon: '⚙️',
       label: 'Fabriquer, usiner, souder & façonner la matière',
-      description: 'Tu aimes travailler le métal, manier les machines-outils de précision, comprendre la résistance des matériaux et fabriquer des pièces réelles.',
+      description: 'Vous aimez travailler le métal, manier les machines-outils de précision, comprendre la résistance des matériaux et fabriquer des pièces réelles.',
       familyIds: ['industrie-mecanique', 'btp-architecture', 'naval-maritime']
     },
     {
       id: 'reparer-maintenance',
       icon: '🔧',
       label: 'Diagnostiquer, réparer & maintenir les équipements',
-      description: 'Tu as l’âme d’un dépanneur, tu aimes démonter, chercher l’origine d’une panne mécanique ou électrique et remettre en état de marche.',
+      description: 'Vous avez l’âme d’un dépanneur, vous aimez démonter, chercher l’origine d’une panne mécanique ou électrique et remettre en état de marche.',
       familyIds: ['industrie-mecanique', 'energie-renouvelable', 'transports-logistique', 'btp-architecture']
     },
     {
       id: 'robotique-automatisation',
       icon: '🤖',
       label: 'Programmer des robots & automatiser les usines',
-      description: 'Tu es passionné par les bras robotisés, les automates industriels, les lignes intelligentes et l’Industrie 4.0.',
+      description: 'Vous êtes passionné par les bras robotisés, les automates industriels, les lignes intelligentes et l’Industrie 4.0.',
       familyIds: ['industrie-mecanique', 'numerique-ia', 'metiers-emergents']
     },
     {
       id: 'geosciences-terre-planete',
       icon: '🪨',
       label: 'Explorer la Terre, les roches, les eaux & les sous-sols',
-      description: 'Tu es passionné par les mystères de notre planète, les minéraux, l’eau souterraine, les séismes, les fossiles et la transition géologique.',
+      description: 'Vous êtes passionné par les mystères de notre planète, les minéraux, l’eau souterraine, les séismes, les fossiles et la transition géologique.',
       familyIds: ['sciences-terre-geosciences', 'mines-geosciences', 'environnement-climat', 'energie-renouvelable']
     },
     {
       id: 'urgences-secours',
       icon: '🚑',
       label: 'Intervenir dans l’urgence, porter secours & sauver des vies',
-      description: 'Tu gardes ton sang-froid sous adrénaline, tu aimes réagir vite pour secourir des personnes en détresse vitale.',
+      description: 'Vous gardez votre sang-froid sous adrénaline, vous aimez réagir vite pour secourir des personnes en détresse vitale.',
       familyIds: ['sante-soins-paramedical', 'sante-biomedical', 'securite-defense']
     },
     {
       id: 'comprendre-corps-humain',
       icon: '🩺',
       label: 'Comprendre le corps humain, les maladies & l’anatomie',
-      description: 'Tu es fasciné par le fonctionnement des organes, la physiologie, la génétique et la manière dont on soigne les maladies.',
+      description: 'Vous êtes fasciné par le fonctionnement des organes, la physiologie, la génétique et la manière dont on soigne les maladies.',
       familyIds: ['sante-soins-paramedical', 'sante-biomedical', 'biologie-chimie', 'sciences-biotech']
     },
     {
       id: 'observer-microscope',
       icon: '🔬',
       label: 'Observer au microscope, analyser des cellules & des bactéries',
-      description: 'Tu aimes explorer l’infiniment petit, cultiver des micro-organismes et observer les structures cellulaires.',
+      description: 'Vous aimez explorer l’infiniment petit, cultiver des micro-organismes et observer les structures cellulaires.',
       familyIds: ['biologie-chimie', 'sciences-biotech', 'sante-soins-paramedical', 'sante-biomedical']
     },
     {
       id: 'experiences-laboratoire',
       icon: '🧫',
       label: 'Faire des expériences en laboratoire & manipuler des réactifs',
-      description: 'Tu aimes préparer des solutions, manipuler des pipettes de précision, lancer des chromatographies et analyser des réactions chimiques.',
+      description: 'Vous aimez préparer des solutions, manipuler des pipettes de précision, lancer des chromatographies et analyser des réactions chimiques.',
       familyIds: ['biologie-chimie', 'sciences-biotech', 'sante-soins-paramedical', 'sciences-terre-geosciences']
     },
     {
       id: 'creer-produits-chimie',
       icon: '🧴',
       label: 'Créer des parfums, cosmétiques, peintures & formulations',
-      description: 'Tu aimes assembler des molécules, mélanger textures et principes actifs pour créer de nouveaux produits du quotidien ou de luxe.',
+      description: 'Vous aimez assembler des molécules, mélanger textures et principes actifs pour créer de nouveaux produits du quotidien ou de luxe.',
       familyIds: ['biologie-chimie', 'sciences-biotech', 'industrie-mecanique']
     },
     {
       id: 'nature-plantes-botanique',
       icon: '🌿',
       label: 'Étudier les plantes, la flore & la biologie végétale',
-      description: 'Tu aimes classifier les végétaux, herboriser, comprendre la photosynthèse et valoriser la biodiversité des plantes médicinales.',
+      description: 'Vous aimez classifier les végétaux, herboriser, comprendre la photosynthèse et valoriser la biodiversité des plantes médicinales.',
       familyIds: ['biologie-chimie', 'agriculture-agritech', 'environnement-climat']
     },
     {
       id: 'police-scientifique-enquete',
       icon: '🔎',
       label: 'Mener des enquêtes scientifiques & analyser des indices forensiques',
-      description: 'Tu veux mettre la science au service de la vérité : révéler des empreintes, analyser des profils ADN et décrypter les scènes d’infraction.',
+      description: 'Vous voulez mettre la science au service de la vérité : révéler des empreintes, analyser des profils ADN et décrypter les scènes d’infraction.',
       familyIds: ['biologie-chimie', 'securite-defense', 'droit-management']
     },
     {
       id: 'expliquer-transmettre',
       icon: '👨‍🏫',
       label: 'Expliquer, transmettre des savoirs & faire progresser',
-      description: 'Tu as la passion d’expliquer, d’aider les autres à comprendre, de vulgariser des concepts et de guider les apprenants vers la réussite.',
+      description: 'Vous avez la passion d’expliquer, d’aider les autres à comprendre, de vulgariser des concepts et de guider les apprenants vers la réussite.',
       familyIds: ['education-formation', 'lettres-langues-sciences-humaines']
     },
     {
       id: 'travailler-enfants-ecole',
       icon: '🧒',
       label: 'Travailler avec les jeunes enfants & éveiller leur curiosité',
-      description: 'Tu aimes le contact des tout-petits, leur apprendre à lire, écrire, compter, t’émerveiller de leurs progrès et veiller à leur sécurité.',
+      description: 'Vous aimez le contact des tout-petits, leur apprendre à lire, écrire, compter, vous émerveiller de leurs progrès et veiller à leur sécurité.',
       familyIds: ['education-formation', 'sante-soins-paramedical']
     },
     {
       id: 'enseigner-discipline-lycee',
       icon: '📚',
       label: 'Enseigner une matière passionnante en collège ou lycée',
-      description: 'Tu es passionné par une discipline (Maths, Physique, SVT, Français, Anglais, Histoire, Philo...) et veux transmettre ta flamme aux adolescents.',
+      description: 'Vous êtes passionné par une discipline (Maths, Physique, SVT, Français, Anglais, Histoire, Philo...) et veux transmettre votre flamme aux adolescents.',
       familyIds: ['education-formation', 'lettres-langues-sciences-humaines', 'biologie-chimie', 'sciences-terre-geosciences', 'numerique-ia']
     },
     {
       id: 'former-adultes-reconversion',
       icon: '🧑‍🏫',
       label: 'Former des adultes & accompagner la reconversion professionnelle',
-      description: 'Tu veux transmettre des compétences professionnelles concrètes à des salariés ou des adultes en reconversion pour booster leur carrière.',
+      description: 'Vous voulez transmettre des compétences professionnelles concrètes à des salariés ou des adultes en reconversion pour booster leur carrière.',
       familyIds: ['education-formation', 'droit-management', 'industrie-mecanique', 'numerique-ia']
     },
     {
       id: 'concevoir-cours-edtech',
       icon: '💡',
       label: 'Concevoir des cours interactifs, des supports & innover en EdTech',
-      description: 'Tu aimes structurer des formations, scénariser du e-learning, créer des quiz multimédias et animer des communautés apprenantes en ligne.',
+      description: 'Vous aimez structurer des formations, scénariser du e-learning, créer des quiz multimédias et animer des communautés apprenantes en ligne.',
       familyIds: ['education-formation', 'numerique-ia']
     },
     {
       id: 'orienter-accompagner-eleves',
       icon: '🧭',
       label: 'Aider les élèves à s’orienter & veiller au bien-être scolaire',
-      description: 'Tu as le sens de l’écoute, tu veux guider les jeunes vers leur vocation future, lutter contre le décrochage et favoriser l’inclusion de tous.',
+      description: 'Vous avez le sens de l’écoute, vous voulez guider les jeunes vers leur vocation future, lutter contre le décrochage et favoriser l’inclusion de tous.',
       familyIds: ['education-formation', 'lettres-langues-sciences-humaines', 'sante-soins-paramedical']
     },
     {
       id: 'enseigner-sciences-recherche',
       icon: '🎓',
       label: 'Enseigner à l’université & mener des recherches scientifiques',
-      description: 'Tu veux faire avancer les connaissances en laboratoire tout en dispensant des cours magistraux de haut niveau aux étudiants du supérieur.',
+      description: 'Vous voulez faire avancer les connaissances en laboratoire tout en dispensant des cours magistraux de haut niveau aux étudiants du supérieur.',
       familyIds: ['education-formation', 'biologie-chimie', 'sciences-terre-geosciences', 'lettres-langues-sciences-humaines', 'numerique-ia']
     },
     {
       id: 'animer-sport-scolaire',
       icon: '🏃',
       label: 'Transmettre le goût du sport, du mouvement & du fair-play',
-      description: 'Tu es passionné d’activité physique et tu veux développer la motricité, la santé et l’esprit d’équipe des jeunes sur les terrains de sport.',
+      description: 'Vous êtes passionné d’activité physique et vous voulez développer la motricité, la santé et l’esprit d’équipe des jeunes sur les terrains de sport.',
       familyIds: ['education-formation', 'sante-soins-paramedical']
     },
     {
       id: 'passion-cuisine-gastronomie',
       icon: '🍳',
       label: 'Sublimer les saveurs, cuisiner & diriger une brigade',
-      description: 'Tu aimes concocter des plats raffinés, manier le couteau, respecter les cuissons parfaites et le coup de feu en cuisine.',
+      description: 'Vous aimez concocter des plats raffinés, manier le couteau, respecter les cuissons parfaites et le coup de feu en cuisine.',
       familyIds: ['hotellerie-restauration-hospitalite', 'tourisme-hotellerie', 'agriculture-agritech']
     },
     {
       id: 'patisserie-desserts-creatifs',
       icon: '🎂',
       label: 'Façonner pâtes, viennoiseries, entremets & pièces montées',
-      description: 'Tu as la passion de la précision au gramme près, du tempérage du chocolat, du pochage et des créations sucrées.',
+      description: 'Vous avez la passion de la précision au gramme près, du tempérage du chocolat, du pochage et des créations sucrées.',
       familyIds: ['hotellerie-restauration-hospitalite', 'tourisme-hotellerie', 'culture-medias']
     },
     {
       id: 'accueil-relation-client-service',
       icon: '🛎️',
       label: 'Accueillir les clients, veiller au séjour & servir avec excellence',
-      description: 'Tu as le sens inné du contact, de l’élégance, de l’écoute bienveillante et du service haut de gamme.',
+      description: 'Vous avez le sens inné du contact, de l’élégance, de l’écoute bienveillante et du service haut de gamme.',
       familyIds: ['hotellerie-restauration-hospitalite', 'tourisme-hotellerie', 'commerce-marketing']
     },
     {
       id: 'bar-mixologie-sommellerie',
       icon: '🍸',
       label: 'Créer des cocktails signatures, conseiller les vins & gérer la cave',
-      description: 'Tu es fasciné par la mixologie, les arômes, les accords mets-vins et l’ambiance feutrée du bar.',
+      description: 'Vous êtes fasciné par la mixologie, les arômes, les accords mets-vins et l’ambiance feutrée du bar.',
       familyIds: ['hotellerie-restauration-hospitalite', 'tourisme-hotellerie', 'commerce-marketing']
     },
     {
       id: 'management-direction-etablissement',
       icon: '🏨',
       label: 'Piloter un hôtel, un restaurant ou un resort avec rentabilité',
-      description: 'Tu as l’esprit d’un gestionnaire et d’un leader : coordonner les équipes, garantir la rentabilité et l’image de marque.',
+      description: 'Vous avez l’esprit d’un gestionnaire et d’un leader : coordonner les équipes, garantir la rentabilité et l’image de marque.',
       familyIds: ['hotellerie-restauration-hospitalite', 'tourisme-hotellerie', 'droit-management', 'finance-fintech']
     },
     {
       id: 'yield-revenue-management',
       icon: '📈',
       label: 'Optimiser les tarifs, le taux d’occupation & les revenus hôteliers',
-      description: 'Tu aimes analyser la demande, manier les algorithmes de pricing dynamique et maximiser le RevPAR.',
+      description: 'Vous aimez analyser la demande, manier les algorithmes de pricing dynamique et maximiser le RevPAR.',
       familyIds: ['hotellerie-restauration-hospitalite', 'tourisme-hotellerie', 'numerique-ia', 'finance-fintech']
     },
     {
       id: 'voyage-hospitalite-hotellerie',
       icon: '🧳',
       label: 'Créer des séjours mémorables & faire rayonner l’hospitalité',
-      description: 'Tu es passionné par le voyage, le tourisme culturel, l’éco-tourisme et les séjours inoubliables.',
+      description: 'Vous êtes passionné par le voyage, le tourisme culturel, l’éco-tourisme et les séjours inoubliables.',
       familyIds: ['hotellerie-restauration-hospitalite', 'tourisme-hotellerie', 'communication-marketing-medias-creation', 'culture-medias']
     },
     {
       id: 'ecrire-publicites-slogans',
       icon: '✍️',
       label: 'Écrire des publicités, des slogans & des récits de marque',
-      description: 'Tu as la plume agile, tu aimes trouver des formules qui marquent les esprits et inventer des scénarios de films publicitaires.',
+      description: 'Vous avez la plume agile, vous aimez trouver des formules qui marquent les esprits et inventer des scénarios de films publicitaires.',
       familyIds: ['communication-marketing-medias-creation', 'culture-medias', 'lettres-langues-sciences-humaines']
     },
     {
       id: 'creer-visuels-identite-marque',
       icon: '🎨',
       label: 'Créer des visuels percutants, des logos & des univers de marque',
-      description: 'Tu es sensible à l’harmonie des couleurs, à la typographie, à la direction artistique et aux compositions graphiques audacieuses.',
+      description: 'Vous êtes sensible à l’harmonie des couleurs, à la typographie, à la direction artistique et aux compositions graphiques audacieuses.',
       familyIds: ['communication-marketing-medias-creation', 'culture-medias', 'numerique-ia']
     },
     {
       id: 'strategie-marque-comportement',
       icon: '💡',
       label: 'Comprendre les marques & décrypter les attentes des consommateurs',
-      description: 'Tu aimes observer les tendances de société, analyser les motivations d’achat et bâtir des positionnements de marque solides.',
+      description: 'Vous aimez observer les tendances de société, analyser les motivations d’achat et bâtir des positionnements de marque solides.',
       familyIds: ['communication-marketing-medias-creation', 'commerce-marketing', 'droit-management']
     },
     {
       id: 'acquisition-digitale-reseaux',
       icon: '📱',
       label: 'Piloter l’acquisition digitale, les réseaux sociaux & le growth',
-      description: 'Tu es passionné par les algorithmes des plateformes, le community building, les campagnes social ads et la conversion en ligne.',
+      description: 'Vous êtes passionné par les algorithmes des plateformes, le community building, les campagnes social ads et la conversion en ligne.',
       familyIds: ['communication-marketing-medias-creation', 'numerique-ia', 'commerce-marketing']
     },
     {
       id: 'organiser-evenements-rassemblements',
       icon: '🎪',
       label: 'Organiser des événements vibrants & des rassemblements mémorables',
-      description: 'Tu as l’énergie du direct, le sens du détail scénographique et le goût de rassembler les foules autour de temps forts.',
+      description: 'Vous avez l’énergie du direct, le sens du détail scénographique et le goût de rassembler les foules autour de temps forts.',
       familyIds: ['communication-marketing-medias-creation', 'hotellerie-restauration-hospitalite', 'culture-medias']
     },
     {
       id: 'reputation-relations-presse-crise',
       icon: '📣',
       label: 'Défendre la réputation, gérer l’influence & les relations médias',
-      description: 'Tu as le sens de la diplomatie, de l’argumentation percutante, du contact avec les journalistes et de la communication d’engagement.',
+      description: 'Vous avez le sens de la diplomatie, de l’argumentation percutante, du contact avec les journalistes et de la communication d’engagement.',
       familyIds: ['communication-marketing-medias-creation', 'droit-management', 'lettres-langues-sciences-humaines']
     }
   ];

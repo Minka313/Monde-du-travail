@@ -90,7 +90,7 @@
           input.focus();
           const submit = async () => {
             const code = input.value.replace(/\s/g, '');
-            if (!/^\d{6}$/.test(code)) { error.textContent = 'Saisis le code à 6 chiffres.'; return; }
+            if (!/^\d{6}$/.test(code)) { error.textContent = 'Saisissez le code à 6 chiffres.'; return; }
             verify.disabled = true;
             error.textContent = '';
             try {
@@ -136,7 +136,7 @@
           const secret = String(data.secret || '').match(/.{1,4}/g)?.join(' ') || '';
           step.innerHTML = `
             <img src="${esc(data.qrCodeUrl)}" alt="QR code de configuration" width="200" height="200" style="display:block;margin:0 auto 0.75rem;border:1px solid #e2e8f0;border-radius:8px;">
-            <p style="margin:0 0 0.75rem;font-size:0.82rem;color:#64748b;">Pas de lecteur de QR code ? Saisis cette clé dans l'application :<br><code style="font-size:0.95rem;font-weight:700;letter-spacing:0.08em;user-select:all;">${esc(secret)}</code></p>
+            <p style="margin:0 0 0.75rem;font-size:0.82rem;color:#64748b;">Pas de lecteur de QR code ? Saisissez cette clé dans l'application :<br><code style="font-size:0.95rem;font-weight:700;letter-spacing:0.08em;user-select:all;">${esc(secret)}</code></p>
             ${codeForm()}`;
           bindCode((code) => window.AdminApi.twoFactor.verify(code));
         };

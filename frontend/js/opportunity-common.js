@@ -69,7 +69,7 @@
     if (o.nextSession) return null;
     if (o.phase === 'UPCOMING' && o.openingDate) {
       const days = daysUntil(o.openingDate);
-      return { text: days <= 1 ? 'Ouvre demain' : `Ouvre dans ${days} jours`, short: `J-${days}`, urgent: false };
+      return { text: days <= 1 ? 'Ouvrez demain' : `Ouvrez dans ${days} jours`, short: `J-${days}`, urgent: false };
     }
     if (o.phase !== 'OPEN' || !o.deadline) return null;
     const days = daysUntil(o.deadline);
@@ -194,7 +194,7 @@
     if (o.nextSession) {
       const next = expectedNext(o);
       pills.push(['🔁', next ? `Vers ${next.label} (estimation)` : 'Prochaine session à venir']);
-    } else if (o.phase === 'UPCOMING' && o.openingDate) pills.push(['🔵', `Ouvre le ${shortDay(o.openingDate)}`]);
+    } else if (o.phase === 'UPCOMING' && o.openingDate) pills.push(['🔵', `Ouvrez le ${shortDay(o.openingDate)}`]);
     else if (o.phase === 'OPEN' && o.deadline) pills.push(['📅', `Date limite ${shortDay(o.deadline)}`]);
     else if (['CLOSED', 'RESULTS'].includes(o.phase) && o.deadline) pills.push(['⚪', `Clôturée le ${shortDay(o.deadline)}`]);
     if (o.funding === 'FULL') pills.push(['💰', 'Bourse complète']);

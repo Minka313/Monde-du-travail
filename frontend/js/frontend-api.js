@@ -584,9 +584,9 @@ return headers;
     membersOnlyHtml: (access, returnTo) => {
       const back = encodeURIComponent(returnTo || '');
       return access === 'visitor'
-        ? `<p>Les formations sont réservées aux <strong>adhérents du club</strong>. Ton compte gratuit te permet déjà le forum et les alertes : demande ton adhésion en un clic depuis « Mon espace ».</p>
+        ? `<p>Les formations sont réservées aux <strong>adhérents du club</strong>. Votre compte gratuit vous permet déjà le forum et les alertes : demande votre adhésion en un clic depuis « Mon espace ».</p>
            <a href="profile.html#profileJoinBox" class="btn btn-primary">Demander mon adhésion</a>`
-        : `<p>Les formations sont réservées aux <strong>adhérents du club</strong>. Connecte-toi, ou fais ta demande d'adhésion : le bureau l'examine rapidement.</p>
+        : `<p>Les formations sont réservées aux <strong>adhérents du club</strong>. Connectez-vous, ou faites votre demande d'adhésion : le bureau l'examine rapidement.</p>
            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><a href="login.html${back ? `?redirect=${back}` : ''}" class="btn btn-primary">Se connecter</a><a href="login.html#adhesion" class="btn btn-outline">Adhérer au club</a></div>`;
     },
   };

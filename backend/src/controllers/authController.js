@@ -27,7 +27,7 @@ class AuthController {
       const user = await authService.registerVisitor(req.body);
       res.status(201).json({
         success: true,
-        message: 'Compte créé ! Ouvre l\'e-mail que nous venons d\'envoyer et clique sur le lien pour l\'activer.',
+        message: 'Compte créé ! Ouvrez l\'e-mail que nous venons d\'envoyer et cliquez sur le lien pour l\'activer.',
         data: user,
       });
     } catch (error) {
@@ -38,7 +38,7 @@ class AuthController {
   static async verifyEmail(req, res, next) {
     try {
       const data = await authService.verifyVisitorEmail(req.body.token);
-      res.json({ success: true, message: 'Adresse confirmée : ton compte est actif, tu peux te connecter.', data });
+      res.json({ success: true, message: 'Adresse confirmée : votre compte est actif, vous pouvez vous connecter.', data });
     } catch (error) {
       next(error);
     }
@@ -66,7 +66,7 @@ class AuthController {
       const data = await authService.requestMembership(req.user.id, req.body.motivation);
       res.status(data.alreadyPending ? 200 : 201).json({
         success: true,
-        message: data.alreadyPending ? 'Ta demande d\'adhésion est déjà en cours d\'examen.' : 'Demande envoyée ! Le bureau du club va l\'examiner.',
+        message: data.alreadyPending ? 'Votre demande d\'adhésion est déjà en cours d\'examen.' : 'Demande envoyée ! Le bureau du club va l\'examiner.',
         data,
       });
     } catch (error) {
@@ -227,7 +227,7 @@ class AuthController {
           ipAddress: req.ip, userAgent: req.get('user-agent'), metadata: { from: `${before.firstName} ${before.lastName}`, to: `${firstName} ${lastName}` },
         }).catch(() => {});
       }
-      return res.json({ success: true, message: 'Ton nom a été mis à jour.', data: updatedUser });
+      return res.json({ success: true, message: 'Votre nom a été mis à jour.', data: updatedUser });
     } catch (error) {
       next(error);
     }

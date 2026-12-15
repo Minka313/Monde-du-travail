@@ -58,7 +58,7 @@ class OpportunityFreshnessService {
 
     const titles = stale.slice(0, LISTED).map((o) => `« ${o.title} »`).join(', ');
     const more = stale.length > LISTED ? ` et ${stale.length - LISTED} autre${stale.length - LISTED > 1 ? 's' : ''}` : '';
-    const message = `${stale.length} ressource${stale.length > 1 ? 's' : ''} publiée${stale.length > 1 ? 's' : ''} n'${stale.length > 1 ? 'ont' : 'a'} pas été vérifiée${stale.length > 1 ? 's' : ''} depuis plus de ${STALE_DAYS} jours : ${titles}${more}. Reprends la source officielle et coche « vérifié aujourd'hui ».`;
+    const message = `${stale.length} ressource${stale.length > 1 ? 's' : ''} publiée${stale.length > 1 ? 's' : ''} n'${stale.length > 1 ? 'ont' : 'a'} pas été vérifiée${stale.length > 1 ? 's' : ''} depuis plus de ${STALE_DAYS} jours : ${titles}${more}. Reprenez la source officielle et cochez « vérifié aujourd'hui ».`;
 
     let sent = 0;
     for (const user of team.filter((u) => !already.has(keyOf(u.id)))) {

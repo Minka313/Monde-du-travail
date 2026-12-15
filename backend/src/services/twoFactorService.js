@@ -178,7 +178,7 @@ class TwoFactorService {
     });
     if (!user) throw new NotFoundError('Utilisateur introuvable');
     if (user.twoFactorEmailExpires && user.twoFactorEmailExpires.getTime() - Date.now() > (EMAIL_CODE_MINUTES * 60 - 30) * 1000) {
-      throw new BadRequestError('Un code vient d\'être envoyé : patiente quelques secondes avant d\'en demander un autre');
+      throw new BadRequestError('Un code vient d\'être envoyé : patientez quelques secondes avant d\'en demander un autre');
     }
 
     const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');

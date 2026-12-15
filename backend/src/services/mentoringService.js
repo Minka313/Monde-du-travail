@@ -72,7 +72,7 @@ async function sessionWithAccess(user, id) {
   if (!session) throw new NotFoundError('Séance introuvable');
   const isMentorOfPair = session.mentorship.mentorId === user?.id;
   const isMentee = Boolean(user?.id) && session.mentorship.menteeId === user.id;
-  if (!isMentorOfPair && !isMentee && !isPresident(user)) throw new ForbiddenError('Cette séance ne te concerne pas');
+  if (!isMentorOfPair && !isMentee && !isPresident(user)) throw new ForbiddenError('Cette séance ne vous concerne pas');
   return { session, isHost: isMentorOfPair || isPresident(user) };
 }
 const isMentor = (user) => (user?.adminRoles || []).includes(MENTOR_ROLE);
@@ -515,8 +515,8 @@ class MentoringService {
     });
     if (data.menteeId) {
       await notify([data.menteeId], {
-        title: '🤝 Ton mentor t\'attend',
-        message: 'Un mentor du club t\'a été attribué. Il va prendre contact avec toi : retrouve-le dans « Mon espace ».',
+        title: '🤝 Votre mentor vous attend',
+        message: 'Un mentor du club vous a été attribué. Il va prendre contact avec vous : retrouvez-le dans « Mon espace ».',
         url: '/profile.html#profileMentorshipBox',
       });
     }
@@ -655,11 +655,11 @@ class MentoringService {
   static async submitSessionFeedback(user, id, { rating, comment }) {
     const session = await prisma.mentorSession.findUnique({ where: { id }, include: { mentorship: true } });
     if (!session || session.mentorship.menteeId !== user.id) throw new NotFoundError('Séance introuvable');
-    if (session.feedbackAt) throw new BadRequestError('Tu as déjà donné ton avis sur cette séance');
+    if (session.feedbackAt) throw new BadRequestError('Vous avez déjà donné votre avis sur cette séance');
     if (session.status === 'CANCELLED') throw new BadRequestError('Cette séance a été annulée');
     if (session.status !== 'DONE' && session.scheduledAt > new Date()) throw new BadRequestError('La séance n\'a pas encore eu lieu');
     const note = Math.round(Number(rating));
-    if (!(note >= 1 && note <= 5)) throw new BadRequestError('Choisis une note de 1 à 5');
+    if (!(note >= 1 && note <= 5)) throw new BadRequestError('Choisissez une note de 1 à 5');
     const text = String(comment || '').trim().slice(0, 1500) || null;
     const updated = await prisma.mentorSession.update({
       where: { id },
@@ -685,7 +685,7 @@ class MentoringService {
     const mentorship = await prisma.mentorship.findUnique({ where: { id: mentorshipId } });
     if (!mentorship || mentorship.menteeId !== user.id) throw new NotFoundError('Accompagnement introuvable');
     const text = String(message || '').trim();
-    if (text.length < 10) throw new BadRequestError('Explique la situation en quelques mots (10 caractères minimum)');
+    if (text.length < 10) throw new BadRequestError('Expliquez la situation en quelques mots (10 caractères minimum)');
     const concern = await prisma.mentorshipConcern.create({ data: { mentorshipId, authorId: user.id, message: text.slice(0, 3000) } });
     await notify(await presidentIds(), {
       title: '🔒 Signalement confidentiel d\'un mentoré',
@@ -719,8 +719,8 @@ class MentoringService {
     const updated = await prisma.mentorshipConcern.update({ where: { id }, data: { status: 'RESOLVED', resolution: note, resolvedAt: new Date() } });
     await AuditService.log({ userId: user.id, action: 'mentoring.concern.resolve', module: 'mentoring', resource: 'MentorshipConcern', resourceId: id, ...meta });
     await notify([concern.authorId], {
-      title: '🔒 Ton signalement a été traité',
-      message: 'La Présidence du club a pris en compte ton signalement. N\'hésite pas à revenir vers elle si besoin.',
+      title: '🔒 Votre signalement a été traité',
+      message: 'La Présidence du club a pris en compte votre signalement. N\'hésite pas à revenir vers elle si besoin.',
       url: '/profile.html#profileMentorshipBox',
     });
     return updated;
@@ -782,15 +782,15 @@ class MentoringService {
   }
 
   static async requestMentor(user, data) {
-    if (!isAdherent(user)) throw new ForbiddenError('Le mentorat est réservé aux adhérents du club : demande d\'abord ton adhésion depuis « Mon espace ».');
+    if (!isAdherent(user)) throw new ForbiddenError('Le mentorat est réservé aux adhérents du club : demande d\'abord votre adhésion depuis « Mon espace ».');
     const [pending, active] = await Promise.all([
       prisma.mentorRequest.findFirst({ where: { userId: user.id, status: 'PENDING' } }),
       prisma.mentorship.findFirst({ where: { menteeId: user.id, status: { in: ['ACTIVE', 'PAUSED'] } } }),
     ]);
-    if (active) throw new BadRequestError('Tu as déjà un mentor du club.');
-    if (pending) throw new BadRequestError('Ta demande est déjà en cours d\'examen par la Présidence.');
+    if (active) throw new BadRequestError('Vous avez déjà un mentor du club.');
+    if (pending) throw new BadRequestError('Votre demande est déjà en cours d\'examen par la Présidence.');
     const goals = String(data.goals || '').trim();
-    if (goals.length < 10) throw new BadRequestError('Explique en quelques mots ce que tu attends de l\'accompagnement (10 caractères minimum).');
+    if (goals.length < 10) throw new BadRequestError('Expliquez en quelques mots ce que vous attendez de l\'accompagnement (10 caractères minimum).');
     const request = await prisma.mentorRequest.create({
       data: {
         userId: user.id,
@@ -838,7 +838,7 @@ class MentoringService {
     if (!request) throw new NotFoundError('Demande introuvable');
     if (request.status !== 'PENDING') throw new BadRequestError('Cette demande a déjà été traitée');
     const note = String(response || '').trim();
-    if (note.length < 5) throw new BadRequestError('Explique ta réponse à l\'adhérent');
+    if (note.length < 5) throw new BadRequestError('Expliquez votre réponse à l\'adhérent');
     const updated = await prisma.mentorRequest.update({
       where: { id }, data: { status: 'DECLINED', response: note, handledById: user.id, handledAt: new Date() },
     });
@@ -846,7 +846,7 @@ class MentoringService {
       userId: user.id, action: 'mentoring.request.decline', module: 'mentoring', resource: 'MentorRequest', resourceId: id, ...meta,
     });
     await notify([request.userId], {
-      title: 'Ta demande de mentor',
+      title: 'Votre demande de mentor',
       message: note.slice(0, 180),
       url: '/profile.html#profileMentorshipBox',
     });
@@ -917,7 +917,7 @@ class MentoringService {
     const menteeId = session.mentorship.menteeId;
     if (menteeId && (update.status === 'CANCELLED' || update.scheduledAt)) {
       await notify([menteeId], update.status === 'CANCELLED'
-        ? { title: '❌ Séance annulée', message: `La séance du ${frDateTime(session.scheduledAt)} est annulée. Ton mentor te proposera une nouvelle date.`, url: '/profile.html#profileMentorshipBox' }
+        ? { title: '❌ Séance annulée', message: `La séance du ${frDateTime(session.scheduledAt)} est annulée. Votre mentor vous proposera une nouvelle date.`, url: '/profile.html#profileMentorshipBox' }
         : { title: '📅 Séance déplacée', message: `Nouvelle date : ${frDateTime(updated.scheduledAt)}.`, url: '/profile.html#profileMentorshipBox' });
     }
     return sessionDto(updated);
@@ -960,8 +960,8 @@ class MentoringService {
     await prisma.mentorSession.update({ where: { id }, data: { visioStatus: open ? 'LIVE' : 'CLOSED', visioRoomId: roomId } });
     if (open && session.mentorship.menteeId) {
       await notify([session.mentorship.menteeId], {
-        title: '🟢 Ton mentor t\'attend en visio',
-        message: 'La salle de ta séance de mentorat est ouverte.',
+        title: '🟢 Votre mentor vous attend en visio',
+        message: 'La salle de votre séance de mentorat est ouverte.',
         url: `/visio.html?seance=${id}`,
       });
     }
@@ -1004,7 +1004,7 @@ class MentoringService {
       });
       if (m.menteeId) {
         await notify([m.menteeId], {
-          title: '⏰ Ta séance de mentorat approche',
+          title: '⏰ Votre séance de mentorat approche',
           message: `Avec ${fullName(m.mentor)} · ${when} · ${where}`,
           url: '/profile.html#profileMentorshipBox',
         });

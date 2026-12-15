@@ -267,7 +267,7 @@
 
   function downloadPdf(source, info) {
     const win = window.open('', '_blank');
-    if (!win) { window.alert('Autorise l\'ouverture de fenêtres pour télécharger le PDF.'); return; }
+    if (!win) { window.alert('Autorisez l\'ouverture de fenêtres pour télécharger le PDF.'); return; }
     const doc = parse(source);
     win.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -275,7 +275,7 @@
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
       <link rel="stylesheet" href="${assetUrl('css/club-document.css?v=20261101-1')}">
       </head><body class="cd-print-body">
-      <div class="cd-print-toolbar"><button type="button" onclick="window.print()">⬇️ Télécharger en PDF</button><small>Dans la fenêtre d'impression, choisis « Enregistrer au format PDF ».</small></div>
+      <div class="cd-print-toolbar"><button type="button" onclick="window.print()">⬇️ Télécharger en PDF</button><small>Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF ».</small></div>
       <main class="cd-doc cd-paper">${bodyHtml(doc, { ...info, assets: ASSETS() })}</main>
       </body></html>`);
     win.document.close();
@@ -506,8 +506,8 @@
     ['## Titre', 'Section de la partie (numérotée 1., 2.…)'],
     ['### Titre', 'Sous-section (1.1, 1.2…)'],
     ['#### Titre', 'Petit titre sans numéro'],
-    ['- texte', 'Liste à puces (une ligne par élément)'],
-    ['1. texte', 'Liste numérotée'],
+    ['- texte', 'Listez à puces (une ligne par élément)'],
+    ['1. texte', 'Listez numérotée'],
     ['**texte**', 'Texte en gras'],
     ['*texte*', 'Texte en italique'],
     ['| A | B |', 'Tableau : une ligne par rangée, la première sert d\'en-tête'],
@@ -535,7 +535,7 @@
 
   const TOOLBAR = [
     ['chapter', 'Partie', 'Nouvelle partie (# Titre)'], ['section', 'Section', 'Section (## Titre)'], ['sub', 'Sous-section', 'Sous-section (### Titre)'],
-    ['bold', 'G', 'Gras (**texte**)'], ['italic', 'I', 'Italique (*texte*)'], ['list', '• Liste', 'Liste à puces'], ['olist', '1. Liste', 'Liste numérotée'],
+    ['bold', 'G', 'Gras (**texte**)'], ['italic', 'I', 'Italique (*texte*)'], ['list', '• Liste', 'Listez à puces'], ['olist', '1. Liste', 'Listez numérotée'],
     ['table', 'Tableau', 'Insérer un tableau'], ['callout', 'Encadré', 'Encadré doré'], ['cards', 'Cartes', 'Cartes côte à côte'],
     ['steps', 'Étapes', 'Frise d\'étapes'], ['quote', 'Citation', 'Citation avec auteur'],
   ];
@@ -616,9 +616,9 @@
     const edited = list.length - safe;
     return `
       <div class="cd-updates" role="status">
-        <p><strong>🔄 Le texte de référence a été mis à jour sur ${list.length} partie${list.length > 1 ? 's' : ''}</strong> que ta version enregistrée ne contient pas encore
+        <p><strong>🔄 Le texte de référence a été mis à jour sur ${list.length} partie${list.length > 1 ? 's' : ''}</strong> que votre version enregistrée ne contient pas encore
         (${list.map((u) => esc(u.title)).join(' · ')}).
-        ${safe ? `${safe} peu${safe > 1 ? 'vent' : 't'} être appliquée${safe > 1 ? 's' : ''} sans toucher à tes modifications` : ''}${safe && edited ? ' ; ' : ''}${edited ? `${edited} que tu as modifiée${edited > 1 ? 's' : ''} demande${edited > 1 ? 'nt' : ''} ton choix` : ''}.</p>
+        ${safe ? `${safe} peu${safe > 1 ? 'vent' : 't'} être appliquée${safe > 1 ? 's' : ''} sans toucher à vos modifications` : ''}${safe && edited ? ' ; ' : ''}${edited ? `${edited} que vous avez modifiée${edited > 1 ? 's' : ''} demande${edited > 1 ? 'nt' : ''} votre choix` : ''}.</p>
         <button type="button" class="cd-btn cd-btn-gold" data-cd="updates">Voir et appliquer</button>
       </div>`;
   }
@@ -639,7 +639,7 @@
     overlay.setAttribute('aria-label', 'Mises à jour du document');
     overlay.innerHTML = `
       <header class="cd-editor-bar">
-        <div class="cd-editor-title"><strong>🔄 Mises à jour du texte de référence</strong><span>Pour chaque partie, choisis la mise à jour ou ta version. Les autres parties de ton document ne bougent pas.</span></div>
+        <div class="cd-editor-title"><strong>🔄 Mises à jour du texte de référence</strong><span>Pour chaque partie, choisissez la mise à jour ou votre version. Les autres parties de votre document ne bougent pas.</span></div>
         <div class="cd-editor-btns">
           <button type="button" class="cd-btn cd-btn-ghost" data-mg="close">Fermer</button>
           <button type="button" class="cd-btn cd-btn-gold" data-mg="apply">✅ Valider mes choix</button>
@@ -650,21 +650,21 @@
           <section class="cd-merge-item">
             <div class="cd-merge-head">
               <span class="cd-merge-name">${esc(u.title)}</span>
-              <span class="cd-merge-badge ${u.status === 'safe' ? 'is-safe' : 'is-edited'}">${u.status === 'safe' ? 'Tu n\'as pas modifié cette partie' : 'Tu as modifié cette partie : compare avant de choisir'}</span>
+              <span class="cd-merge-badge ${u.status === 'safe' ? 'is-safe' : 'is-edited'}">${u.status === 'safe' ? 'Vous n\'avez pas modifié cette partie' : 'Vous avez modifié cette partie : compare avant de choisir'}</span>
             </div>
             <div class="cd-merge-choice" role="radiogroup" aria-label="${esc(u.title)}">
               <label><input type="radio" name="mg-${esc(u.key)}" value="apply" data-key="${esc(u.key)}" ${u.status === 'safe' ? 'checked' : ''}> Prendre la mise à jour</label>
               <label><input type="radio" name="mg-${esc(u.key)}" value="keep" data-key="${esc(u.key)}" ${u.status === 'safe' ? '' : 'checked'}> Garder ma version <small>(elle ne sera plus proposée)</small></label>
             </div>
             <details ${u.status === 'safe' ? '' : 'open'}>
-              <summary>Comparer ta version et la mise à jour</summary>
+              <summary>Comparer votre version et la mise à jour</summary>
               <div class="cd-merge-cols">
-                <div><p class="cd-merge-label">Ta version actuelle</p><div class="cd-doc cd-screen cd-mini">${partHtml(u.mine)}</div></div>
+                <div><p class="cd-merge-label">Votre version actuelle</p><div class="cd-doc cd-screen cd-mini">${partHtml(u.mine)}</div></div>
                 <div><p class="cd-merge-label">Mise à jour proposée</p><div class="cd-doc cd-screen cd-mini">${partHtml(u.proposed)}</div></div>
               </div>
             </details>
           </section>`).join('')}
-        <p class="cd-merge-note">Après une mise à jour, « ↩️ Version précédente » permet de revenir à ta version actuelle si besoin.</p>
+        <p class="cd-merge-note">Après une mise à jour, « ↩️ Version précédente » permet de revenir à votre version actuelle si besoin.</p>
       </div>`;
     document.body.appendChild(overlay);
     document.body.classList.add('bx-no-scroll');
@@ -684,7 +684,7 @@
         close();
         api.toast(keys.length
           ? `${keys.length} partie${keys.length > 1 ? 's' : ''} mise${keys.length > 1 ? 's' : ''} à jour ✅`
-          : 'Ta version est conservée ✅');
+          : 'Votre version est conservée ✅');
         render(root, res.data, api);
       } catch (error) {
         btn.disabled = false;
@@ -716,7 +716,7 @@
         </span>
       </div>
       <div class="cd-editor-help" hidden>
-        <p>Écris normalement : la mise en page (couverture, sommaire, numérotation, couleurs) se fait toute seule. Les symboles en début de ligne indiquent le type de bloc.</p>
+        <p>Écrivez normalement : la mise en page (couverture, sommaire, numérotation, couleurs) se fait toute seule. Les symboles en début de ligne indiquent le type de bloc.</p>
         <table>${HELP.map(([code, what]) => `<tr><td><code>${esc(code).replace(/\n/g, '<br>')}</code></td><td>${esc(what)}</td></tr>`).join('')}</table>
         <p>Le tout début du texte (avant la ligne <code>---</code>) remplit la couverture : <code>titre:</code>, <code>sigle:</code>, <code>sous-titre:</code>, <code>devise:</code>, <code>site:</code>, <code>mention:</code>.</p>
       </div>

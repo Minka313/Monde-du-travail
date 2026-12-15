@@ -62,10 +62,10 @@
     const box = $('rxResume');
     const parts = [];
     if (progress && Object.keys(progress.answers || {}).length) {
-      parts.push(`<p>Tu as un test ${esc(E.MODES[progress.mode]?.label.toLowerCase() || '')} en cours (${Object.keys(progress.answers).length} réponses).</p><button type="button" class="rx-btn rx-btn-primary" data-act="resume">Reprendre</button>`);
+      parts.push(`<p>Vous avez un test ${esc(E.MODES[progress.mode]?.label.toLowerCase() || '')} en cours (${Object.keys(progress.answers).length} réponses).</p><button type="button" class="rx-btn rx-btn-primary" data-act="resume">Reprendre</button>`);
     }
     if (saved) {
-      parts.push(`<p>Ton dernier profil : <strong>${esc(saved.code)}</strong> (${esc(new Date(saved.date).toLocaleDateString('fr-FR'))}).</p><button type="button" class="rx-btn rx-btn-primary" data-act="last">Voir mon résultat</button>`);
+      parts.push(`<p>Votre dernier profil : <strong>${esc(saved.code)}</strong> (${esc(new Date(saved.date).toLocaleDateString('fr-FR'))}).</p><button type="button" class="rx-btn rx-btn-primary" data-act="last">Voir mon résultat</button>`);
     }
     if (parts.length) {
       box.innerHTML = parts.join('');
@@ -156,7 +156,7 @@
 
   // La roue s'arrête successivement sur les 3 lettres du code : la 1re avec suspense, puis plus vite
   const SPINS = [{ duration: 4200, turns: 5 }, { duration: 2600, turns: 3 }, { duration: 2600, turns: 3 }];
-  const RANKS = ['Ton intérêt n°1', 'En 2e position', 'En 3e position'];
+  const RANKS = ['Votre intérêt n°1', 'En 2e position', 'En 3e position'];
   let wheel = null;
   let revealRun = 0;
 
@@ -170,7 +170,7 @@
     $('rxReveal').hidden = false;
     $('rxRevealGo').hidden = true;
     $('rxRevealSkip').hidden = false;
-    $('rxRevealTitle').textContent = 'La roue révèle ton profil…';
+    $('rxRevealTitle').textContent = 'La roue révèle votre profil…';
     $('rxRevealText').textContent = '';
     const letters = result.code.split('');
     $('rxRevealCode').innerHTML = letters.map(() => '<li class="rx-slot"><span>?</span></li>').join('');
@@ -186,8 +186,8 @@
     const step = (i) => {
       if (run !== revealRun) return;
       if (i >= letters.length) {
-        $('rxRevealTitle').textContent = `Ton code : ${result.code}`;
-        $('rxRevealText').textContent = `${E.TYPES[letters[0]].tagline} : c'est ce qui t'attire le plus aujourd'hui.`;
+        $('rxRevealTitle').textContent = `Votre code : ${result.code}`;
+        $('rxRevealText').textContent = `${E.TYPES[letters[0]].tagline} : c'est ce qui vous attire le plus aujourd'hui.`;
         $('rxRevealSkip').hidden = true;
         $('rxRevealGo').hidden = false;
         $('rxRevealGo').focus({ preventScroll: true });
@@ -228,14 +228,14 @@
     const root = $('rxResults');
     root.hidden = false;
     root.innerHTML = `<div class="container">${heroHtml(result)}<p class="rx-advice">${ADVICE}</p>${chartHtml(result)}${indicatorsHtml(result)}${typesHtml(result)}
-      <section class="rx-section" id="rxJobsSection"><h2>Métiers qui te correspondent</h2>
-        <p class="rx-sub">Classés par affinité entre ton profil et le code RIASEC de chacun des métiers du catalogue.</p>
+      <section class="rx-section" id="rxJobsSection"><h2>Métiers qui vous correspondent</h2>
+        <p class="rx-sub">Classés par affinité entre votre profil et le code RIASEC de chacun des métiers du catalogue.</p>
         <div class="rx-filters" role="group" aria-label="Niveau d'études visé">${LEVELS.map((l) => `<button type="button" class="rx-filter" data-level="${l.key}" aria-pressed="${l.key === state.level}">${esc(l.label)}</button>`).join('')}</div>
         <div class="rx-jobs" id="rxJobs"><p class="rx-note">Chargement des métiers…</p></div>
         <div class="rx-more"><button type="button" class="rx-btn rx-btn-ghost" id="rxMore" hidden>Voir plus de métiers</button></div>
-        <p class="rx-note">L'affinité compare la forme de ton profil à celle du métier (100 % = mêmes intérêts dominants, dans le même ordre). Elle ne mesure ni tes compétences ni tes chances de réussite.</p>
+        <p class="rx-note">L'affinité compare la forme de votre profil à celle du métier (100 % = mêmes intérêts dominants, dans le même ordre). Elle ne mesure ni vos compétences ni vos chances de réussite.</p>
       </section>
-      <section class="rx-section"><h2>Formations du club pour progresser</h2><p class="rx-sub">Des compétences utiles aux métiers de ton profil.</p><div class="rx-forms" id="rxForms"></div></section>
+      <section class="rx-section"><h2>Formations du club pour progresser</h2><p class="rx-sub">Des compétences utiles aux métiers de votre profil.</p><div class="rx-forms" id="rxForms"></div></section>
       ${methodHtml()}
       <p class="rx-advice">${ADVICE}</p>
       <div class="rx-actions">
@@ -245,7 +245,7 @@
         <button type="button" class="rx-btn rx-btn-ghost" id="rxReplay">🎡 Revoir la roue</button>
         <button type="button" class="rx-btn rx-btn-ghost" id="rxRestart">↺ Refaire le test</button>
       </div>
-      ${window.Api?.isLoggedIn?.() ? '' : `<p class="rx-account-hint">💾 Ton résultat n'est gardé que sur cet appareil. <a href="login.html?redirect=${encodeURIComponent('test-riasec.html?resultat=1')}#register">Crée ton compte gratuit</a> pour le retrouver sur ton téléphone comme sur un ordinateur.</p>`}
+      ${window.Api?.isLoggedIn?.() ? '' : `<p class="rx-account-hint">💾 Votre résultat n'est gardé que sur cet appareil. <a href="login.html?redirect=${encodeURIComponent('test-riasec.html?resultat=1')}#register">Créez votre compte gratuit</a> pour le retrouver sur votre téléphone comme sur un ordinateur.</p>`}
       <div class="print-only" id="rxPrintSignature" style="display:none;"></div></div>`;
 
     $('rxPrintMeta').textContent = [`Profil ${result.code}`, `version ${E.MODES[result.mode]?.label.toLowerCase() || ''}`, new Date(result.date || Date.now()).toLocaleDateString('fr-FR'), location.host + location.pathname].join(' · ');
@@ -277,14 +277,14 @@
   const typeName = (t) => E.TYPES[t].name;
   const list = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}` : items[0] || '');
 
-  const ADVICE = '💡 Le test est une aide à la réflexion, pas un verdict. Croise-le avec tes résultats scolaires et les échanges avec les mentors.';
+  const ADVICE = '💡 Le test est une aide à la réflexion, pas un verdict. Croise-le avec vos résultats scolaires et les échanges avec les mentors.';
 
   function heroHtml(r) {
     const [a, b, c] = r.ranking;
     return `<div class="rx-hero">
-      <div><span class="rx-kicker">Ton profil d'intérêts · ${esc(E.MODES[r.mode]?.label || '')}</span>
+      <div><span class="rx-kicker">Votre profil d'intérêts · ${esc(E.MODES[r.mode]?.label || '')}</span>
         <h1>${esc(E.TYPES[a].icon)} ${esc(typeName(a))}, ${esc(typeName(b).toLowerCase())} et ${esc(typeName(c).toLowerCase())}</h1>
-        <p>${esc(E.TYPES[a].tagline)} : c'est ce qui t'attire le plus aujourd'hui. Viennent ensuite « ${esc(E.TYPES[b].short.toLowerCase())} » et « ${esc(E.TYPES[c].short.toLowerCase())} ».</p></div>
+        <p>${esc(E.TYPES[a].tagline)} : c'est ce qui vous attire le plus aujourd'hui. Viennent ensuite « ${esc(E.TYPES[b].short.toLowerCase())} » et « ${esc(E.TYPES[c].short.toLowerCase())} ».</p></div>
       <div class="rx-code" aria-label="Code de Holland ${esc(r.code)}">${r.code.split('').map((t) => `<span style="background:${E.TYPES[t].color}">${t}<small>${esc(E.TYPES[t].name)}</small></span>`).join('')}</div>
     </div>`;
   }
@@ -312,32 +312,32 @@
       ${labels}</svg>`;
     const bars = r.ranking.map((t, i) => `<li class="rx-bar${i < 3 ? ' is-top' : ''}"><b>${esc(E.TYPES[t].icon)} ${esc(E.TYPES[t].name)}</b>
       <span class="rx-bar-track"><span class="rx-bar-fill" style="width:${Math.max(r.scores[t], 1)}%"></span></span><span class="rx-bar-val">${r.scores[t]}</span></li>`).join('');
-    return `<section class="rx-section"><h2>Tes six scores</h2><p class="rx-sub">Chaque type est noté de 0 à 100 selon ton intérêt pour ses activités. Les types voisins sur l'hexagone se ressemblent ; les types opposés s'éloignent.</p>
+    return `<section class="rx-section"><h2>Vos six scores</h2><p class="rx-sub">Chaque type est noté de 0 à 100 selon votre intérêt pour ses activités. Les types voisins sur l'hexagone se ressemblent ; les types opposés s'éloignent.</p>
       <div class="rx-chart-wrap">${svg}<ol class="rx-bars" aria-label="Scores classés">${bars}</ol></div></section>`;
   }
 
   function indicatorsHtml(r) {
     const ind = r.indicators;
     const levelText = {
-      fort: 'Tes intérêts sont nets : ton profil est une base solide pour cibler des métiers.',
-      moyen: 'Tes intérêts sont présents sans être très marqués : explore plusieurs pistes autour de ton code.',
-      faible: 'Peu d\'activités t\'attirent vraiment pour l\'instant. C\'est fréquent : découvre des métiers sur le terrain, puis refais le test.',
+      fort: 'Vos intérêts sont nets : votre profil est une base solide pour cibler des métiers.',
+      moyen: 'Vos intérêts sont présents sans être très marqués : explorez plusieurs pistes autour de votre code.',
+      faible: 'Peu d\'activités vous attirent vraiment pour l\'instant. C\'est fréquent : découvre des métiers sur le terrain, puis refais le test.',
     }[ind.level];
     const diffText = ind.differentiationLabel === 'net'
-      ? 'Tes types dominants se détachent clairement des autres.'
+      ? 'Vos types dominants se détachent clairement des autres.'
       : ind.differentiationLabel === 'modéré'
-        ? 'Tes préférences se distinguent, avec plusieurs types assez proches.'
-        : 'Tes six scores sont proches : ton profil est encore ouvert. Lis ton code comme une piste parmi d\'autres.';
+        ? 'Vos préférences se distinguent, avec plusieurs types assez proches.'
+        : 'Vos six scores sont proches : votre profil est encore ouvert. Lisez votre code comme une piste parmi d\'autres.';
     const consText = {
-      forte: 'Tes deux premiers types sont voisins sur l\'hexagone : ils vont naturellement ensemble dans beaucoup de métiers.',
-      moyenne: 'Tes deux premiers types sont assez compatibles : de nombreux métiers les combinent.',
-      faible: 'Tes deux premiers types sont opposés sur l\'hexagone : peu de métiers les réunissent. Tu pourras chercher un métier pour l\'un et une activité (associative, créative…) pour l\'autre.',
+      forte: 'Vos deux premiers types sont voisins sur l\'hexagone : ils vont naturellement ensemble dans beaucoup de métiers.',
+      moyenne: 'Vos deux premiers types sont assez compatibles : de nombreux métiers les combinent.',
+      faible: 'Vos deux premiers types sont opposés sur l\'hexagone : peu de métiers les réunissent. Vous pourrez chercher un métier pour l\'un et une activité (associative, créative…) pour l\'autre.',
     }[ind.consistency];
     const alerts = [];
-    if (ind.warnings.includes('uniform')) alerts.push('Tu as donné presque toujours la même réponse : le résultat est peu fiable. Refais le test en nuançant tes réponses.');
-    if (ind.warnings.includes('fast')) alerts.push('Le test a été rempli très vite : prends le temps de lire chaque activité pour un résultat plus juste.');
-    if (r.ties.length) alerts.push(`Égalité entre ${r.ties.map(([x, y]) => `${typeName(x)} et ${typeName(y)}`).join(', ')} : ton code peut aussi se lire en inversant ces lettres.`);
-    return `<section class="rx-section"><h2>Comment lire ton résultat</h2>
+    if (ind.warnings.includes('uniform')) alerts.push('Vous avez donné presque toujours la même réponse : le résultat est peu fiable. Refais le test en nuançant vos réponses.');
+    if (ind.warnings.includes('fast')) alerts.push('Le test a été rempli très vite : prenez le temps de lire chaque activité pour un résultat plus juste.');
+    if (r.ties.length) alerts.push(`Égalité entre ${r.ties.map(([x, y]) => `${typeName(x)} et ${typeName(y)}`).join(', ')} : votre code peut aussi se lire en inversant ces lettres.`);
+    return `<section class="rx-section"><h2>Comment lire votre résultat</h2>
       <div class="rx-indicators">
         <div class="rx-ind"><span>Intensité</span><strong>Intérêts ${esc(ind.level)}s</strong><p>${esc(levelText)}</p></div>
         <div class="rx-ind"><span>Différenciation</span><strong>${esc(ind.differentiationLabel[0].toUpperCase() + ind.differentiationLabel.slice(1))} (${ind.differentiation} pts)</strong><p>${esc(diffText)}</p></div>
@@ -359,14 +359,14 @@
         <h4>Pour vérifier sur le terrain</h4><p>${esc(ty.tryIt)}</p>
       </article>`;
     }).join('');
-    return `<section class="rx-section"><h2>Tes trois types en détail</h2><p class="rx-sub">Ton code ${esc(r.code)} se lit dans l'ordre : le premier type compte le plus.</p><div class="rx-type-cards">${cards}</div></section>`;
+    return `<section class="rx-section"><h2>Vos trois types en détail</h2><p class="rx-sub">Votre code ${esc(r.code)} se lit dans l'ordre : le premier type compte le plus.</p><div class="rx-type-cards">${cards}</div></section>`;
   }
 
   function methodHtml() {
     return `<section class="rx-section rx-method"><h2>Méthode et limites</h2>
       <p>Ce test s'appuie sur la typologie de John L. Holland (<em>Making Vocational Choices</em>, 1997), utilisée par les conseillers d'orientation du monde entier et par la base de métiers O*NET. Chaque type est mesuré par ${E.MODES.complet.perType} activités dans la version complète (${E.MODES.express.perType} en express), notées de 0 à 4.</p>
       <p>Les codes des métiers viennent des profils d'intérêts O*NET pour les métiers équivalents, sinon des activités décrites dans chaque fiche.</p>
-      <p><strong>Un test d'intérêts n'est pas un test d'aptitudes</strong> : il dit ce qui t'attire, pas ce que tu sais faire ni ce que tu vaux. Tes intérêts évoluent, surtout avant 25 ans : refais le test dans quelques mois et parles-en avec un conseiller ou un mentor du club.</p></section>`;
+      <p><strong>Un test d'intérêts n'est pas un test d'aptitudes</strong> : il dit ce qui vous attire, pas ce que vous savez faire ni ce que vous vaux. Vos intérêts évoluent, surtout avant 25 ans : refais le test dans quelques mois et parles-en avec un conseiller ou un mentor du club.</p></section>`;
   }
 
   // ===================== Métiers et formations =====================
@@ -384,7 +384,7 @@
     if (!box) return;
     let jobs;
     try { jobs = await loadJobs(); } catch (_) {
-      box.innerHTML = '<p class="rx-note">Impossible de charger les métiers. Vérifie ta connexion puis réessaie.</p>';
+      box.innerHTML = '<p class="rx-note">Impossible de charger les métiers. Vérifiez votre connexion puis réessaie.</p>';
       return;
     }
     const level = LEVELS.find((l) => l.key === state.level);
@@ -401,7 +401,7 @@
           <span class="rx-aff">${affinity} %</span>
         </div>
         <span class="rx-job-family">${shared.length ? `En commun : ${esc(list(shared.map(typeName)))}` : 'Profil complémentaire'}${job.level ? ` · ${esc(job.level)}` : ''}</span>
-      </a>`).join('') : '<p class="rx-note">Aucun métier du catalogue à ce niveau pour ton profil. Élargis le niveau d\'études.</p>';
+      </a>`).join('') : '<p class="rx-note">Aucun métier du catalogue à ce niveau pour votre profil. Élargis le niveau d\'études.</p>';
     $('rxMore').hidden = all.length <= state.shown;
   }
 
@@ -423,11 +423,11 @@
 
   async function share() {
     const r = state.result;
-    const text = `Mon profil d'orientation RIASEC est ${r.code} (${r.code.split('').map(typeName).join(', ')}). Et toi ? Fais le test gratuit du club Le Monde du Travail :`;
+    const text = `Mon profil d'orientation RIASEC est ${r.code} (${r.code.split('').map(typeName).join(', ')}). Et vous ? Faites le test gratuit du club Le Monde du Travail :`;
     const url = `${location.origin}${location.pathname}`;
     try {
       if (navigator.share) await navigator.share({ title: 'Mon profil RIASEC', text, url });
-      else { await navigator.clipboard.writeText(`${text} ${url}`); window.toast?.success?.('Texte copié : colle-le où tu veux !'); }
+      else { await navigator.clipboard.writeText(`${text} ${url}`); window.toast?.success?.('Texte copié : colle-le où vous voulez !'); }
       track('riasec_share', r.code);
     } catch (_) { /* partage annulé */ }
   }

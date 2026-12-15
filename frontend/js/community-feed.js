@@ -42,7 +42,7 @@
     const list = data.recent.filter((i) => filter === 'all' || i.type === filter || (filter === 'question' && i.type === 'unanswered'));
     $('cfRecent').innerHTML = list.length
       ? `<ul class="cf-list">${list.map(item).join('')}</ul>`
-      : `<div class="cf-empty">${filter === 'all' || filter === 'question' || filter === 'unanswered' ? 'Rien ici pour le moment. <a href="forum-create.html">Pose la première question</a> : la communauté te répond, et ta question aidera aussi ceux qui se la posent.' : 'Rien dans cette catégorie pour le moment.'}</div>`;
+      : `<div class="cf-empty">${filter === 'all' || filter === 'question' || filter === 'unanswered' ? 'Rien ici pour le moment. <a href="forum-create.html">Posez la première question</a> : la communauté vous répond, et votre question aidera aussi ceux qui se la posent.' : 'Rien dans cette catégorie pour le moment.'}</div>`;
     $('cfFilters').querySelectorAll('.cf-chip').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.f; renderRecent(); }));
     const s = data.stats || {};
     $('cfStats').textContent = s.topics ? `${s.topics} question${s.topics > 1 ? 's' : ''} au forum${s.unanswered ? ` · ${s.unanswered} sans réponse` : ''}` : '';
@@ -57,7 +57,7 @@
       data = res.data;
     } catch (_) {
       $('cfUpcoming').innerHTML = '<div class="cf-empty">Le fil est momentanément indisponible. Réessaie dans un instant.</div>';
-      $('cfRecent').innerHTML = '<div class="cf-empty">Tu peux en attendant consulter le <a href="forum.html">forum</a> ou les <a href="blog.html">actualités</a>.</div>';
+      $('cfRecent').innerHTML = '<div class="cf-empty">Vous pouvez en attendant consulter le <a href="forum.html">forum</a> ou les <a href="blog.html">actualités</a>.</div>';
       return;
     }
     renderUpcoming(); renderRecent();

@@ -87,21 +87,21 @@
                     <section class="forum-community-rules" aria-labelledby="forumRulesTitle">
                         <h3 id="forumRulesTitle">🤝 Quelques règles pour échanger sereinement</h3>
                         <ul>
-                            <li>Respecte les autres : pas d’insultes, de harcèlement ni de discrimination.</li>
-                            <li>Ne publie pas de coordonnées ou d’informations personnelles, les tiennes ou celles d’autrui.</li>
-                            <li>Reste dans le sujet ; pour les concours et les formations, privilégie les sources officielles.</li>
-                            <li>Pas de publicité répétée ni de contenu dangereux ou illégal. Signale les problèmes à l’équipe.</li>
+                            <li>Respectez les autres : pas d’insultes, de harcèlement ni de discrimination.</li>
+                            <li>Ne publiez pas de coordonnées ou d’informations personnelles, les tiennes ou celles d’autrui.</li>
+                            <li>Restez dans le sujet ; pour les concours et les formations, privilégie les sources officielles.</li>
+                            <li>Pas de publicité répétée ni de contenu dangereux ou illégal. Signalez les problèmes à l’équipe.</li>
                         </ul>
                     </section>
                     <form id="topicForm">
                         <section class="forum-pseudonym-settings" aria-labelledby="forumPseudonymTitle">
-                            <h3 id="forumPseudonymTitle">🪪 Ton nom public sur le forum (facultatif)</h3>
+                            <h3 id="forumPseudonymTitle">🪪 Votre nom public sur le forum (facultatif)</h3>
                             <label for="forumPseudonym">Pseudonyme</label>
                             <div class="forum-pseudonym-row">
                                 <input type="text" id="forumPseudonym" maxlength="32" minlength="2" autocomplete="nickname" placeholder="Ex. : Étoile du Sahel">
                                 <button type="button" class="btn btn-outline" id="saveForumPseudonym">Enregistrer</button>
                             </div>
-                            <p>Ce pseudonyme remplace ton nom et ta photo sur toutes tes publications du forum. Tu peux le modifier ou l’effacer ici. Ton compte reste lié à tes messages pour la sécurité et la modération ; les mentors vérifiés et l’équipe du club peuvent faire le lien.</p>
+                            <p>Ce pseudonyme remplace votre nom et votre photo sur toutes vos publications du forum. Vous pouvez le modifier ou l’effacer ici. Votre compte reste lié à vos messages pour la sécurité et la modération ; les mentors vérifiés et l’équipe du club peuvent faire le lien.</p>
                             <p id="forumPseudonymStatus" class="forum-pseudonym-status" role="status" aria-live="polite"></p>
                             <div class="forum-pseudonym-row" style="margin-top: 0.75rem; flex-wrap: wrap;">
                                 <label style="display:flex; align-items:center; gap:0.5rem; font-weight:500;">
@@ -166,7 +166,7 @@
                                 </div>
 
                                 <div id="createWriteArea">
-                                    <textarea id="topicContent" required minlength="10" placeholder="Décris ta question, ta réflexion ou ton expérience en détail... (Le formatage Markdown est supporté)" style="width: 100%; min-height: 220px; padding: 1rem; border: none; outline: none; background: transparent; color: var(--forum-text); font-family: inherit; font-size: 0.95rem; line-height: 1.6;"></textarea>
+                                    <textarea id="topicContent" required minlength="10" placeholder="Décrivez votre question, votre réflexion ou votre expérience en détail... (Le formatage Markdown est supporté)" style="width: 100%; min-height: 220px; padding: 1rem; border: none; outline: none; background: transparent; color: var(--forum-text); font-family: inherit; font-size: 0.95rem; line-height: 1.6;"></textarea>
                                 </div>
 
                                 <div id="createPreviewArea" style="display: none;">
@@ -326,12 +326,12 @@
           digestCheckbox.checked = Boolean(profile.data.forumDigestOptIn);
           spotlightCheckbox.checked = Boolean(profile.data.forumSpotlightOptIn);
           pseudonymStatus.textContent = savedPseudonym
-            ? `Ton nom public actuel est « ${savedPseudonym} ».`
-            : 'Aucun pseudonyme enregistré : ton prénom et ton nom seront affichés.';
-          consentStatus.textContent = 'Tu peux choisir le résumé hebdomadaire et la mise en avant publique séparément : le consentement public n’est demandé que si tu l’acceptes.';
+            ? `Votre nom public actuel est « ${savedPseudonym} ».`
+            : 'Aucun pseudonyme enregistré : votre prénom et votre nom seront affichés.';
+          consentStatus.textContent = 'Vous pouvez choisir le résumé hebdomadaire et la mise en avant publique séparément : le consentement public n’est demandé que si vous l’acceptez.';
         } catch (error) {
           console.error('Impossible de charger le profil du forum :', error);
-          pseudonymStatus.textContent = 'Impossible de vérifier ton profil. Recharge la page avant de le modifier.';
+          pseudonymStatus.textContent = 'Impossible de vérifier votre profil. Recharge la page avant de le modifier.';
           pseudonymStatus.classList.add('is-error');
           savePseudonymButton.disabled = true;
         }
@@ -349,11 +349,11 @@
             savedPseudonym = profile.data.forumDisplayName || null;
             pseudonymInput.value = savedPseudonym || '';
             pseudonymStatus.textContent = savedPseudonym
-              ? `C’est enregistré : « ${savedPseudonym} » sera affiché sur tes publications.`
-              : 'Pseudonyme retiré : ton prénom et ton nom seront affichés.';
+              ? `C’est enregistré : « ${savedPseudonym} » sera affiché sur vos publications.`
+              : 'Pseudonyme retiré : votre prénom et votre nom seront affichés.';
             pseudonymStatus.classList.remove('is-error');
             consentStatus.classList.remove('is-error');
-            consentStatus.textContent = 'Préférences enregistrées — tu peux modifier le digest ou la mise en avant à tout moment.';
+            consentStatus.textContent = 'Préférences enregistrées — vous pouvez modifier le digest ou la mise en avant à tout moment.';
           } catch (error) {
             console.error('Impossible d’enregistrer le pseudonyme du forum :', error);
             pseudonymStatus.textContent = error.message || 'Impossible d’enregistrer le pseudonyme.';
@@ -373,8 +373,8 @@
             spotlightCheckbox.checked = Boolean(profile.data.forumSpotlightOptIn);
             consentStatus.classList.remove('is-error');
             consentStatus.textContent = profile.data.forumSpotlightOptIn
-              ? 'Tu as donné ton accord pour la mise en avant publique. Tu peux choisir de le retirer à tout moment.'
-              : 'La mise en avant publique est actuellement désactivée. Aucune identité publique ne sera affichée sans ton accord.';
+              ? 'Vous avez donné votre accord pour la mise en avant publique. Vous pouvez choisir de le retirer à tout moment.'
+              : 'La mise en avant publique est actuellement désactivée. Aucune identité publique ne sera affichée sans votre accord.';
           } catch (error) {
             console.error('Impossible de mettre à jour les préférences du forum :', error);
             consentStatus.textContent = error.message || 'Impossible de mettre à jour les préférences du forum.';
@@ -404,7 +404,7 @@
           ? { type: contextType, id: contextId, title: contextTitle } : null;
         if (context) {
           const note = document.getElementById('topicContextNote');
-          note.textContent = `💬 Ta question sera affichée sur la fiche de ${CONTEXT_LABELS[context.type][0]} : « ${context.title} ».`;
+          note.textContent = `💬 Votre question sera affichée sur la fiche de ${CONTEXT_LABELS[context.type][0]} : « ${context.title} ».`;
           note.hidden = false;
           if (!categoryParam) categorySelect.value = CONTEXT_LABELS[context.type][1];
           const titleInput = document.getElementById('topicTitle');
@@ -428,7 +428,7 @@
               if (run !== suggestRun) return;
               const topics = (res.data && (res.data.topics || res.data)) || [];
               if (!topics.length) { suggestBox.hidden = true; return; }
-              suggestBox.innerHTML = `<strong>Ces discussions répondent peut-être déjà à ta question :</strong><ul>${topics.map((t) => `<li><a href="forum-topic.html?id=${encodeURIComponent(t.id)}" target="_blank" rel="noopener">${escapeHtml(t.title)}</a> <small>${t.replyCount || 0} réponse${(t.replyCount || 0) > 1 ? 's' : ''}${t.isResolved || t.bestReplyId ? ' · ✓ résolue' : ''}</small></li>`).join('')}</ul>`;
+              suggestBox.innerHTML = `<strong>Ces discussions répondent peut-être déjà à votre question :</strong><ul>${topics.map((t) => `<li><a href="forum-topic.html?id=${encodeURIComponent(t.id)}" target="_blank" rel="noopener">${escapeHtml(t.title)}</a> <small>${t.replyCount || 0} réponse${(t.replyCount || 0) > 1 ? 's' : ''}${t.isResolved || t.bestReplyId ? ' · ✓ résolue' : ''}</small></li>`).join('')}</ul>`;
               suggestBox.hidden = false;
             } catch (_) { suggestBox.hidden = true; }
           }, 450);
@@ -523,7 +523,7 @@
           const tags = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [];
 
           if (!title || !category || !content) {
-            alert('Remplis tous les champs obligatoires.');
+            alert('Remplissez tous les champs obligatoires.');
             return;
           }
 

@@ -193,11 +193,11 @@ describe('Salon des membres', () => {
       expect(res.body.data.mentions).toEqual([{ id: users.autre.id, name: 'Ibrahima Sow' }]);
       const forAutre = await prisma.notification.findMany({ where: { userId: users.autre.id } });
       // Un message du salon la prévient aussi (alerte générale) ; la mention a sa propre alerte, une seule
-      const mentioned = forAutre.filter((n) => n.title.includes('t\'a mentionné'));
+      const mentioned = forAutre.filter((n) => n.title.includes('vous a mentionné'));
       expect(mentioned).toHaveLength(1);
       expect(mentioned[0].url).toContain('salon.html?salon=general');
       const forPres = await prisma.notification.findMany({ where: { userId: users.pres.id } });
-      expect(forPres.filter((n) => n.title.includes('a répondu à ton message'))).toHaveLength(1);
+      expect(forPres.filter((n) => n.title.includes('a répondu à votre message'))).toHaveLength(1);
       // La personne citée et la personne mentionnée ne reçoivent pas en plus l'alerte générale pour le même message
       expect(forPres.filter((n) => n.message.includes('tu peux regarder ça'))).toHaveLength(1);
       expect(await prisma.notification.count({ where: { userId: users.visiteur.id } })).toBe(0);

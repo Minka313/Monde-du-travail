@@ -63,7 +63,7 @@ class ContentSuggestionService {
     const target = await findTarget(data.targetType, data.targetId, data.targetTitle);
     if (!target) throw new NotFoundError('Fiche introuvable');
     const message = String(data.message || '').trim();
-    if (message.length < 10) throw new BadRequestError('Décris le problème ou la modification en quelques mots (10 caractères minimum).');
+    if (message.length < 10) throw new BadRequestError('Décrivez le problème ou la modification en quelques mots (10 caractères minimum).');
 
     const suggestion = await prisma.contentSuggestion.create({
       data: {
@@ -123,7 +123,7 @@ class ContentSuggestionService {
     if (!['APPLIED', 'REJECTED'].includes(status)) throw new BadRequestError('Décision invalide');
     if (suggestion.status !== 'OPEN') throw new BadRequestError('Cette proposition a déjà été traitée');
     const note = String(response || '').trim() || null;
-    if (status === 'REJECTED' && !note) throw new BadRequestError('Explique au mentor pourquoi la proposition n\'est pas retenue');
+    if (status === 'REJECTED' && !note) throw new BadRequestError('Expliquez au mentor pourquoi la proposition n\'est pas retenue');
     const updated = await prisma.contentSuggestion.update({
       where: { id }, data: { status, response: note, resolvedById: user.id, resolvedAt: new Date() }, include: INCLUDE,
     });
@@ -134,8 +134,8 @@ class ContentSuggestionService {
     await NotificationService.createNotification({
       userId: suggestion.authorId,
       type: 'SYSTEM',
-      title: status === 'APPLIED' ? '✅ Ta proposition a été appliquée' : 'Ta proposition sur une fiche',
-      message: `« ${suggestion.targetTitle} »${note ? ` : ${note.slice(0, 160)}` : ' : merci pour ta contribution !'}`,
+      title: status === 'APPLIED' ? '✅ Votre proposition a été appliquée' : 'Votre proposition sur une fiche',
+      message: `« ${suggestion.targetTitle} »${note ? ` : ${note.slice(0, 160)}` : ' : merci pour votre contribution !'}`,
       url: '/mentor.html?tab=suggestions',
       dedupeKey: `SUGGESTION_DONE:${id}`,
     }).catch(() => {});

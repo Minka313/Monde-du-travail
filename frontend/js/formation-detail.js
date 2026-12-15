@@ -126,7 +126,7 @@
       </div>
 
       <div class="job-info-card">
-        <h2 class="card-section-title">À la fin de la formation, tu sauras…</h2>
+        <h2 class="card-section-title">À la fin de la formation, vous saurez…</h2>
         ${list(f.outcomes, 'fd-check-list fd-outcomes')}
       </div>
 
@@ -138,13 +138,13 @@
 
       <div class="job-info-card fd-certif">
         <img src="images/wow-mark.svg" alt="" width="44" height="44">
-        <div><h3>Formation non certifiante</h3><p>Pour le moment, les formations du club ne délivrent ni certificat ni diplôme : l'objectif est de repartir avec des compétences pratiques, mises en œuvre pendant la formation et utiles tout de suite pour tes études, tes candidatures et ton premier emploi.</p></div>
+        <div><h3>Formation non certifiante</h3><p>Pour le moment, les formations du club ne délivrent ni certificat ni diplôme : l'objectif est de repartir avec des compétences pratiques, mises en œuvre pendant la formation et utiles tout de suite pour vos études, vos candidatures et votre premier emploi.</p></div>
       </div>`;
   }
 
   function panelProgram(f) {
     return `
-      <p class="fd-intro">Chaque module associe des leçons, une méthode à appliquer et un exercice concret. Ouvre-les un par un ou télécharge la fiche complète en PDF.</p>
+      <p class="fd-intro">Chaque module associe des leçons, une méthode à appliquer et un exercice concret. Ouvrez-les un par un ou téléchargez la fiche complète en PDF.</p>
       <div class="fd-modules">
         ${f.modules.map((m, i) => `
           <article class="fd-module${i === 0 ? ' is-open' : ''}">
@@ -213,7 +213,7 @@
     return `
       <div class="job-info-card fd-quiz" id="fdQuiz">
         <div class="fd-quiz-head">
-          <h2 class="card-section-title">Teste-toi : ${f.quiz.length} questions</h2>
+          <h2 class="card-section-title">Testez-vous : ${f.quiz.length} questions</h2>
           <span class="fd-quiz-score" id="fdQuizScore" aria-live="polite">0 / ${f.quiz.length}</span>
         </div>
         ${f.quiz.map((q, i) => `
@@ -232,7 +232,7 @@
   function panelPlan(f) {
     return `
       <div class="job-info-card">
-        <h2 class="card-section-title">🗓️ Ton plan d'action sur 30 jours</h2>
+        <h2 class="card-section-title">🗓️ Votre plan d'action sur 30 jours</h2>
         <ol class="fd-timeline">
           ${f.actionPlan.map((a) => `<li><span>${esc(a.period)}</span><p>${esc(a.action)}</p></li>`).join('')}
         </ol>
@@ -333,9 +333,9 @@
         const result = $('fdQuizResult');
         result.hidden = false;
         result.innerHTML = ratio === 1
-          ? '🏆 Parfait ! Tu maîtrises les bases : passe au plan d\'action sur 30 jours.'
+          ? '🏆 Parfait ! Vous maîtrisez les bases : passe au plan d\'action sur 30 jours.'
           : ratio >= 0.5
-            ? '👍 Bon résultat. Relis les modules liés aux questions manquées, puis passe au plan d\'action.'
+            ? '👍 Bon résultat. Relisez les modules liés aux questions manquées, puis passe au plan d\'action.'
             : '📖 Reprends le programme module par module : les réponses s\'y trouvent, puis refais le test.';
         result.insertAdjacentHTML('beforeend', ' <button type="button" class="fd-quiz-retry">Recommencer</button>');
         track('formation_quiz_completed', { score, total: f.quiz.length });
@@ -367,7 +367,7 @@
           <h3 class="related-card-title">${esc(job.title)}</h3>
           <span class="related-card-cta">Découvrir la fiche métier &rarr;</span>
         </div>
-      </a>`).join('') : '<p class="text-muted">Explore le catalogue des métiers pour trouver ceux qui te correspondent.</p>';
+      </a>`).join('') : '<p class="text-muted">Explorez le catalogue des métiers pour trouver ceux qui vous correspondent.</p>';
   }
 
   function openRegistration(f) {
@@ -385,14 +385,14 @@
         <button type="button" class="fd-modal-close" data-close aria-label="Fermer">&times;</button>
         <p class="fd-modal-kicker">${esc(f.icon)} Inscription</p>
         <h2 id="fdRegTitle">${esc(f.title)}</h2>
-        ${state.registrationOpen === false ? '<p>Les inscriptions à cette formation sont <strong>fermées</strong> pour le moment. Laisse ton e-mail pour être prévenu(e) de la prochaine session.</p><a href="formations.html#fmAlert" class="btn btn-primary">Me prévenir à la prochaine session</a>' : db && access !== 'member' ? window.Api.membersOnlyHtml(access, `formation-detail.html${location.search}`) : db ? `
+        ${state.registrationOpen === false ? '<p>Les inscriptions à cette formation sont <strong>fermées</strong> pour le moment. Laissez votre e-mail pour être prévenu(e) de la prochaine session.</p><a href="formations.html#fmAlert" class="btn btn-primary">Me prévenir à la prochaine session</a>' : db && access !== 'member' ? window.Api.membersOnlyHtml(access, `formation-detail.html${location.search}`) : db ? `
           <form class="fd-reg-form" novalidate>
             <label>Nom complet<input name="name" required minlength="2" autocomplete="name" value="${esc(user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() : '')}"></label>
             <label>E-mail<input name="email" type="email" required autocomplete="email" value="${esc(user?.email || '')}"></label>
             <label>Téléphone (facultatif)<input name="phone" type="tel" autocomplete="tel"></label>
-            <label>Ta motivation (facultatif)<textarea name="motivation" rows="3" maxlength="1000" placeholder="Ce que tu attends de cette formation…"></textarea></label>
+            <label>Votre motivation (facultatif)<textarea name="motivation" rows="3" maxlength="1000" placeholder="Ce que vous attendez de cette formation…"></textarea></label>
             <button type="submit" class="btn btn-primary fd-reg-submit">Envoyer mon inscription</button>
-          </form>` : '<p>Les inscriptions à cette formation ouvriront prochainement. Suis le club ou pose ta question sur le forum pour être informé.</p><a href="forum.html" class="btn btn-primary">Aller au forum</a>'}
+          </form>` : '<p>Les inscriptions à cette formation ouvriront prochainement. Suivez le club ou posez votre question sur le forum pour être informé.</p><a href="forum.html" class="btn btn-primary">Aller au forum</a>'}
       </div>`;
     document.body.appendChild(overlay);
     overlay.addEventListener('click', (e) => { if (e.target === overlay || e.target.closest('[data-close]')) overlay.remove(); });
@@ -408,7 +408,7 @@
         overlay.querySelector('.fd-modal').innerHTML = `
           <p class="fd-modal-kicker">✅ Inscription envoyée</p>
           <h2>Merci !</h2>
-          <p>Ta demande pour « ${esc(f.title)} » est bien enregistrée. L'équipe du club te recontactera pour confirmer ta place.</p>
+          <p>Votre demande pour « ${esc(f.title)} » est bien enregistrée. L'équipe du club vous recontactera pour confirmer votre place.</p>
           <button type="button" class="btn btn-primary" data-close>Fermer</button>`;
         track('formation_registration');
       } catch (error) {

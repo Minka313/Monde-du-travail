@@ -126,7 +126,7 @@ const when = (d) => new Date(d).toLocaleString('fr-FR', { weekday: 'long', day: 
 
 function clean(data) {
   const title = String(data.title || '').trim();
-  if (title.length < 3) throw new BadRequestError('Donne un titre à la réunion (3 caractères minimum)');
+  if (title.length < 3) throw new BadRequestError('Donnez un titre à la réunion (3 caractères minimum)');
   const startsAt = new Date(data.startsAt);
   if (Number.isNaN(startsAt.getTime())) throw new BadRequestError('Date de réunion invalide');
   const audiences = [...new Set((data.audiences || []).filter((a) => AUDIENCES.includes(a)))];
@@ -180,7 +180,7 @@ class MeetingService {
       const circle = await mentorCircleIds(user);
       invitees = invitees.filter((id) => circle.has(id));
     }
-    if (!base.audiences.length && !invitees.length) throw new BadRequestError('Choisis au moins un groupe ou une personne à inviter');
+    if (!base.audiences.length && !invitees.length) throw new BadRequestError('Choisissez au moins un groupe ou une personne à inviter');
     const created = await prisma.meeting.create({
       data: { ...base, createdById: user.id, invitees: { create: invitees.filter((id) => id !== user.id).map((userId) => ({ userId })) } },
       include: INCLUDE,
@@ -205,7 +205,7 @@ class MeetingService {
     if (level === 'MENTOR' && base.audiences.some((a) => a !== 'MENTORS')) throw new ForbiddenError('Un mentor invite les mentors ou des personnes de son entourage');
     let invitees = data.inviteeIds !== undefined ? await validInvitees(data.inviteeIds) : null;
     if (invitees && level === 'MENTOR') { const circle = await mentorCircleIds(user); invitees = invitees.filter((x) => circle.has(x)); }
-    if (!base.audiences.length && !(invitees ?? meeting.invitees).length) throw new BadRequestError('Choisis au moins un groupe ou une personne à inviter');
+    if (!base.audiences.length && !(invitees ?? meeting.invitees).length) throw new BadRequestError('Choisissez au moins un groupe ou une personne à inviter');
     const moved = base.startsAt.getTime() !== meeting.startsAt.getTime();
     const updated = await prisma.meeting.update({
       where: { id },
@@ -261,7 +261,7 @@ class MeetingService {
     if (meeting.cancelledAt) throw new BadRequestError('Cette réunion est annulée');
     if (meeting.startsAt.getTime() + meeting.durationMinutes * 60000 < Date.now()) throw new BadRequestError('Cette réunion est terminée');
     if (meeting.manualReminderAt && Date.now() - meeting.manualReminderAt.getTime() < 10 * 60000) {
-      throw new BadRequestError('Un rappel vient d\'être envoyé : patiente quelques minutes avant d\'en envoyer un autre');
+      throw new BadRequestError('Un rappel vient d\'être envoyé : patientez quelques minutes avant d\'en envoyer un autre');
     }
     const recipients = await recipientsOf(meeting);
     await prisma.meeting.update({ where: { id }, data: { manualReminderAt: new Date() } });
@@ -335,7 +335,7 @@ class MeetingService {
     await prisma.meeting.update({ where: { id }, data: { visioStatus: open ? 'LIVE' : 'CLOSED', visioRoomId: roomId } });
     if (open && !wasLive) {
       await notifyAll(await recipientsOf(meeting), {
-        title: `🟢 La salle est ouverte : ${meeting.title}`, message: 'Rejoins la réunion en visio.', url: `/visio.html?reunion=${id}`,
+        title: `🟢 La salle est ouverte : ${meeting.title}`, message: 'Rejoignez la réunion en visio.', url: `/visio.html?reunion=${id}`,
       });
     }
     return MeetingService.getVisio(user, id);

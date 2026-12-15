@@ -94,7 +94,7 @@ function cleanGroup(data, { partial = false } = {}) {
   const out = {};
   if (!partial || data.title !== undefined) {
     const title = String(data.title || '').trim();
-    if (title.length < 3) throw new BadRequestError('Donne un titre au groupe (3 caractères minimum)');
+    if (title.length < 3) throw new BadRequestError('Donnez un titre au groupe (3 caractères minimum)');
     out.title = title.slice(0, 120);
   }
   if (data.description !== undefined) out.description = String(data.description || '').trim().slice(0, 1500) || null;
@@ -141,7 +141,7 @@ class MentorGroupService {
       if (!mentor) throw new BadRequestError("Ce mentor n'existe pas ou n'est pas actif");
       mentorId = mentor.id;
     } else if (!isMentor(user)) {
-      throw new BadRequestError('Choisis le mentor qui animera ce groupe');
+      throw new BadRequestError('Choisissez le mentor qui animera ce groupe');
     }
     const fields = cleanGroup(data);
     const group = await prisma.mentorGroup.create({
@@ -162,7 +162,7 @@ class MentorGroupService {
       fields.status = data.status;
     }
     if (fields.capacity !== undefined && fields.capacity < activeCount(group)) {
-      throw new BadRequestError(`Le groupe compte déjà ${activeCount(group)} membres : choisis au moins ce nombre de places`);
+      throw new BadRequestError(`Le groupe compte déjà ${activeCount(group)} membres : choisissez au moins ce nombre de places`);
     }
     await prisma.mentorGroup.update({ where: { id }, data: fields });
     await AuditService.log({ userId: user.id, action: 'mentor-group.update', module: 'mentoring', resource: 'MentorGroup', resourceId: id, metadata: { fields: Object.keys(fields) }, ...meta });
@@ -173,10 +173,10 @@ class MentorGroupService {
     requireAdherent(user);
     const group = await load(id);
     if (group.status !== 'OPEN') throw new BadRequestError("Ce groupe n'accepte plus de demandes");
-    if (group.mentorId === user.id) throw new BadRequestError('Tu animes déjà ce groupe');
+    if (group.mentorId === user.id) throw new BadRequestError('Vous animez déjà ce groupe');
     const existing = group.members.find((m) => m.userId === user.id);
-    if (existing && ['PENDING', 'ACTIVE'].includes(existing.status)) throw new ConflictError(existing.status === 'ACTIVE' ? 'Tu fais déjà partie de ce groupe' : 'Ta demande est déjà en attente');
-    if (existing && existing.status === 'REFUSED') throw new ForbiddenError('Ta demande a déjà été examinée : contacte la Présidence');
+    if (existing && ['PENDING', 'ACTIVE'].includes(existing.status)) throw new ConflictError(existing.status === 'ACTIVE' ? 'Vous faites déjà partie de ce groupe' : 'Votre demande est déjà en attente');
+    if (existing && existing.status === 'REFUSED') throw new ForbiddenError('Votre demande a déjà été examinée : contactez la Présidence');
     if (activeCount(group) >= group.capacity) throw new BadRequestError('Ce groupe est complet');
     const text = String(message || '').trim().slice(0, 600) || null;
     await prisma.mentorGroupMember.upsert({
@@ -203,15 +203,15 @@ class MentorGroupService {
       if (upcoming.length) {
         await prisma.meetingInvitee.createMany({ data: upcoming.map((s) => ({ meetingId: s.meeting.id, userId: member.userId })), skipDuplicates: true });
       }
-      await notify(member.userId, { title: '✅ Bienvenue dans le groupe', message: `Ta demande pour « ${group.title} » est acceptée.`, url: '/groupes.html' });
+      await notify(member.userId, { title: '✅ Bienvenue dans le groupe', message: `Votre demande pour « ${group.title} » est acceptée.`, url: '/groupes.html' });
     } else if (decision === 'REFUSED') {
       if (member.status !== 'PENDING') throw new BadRequestError("Cette demande n'est plus en attente");
       await prisma.mentorGroupMember.update({ where: { id: memberId }, data: { status: 'REFUSED', decidedAt: new Date() } });
-      await notify(member.userId, { title: 'Demande de groupe', message: `Ta demande pour « ${group.title} » n'a pas pu être retenue pour le moment.`, url: '/groupes.html' });
+      await notify(member.userId, { title: 'Demande de groupe', message: `Votre demande pour « ${group.title} » n'a pas pu être retenue pour le moment.`, url: '/groupes.html' });
     } else if (decision === 'REMOVED') {
       if (member.status !== 'ACTIVE') throw new BadRequestError("Cette personne n'est pas membre du groupe");
       await MentorGroupService.#leave(group, member);
-      await notify(member.userId, { title: 'Groupe de mentorat', message: `Tu ne fais plus partie de « ${group.title} ».`, url: '/groupes.html' });
+      await notify(member.userId, { title: 'Groupe de mentorat', message: `Vous ne faites plus partie de « ${group.title} ».`, url: '/groupes.html' });
     } else {
       throw new BadRequestError('Décision invalide');
     }
@@ -222,7 +222,7 @@ class MentorGroupService {
   static async leave(user, id) {
     const group = await load(id);
     const member = group.members.find((m) => m.userId === user.id && ['PENDING', 'ACTIVE'].includes(m.status));
-    if (!member) throw new NotFoundError("Tu ne fais pas partie de ce groupe");
+    if (!member) throw new NotFoundError("Vous ne faites pas partie de ce groupe");
     await MentorGroupService.#leave(group, member);
     return dto(await load(id), user);
   }

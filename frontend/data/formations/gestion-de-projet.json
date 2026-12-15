@@ -12,7 +12,7 @@
   "prerequisites": "Avoir un projet à mener (événement, mémoire, lancement de produit, action associative) ou en choisir un pendant la formation.",
   "hook": {
     "title": "Un projet, c'est un objectif, une date et des ressources limitées",
-    "text": "Organiser un forum, rédiger un mémoire, lancer une boutique en ligne : ce sont des projets. Sans méthode, ils dérapent en délais et en budget. Avec quelques outils simples (cadrage, découpage, planning, suivi), tu sauras livrer à temps et garder ton équipe alignée."
+    "text": "Organiser un forum, rédiger un mémoire, lancer une boutique en ligne : ce sont des projets. Sans méthode, ils dérapent en délais et en budget. Avec quelques outils simples (cadrage, découpage, planning, suivi), vous saurez livrer à temps et garder votre équipe alignée."
   },
   "keyFacts": [
     { "value": "3", "label": "contraintes à équilibrer dans tout projet : périmètre, délai, coût (le « triangle du projet »)", "source": "Project Management Institute, référentiel PMBOK" },
@@ -38,7 +38,7 @@
         { "title": "Les parties prenantes", "content": "Toutes les personnes concernées par le projet : financeurs, bénéficiaires, équipe, autorités, partenaires. Pour chacune : son intérêt, son influence et la façon de la tenir informée.", "keyPoints": ["Cartographier influence et intérêt", "Impliquer tôt les décideurs", "Prévoir qui informer et quand"] }
       ],
       "method": { "name": "Note de cadrage en 8 rubriques", "steps": ["Contexte et problème", "Objectif SMART", "Livrables", "Périmètre (inclus / exclu)", "Échéance", "Budget", "Équipe et rôles", "Parties prenantes"] },
-      "exercise": { "title": "Cadrer mon projet", "instructions": ["Choisis ton projet", "Rédige la note de cadrage", "Fais-la relire par une partie prenante"], "deliverable": "Note de cadrage d'une page" }
+      "exercise": { "title": "Cadrer mon projet", "instructions": ["Choisissez votre projet", "Rédigez la note de cadrage", "Faites-la relire par une partie prenante"], "deliverable": "Note de cadrage d'une page" }
     },
     {
       "title": "Planifier",
@@ -46,22 +46,22 @@
       "goal": "Transformer l'objectif en tâches, durées, responsables et dates.",
       "lessons": [
         { "title": "Découper le travail", "content": "L'organigramme des tâches (WBS) décompose chaque livrable en sous-livrables puis en tâches assez petites pour être estimées et confiées à une personne (quelques jours au plus).", "keyPoints": ["Partir des livrables", "Une tâche = un verbe, un responsable", "Descendre jusqu'à des tâches de quelques jours"] },
-        { "title": "Le planning et le chemin critique", "content": "Ordonne les tâches selon leurs dépendances (on ne réserve pas la salle avant de connaître la date). La suite de tâches la plus longue est le chemin critique : tout retard sur ces tâches retarde le projet.", "keyPoints": ["Identifier les dépendances", "Repérer le chemin critique", "Diagramme de Gantt : visualiser les tâches dans le temps"] },
-        { "title": "Le budget", "content": "Additionne les coûts de chaque tâche (achats, location, transport, communication) et ajoute une réserve pour imprévus d'environ 10 %. Suis les dépenses réelles chaque semaine.", "keyPoints": ["Budget par tâche", "Réserve pour imprévus", "Comparer prévu et réel chaque semaine"] }
+        { "title": "Le planning et le chemin critique", "content": "Ordonnez les tâches selon leurs dépendances (on ne réserve pas la salle avant de connaître la date). La suite de tâches la plus longue est le chemin critique : tout retard sur ces tâches retarde le projet.", "keyPoints": ["Identifier les dépendances", "Repérer le chemin critique", "Diagramme de Gantt : visualiser les tâches dans le temps"] },
+        { "title": "Le budget", "content": "Additionnez les coûts de chaque tâche (achats, location, transport, communication) et ajoutez une réserve pour imprévus d'environ 10 %. Suivez les dépenses réelles chaque semaine.", "keyPoints": ["Budget par tâche", "Réserve pour imprévus", "Comparer prévu et réel chaque semaine"] }
       ],
       "method": { "name": "Planifier en 5 étapes", "steps": ["Lister les livrables", "Découper en tâches avec un responsable", "Estimer chaque durée", "Ordonner selon les dépendances", "Placer sur un calendrier (Gantt) et repérer le chemin critique"] },
-      "exercise": { "title": "Mon Gantt", "instructions": ["Construis l'organigramme des tâches de ton projet", "Estime les durées et les dépendances", "Réalise un Gantt dans un tableur", "Établis le budget prévisionnel"], "deliverable": "Planning Gantt et budget" }
+      "exercise": { "title": "Mon Gantt", "instructions": ["Construisez l'organigramme des tâches de votre projet", "Estimez les durées et les dépendances", "Réalisez un Gantt dans un tableur", "Établissez le budget prévisionnel"], "deliverable": "Planning Gantt et budget" }
     },
     {
       "title": "Risques et pilotage",
       "duration": "Semaine 3",
       "goal": "Anticiper les problèmes et garder le projet sous contrôle.",
       "lessons": [
-        { "title": "Gérer les risques", "content": "Un risque est un événement incertain qui menacerait le projet : pluie le jour de l'événement, partenaire qui se retire, coupure d'électricité. Pour chacun, évalue probabilité et impact, puis prévois une parade.", "keyPoints": ["Lister les risques avec l'équipe", "Probabilité × impact pour prioriser", "Une action préventive et un plan B par risque majeur"] },
+        { "title": "Gérer les risques", "content": "Un risque est un événement incertain qui menacerait le projet : pluie le jour de l'événement, partenaire qui se retire, coupure d'électricité. Pour chacun, évaluez probabilité et impact, puis prévoyez une parade.", "keyPoints": ["Lister les risques avec l'équipe", "Probabilité × impact pour prioriser", "Une action préventive et un plan B par risque majeur"] },
         { "title": "Suivre l'avancement", "content": "Un point d'équipe court et régulier, un tableau des tâches à jour et des indicateurs simples (tâches terminées, budget consommé, jours restants) permettent de réagir tôt.", "keyPoints": ["Réunion de suivi hebdomadaire de 30 minutes", "Indicateurs : délai, coût, qualité", "Alerter tôt plutôt que cacher un retard"] }
       ],
       "method": { "name": "Registre des risques", "steps": ["Risque décrit en une phrase", "Probabilité (1 à 3) et impact (1 à 3)", "Score = probabilité × impact", "Action préventive", "Plan B et responsable"] },
-      "exercise": { "title": "Registre et tableau de bord", "instructions": ["Liste 8 risques de ton projet", "Priorise et prévois les parades", "Construis un tableau de bord d'une page"], "deliverable": "Registre des risques et tableau de bord" }
+      "exercise": { "title": "Registre et tableau de bord", "instructions": ["Listez 8 risques de votre projet", "Priorisez et prévoyez les parades", "Construisez un tableau de bord d'une page"], "deliverable": "Registre des risques et tableau de bord" }
     },
     {
       "title": "L'agilité et la clôture",
@@ -73,7 +73,7 @@
         { "title": "Clôturer", "content": "Livrer, faire valider, remercier, archiver les documents et organiser un retour d'expérience : ce qui a marché, ce qui n'a pas marché, ce qu'on refera.", "keyPoints": ["Validation formelle des livrables", "Retour d'expérience écrit", "Célébrer avec l'équipe"] }
       ],
       "method": { "name": "Rétrospective en 3 questions", "steps": ["Qu'est-ce qui a bien marché ?", "Qu'est-ce qui nous a freinés ?", "Que changeons-nous la prochaine fois ?"] },
-      "exercise": { "title": "Sprint de deux semaines", "instructions": ["Monte un tableau Kanban (papier, Trello ou tableur)", "Mène ton projet en sprint de 2 semaines", "Fais la revue et la rétrospective avec l'équipe"], "deliverable": "Tableau Kanban, compte rendu de revue et de rétrospective" }
+      "exercise": { "title": "Sprint de deux semaines", "instructions": ["Montez un tableau Kanban (papier, Trello ou tableur)", "Menez votre projet en sprint de 2 semaines", "Faites la revue et la rétrospective avec l'équipe"], "deliverable": "Tableau Kanban, compte rendu de revue et de rétrospective" }
     }
   ],
   "toolkit": [
@@ -104,10 +104,10 @@
     { "q": "Pourquoi limiter le nombre de tâches « en cours » dans un Kanban ?", "options": ["Pour finir les tâches avant d'en commencer d'autres", "Pour que le tableau soit joli", "Ce n'est pas utile"], "answer": 0, "explanation": "Trop de tâches commencées en parallèle ralentit la livraison." }
   ],
   "actionPlan": [
-    { "period": "Jours 1 à 7", "action": "Rédige et fais valider la note de cadrage de ton projet." },
-    { "period": "Jours 8 à 14", "action": "Construis le découpage, le Gantt et le budget." },
-    { "period": "Jours 15 à 21", "action": "Établis le registre des risques et lance un Kanban." },
-    { "period": "Jours 22 à 30", "action": "Mène un sprint, puis une revue et une rétrospective." }
+    { "period": "Jours 1 à 7", "action": "Rédigez et faites valider la note de cadrage de votre projet." },
+    { "period": "Jours 8 à 14", "action": "Construisez le découpage, le Gantt et le budget." },
+    { "period": "Jours 15 à 21", "action": "Établissez le registre des risques et lancez un Kanban." },
+    { "period": "Jours 22 à 30", "action": "Menez un sprint, puis une revue et une rétrospective." }
   ],
   "resources": [
     { "type": "Guide", "title": "The Scrum Guide (version française disponible)", "org": "Ken Schwaber & Jeff Sutherland", "url": "https://scrumguides.org/", "free": true },

@@ -103,7 +103,7 @@ class ClubDocumentService {
   static async applyUpdates(user, keys = [], meta = {}, keep = []) {
     if (user.role !== 'ULTRA_ADMIN') throw new ForbiddenError('Seule la Présidence peut modifier le document');
     const stored = parse(await prisma.setting.findUnique({ where: { key: KEY } }));
-    if (!stored?.current) throw new BadRequestError('Ton document suit déjà le texte de référence');
+    if (!stored?.current) throw new BadRequestError('Votre document suit déjà le texte de référence');
     const pending = pendingUpdates(stored.current.content, stored.kept);
     const wanted = new Set(pending.filter((u) => keys.includes(u.key)).map((u) => u.key));
     const kept = pending.filter((u) => keep.includes(u.key) && !wanted.has(u.key));

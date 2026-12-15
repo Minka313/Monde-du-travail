@@ -21,7 +21,7 @@
   ],
   "outcomes": [
     "Connaître les règles de base du contrat de travail et du stage au Sénégal",
-    "Identifier tes droits (rémunération, durée du travail, sécurité) et tes devoirs",
+    "Identifier vos droits (rémunération, durée du travail, sécurité) et vos devoirs",
     "Reconnaître les situations de conflit d'intérêts, de corruption et de harcèlement",
     "Prendre une décision éthique avec une méthode simple",
     "Respecter la confidentialité et les données personnelles",
@@ -34,12 +34,12 @@
       "duration": "Semaine 1",
       "goal": "Savoir ce que la loi garantit et ce qu'elle exige.",
       "lessons": [
-        { "title": "Le contrat de travail", "content": "Le Code du travail sénégalais (loi 97-17) encadre le contrat : nature (durée déterminée ou indéterminée), période d'essai, rémunération, durée légale de 40 heures par semaine, congés. Lis toujours un contrat avant de le signer et garde-en une copie.", "keyPoints": ["Un contrat écrit protège les deux parties", "Vérifier poste, salaire, durée, période d'essai", "Garder copies des documents et bulletins de paie"] },
+        { "title": "Le contrat de travail", "content": "Le Code du travail sénégalais (loi 97-17) encadre le contrat : nature (durée déterminée ou indéterminée), période d'essai, rémunération, durée légale de 40 heures par semaine, congés. Lisez toujours un contrat avant de le signer et garde-en une copie.", "keyPoints": ["Un contrat écrit protège les deux parties", "Vérifier poste, salaire, durée, période d'essai", "Garder copies des documents et bulletins de paie"] },
         { "title": "Stages et premières expériences", "content": "Un stage a un objectif de formation, encadré par une convention entre l'établissement, l'organisme d'accueil et le stagiaire. Il précise les missions, la durée, les horaires et l'éventuelle indemnité.", "keyPoints": ["Exiger une convention de stage", "Des missions en lien avec la formation", "Un tuteur identifié"] },
         { "title": "Les devoirs du salarié", "content": "Exécuter son travail avec soin, respecter les horaires et le règlement intérieur, être loyal envers son employeur, protéger les informations confidentielles.", "keyPoints": ["Ponctualité et assiduité", "Loyauté et discrétion", "Respect des règles de sécurité"] }
       ],
       "method": { "name": "Check-list avant de signer", "steps": ["Intitulé du poste et missions", "Type de contrat et durée", "Rémunération et date de paiement", "Horaires et lieu de travail", "Période d'essai", "Ce que je ne comprends pas : je pose la question avant de signer"] },
-      "exercise": { "title": "Lire un contrat", "instructions": ["Analyse un modèle de contrat ou de convention de stage fourni", "Repère les clauses essentielles avec la check-list", "Liste les questions à poser"], "deliverable": "Contrat annoté" }
+      "exercise": { "title": "Lire un contrat", "instructions": ["Analysez un modèle de contrat ou de convention de stage fourni", "Repérez les clauses essentielles avec la check-list", "Listez les questions à poser"], "deliverable": "Contrat annoté" }
     },
     {
       "title": "Intégrité et décisions éthiques",
@@ -58,18 +58,18 @@
       "duration": "Semaine 3",
       "goal": "Contribuer à un environnement de travail sain et à la vie de la communauté.",
       "lessons": [
-        { "title": "Respect et lutte contre le harcèlement", "content": "Moqueries répétées, propos sexistes, pressions, discriminations : ces comportements sont inacceptables et peuvent être sanctionnés. Si tu en es victime ou témoin, note les faits (dates, témoins) et alerte une personne de confiance ou un responsable.", "keyPoints": ["Respecter chacun, quelles que soient ses origines, son sexe, sa religion", "Noter les faits précisément", "Ne pas rester seul : en parler"] },
-        { "title": "Confidentialité et données personnelles", "content": "Numéros de téléphone, dossiers de santé, informations sur les clients : ces données sont protégées par la loi 2008-12. Ne les partage pas sur les réseaux ou dans des groupes WhatsApp, et n'utilise que ce qui est nécessaire à ton travail.", "keyPoints": ["Partager uniquement ce qui est nécessaire", "Pas de captures d'écran de données clients", "Verrouiller ses appareils"] },
-        { "title": "L'engagement citoyen", "content": "Bénévolat, vie associative, set setal, participation aux consultations et aux élections : l'engagement développe le leadership, le réseau et le sens des responsabilités, et il se valorise dans un CV.", "keyPoints": ["Choisir une cause qui te touche", "S'engager régulièrement, même peu de temps", "Valoriser ses engagements"] }
+        { "title": "Respect et lutte contre le harcèlement", "content": "Moqueries répétées, propos sexistes, pressions, discriminations : ces comportements sont inacceptables et peuvent être sanctionnés. Si vous en êtes victime ou témoin, note les faits (dates, témoins) et alerte une personne de confiance ou un responsable.", "keyPoints": ["Respecter chacun, quelles que soient ses origines, son sexe, sa religion", "Noter les faits précisément", "Ne pas rester seul : en parler"] },
+        { "title": "Confidentialité et données personnelles", "content": "Numéros de téléphone, dossiers de santé, informations sur les clients : ces données sont protégées par la loi 2008-12. Ne les partagez pas sur les réseaux ou dans des groupes WhatsApp, et n'utilisez que ce qui est nécessaire à votre travail.", "keyPoints": ["Partager uniquement ce qui est nécessaire", "Pas de captures d'écran de données clients", "Verrouiller ses appareils"] },
+        { "title": "L'engagement citoyen", "content": "Bénévolat, vie associative, set setal, participation aux consultations et aux élections : l'engagement développe le leadership, le réseau et le sens des responsabilités, et il se valorise dans un CV.", "keyPoints": ["Choisir une cause qui vous touche", "S'engager régulièrement, même peu de temps", "Valoriser ses engagements"] }
       ],
       "method": { "name": "Que faire si je suis témoin d'un problème", "steps": ["Noter les faits : quoi, quand, qui, témoins", "En parler à une personne de confiance", "Alerter le responsable ou l'instance prévue", "Se protéger : garder des copies, ne pas agir seul"] },
-      "exercise": { "title": "Projet citoyen", "instructions": ["En équipe, choisis une action citoyenne simple (nettoyage, collecte, tutorat)", "Planifie-la et réalise-la", "Présente le résultat et ce que vous avez appris"], "deliverable": "Compte rendu illustré du projet citoyen" }
+      "exercise": { "title": "Projet citoyen", "instructions": ["En équipe, choisissez une action citoyenne simple (nettoyage, collecte, tutorat)", "Planifiez-la et réalisez-la", "Présentez le résultat et ce que vous avez appris"], "deliverable": "Compte rendu illustré du projet citoyen" }
     }
   ],
   "toolkit": [
     { "name": "Check-list avant de signer", "use": "Contrat ou convention de stage", "how": "Poste, type de contrat, rémunération, horaires, période d'essai, questions." },
     { "name": "Test éthique en 5 questions", "use": "Dilemme", "how": "Légal ? Conforme aux règles ? Publiable ? Qui est affecté ? Quelle option respecte chacun ?" },
-    { "name": "Refus avec tact", "use": "Demande inappropriée", "how": "Rappeler la règle, proposer une alternative, alerter si la pression continue." },
+    { "name": "Refus avec tact", "use": "Demandez inappropriée", "how": "Rappeler la règle, proposer une alternative, alerter si la pression continue." },
     { "name": "Signalement", "use": "Témoin d'un problème", "how": "Noter les faits, en parler, alerter, se protéger." }
   ],
   "caseStudy": {
@@ -88,15 +88,15 @@
   ],
   "quiz": [
     { "q": "Quelle est la durée légale hebdomadaire du travail au Sénégal (hors agriculture) ?", "options": ["35 heures", "40 heures", "48 heures"], "answer": 1, "explanation": "Le Code du travail (loi 97-17) fixe la durée légale à 40 heures par semaine." },
-    { "q": "Tu dois recruter un stagiaire et ton cousin postule. Que faire ?", "options": ["Le choisir discrètement", "Déclarer le lien et te retirer de la décision", "Refuser sa candidature sans rien dire"], "answer": 1, "explanation": "Déclarer un conflit d'intérêts protège la décision et ta crédibilité." },
+    { "q": "Vous devez recruter un stagiaire et votre cousin postule. Que faire ?", "options": ["Le choisir discrètement", "Déclarer le lien et vous retirer de la décision", "Refuser sa candidature sans rien dire"], "answer": 1, "explanation": "Déclarer un conflit d'intérêts protège la décision et votre crédibilité." },
     { "q": "Peut-on partager une capture d'écran de la liste des clients dans un groupe WhatsApp d'amis ?", "options": ["Oui", "Non, ce sont des données personnelles protégées", "Oui si on floute le logo"], "answer": 1, "explanation": "La loi 2008-12 protège les données personnelles ; elles ne doivent servir qu'au travail." },
     { "q": "Quelle est la première chose à faire quand on est témoin de harcèlement ?", "options": ["L'ignorer", "Noter les faits et en parler à une personne de confiance", "En parler sur les réseaux sociaux"], "answer": 1, "explanation": "Des faits précis et un relais fiable permettent d'agir efficacement." }
   ],
   "actionPlan": [
-    { "period": "Jours 1 à 7", "action": "Lis un modèle de contrat ou de convention avec la check-list." },
-    { "period": "Jours 8 à 14", "action": "Applique le test éthique à une décision réelle." },
-    { "period": "Jours 15 à 21", "action": "Vérifie tes groupes et appareils : quelles données personnelles y circulent ?" },
-    { "period": "Jours 22 à 30", "action": "Engage-toi dans une action citoyenne avec le club ou une association." }
+    { "period": "Jours 1 à 7", "action": "Lisez un modèle de contrat ou de convention avec la check-list." },
+    { "period": "Jours 8 à 14", "action": "Appliquez le test éthique à une décision réelle." },
+    { "period": "Jours 15 à 21", "action": "Vérifiez vos groupes et appareils : quelles données personnelles y circulent ?" },
+    { "period": "Jours 22 à 30", "action": "Engagez-vous dans une action citoyenne avec le club ou une association." }
   ],
   "resources": [
     { "type": "Référence", "title": "Pacte mondial des Nations unies : les 10 principes", "org": "Nations unies", "url": "https://unglobalcompact.org/", "free": true },

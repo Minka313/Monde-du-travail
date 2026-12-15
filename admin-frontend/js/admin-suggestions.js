@@ -53,7 +53,7 @@
         <div class="card-header" style="flex-wrap:wrap;gap:0.75rem;">
           <div>
             <h2 style="margin:0 0 0.25rem;">✏️ Propositions des mentors</h2>
-            <p style="margin:0;font-size:0.85rem;color:#64748b;">Erreurs signalées et modifications proposées par les mentors sur les fiches formations et métiers. Applique la modification dans la fiche, puis marque la proposition : le mentor est prévenu.</p>
+            <p style="margin:0;font-size:0.85rem;color:#64748b;">Erreurs signalées et modifications proposées par les mentors sur les fiches formations et métiers. Appliquez la modification dans la fiche, puis marque la proposition : le mentor est prévenu.</p>
           </div>
           <div class="vz-filters" role="group" aria-label="Statut">${tabs}</div>
         </div>

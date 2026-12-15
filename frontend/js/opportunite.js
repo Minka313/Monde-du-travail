@@ -13,47 +13,47 @@
   // Conseils de préparation par défaut, quand l'équipe n'en a pas rédigé pour l'annonce
   const DEFAULT_TIPS = {
     BOURSE: [
-      'Commence ton dossier au moins deux mois avant la date limite : traductions, légalisations et lettres de recommandation prennent du temps.',
-      'Écris une lettre de motivation propre à cette bourse : ton projet, pourquoi ce pays, ce que tu feras au retour.',
-      'Demande tes lettres de recommandation tôt à des enseignants qui te connaissent bien, avec ton CV et la date limite.',
-      'Garde une copie numérique (PDF) de chaque pièce et du formulaire envoyé.',
+      'Commencez votre dossier au moins deux mois avant la date limite : traductions, légalisations et lettres de recommandation prennent du temps.',
+      'Écrivez une lettre de motivation propre à cette bourse : votre projet, pourquoi ce pays, ce que vous ferez au retour.',
+      'Demandez vos lettres de recommandation tôt à des enseignants qui vous connaissent bien, avec votre CV et la date limite.',
+      'Gardez une copie numérique (PDF) de chaque pièce et du formulaire envoyé.',
     ],
     STAGE: [
-      'Prépare un CV d\'une page et une lettre adaptée à l\'offre, en anglais si le stage le demande.',
-      'Lis la mission et les valeurs de l\'organisation : elles reviennent toujours en entretien.',
-      'Entraîne-toi à l\'entretien avec la méthode STAR (situation, tâche, action, résultat).',
+      'Préparez un CV d\'une page et une lettre adaptée à l\'offre, en anglais si le stage le demande.',
+      'Lisez la mission et les valeurs de l\'organisation : elles reviennent toujours en entretien.',
+      'Entraînez-vous à l\'entretien avec la méthode STAR (situation, tâche, action, résultat).',
     ],
     PROGRAMME: [
-      'Mets en avant des actions concrètes : projets menés, engagement associatif, résultats obtenus.',
-      'Relis chaque réponse du formulaire à voix haute et fais-la relire par quelqu\'un de confiance.',
-      'Prépare l\'entretien en racontant ton parcours en deux minutes.',
+      'Mettez en avant des actions concrètes : projets menés, engagement associatif, résultats obtenus.',
+      'Relisez chaque réponse du formulaire à voix haute et faites-la relire par quelqu\'un de confiance.',
+      'Préparez l\'entretien en racontant votre parcours en deux minutes.',
     ],
     DEFENSE: [
       'L\'entraînement physique se prépare des mois à l\'avance : course, pompes, abdominaux, natation selon les épreuves.',
-      'La visite médicale est éliminatoire : fais un bilan (vue, dents, tension) avant de déposer ton dossier.',
+      'La visite médicale est éliminatoire : faites un bilan (vue, dents, tension) avant de déposer votre dossier.',
       'Révise la culture générale et l\'actualité : elles comptent souvent à l\'écrit comme à l\'oral.',
     ],
     SANTE: [
       'Révise en priorité la biologie (SVT) et la chimie sur les sujets des sessions passées.',
-      'Prépare une motivation claire pour les métiers de la santé : elle est évaluée à l\'entretien.',
+      'Préparez une motivation claire pour les métiers de la santé : elle est évaluée à l\'entretien.',
     ],
     ENSEIGNEMENT: [
       'Soigne l\'expression écrite : dissertation, résumé et orthographe sont décisifs.',
-      'Prépare l\'oral comme une petite leçon : clarté, structure et posture devant un public.',
+      'Préparez l\'oral comme une petite leçon : clarté, structure et posture devant un public.',
     ],
     ADMINISTRATION: [
-      'Lis l\'actualité nationale et internationale chaque jour et fais des fiches.',
-      'Entraîne-toi à la dissertation et à la note de synthèse en temps limité.',
+      'Lisez l\'actualité nationale et internationale chaque jour et fais des fiches.',
+      'Entraînez-vous à la dissertation et à la note de synthèse en temps limité.',
     ],
     COMMUNICATION: [
-      'Lis la presse tous les jours et résume un article par jour en dix lignes.',
-      'Travaille la culture générale et l\'orthographe : elles éliminent beaucoup de candidats.',
+      'Lisez la presse tous les jours et résume un article par jour en dix lignes.',
+      'Travaillez la culture générale et l\'orthographe : elles éliminent beaucoup de candidats.',
     ],
     CONCOURS: [
-      'Procure-toi les sujets des sessions passées et traite-les en temps réel.',
-      'Planifie tes révisions par semaine et vérifie chaque dimanche ce qui a été fait.',
-      'Prépare toutes les pièces du dossier dès l\'ouverture : un dossier incomplet est rejeté sans examen.',
-      'Vérifie la limite d\'âge et la série demandée avant de payer les frais de dossier.',
+      'Procurez-vous les sujets des sessions passées et traite-les en temps réel.',
+      'Planifiez vos révisions par semaine et vérifiez chaque dimanche ce qui a été fait.',
+      'Préparez toutes les pièces du dossier dès l\'ouverture : un dossier incomplet est rejeté sans examen.',
+      'Vérifiez la limite d\'âge et la série demandée avant de payer les frais de dossier.',
     ],
   };
 
@@ -84,7 +84,7 @@
     const docs = (o.documents || []).length;
     const steps = [];
     const who = [O.levelText(o), (o.series || []).length ? `séries ${o.series.join(', ')}` : '', o.ageLimit ? 'limite d\'âge' : ''].filter(Boolean).join(' · ');
-    steps.push({ title: 'Vérifier que tu es éligible', detail: who || 'Lis attentivement les conditions ci-dessous.' });
+    steps.push({ title: 'Vérifier que vous êtes éligible', detail: who || 'Lisez attentivement les conditions ci-dessous.' });
     if (docs) steps.push({ title: 'Préparer le dossier', detail: `${docs} pièce${docs > 1 ? 's' : ''} à réunir${o.fees ? ` · frais : ${o.fees}` : ''}`, anchor: 'dossier' });
     const period = o.openingDate && o.deadline
       ? `du ${O.formatDay(o.openingDate)} au ${O.formatDay(o.deadline)}`
@@ -144,7 +144,7 @@
     if (O.isReference(o)) status = `<div class="opp-aside-status"><strong>${o.category === 'DOCUMENT' ? 'Document à consulter' : 'Guide à consulter'}</strong><span>${o.lastVerifiedAt ? `Source vérifiée le ${esc(O.formatDay(o.lastVerifiedAt))}` : 'Source en cours de vérification'}</span></div>`;
     else if (timer) status = `<div class="opp-aside-status${timer.urgent ? ' is-urgent' : ''}"><strong>${esc(timer.text)}</strong><span>${esc(o.phase === 'OPEN' ? `Clôture le ${O.formatDay(o.deadline)}` : `Ouverture le ${O.formatDay(o.openingDate)}`)}</span></div>`;
     else if (o.nextSession) status = `<div class="opp-aside-status is-next"><strong>Prochaine session attendue</strong><span>La session précédente est terminée. Les nouvelles dates seront publiées ici dès leur annonce officielle.</span></div>`;
-    else if (o.phase === 'OPEN') status = `<div class="opp-aside-status"><strong>Candidatures ouvertes</strong><span>${nextKey ? `Prochaine date : ${esc(nextKey.label)} (${esc(O.formatDay(nextKey.date))}).` : 'Date limite non communiquée : renseigne-toi vite.'}</span></div>`;
+    else if (o.phase === 'OPEN') status = `<div class="opp-aside-status"><strong>Candidatures ouvertes</strong><span>${nextKey ? `Prochaine date : ${esc(nextKey.label)} (${esc(O.formatDay(nextKey.date))}).` : 'Date limite non communiquée : renseignez-vous vite.'}</span></div>`;
     else status = `<div class="opp-aside-status is-closed"><strong>${esc(O.PHASE[o.phase] || '')}</strong><span>${o.deadline ? `Clôturé le ${esc(O.formatDay(o.deadline))}` : ''}</span></div>`;
 
     return `
@@ -196,13 +196,13 @@
     ].sort((a, b) => a.date.localeCompare(b.date));
 
     const sections = [
-      section('parcours', '🧭', 'Ton parcours, étape par étape', `
+      section('parcours', '🧭', 'Votre parcours, étape par étape', `
         <ol class="opp-steps">${steps.map((s, i) => `
           <li><span class="opp-step-n">${i + 1}</span><div><strong>${s.anchor ? `<a href="#${s.anchor}">${esc(s.title)}</a>` : esc(s.title)}</strong>${s.detail ? `<p>${esc(s.detail)}</p>` : ''}</div></li>`).join('')}
         </ol>`),
       section('conditions', '👤', ref ? 'Pour qui ?' : 'Qui peut candidater ?', `${who ? `<div class="opp-who-grid">${who}</div>` : ''}${o.eligibility ? paragraphs(o.eligibility) : ''}`),
       section('calendrier', '🗓️', 'Calendrier', `
-        ${o.nextSession ? `<div class="opp-note">🔁 <strong>Dates de la dernière session.</strong> La prochaine session suit en général le même calendrier${o.usualPeriod ? ` : ${esc(o.usualPeriod)}` : ''}. Vérifie le communiqué officiel.</div>` : ''}
+        ${o.nextSession ? `<div class="opp-note">🔁 <strong>Dates de la dernière session.</strong> La prochaine session suit en général le même calendrier${o.usualPeriod ? ` : ${esc(o.usualPeriod)}` : ''}. Vérifiez le communiqué officiel.</div>` : ''}
         ${timeline ? `<ol class="opp-timeline2">${timelineItems.map((d) => `
           <li class="${d.date < today ? 'is-past' : ''}${d.date === O.dayKey(o.deadline) ? ' is-deadline' : ''}">
             <time datetime="${esc(d.date)}">${esc(O.formatDay(d.date))}</time><span>${esc(d.label)}</span>
@@ -213,16 +213,16 @@
         <div class="opp-docs-progress"><div class="opp-docs-bar"><span style="width:${Math.round((done.length / documents.length) * 100)}%"></span></div><small id="oppDocsCount">${done.length} / ${documents.length} pièces prêtes</small></div>
         <ul class="opp-docs">${documents.map((d, i) => `
           <li><label><input type="checkbox" data-doc="${i}" ${done.includes(i) ? 'checked' : ''}><span>${esc(d)}</span></label></li>`).join('')}</ul>
-        <p class="opp-muted">Coche les pièces au fur et à mesure : ta progression reste enregistrée sur cet appareil.</p>` : ''),
+        <p class="opp-muted">Coche les pièces au fur et à mesure : votre progression reste enregistrée sur cet appareil.</p>` : ''),
       section('epreuves', '📝', 'Épreuves', exams.length ? `
         <div class="opp-exams"><table><thead><tr><th>Épreuve</th><th>Durée</th><th>Coef.</th></tr></thead>
         <tbody>${exams.map((e) => `<tr><td>${esc(e.subject)}</td><td>${esc(e.duration || '—')}</td><td>${esc(e.coefficient || '—')}</td></tr>`).join('')}</tbody></table></div>` : ''),
       section('candidature', '📨', 'Comment candidater', `${o.applyMode ? paragraphs(o.applyMode) : ''}${o.contact ? `<div class="opp-contact"><span>Contact</span>${paragraphs(o.contact)}</div>` : ''}`),
-      section('avantages', '🎁', o.category === 'BOURSE' || o.category === 'PROGRAMME' ? 'Ce que couvre la bourse' : 'Ce que tu y gagnes', `${o.funding ? `<p><span class="opp-badge opp-badge--funded">${esc(O.FUNDING[o.funding])}</span></p>` : ''}${o.benefits ? paragraphs(o.benefits) : ''}`.trim()),
+      section('avantages', '🎁', o.category === 'BOURSE' || o.category === 'PROGRAMME' ? 'Ce que couvre la bourse' : 'Ce que vous y gagnez', `${o.funding ? `<p><span class="opp-badge opp-badge--funded">${esc(O.FUNDING[o.funding])}</span></p>` : ''}${o.benefits ? paragraphs(o.benefits) : ''}`.trim()),
       section('details', 'ℹ️', ref ? (o.category === 'DOCUMENT' ? 'À propos du document' : 'Contenu du guide') : 'À savoir aussi', o.details ? paragraphs(o.details) : ''),
       section('ressources', '🔗', 'Liens utiles', resources.length ? `<ul class="opp-links">${resources.map((r) => `<li><a href="${esc(window.safeUrl(r.url))}" target="_blank" rel="noopener noreferrer nofollow">${esc(r.label)} ↗</a></li>`).join('')}</ul>` : ''),
       section('conseils', '💡', 'Conseils du club pour réussir', `<ul class="opp-tips">${tips.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-        <p class="opp-muted">${tips.custom ? 'Conseils rédigés par l\'équipe du club pour cette annonce.' : 'Conseils généraux du club pour ce type de candidature.'} <a href="formations.html">Prépare l'oral et l'entretien avec nos formations →</a></p>`),
+        <p class="opp-muted">${tips.custom ? 'Conseils rédigés par l\'équipe du club pour cette annonce.' : 'Conseils généraux du club pour ce type de candidature.'} <a href="formations.html">Préparez l'oral et l'entretien avec nos formations →</a></p>`),
       section('faq', '❓', 'Questions fréquentes', faq.length ? faq.map((q) => `<details class="opp-faq"><summary>${esc(q.question)}</summary>${paragraphs(q.answer)}</details>`).join('') : ''),
       section('source', '🛡️', 'Source et fiabilité', `
         <ul class="opp-source">
@@ -231,7 +231,7 @@
           ${o.sourceNote ? `<li>Origine des informations : ${esc(o.sourceNote)}</li>` : ''}
           ${o.updatedAt ? `<li>Fiche mise à jour le ${esc(O.formatDay(o.updatedAt))}</li>` : ''}
         </ul>
-        <div class="opp-note opp-note--warn">⚠️ Le site et les communiqués officiels font foi. Personne ne doit te demander d'argent par message ou par Mobile Money pour « réserver » une place.</div>
+        <div class="opp-note opp-note--warn">⚠️ Le site et les communiqués officiels font foi. Personne ne doit vous demander d'argent par message ou par Mobile Money pour « réserver » une place.</div>
         <button type="button" class="btn btn-outline btn-sm" data-action="report">🚩 Signaler une erreur sur cette fiche</button>`),
     ].filter(Boolean).filter((html) => !ref || !REF_HIDDEN.includes((html.match(/id="([^"]+)" aria-labelledby/) || [])[1]));
 
@@ -243,7 +243,7 @@
     return `<nav class="opp-toc" aria-label="Sommaire de la fiche">${nav}</nav>${sections.join('')}`;
   }
 
-  // ---------- Suivi de résultats : « Où en es-tu ? » (déclaratif, privé) ----------
+  // ---------- Suivi de résultats : « Où en êtes-vous ? » (déclaratif, privé) ----------
   const OUTCOME_STATUS = [
     ['APPLIED', '📨 J\'ai candidaté'],
     ['SUCCEEDED', '🎉 J\'ai été retenu·e'],
@@ -260,11 +260,11 @@
     const box = document.createElement('section');
     box.className = 'opp-outcome';
     box.id = 'outcome';
-    box.setAttribute('aria-label', 'Suivi de ta candidature');
+    box.setAttribute('aria-label', 'Suivi de votre candidature');
     host.prepend(box);
     if (!window.Api?.isLoggedIn?.()) {
       const back = encodeURIComponent(`ressource.html${location.search}`);
-      box.innerHTML = `<h3>Où en es-tu ?</h3><p class="opp-muted">Connecte-toi pour noter où tu en es : tu suis ton parcours et tu nous aides à mesurer ce que le club t'apporte.</p><a class="btn btn-outline btn-sm" href="login.html?redirect=${back}">Se connecter</a>`;
+      box.innerHTML = `<h3>Où en êtes-vous ?</h3><p class="opp-muted">Connectez-vous pour noter où vous en êtes : vous suivez votre parcours et vous nous aides à mesurer ce que le club vous apporte.</p><a class="btn btn-outline btn-sm" href="login.html?redirect=${back}">Se connecter</a>`;
       return;
     }
     let current = null;
@@ -277,13 +277,13 @@
     const draw = () => {
       const asksHelp = current && ['APPLIED', 'SUCCEEDED', 'NOT_SELECTED'].includes(current.status);
       box.innerHTML = `
-        <h3>Où en es-tu ?</h3>
-        <p class="opp-muted">Ta réponse reste privée : seuls des chiffres anonymes sont utilisés pour mesurer ce que le club apporte.</p>
-        <div class="opp-outcome-list" role="group" aria-label="Où en es-tu pour cette annonce ?">
+        <h3>Où en êtes-vous ?</h3>
+        <p class="opp-muted">Votre réponse reste privée : seuls des chiffres anonymes sont utilisés pour mesurer ce que le club apporte.</p>
+        <div class="opp-outcome-list" role="group" aria-label="Où en êtes-vous pour cette annonce ?">
           ${OUTCOME_STATUS.map(([v, l]) => `<button type="button" class="opp-outcome-btn" data-outcome="${v}" aria-pressed="${current ? current.status === v : false}">${esc(l)}</button>`).join('')}
         </div>
-        ${asksHelp ? `<p class="opp-muted" style="margin:0.7rem 0 0.3rem;"><strong>Le club t'a-t-il aidé·e ?</strong></p>
-          <div class="opp-outcome-list is-row" role="group" aria-label="Le club t'a-t-il aidé ?">${CLUB_HELP.map(([v, l]) => `<button type="button" class="opp-outcome-btn" data-help="${v}" aria-pressed="${current.clubHelped === v}">${esc(l)}</button>`).join('')}</div>` : ''}
+        ${asksHelp ? `<p class="opp-muted" style="margin:0.7rem 0 0.3rem;"><strong>Le club vous a-t-il aidé·e ?</strong></p>
+          <div class="opp-outcome-list is-row" role="group" aria-label="Le club vous a-t-il aidé ?">${CLUB_HELP.map(([v, l]) => `<button type="button" class="opp-outcome-btn" data-help="${v}" aria-pressed="${current.clubHelped === v}">${esc(l)}</button>`).join('')}</div>` : ''}
         <p class="opp-outcome-note" role="status" aria-live="polite">${esc(note)}</p>
         ${current ? '<button type="button" class="btn btn-ghost btn-sm" data-outcome-clear>Effacer ma réponse</button>' : ''}`;
     };
@@ -449,8 +449,8 @@
     field.querySelector('input').required = mode === 'subscribe';
     const texts = {
       subscribe: ['🔔 M\'alerter par e-mail', 'Reçois un e-mail à l\'ouverture des candidatures, 7 jours puis 2 jours avant la date limite, et quand la nouvelle session est publiée. Sans compte, sans publicité.', 'M\'alerter'],
-      confirm: ['🔔 Confirmation de ton alerte', 'Un instant, nous confirmons ton adresse…', ''],
-      stop: ['🔕 Arrêter les alertes', 'Tu ne recevras plus d\'e-mails pour cette annonce.', 'Arrêter les alertes'],
+      confirm: ['🔔 Confirmation de votre alerte', 'Un instant, nous confirmons votre adresse…', ''],
+      stop: ['🔕 Arrêter les alertes', 'Vous ne recevrez plus d\'e-mails pour cette annonce.', 'Arrêter les alertes'],
     }[mode];
     document.getElementById('oppAlertTitle').textContent = texts[0];
     document.getElementById('oppAlertLead').textContent = texts[1];

@@ -16,7 +16,7 @@
       "outcomes": [
         "Pratiquer l'écoute active : reformuler, questionner, vérifier",
         "Exprimer une demande ou un désaccord sans agressivité grâce à la CNV",
-        "Adapter ton message à ton interlocuteur (professeur, client, collègue, responsable)"
+        "Adapter votre message à votre interlocuteur (professeur, client, collègue, responsable)"
       ]
     },
     {
@@ -33,7 +33,7 @@
       "lessonsCount": 11,
       "outcomes": [
         "Construire un CV clair d'une page, adapté à chaque offre",
-        "Transformer tes expériences (stages, associations, petits boulots) en résultats concrets",
+        "Transformer vos expériences (stages, associations, petits boulots) en résultats concrets",
         "Rédiger une lettre de motivation courte et personnalisée"
       ]
     },
@@ -46,11 +46,11 @@
       "level": "Tous niveaux",
       "duration": "4 semaines · 24 h",
       "format": "Ateliers interactifs, exercices personnels et suivi en binôme",
-      "tagline": "Mieux te connaître, gérer ton temps et ton stress, et tenir tes objectifs dans la durée.",
+      "tagline": "Mieux vous connaître, gérer votre temps et votre stress, et tenir vos objectifs dans la durée.",
       "modulesCount": 4,
       "lessonsCount": 10,
       "outcomes": [
-        "Identifier tes valeurs, tes forces et ce qui te motive",
+        "Identifier vos valeurs, vos forces et ce qui vous motive",
         "Formuler des objectifs SMART et les découper en actions",
         "Construire une habitude et en supprimer une autre"
       ]
@@ -81,14 +81,14 @@
       "category": "Entrepreneuriat & Innovation",
       "level": "Débutant à intermédiaire",
       "duration": "6 semaines · 40 h",
-      "format": "Ateliers, travail sur ton propre projet et pitch final",
+      "format": "Ateliers, travail sur votre propre projet et pitch final",
       "tagline": "De l'idée au premier client : tester vite, dépenser peu, se formaliser au bon moment.",
       "modulesCount": 6,
       "lessonsCount": 14,
       "outcomes": [
         "Transformer une idée en problème client clairement formulé",
         "Mener des entretiens clients qui révèlent la vérité, pas des compliments",
-        "Construire ton modèle économique sur une page (Business Model Canvas)"
+        "Construire votre modèle économique sur une page (Business Model Canvas)"
       ]
     },
     {
@@ -105,7 +105,7 @@
       "lessonsCount": 9,
       "outcomes": [
         "Connaître les règles de base du contrat de travail et du stage au Sénégal",
-        "Identifier tes droits (rémunération, durée du travail, sécurité) et tes devoirs",
+        "Identifier vos droits (rémunération, durée du travail, sécurité) et vos devoirs",
         "Reconnaître les situations de conflit d'intérêts, de corruption et de harcèlement"
       ]
     },
@@ -122,7 +122,7 @@
       "modulesCount": 4,
       "lessonsCount": 9,
       "outcomes": [
-        "Suivre tes revenus et dépenses et savoir où va ton argent",
+        "Suivre vos revenus et dépenses et savoir où va votre argent",
         "Construire un budget mensuel réaliste",
         "Constituer une épargne de précaution, même petite"
       ]
@@ -158,8 +158,8 @@
       "modulesCount": 5,
       "lessonsCount": 11,
       "outcomes": [
-        "Identifier ton style de leadership naturel et ses angles morts",
-        "Adapter ta façon de diriger au niveau d'autonomie de chaque personne",
+        "Identifier votre style de leadership naturel et ses angles morts",
+        "Adapter votre façon de diriger au niveau d'autonomie de chaque personne",
         "Fixer des objectifs clairs et suivre leur avancement"
       ]
     },
@@ -194,7 +194,7 @@
       "modulesCount": 4,
       "lessonsCount": 12,
       "outcomes": [
-        "Organiser tes fichiers et travailler dans le cloud (Google Drive, OneDrive)",
+        "Organiser vos fichiers et travailler dans le cloud (Google Drive, OneDrive)",
         "Produire des documents, tableaux et présentations professionnels",
         "Rédiger des consignes efficaces (prompts) pour un assistant d'IA"
       ]
@@ -214,7 +214,7 @@
       "outcomes": [
         "Gérer le trac avec des techniques de respiration et d'ancrage utilisables le jour J",
         "Structurer n'importe quelle intervention en 3 parties claires avec une accroche et une conclusion qui marquent",
-        "Raconter une histoire courte qui rend ton message concret et mémorable"
+        "Raconter une histoire courte qui rend votre message concret et mémorable"
       ]
     }
   ]

@@ -140,7 +140,7 @@
                 <div class="hero-content">
                     <span class="hero-label">🎓 Formations & Soft Skills</span>
                     <h1>Formations & Soft Skills d'Avenir</h1>
-                    <p>Parce que le diplôme ne suffit pas, le club te forme aux compétences qui font la différence au travail.</p>
+                    <p>Parce que le diplôme ne suffit pas, le club vous forme aux compétences qui font la différence au travail.</p>
                     <div class="fm-hero-actions">
                         <a class="btn btn-primary" href="#scene-catalogue" id="fmHeroCatalogue">Voir les formations</a>
                         <a class="btn fm-hero-ghost" href="profile.html#formations" id="fmHeroMine">Mes inscriptions</a>
@@ -163,8 +163,8 @@
                         </div>
                     </div>
                     <form class="fm-alert-form" id="fmAlertForm" novalidate>
-                        <label class="sr-only" for="fmAlertEmail">Ton adresse e-mail</label>
-                        <input type="email" id="fmAlertEmail" placeholder="Ton adresse e-mail" autocomplete="email" maxlength="200" required>
+                        <label class="sr-only" for="fmAlertEmail">Votre adresse e-mail</label>
+                        <input type="email" id="fmAlertEmail" placeholder="Votre adresse e-mail" autocomplete="email" maxlength="200" required>
                         <button type="submit" class="btn btn-primary" id="fmAlertBtn">Me prévenir</button>
                     </form>
                     <p class="fm-alert-status" id="fmAlertStatus" role="status" aria-live="polite"></p>
@@ -172,8 +172,8 @@
 
                 <div class="section-header reveal-up">
                     <span class="section-label">Catalogue des formations</span>
-                    <h2>Choisis ta formation</h2>
-                    <p>Cherche par mot-clé, par thème ou par envie. Chaque fiche détaille le programme, la durée et les modalités d'inscription.</p>
+                    <h2>Choisissez votre formation</h2>
+                    <p>Cherchez par mot-clé, par thème ou par envie. Chaque fiche détaille le programme, la durée et les modalités d'inscription.</p>
                 </div>
 
                 <!-- Barre de Recherche Instantanée & Compteur Dynamique -->
@@ -232,13 +232,13 @@
         <section class="section scene fm-unsure" id="scene-unsure" aria-labelledby="fmUnsureTitle">
             <div class="container page-content">
                 <div class="section-header text-center">
-                    <span class="section-label">Pas sûr(e) de ce qu'il te faut ?</span>
-                    <h2 id="fmUnsureTitle">Prends le temps de bien choisir</h2>
+                    <span class="section-label">Pas sûr(e) de ce qu'il vous faut ?</span>
+                    <h2 id="fmUnsureTitle">Prenez le temps de bien choisir</h2>
                 </div>
                 <div class="fm-unsure-grid">
-                    <a class="fm-unsure-card" href="test-riasec.html"><span aria-hidden="true">🧭</span><strong>Fais le test RIASEC</strong><small>Découvre tes centres d'intérêt et les métiers qui te correspondent, puis choisis les compétences à développer.</small></a>
-                    <a class="fm-unsure-card" href="mentors.html"><span aria-hidden="true">🤝</span><strong>Parles-en à un mentor</strong><small>Un regard extérieur t'aide à choisir la formation qui sert vraiment ton projet.</small></a>
-                    <a class="fm-unsure-card" href="ressources.html"><span aria-hidden="true">📚</span><strong>Consulte les guides</strong><small>CV, lettre de motivation, entretien, concours : des guides pour t'y préparer.</small></a>
+                    <a class="fm-unsure-card" href="test-riasec.html"><span aria-hidden="true">🧭</span><strong>Faites le test RIASEC</strong><small>Découvrez vos centres d'intérêt et les métiers qui vous correspondent, puis choisissez les compétences à développer.</small></a>
+                    <a class="fm-unsure-card" href="mentors.html"><span aria-hidden="true">🤝</span><strong>Parles-en à un mentor</strong><small>Un regard extérieur vous aide à choisir la formation qui sert vraiment votre projet.</small></a>
+                    <a class="fm-unsure-card" href="ressources.html"><span aria-hidden="true">📚</span><strong>Consultez les guides</strong><small>CV, lettre de motivation, entretien, concours : des guides pour vous y préparer.</small></a>
                 </div>
             </div>
         </section>
@@ -248,7 +248,7 @@
                 <div class="centered-editorial reveal-up">
                     <span class="section-label">Notre façon de former</span>
                     <h2>Des formations pensées pour passer à l'action</h2>
-                    <p>Des programmes courts, axés sur la pratique, pour développer des compétences que tu peux utiliser tout de suite.</p>
+                    <p>Des programmes courts, axés sur la pratique, pour développer des compétences que vous pouvez utiliser tout de suite.</p>
                 </div>
                 
                 <!-- Ruban de fonctionnalités interactif apportant de la valeur -->
@@ -544,7 +544,7 @@
           const relatedJobs = formationRelatedJobs[f.title] || [];
 
           // Liens de partage WhatsApp & Calendrier
-          const shareText = `Salam ! Découvre la formation « ${f.title} » au club Le Monde du Travail : atelier pratique pour booster ses compétences ! 🚀 https://lemondedutravail.org/formations.html?search=${encodeURIComponent(f.title)}`;
+          const shareText = `Salam ! Découvrez la formation « ${f.title} » au club Le Monde du Travail : atelier pratique pour booster ses compétences ! 🚀 https://lemondedutravail.org/formations.html?search=${encodeURIComponent(f.title)}`;
           const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
 
           const calTitle = encodeURIComponent(`Formation Le Monde du Travail : ${f.title}`);
@@ -730,7 +730,7 @@
 
                 <!-- Micro-Sondage de satisfaction formation -->
                 <div class="orientation-survey-widget" id="formationSurveyWidget" style="margin-top:1.5rem;">
-                  <h4 class="survey-question-title">Cette formation correspond-elle à tes projets ?</h4>
+                  <h4 class="survey-question-title">Cette formation correspond-elle à vos projets ?</h4>
                   <div class="survey-buttons-row" id="fSurveyButtons">
                     <button type="button" class="btn-survey-vote" data-f-vote="up"><span>👍</span> <span>Oui, tout à fait</span></button>
                     <button type="button" class="btn-survey-vote" data-f-vote="neutral"><span>😐</span> <span>Partiellement</span></button>
@@ -738,7 +738,7 @@
                   </div>
                   <div class="survey-thanks-msg" id="fSurveyThanks" style="display:none;">
                     <span>✨</span>
-                    <span>Merci pour ton retour ! Ton avis nous aide à peaufiner nos programmes.</span>
+                    <span>Merci pour votre retour ! Votre avis nous aide à peaufiner nos programmes.</span>
                   </div>
                 </div>
               </div>
@@ -898,12 +898,12 @@
                 ${currentUser ? `
                   <div class="preregister-notice">
                     <span>✨</span>
-                    <div><strong>Adhérent connecté :</strong> tes coordonnées ont été pré-remplies. Valide pour envoyer ton inscription.</div>
+                    <div><strong>Adhérent connecté :</strong> vos coordonnées ont été pré-remplies. Valide pour envoyer votre inscription.</div>
                   </div>
                 ` : `
                   <div class="preregister-notice" style="background:#eff6ff;border-color:#bfdbfe;color:#1e40af;">
                     <span>ℹ️</span>
-                    <div>Remplis ce formulaire express pour réserver ta place. Un email récapitulatif te sera envoyé.</div>
+                    <div>Remplissez ce formulaire express pour réserver votre place. Un email récapitulatif vous sera envoyé.</div>
                   </div>
                 `}
                 <div class="preregister-field">
@@ -919,7 +919,7 @@
                   <input type="tel" id="regPhone" value="${escapeHtml(defaultPhone)}" placeholder="+221 77 000 00 00">
                 </div>
                 <div class="preregister-field">
-                  <label for="regMotivation">Ton objectif principal pour cet atelier</label>
+                  <label for="regMotivation">Votre objectif principal pour cet atelier</label>
                   <input type="text" id="regMotivation" placeholder="Ex: Développer mon assurance à l'oral, manager mon équipe...">
                 </div>
                 <div style="display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1.5rem;">
@@ -974,7 +974,7 @@
               return;
             }
 
-            // 2. Sauvegarde persistante dans le navigateur
+            // 2. Sauvegardez persistante dans le navigateur
             try {
               const stored = JSON.parse(localStorage.getItem('member_registered_formations') || '[]');
               const already = stored.some(item => item.id === f.id);
@@ -993,7 +993,7 @@
 
             closeRegModal();
 
-            const successMsg = `🎉 Merci ${name} ! Ton inscription à « ${f.title} » est enregistrée : un e-mail récapitulatif t'a été envoyé et l'équipe du club confirmera ta place.`;
+            const successMsg = `🎉 Merci ${name} ! Votre inscription à « ${f.title} » est enregistrée : un e-mail récapitulatif vous a été envoyé et l'équipe du club confirmera votre place.`;
             if (window.toast) {
               window.toast.success(successMsg);
             } else {
@@ -1146,7 +1146,7 @@
 
             // État des inscriptions et inscription déjà faite (ne concerne que les formations enregistrées en base)
             if (registeredIds.has(String(formation.id))) {
-              metaBadges.push('<span class="fm-state fm-state-mine">✓ Tu es inscrit(e)</span>');
+              metaBadges.push('<span class="fm-state fm-state-mine">✓ Vous êtes inscrit(e)</span>');
             } else if (formation.createdAt) {
               if (!registrationsGloballyOpen || formation.registrationOpen === false) metaBadges.push('<span class="fm-state fm-state-closed">🔒 Inscriptions fermées</span>');
               else metaBadges.push('<span class="fm-state fm-state-open">Inscriptions ouvertes</span>');
@@ -1212,7 +1212,7 @@
             category: 'Soft Skills & Communication',
             duration: '4 semaines (30h)',
             icon: '🗣️',
-            description: 'Maîtrise l\'art de la présentation et de l\'éloquence pour convaincre et captiver ton audience en toute sérénité.',
+            description: 'Maîtrise l\'art de la présentation et de l\'éloquence pour convaincre et captiver votre audience en toute sérénité.',
             objectives: 'Maîtriser la gestion du stress, structurer un pitch percutant, captiver son auditoire par la voix et remporter l\'adhésion.',
             prerequisites: 'Aucun prérequis technique. Volonté d\'expérimenter et de progresser en groupe bienveillant.',
             targetAudience: 'Étudiants, jeunes diplômés, managers et entrepreneurs souhaitant développer leur impact oratoire.',
@@ -1230,7 +1230,7 @@
             category: 'Management & Direction',
             duration: '6 semaines (45h)',
             icon: '🤝',
-            description: 'Développe ta capacité à inspirer, à fédérer et à piloter des équipes vers des objectifs communs avec bienveillance.',
+            description: 'Développe votre capacité à inspirer, à fédérer et à piloter des équipes vers des objectifs communs avec bienveillance.',
             objectives: 'Développer un leadership inclusif, animer des réunions productives, déléguer avec confiance et piloter la performance collective.',
             prerequisites: 'Avoir une première expérience de projet en équipe ou un rôle de coordination.',
             targetAudience: 'Chefs de projet, managers de proximité, directeurs de pôles, entrepreneurs.',
@@ -1249,7 +1249,7 @@
             duration: '8 semaines (60h)',
             location: 'Incubateur Le Monde du Travail & Visio',
             icon: '💡',
-            description: 'Apprends à transformer tes idées en projets viables, à valider ton modèle économique et à lancer ton activité en Afrique.',
+            description: 'Apprenez à transformer vos idées en projets viables, à valider votre modèle économique et à lancer votre activité en Afrique.',
             objectives: 'Transformer une idée brute en modèle économique rentable, valider son marché par le Lean Startup et lever des fonds d\'amorçage.',
             prerequisites: 'Porteur d\'idée de projet ou volonté forte d\'entreprendre en Afrique de l\'Ouest.',
             targetAudience: 'Porteurs de projets innovants, diplômés souhaitant créer leur entreprise.',
@@ -1267,7 +1267,7 @@
             category: 'Transition Écologique & Climat',
             duration: '5 semaines (40h)',
             icon: '🌱',
-            description: 'Sensibilise-toi aux enjeux énergétiques majeurs et aux métiers d\'avenir du photovoltaïque sur le continent africain.',
+            description: 'Sensibilisez-vous aux enjeux énergétiques majeurs et aux métiers d\'avenir du photovoltaïque sur le continent africain.',
             objectives: 'Comprendre les principes du photovoltaïque, dimensionner une installation solaire autonome et maîtriser les normes de sécurité.',
             prerequisites: 'Notions de base en sciences physiques ou électricité.',
             targetAudience: 'Techniciens en reconversion, ingénieurs juniors, chefs de projets énergétiques.',
@@ -1285,7 +1285,7 @@
             duration: '3 semaines (20h)',
             location: 'En ligne & Ateliers Coaching',
             icon: '🧠',
-            description: 'Travaille sur ton mindset, ta confiance en toi, ta discipline et ta capacité à surmonter les obstacles de carrière.',
+            description: 'Travaillez sur votre mindset, votre confiance en vous, votre discipline et votre capacité à surmonter les obstacles de carrière.',
             objectives: 'Cultiver un esprit de croissance (Growth Mindset), vaincre la procrastination et clarifier sa trajectoire professionnelle.',
             prerequisites: 'Aucun prérequis. Engagement personnel actif.',
             targetAudience: 'Toute personne en quête de clarté professionnelle ou de confiance en soi.',
@@ -1302,7 +1302,7 @@
             category: 'Soft Skills & Communication',
             duration: '3 semaines (25h)',
             icon: '💬',
-            description: 'Améliore tes interactions professionnelles, pratique l\'écoute active et apprends à négocier des solutions gagnant-gagnant.',
+            description: 'Améliorez vos interactions professionnelles, pratiquez l\'écoute active et apprenez à négocier des solutions gagnant-gagnant.',
             objectives: 'Adopter une écoute active bienveillante, formuler des critiques constructives et négocier des accords gagnant-gagnant.',
             prerequisites: 'Ouvert à tous les profils professionnels.',
             targetAudience: 'Collaborateurs en entreprise, consultants, chargés de clientèle.',
@@ -1432,17 +1432,17 @@
             registrationsGloballyOpen = cfg['formations.registrationsOpen'] !== false;
             if (!registrationsGloballyOpen) renderCards();
             if (!allClosed()) return;
-            document.getElementById('fmAlertMsg').textContent = cfg['formations.closedMessage'] || "Aucune session n'est prévue pour le moment. Laisse ton adresse e-mail : tu seras prévenu(e) dès que les inscriptions rouvriront.";
+            document.getElementById('fmAlertMsg').textContent = cfg['formations.closedMessage'] || "Aucune session n'est prévue pour le moment. Laissez votre adresse e-mail : vous serez prévenu(e) dès que les inscriptions rouvriront.";
             box.hidden = false;
           }).catch(() => {});
           document.getElementById('fmAlertForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const status = document.getElementById('fmAlertStatus'); const btn = document.getElementById('fmAlertBtn'); const email = document.getElementById('fmAlertEmail').value.trim();
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.style.color = '#b91c1c'; status.textContent = 'Écris une adresse e-mail valide.'; return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.style.color = '#b91c1c'; status.textContent = 'Écrivez une adresse e-mail valide.'; return; }
             btn.disabled = true; status.style.color = '#475569'; status.textContent = 'Envoi…';
             try {
               const r = await window.Api.formations.subscribeAlert(email);
-              status.style.color = '#065f46'; status.textContent = '✅ ' + (r.message || 'Vérifie ta boîte mail.');
+              status.style.color = '#065f46'; status.textContent = '✅ ' + (r.message || 'Vérifiez votre boîte mail.');
               window.AnalyticsTracker?.track('formation_alert_subscribe', 'training', 'closed');
             } catch (err) { status.style.color = '#b91c1c'; status.textContent = err.message || 'Inscription impossible pour le moment.'; }
             btn.disabled = false;

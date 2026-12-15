@@ -5005,7 +5005,7 @@
     "salary": "450 000 - 1 300 000 FCFA / mois (Sénégal) • ~38k€ - 55k€ (France/Europe)",
     "simpleDefinition": "Le Data Analyst fait parler les chiffres : il explore les données de l’entreprise pour trouver des explications, créer des tableaux de bord visuels et aider les dirigeants à prendre de bonnes décisions.",
     "shortDescription": "Collecte, nettoie, analyse et met en scène les données pour transformer des chiffres bruts en décisions stratégiques claires.",
-    "longDescription": "À l’ère du Big Data, les organisations accumulent des millions d’informations (ventes, visites web, stocks, données clients). Le Data Analyst extrait ces données à l’aide de requêtes SQL, vérifie leur fiabilité, puis crée des visualisations percutantes sur Power BI ou Tableau. Il permet aux décideurs de comprendre ce qui fonctionne et d’anticiper les tendances commerciales.",
+    "longDescription": "À l’ère du Big Data, les organisations accumulent des millions d’informations (ventes, visites web, stocks, données clients). Le Data Analyst extrait ces données à l’aide de requêtes SQL, vérifie leur fiabilité, puis créez des visualisations percutantes sur Power BI ou Tableau. Il permet aux décideurs de comprendre ce qui fonctionne et d’anticiper les tendances commerciales.",
     "mainObjective": "Concevoir et délivrer des solutions numériques fiables et performantes.",
     "companyRole": "Expert opérationnel garant de l’excellence technique et de l’expérience utilisateur.",
     "workEnvironment": [

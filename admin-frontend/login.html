@@ -310,7 +310,7 @@
             const challenge = response.data?.data || response.data || {};
             const byEmail = challenge.method === 'EMAIL';
             document.getElementById('admin2faHint').textContent = byEmail
-              ? `Un code à 6 chiffres vient d'être envoyé à ${challenge.sentTo || 'ton adresse e-mail'}. Il est valable 10 minutes (pense à regarder dans les courriers indésirables).`
+              ? `Un code à 6 chiffres vient d'être envoyé à ${challenge.sentTo || 'ton adresse e-mail'}. Il est valable 10 minutes (pensez à regarder dans les courriers indésirables).`
               : 'Entrez le code à 6 chiffres généré par votre application d\'authentification (Google Authenticator, Microsoft Authenticator…).';
             document.getElementById('admin2faResendBtn').style.display = byEmail ? 'block' : 'none';
             document.getElementById('stepCredentials').style.display = 'none';

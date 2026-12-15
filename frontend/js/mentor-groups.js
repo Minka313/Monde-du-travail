@@ -12,7 +12,7 @@
   const send = (method, body) => ({ method, body: JSON.stringify(body || {}) });
 
   const STATUS_LABEL = { OPEN: 'Ouvert', CLOSED: 'Fermé aux demandes', ARCHIVED: 'Archivé' };
-  const MY_LABEL = { ACTIVE: ['Tu es membre', 'is-ok'], PENDING: ['Demande en attente', 'is-wait'], REFUSED: ['Demande non retenue', 'is-off'], LEFT: ['Tu as quitté ce groupe', 'is-off'] };
+  const MY_LABEL = { ACTIVE: ['Vous êtes membre', 'is-ok'], PENDING: ['Demandez en attente', 'is-wait'], REFUSED: ['Demande non retenue', 'is-off'], LEFT: ['Vous avez quitté ce groupe', 'is-off'] };
   const state = { data: null, mentors: [] };
 
   function flash(text, kind) {
@@ -81,7 +81,7 @@
       if (g.myStatus === 'ACTIVE') action = '<button type="button" class="btn btn-outline btn-sm" data-act="leave" data-id="' + esc(g.id) + '" data-confirm="Quitter ce groupe ?">Quitter le groupe</button>';
       else if (g.myStatus === 'PENDING') action = '<button type="button" class="btn btn-outline btn-sm" data-act="leave" data-id="' + esc(g.id) + '">Annuler ma demande</button>';
       else if (g.status === 'OPEN' && g.placesLeft > 0 && !['REFUSED'].includes(g.myStatus)) {
-        action = `<details><summary>Demander à rejoindre</summary><form class="gp-form" data-form="join" data-id="${esc(g.id)}"><label>Un mot pour le mentor (facultatif)<textarea name="message" rows="2" maxlength="600" placeholder="Ton niveau, ce que tu souhaites préparer…"></textarea></label><button type="submit" class="btn btn-primary btn-sm">Envoyer ma demande</button></form></details>`;
+        action = `<details><summary>Demander à rejoindre</summary><form class="gp-form" data-form="join" data-id="${esc(g.id)}"><label>Un mot pour le mentor (facultatif)<textarea name="message" rows="2" maxlength="600" placeholder="Votre niveau, ce que vous souhaitez préparer…"></textarea></label><button type="submit" class="btn btn-primary btn-sm">Envoyer ma demande</button></form></details>`;
       } else if (g.placesLeft === 0 && g.status === 'OPEN') action = '<p class="gp-meta">Groupe complet.</p>';
     }
     return `<article class="gp-card">
@@ -141,7 +141,7 @@
   async function load() {
     $('gpAuth').hidden = true;
     if (!window.Api?.isLoggedIn?.()) {
-      showAuth('<strong>Connecte-toi pour voir les groupes.</strong><p style="margin:0.4rem 0 0.7rem;">Les groupes de mentorat sont réservés aux adhérents du club.</p><a class="btn btn-primary btn-sm" href="login.html?redirect=groupes.html">Se connecter</a>');
+      showAuth('<strong>Connectez-vous pour voir les groupes.</strong><p style="margin:0.4rem 0 0.7rem;">Les groupes de mentorat sont réservés aux adhérents du club.</p><a class="btn btn-primary btn-sm" href="login.html?redirect=groupes.html">Se connecter</a>');
       return;
     }
     try {
@@ -151,8 +151,8 @@
       }
       render();
     } catch (error) {
-      if (error.status === 403) showAuth('<strong>Les groupes sont réservés aux adhérents.</strong><p style="margin:0.4rem 0 0.7rem;">Dépose ta demande d\'adhésion depuis « Mon espace » pour rejoindre un groupe.</p><a class="btn btn-primary btn-sm" href="profile.html">Mon espace</a>');
-      else if (error.status === 401) showAuth('<strong>Ta session a expiré.</strong><p style="margin:0.4rem 0 0.7rem;">Reconnecte-toi pour continuer.</p><a class="btn btn-primary btn-sm" href="login.html?redirect=groupes.html">Se connecter</a>');
+      if (error.status === 403) showAuth('<strong>Les groupes sont réservés aux adhérents.</strong><p style="margin:0.4rem 0 0.7rem;">Dépose votre demande d\'adhésion depuis « Mon espace » pour rejoindre un groupe.</p><a class="btn btn-primary btn-sm" href="profile.html">Mon espace</a>');
+      else if (error.status === 401) showAuth('<strong>Votre session a expiré.</strong><p style="margin:0.4rem 0 0.7rem;">Reconnectez-vous pour continuer.</p><a class="btn btn-primary btn-sm" href="login.html?redirect=groupes.html">Se connecter</a>');
       else flash('Les groupes sont momentanément indisponibles. Réessaie dans quelques instants.', 'error');
     }
   }
@@ -173,7 +173,7 @@
       e.preventDefault();
       const id = f.dataset.id;
       const v = (n) => (f.elements[n] ? f.elements[n].value.trim() : '');
-      if (f.dataset.form === 'join') run(() => api(`/${id}/join`, send('POST', { message: v('message') || null })), 'Demande envoyée : le mentor te répondra.');
+      if (f.dataset.form === 'join') run(() => api(`/${id}/join`, send('POST', { message: v('message') || null })), 'Demandez envoyée : le mentor vous répondra.');
       else if (f.dataset.form === 'settings') run(() => api(`/${id}`, send('PUT', { capacity: Number(v('capacity')) })), 'Réglages enregistrés');
       else if (f.dataset.form === 'session') {
         const startsAt = new Date(v('startsAt'));

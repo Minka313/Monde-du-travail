@@ -44,7 +44,7 @@ const MentoringController = {
   submitReport: handle((req) => MentoringService.submitReport(req.user, req.params.id, meta(req)), { message: 'Compte rendu soumis à la Présidence' }),
   reviewReport: handle((req) => MentoringService.reviewReport(req.user, req.params.id, req.body, meta(req)), { message: 'Décision enregistrée' }),
 
-  createSession: handle((req) => MentoringService.createSession(req.user, req.params.id, req.body, meta(req)), { status: 201, message: 'Séance planifiée : ton mentoré est prévenu' }),
+  createSession: handle((req) => MentoringService.createSession(req.user, req.params.id, req.body, meta(req)), { status: 201, message: 'Séance planifiée : votre mentoré est prévenu' }),
   updateSession: handle((req) => MentoringService.updateSession(req.user, req.params.id, req.body, meta(req)), { message: 'Séance mise à jour' }),
   getSessionVisio: handle((req) => MentoringService.getSessionVisio(req.user, req.params.id)),
   startSessionVisio: handle((req) => MentoringService.setSessionVisio(req.user, req.params.id, true), { message: 'Salle virtuelle ouverte' }),
@@ -53,8 +53,8 @@ const MentoringController = {
 
   getMyMentorProfile: handle((req) => MentoringService.getMyMentorProfile(req.user)),
   updateMyMentorProfile: handle((req) => MentoringService.updateMyMentorProfile(req.user, req.body), { message: 'Profil de mentor enregistré' }),
-  submitSessionFeedback: handle((req) => MentoringService.submitSessionFeedback(req.user, req.params.id, req.body), { message: 'Merci pour ton avis !' }),
-  reportConcern: handle((req) => MentoringService.reportConcern(req.user, req.params.id, req.body.message), { status: 201, message: 'Ton signalement est transmis à la Présidence, en toute confidentialité.' }),
+  submitSessionFeedback: handle((req) => MentoringService.submitSessionFeedback(req.user, req.params.id, req.body), { message: 'Merci pour votre avis !' }),
+  reportConcern: handle((req) => MentoringService.reportConcern(req.user, req.params.id, req.body.message), { status: 201, message: 'Votre signalement est transmis à la Présidence, en toute confidentialité.' }),
   listConcerns: handle((req) => MentoringService.listConcerns(req.user)),
   resolveConcern: handle((req) => MentoringService.resolveConcern(req.user, req.params.id, req.body.resolution, meta(req)), { message: 'Signalement traité' }),
 
@@ -75,7 +75,7 @@ const MentoringController = {
   listSuggestions: handle((req) => (req.query.scope === 'review'
     ? ContentSuggestionService.listForReview(req.user, req.query)
     : ContentSuggestionService.listMine(req.user))),
-  createSuggestion: handle((req) => ContentSuggestionService.create(req.user, req.body), { status: 201, message: 'Merci ! Ta proposition est transmise aux responsables des fiches.' }),
+  createSuggestion: handle((req) => ContentSuggestionService.create(req.user, req.body), { status: 201, message: 'Merci ! Votre proposition est transmise aux responsables des fiches.' }),
   resolveSuggestion: handle((req) => ContentSuggestionService.resolve(req.user, req.params.id, req.body, meta(req)), { message: 'Décision enregistrée' }),
 
   listThreads: handle((req) => MentoringService.listThreads(req.user)),

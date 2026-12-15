@@ -294,7 +294,7 @@
           <input type="month" name="period" value="${month}">
         </label>
         <label>Message <small>(facultatif)</small>
-          <textarea name="message" rows="3" maxlength="500" placeholder="Ex. : Peux-tu faire le point sur les activités du mois et les difficultés rencontrées ?"></textarea>
+          <textarea name="message" rows="3" maxlength="500" placeholder="Ex. : Pouvez-vous faire le point sur les activités du mois et les difficultés rencontrées ?"></textarea>
         </label>
         <label>À remettre sous (jours)
           <input type="number" name="dueDays" min="1" max="60" value="7">
@@ -315,7 +315,7 @@
           message: f.message.value.trim() || null,
           dueDays: Number(f.dueDays.value) || 7,
         });
-        toast('Demande envoyée', 'success');
+        toast('Demandez envoyée', 'success');
         el.remove();
         reload();
       } catch (error) {
@@ -439,7 +439,7 @@
         if (arAction === 'request-report') openRequest(id);
         if (arAction === 'cancel-request') {
           if (!window.confirm('Retirer cette demande de rapport ?')) return;
-          try { await window.AdminApi.reports.cancelRequest(id); toast('Demande retirée', 'success'); reload(); } catch (error) { toast(error.message, 'error'); }
+          try { await window.AdminApi.reports.cancelRequest(id); toast('Demandez retirée', 'success'); reload(); } catch (error) { toast(error.message, 'error'); }
         }
         if (arAction === 'pdf') {
           try {

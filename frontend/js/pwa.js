@@ -82,7 +82,7 @@
         <strong>📲 Installe l'application</strong>
         <p>${ios
           ? 'Touche <b>Partager</b> <span aria-hidden="true">⎋</span> en bas de Safari, puis <b>« Sur l\'écran d\'accueil »</b>. Le Monde du Travail s\'ouvrira comme une application.'
-          : 'Accès en un geste depuis ton écran d\'accueil, et les pages déjà consultées restent lisibles sans connexion.'}</p>
+          : 'Accès en un geste depuis votre écran d\'accueil, et les pages déjà consultées restent lisibles sans connexion.'}</p>
         <div class="pwa-banner-actions">
           ${ios ? '' : '<button type="button" class="pwa-primary" data-pwa="install">Installer</button>'}
           <button type="button" data-pwa="later">${ios ? "J'ai compris" : 'Plus tard'}</button>

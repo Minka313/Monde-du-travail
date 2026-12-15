@@ -1,5 +1,5 @@
 /**
- * Accueil personnalisé : section « Pour toi » (index.html).
+ * Accueil personnalisé : section « Pour vous » (index.html).
  * Le visiteur choisit sa situation ; les pistes proposées s'adaptent. Le choix est gardé sur l'appareil
  * (localStorage) et, si le visiteur est connecté, enregistré sur son compte (GET/PUT /api/me/profile).
  * Les liens ne mènent qu'à des pages existantes du site.
@@ -18,15 +18,15 @@
   ];
 
   const C = {
-    riasec: { icon: '🧭', title: 'Découvre ton profil', text: 'Le test RIASEC t\'aide à repérer les métiers qui te correspondent : une aide à la réflexion, pas un verdict.', href: 'test-riasec.html', cta: 'Passer le test' },
-    metiers: { icon: '💼', title: 'Explore les métiers', text: 'Des fiches détaillées : études, compétences et débouchés.', href: 'job.html', cta: 'Voir les métiers' },
+    riasec: { icon: '🧭', title: 'Découvrez votre profil', text: 'Le test RIASEC vous aide à repérer les métiers qui vous correspondent : une aide à la réflexion, pas un verdict.', href: 'test-riasec.html', cta: 'Passer le test' },
+    metiers: { icon: '💼', title: 'Explorez les métiers', text: 'Des fiches détaillées : études, compétences et débouchés.', href: 'job.html', cta: 'Voir les métiers' },
     concours: { icon: '🎯', title: 'Concours et bourses', text: 'Les concours et bourses à préparer, avec leur date limite et le lien officiel.', href: 'ressources.html', cta: 'Voir les ressources' },
     programmes: { icon: '🌍', title: 'Bourses et programmes', text: 'Bourses d\'études et programmes ouverts aux étudiants, avec les conditions et les dates.', href: 'ressources.html', cta: 'Voir les ressources' },
     appels: { icon: '📣', title: 'Concours et appels à candidatures', text: 'Les concours et appels ouverts, avec les conditions et le lien officiel pour candidater.', href: 'ressources.html', cta: 'Voir les ressources' },
-    projets: { icon: '💡', title: 'Appels et programmes pour projets', text: 'Les appels à candidatures et programmes à surveiller pour faire avancer ton projet.', href: 'ressources.html', cta: 'Voir les ressources' },
-    formations: { icon: '📚', title: 'Développe tes compétences', text: 'Les formations et ateliers du club, à ton rythme.', href: 'formations.html', cta: 'Voir les formations' },
-    mentors: { icon: '🤝', title: 'Parle à un mentor', text: 'Des professionnels et étudiants avancés qui acceptent d\'accompagner des jeunes.', href: 'mentors.html', cta: 'Découvrir les mentors' },
-    forum: { icon: '💬', title: 'Échange avec la communauté', text: 'Pose tes questions et partage ton expérience sur le forum.', href: 'forum.html', cta: 'Aller au forum' },
+    projets: { icon: '💡', title: 'Appels et programmes pour projets', text: 'Les appels à candidatures et programmes à surveiller pour faire avancer votre projet.', href: 'ressources.html', cta: 'Voir les ressources' },
+    formations: { icon: '📚', title: 'Développe vos compétences', text: 'Les formations et ateliers du club, à votre rythme.', href: 'formations.html', cta: 'Voir les formations' },
+    mentors: { icon: '🤝', title: 'Parlez à un mentor', text: 'Des professionnels et étudiants avancés qui acceptent d\'accompagner des jeunes.', href: 'mentors.html', cta: 'Découvrir les mentors' },
+    forum: { icon: '💬', title: 'Échangez avec la communauté', text: 'Posez vos questions et partagez votre expérience sur le forum.', href: 'forum.html', cta: 'Aller au forum' },
   };
 
   const PATHS = {
@@ -56,8 +56,8 @@
       chips.querySelectorAll('button[data-type]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.type === current)));
       const label = TYPES.find((t) => t.value === current)?.label;
       intro.textContent = label
-        ? `Voici des pistes pour toi (${label.toLowerCase()}). Tu peux changer à tout moment.`
-        : 'Choisis ta situation pour voir des pistes adaptées, ou commence par ces pistes.';
+        ? `Voici des pistes pour vous (${label.toLowerCase()}). Vous pouvez changer à tout moment.`
+        : 'Choisissez votre situation pour voir des pistes adaptées, ou commencez par ces pistes.';
       const keys = PATHS[current] || PATHS.DEFAULT;
       grid.innerHTML = keys.map((k) => {
         const c = C[k];

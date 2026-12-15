@@ -21,13 +21,13 @@ async function safely(label, promise, fallback) {
  * Ils sont privés : seule la personne concernée les voit. Chaque badge non obtenu indique comment l'obtenir.
  */
 const BADGES = [
-  { id: 'member', icon: '🎓', label: 'Membre du club', hint: 'Rejoins le club depuis « Mon espace » pour accéder aux groupes, rencontres et au salon.', url: 'profile.html#accueil', test: (f) => f.adherent },
-  { id: 'first-question', icon: '🌱', label: 'Première question', hint: 'Pose ta première question : la communauté te répond.', url: 'forum-create.html', test: (f) => f.questions >= 1 },
-  { id: 'first-help', icon: '🙌', label: 'Premier coup de main', hint: 'Réponds à la question de quelqu\'un.', url: 'forum.html?status=unanswered', test: (f) => f.helps >= 1 },
-  { id: 'recognized', icon: '✅', label: 'Réponse reconnue', hint: 'Une de tes réponses validée par un mentor ou choisie comme solution.', url: 'forum.html?status=unanswered', public: true, test: (f) => f.recognized >= 1 },
-  { id: 'solidarity', icon: '🤝', label: 'Esprit d\'entraide', hint: 'Réponds à 5 questions pour l\'obtenir.', url: 'forum.html?status=unanswered', public: true, test: (f) => f.helps >= 5, progress: (f) => `${Math.min(f.helps, 5)}/5` },
-  { id: 'group', icon: '👥', label: 'En groupe', hint: 'Rejoins un groupe de mentors de ton domaine.', url: 'groupes.html', test: (f) => f.groups >= 1 },
-  { id: 'mentor', icon: '🧑‍🏫', label: 'Mentor du club', hint: 'Tu veux transmettre ? Deviens mentor du club.', url: 'devenir-mentor.html', test: (f) => f.mentor },
+  { id: 'member', icon: '🎓', label: 'Membre du club', hint: 'Rejoignez le club depuis « Mon espace » pour accéder aux groupes, rencontres et au salon.', url: 'profile.html#accueil', test: (f) => f.adherent },
+  { id: 'first-question', icon: '🌱', label: 'Première question', hint: 'Posez votre première question : la communauté vous répond.', url: 'forum-create.html', test: (f) => f.questions >= 1 },
+  { id: 'first-help', icon: '🙌', label: 'Premier coup de main', hint: 'Répondez à la question de quelqu\'un.', url: 'forum.html?status=unanswered', test: (f) => f.helps >= 1 },
+  { id: 'recognized', icon: '✅', label: 'Réponse reconnue', hint: 'Une de vos réponses validée par un mentor ou choisie comme solution.', url: 'forum.html?status=unanswered', public: true, test: (f) => f.recognized >= 1 },
+  { id: 'solidarity', icon: '🤝', label: 'Esprit d\'entraide', hint: 'Répondez à 5 questions pour l\'obtenir.', url: 'forum.html?status=unanswered', public: true, test: (f) => f.helps >= 5, progress: (f) => `${Math.min(f.helps, 5)}/5` },
+  { id: 'group', icon: '👥', label: 'En groupe', hint: 'Rejoignez un groupe de mentors de votre domaine.', url: 'groupes.html', test: (f) => f.groups >= 1 },
+  { id: 'mentor', icon: '🧑‍🏫', label: 'Mentor du club', hint: 'Vous voulez transmettre ? Deviens mentor du club.', url: 'devenir-mentor.html', test: (f) => f.mentor },
 ];
 
 async function badgeFacts(user, member) {
@@ -120,7 +120,7 @@ class CommunityFeedService {
       recent.push({
         type: unanswered ? 'unanswered' : 'question',
         title: t.title,
-        excerpt: unanswered ? 'Sans réponse pour le moment : tu peux aider.' : (t.isResolved || t.bestReplyId ? 'Résolue ✓' : `${t.replyCount} réponse${t.replyCount > 1 ? 's' : ''}`),
+        excerpt: unanswered ? 'Sans réponse pour le moment : vous pouvez aider.' : (t.isResolved || t.bestReplyId ? 'Résolue ✓' : `${t.replyCount} réponse${t.replyCount > 1 ? 's' : ''}`),
         category: t.category,
         at: t.lastActivityAt || t.createdAt,
         url: `forum-topic.html?id=${encodeURIComponent(t.id)}`,
@@ -163,7 +163,7 @@ class CommunityFeedService {
         return {
           title: t.title,
           replyCount: t.replyCount,
-          // Des réponses sont arrivées mais la question n'est pas encore marquée comme résolue : à toi de choisir la meilleure
+          // Des réponses sont arrivées mais la question n'est pas encore marquée comme résolue : à vous de choisir la meilleure
           status: solved ? 'solved' : (t.replyCount > 0 ? 'to-close' : 'waiting'),
           at: t.lastActivityAt,
           url: `forum-topic.html?id=${encodeURIComponent(t.id)}`,

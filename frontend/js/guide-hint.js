@@ -107,7 +107,7 @@
     box.className = 'guide-welcome';
     box.setAttribute('role', 'note');
     box.innerHTML = `
-      <p>👋 <strong>Première visite ?</strong> Le guide t'explique en quelques minutes comment t'orienter, trouver un concours, suivre une formation ou poser une question au forum.</p>
+      <p>👋 <strong>Première visite ?</strong> Le guide vous explique en quelques minutes comment vous orienter, trouver un concours, suivre une formation ou poser une question au forum.</p>
       <a class="guide-welcome-go" href="${guideUrl}">📘 Lire le guide</a>
       <button type="button" aria-label="Fermer ce message" title="Fermer">&times;</button>`;
     box.querySelector('a').addEventListener('click', markSeen);
@@ -144,7 +144,7 @@
     box.className = 'guide-welcome account-nudge';
     box.setAttribute('role', 'note');
     box.innerHTML = `
-      <p>👋 <strong>Content de te revoir !</strong> Avec un compte gratuit, tu retrouves tes favoris et ton profil RIASEC sur tous tes appareils, et tu peux poser tes questions au forum.</p>
+      <p>👋 <strong>Content de vous revoir !</strong> Avec un compte gratuit, vous retrouvez vos favoris et votre profil RIASEC sur tous vos appareils, et vous pouvez poser vos questions au forum.</p>
       <a class="guide-welcome-go" href="login.html?redirect=${back}#register">Créer mon compte gratuit</a>
       <button type="button" aria-label="Plus tard" title="Plus tard">&times;</button>`;
     box.querySelector('a').addEventListener('click', () => {

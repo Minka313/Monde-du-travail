@@ -349,15 +349,15 @@ describe('Rapports du bureau', () => {
     });
 
     it('permet à la Présidence de demander un rapport à un adjoint, avec une échéance et une alerte', async () => {
-      const body = { positionId: positions.adj.id, periodKey: currentMonth, message: 'Peux-tu faire le point sur la caisse ?', dueDays: 5 };
+      const body = { positionId: positions.adj.id, periodKey: currentMonth, message: 'Pouvez-vous faire le point sur la caisse ?', dueDays: 5 };
       expect((await api('post', '/requests', 'tresorier').send(body)).status).toBe(403);
       expect((await api('post', '/requests', 'president').send({ ...body, periodKey: '2026-13' })).status).toBe(400);
       const res = await api('post', '/requests', 'president').send(body);
       expect(res.status).toBe(201);
       const adj = (await api('get', '/context', 'adjoint')).body.data.positions[0];
       expect(adj.deadlines.requested).toBe(true);
-      expect(adj.deadlines.periods[0]).toMatchObject({ key: currentMonth, status: 'DUE', message: 'Peux-tu faire le point sur la caisse ?' });
-      const alert = await prisma.notification.findFirst({ where: { userId: adjoint.id, title: { contains: 'te demande un rapport' } } });
+      expect(adj.deadlines.periods[0]).toMatchObject({ key: currentMonth, status: 'DUE', message: 'Pouvez-vous faire le point sur la caisse ?' });
+      const alert = await prisma.notification.findFirst({ where: { userId: adjoint.id, title: { contains: 'vous demande un rapport' } } });
       expect(alert).toBeTruthy();
       expect((await adjRow()).requests).toHaveLength(1);
     });

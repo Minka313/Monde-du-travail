@@ -16,8 +16,8 @@
       icon: '🛠️',
       color: '#0284c7', // Bleu saphir
       gradient: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
-      summary: 'Tu aimes le concret, le terrain, les technologies appliquées, la matière et les défis physiques ou techniques.',
-      description: 'Tu apprends en faisant. Tu apprécies manipuler des équipements, bâtir des structures solides, résoudre des problèmes mécaniques ou travailler au grand air. Tu as l\'esprit pratique, un sens aigu du réel et une grande endurance.',
+      summary: 'Vous aimez le concret, le terrain, les technologies appliquées, la matière et les défis physiques ou techniques.',
+      description: 'Vous apprenez en faisant. Vous appréciez manipuler des équipements, bâtir des structures solides, résoudre des problèmes mécaniques ou travailler au grand air. Vous avez l\'esprit pratique, un sens aigu du réel et une grande endurance.',
       keyStrengths: ['Sens pratique & habileté technique', 'Endurance & pragmatisme', 'Orientation résultat concret', 'Maîtrise des outils et machines'],
       senegalFocus: 'Ce profil est au cœur des grands chantiers du Sénégal : modernisation agricole (AgriTech), exploitation des hydrocarbures (GTA, Sangomar), construction d\'infrastructures durables et industrie mécanique.',
       seriesBac: ['S1 / S2 / S3', 'T1 / T2 (Technique & Génie)', 'Formations Professionnelles (BT, BTS BTP, Électrotechnique, Mécanique)'],
@@ -32,8 +32,8 @@
       icon: '🔬',
       color: '#4f46e5', // Indigo profond
       gradient: 'linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)',
-      summary: 'Tu es guidé par la curiosité intellectuelle, l\'analyse scientifique, la résolution d\'énigmes complexes et l\'innovation par la donnée.',
-      description: 'Tu aimes comprendre le fonctionnement intime du monde, des algorithmes ou du corps humain. Avant d\'agir, tu observes, modélises et vérifies avec rigueur. Tu es attiré par la science, la data, l\'IA et la recherche de pointe.',
+      summary: 'Vous êtes guidé par la curiosité intellectuelle, l\'analyse scientifique, la résolution d\'énigmes complexes et l\'innovation par la donnée.',
+      description: 'Vous aimez comprendre le fonctionnement intime du monde, des algorithmes ou du corps humain. Avant d\'agir, vous observez, modélises et vérifies avec rigueur. Vous êtes attiré par la science, la data, l\'IA et la recherche de pointe.',
       keyStrengths: ['Esprit critique & curiosité insatiable', 'Capacité d\'abstraction & modélisation', 'Rigueur méthodologique', 'Résolution de problèmes complexes'],
       senegalFocus: 'Le Sénégal mise massivement sur ce profil pour son hub numérique dakarois, la recherche médicale de pointe (Institut Pasteur, UCAD) et l\'essor de l\'intelligence artificielle en Afrique de l\'Ouest.',
       seriesBac: ['S1 (Maths & Sciences Physiques)', 'S2 (Sciences Expérimentales)', 'S3 (Sciences & Technologies)'],
@@ -48,8 +48,8 @@
       icon: '🎨',
       color: '#9333ea', // Pourpre vibrant
       gradient: 'linear-gradient(135deg, #9333ea 0%, #7e22ce 100%)',
-      summary: 'Tu as besoin d\'exprimer tes idées, d\'innover visuellement, de raconter des histoires captivantes et d\'émouvoir.',
-      description: 'L\'originalité et la liberté de ton sont tes moteurs essentiels. Tu as l\'œil pour le design, le sens des mots ou l\'instinct esthétique. Tu bouscules les conventions pour inventer de nouvelles manières de communiquer et d\'inspirer.',
+      summary: 'Vous avez besoin d\'exprimer vos idées, d\'innover visuellement, de raconter des histoires captivantes et d\'émouvoir.',
+      description: 'L\'originalité et la liberté de ton sont vos moteurs essentiels. Vous avez l\'œil pour le design, le sens des mots ou l\'instinct esthétique. Vous bousculez les conventions pour inventer de nouvelles manières de communiquer et d\'inspirer.',
       keyStrengths: ['Imagination débordante & intuition', 'Sens de l\'esthétique et du design', 'Aisance rédactionnelle & storytelling', 'Pensée latérale (hors du cadre)'],
       senegalFocus: 'Secteur en plein essor à Dakar : industries culturelles et créatives, publicité digitale, production audiovisuelle panafricaine, design UI/UX et création de contenu d\'influence.',
       seriesBac: ['L1a / L1b / L2 (Littérature & Arts)', 'LA (Langues Anciennes & Vivantes)', 'S2 avec fibre créative'],
@@ -64,8 +64,8 @@
       icon: '🤝',
       color: '#059669', // Émeraude bienveillante
       gradient: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
-      summary: 'Tu trouves ton épanouissement dans l\'aide aux autres, la transmission de savoirs, le soin et le développement harmonieux de la communauté.',
-      description: 'Tu es doté d\'une empathie naturelle et d\'un sens profond de l\'écoute. Tu aimes former, guider, conseiller, soigner ou défendre les droits d\'autrui. Pour toi, la réussite professionnelle passe avant tout par l\'impact humain.',
+      summary: 'Vous trouvez votre épanouissement dans l\'aide aux autres, la transmission de savoirs, le soin et le développement harmonieux de la communauté.',
+      description: 'Vous êtes doté d\'une empathie naturelle et d\'un sens profond de l\'écoute. Vous aimez former, guider, conseiller, soigner ou défendre les droits d\'autrui. Pour vous, la réussite professionnelle passe avant tout par l\'impact humain.',
       keyStrengths: ['Intelligence émotionnelle & empathie', 'Pédagogie & clarté de transmission', 'Sens de la justice et de l\'éthique', 'Médiation & résolution de conflits'],
       senegalFocus: 'Secteur vital : renforcement du système éducatif national, santé communautaire, action sociale, hospitalité hôtelière et accompagnement des jeunes talents.',
       seriesBac: ['L2 (Lettres & Sciences Humaines)', 'S2 (pour Santé/Paramédical)', 'L1 / STEG'],
@@ -80,8 +80,8 @@
       icon: '💼',
       color: '#d97706', // Ambre doré
       gradient: 'linear-gradient(135deg, #d97706 0%, #b45309 100%)',
-      summary: 'Tu as l\'âme d\'un meneur : tu aimes convaincre, lancer des projets audacieux, fédérer des équipes et conquérir de nouveaux marchés.',
-      description: 'Tu aimes l\'action, la négociation et les responsabilités. Tu n\'as pas peur de prendre des risques calculés pour transformer une opportunité en réussite concrète. Tu sais motiver, négocier et voir grand pour toi et pour les autres.',
+      summary: 'Vous avez l\'âme d\'un meneur : vous aimez convaincre, lancer des projets audacieux, fédérer des équipes et conquérir de nouveaux marchés.',
+      description: 'Vous aimez l\'action, la négociation et les responsabilités. Vous n\'avez pas peur de prendre des risques calculés pour transformer une opportunité en réussite concrète. Vous savez motiver, négocier et voir grand pour vous et pour les autres.',
       keyStrengths: ['Charisme & leadership d\'entraînement', 'Aisance relationnelle & force de persuasion', 'Vision stratégique & goût du challenge', 'Prise d\'initiative & résilience commerciale'],
       senegalFocus: 'Moteur de l\'écosystème : startups technologiques, commerce international, banques & microfinance, gestion de projets d\'envergure et développement de PME sénégalaises.',
       seriesBac: ['STEG (Sciences et Technologies de l\'Économie et de la Gestion)', 'S2 / S1', 'L2'],
@@ -96,8 +96,8 @@
       icon: '📊',
       color: '#475569', // Ardoise acier
       gradient: 'linear-gradient(135deg, #475569 0%, #334155 100%)',
-      summary: 'Tu excelles dans l\'organisation, la précision chiffrée, la méthode rigoureuse, la gestion administrative et le respect des règles.',
-      description: 'Tu es le garant de la fiabilité. Grâce à toi, rien n\'est laissé au hasard : comptes exacts, conformité légale, processus logistiques sans faille et bases de données parfaitement structurées. On peut compter sur ton sérieux et ta loyauté.',
+      summary: 'Vous excellez dans l\'organisation, la précision chiffrée, la méthode rigoureuse, la gestion administrative et le respect des règles.',
+      description: 'Vous êtes le garant de la fiabilité. Grâce à vous, rien n\'est laissé au hasard : comptes exacts, conformité légale, processus logistiques sans faille et bases de données parfaitement structurées. On peut compter sur votre sérieux et votre loyauté.',
       keyStrengths: ['Précision chirurgicale & souci du détail', 'Fiabilité exemplaire & discrétion', 'Maîtrise des chiffres et réglementations', 'Sens aigu de la méthode et de la planification'],
       senegalFocus: 'Essentiel dans toutes les grandes entreprises, administrations fiscales (DGID, Douanes), cabinets d\'expertise comptable, banques de l\'UEMOA et plateformes logistiques du Port de Dakar.',
       seriesBac: ['STEG (Comptabilité, Gestion, Bureautique)', 'S1 / S2', 'L2 (pour Carrières Juridiques & Administratives)'],
@@ -112,7 +112,7 @@
     {
       id: 1,
       category: 'Travail d\'équipe & Rôle naturel',
-      question: 'Lors d\'un projet collectif ou d\'un travail de groupe, quel rôle prends-tu tout naturellement ?',
+      question: 'Lors d\'un projet collectif ou d\'un travail de groupe, quel rôle prenez-vous tout naturellement ?',
       options: [
         {
           id: '1A',
@@ -143,7 +143,7 @@
     {
       id: 2,
       category: 'Résolution de problèmes',
-      question: 'Quand tu es confronté à une panne ou à un problème difficile, quel est ton premier réflexe ?',
+      question: 'Quand vous êtes confronté à une panne ou à un problème difficile, quel est votre premier réflexe ?',
       options: [
         {
           id: '2A',
@@ -174,7 +174,7 @@
     {
       id: 3,
       category: 'Environnement de travail idéal',
-      question: 'Dans quel décor et rythme de travail te vois-tu le plus heureux et épanoui ?',
+      question: 'Dans quel décor et rythme de travail vous voyez-vous le plus heureux et épanoui ?',
       options: [
         {
           id: '3A',
@@ -205,7 +205,7 @@
     {
       id: 4,
       category: 'Passions & Énergie personnelle',
-      question: 'Durant tes week-ends ou ton temps libre, quelle activité te redonne le plus d\'énergie ?',
+      question: 'Durant vos week-ends ou votre temps libre, quelle activité vous redonne le plus d\'énergie ?',
       options: [
         {
           id: '4A',
@@ -236,7 +236,7 @@
     {
       id: 5,
       category: 'Vision entrepreneuriale & Impact',
-      question: 'Si tu avais les fonds pour créer un projet d\'envergure au Sénégal demain, tu choisirais :',
+      question: 'Si vous aviez les fonds pour créer un projet d\'envergure au Sénégal demain, vous choisiriez :',
       options: [
         {
           id: '5A',
@@ -267,7 +267,7 @@
     {
       id: 6,
       category: 'Matières & Disciplines préférées',
-      question: 'Parmi ces matières scolaires ou universitaires, laquelle a toujours capté ton intérêt profond ?',
+      question: 'Parmi ces matières scolaires ou universitaires, laquelle a toujours capté votre intérêt profond ?',
       options: [
         {
           id: '6A',
@@ -298,7 +298,7 @@
     {
       id: 7,
       category: 'Outils de prédilection',
-      question: 'Parmi cette sélection d\'outils, quel est celui que tu rêverais de manier avec une maîtrise absolue ?',
+      question: 'Parmi cette sélection d\'outils, quel est celui que vous rêveriez de manier avec une maîtrise absolue ?',
       options: [
         {
           id: '7A',
@@ -329,7 +329,7 @@
     {
       id: 8,
       category: 'Défis sociétaux & Ambition',
-      question: 'Face aux grands défis du Sénégal et du continent africain d\'ici 2050, où veux-tu faire la différence ?',
+      question: 'Face aux grands défis du Sénégal et du continent africain d\'ici 2050, où voulez-vous faire la différence ?',
       options: [
         {
           id: '8A',

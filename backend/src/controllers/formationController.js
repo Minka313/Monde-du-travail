@@ -281,7 +281,7 @@ class FormationController {
 
       res.status(201).json({
         success: true,
-        message: 'Ton inscription a été validée avec succès ! Un email de confirmation vient de t\'être envoyé.',
+        message: 'Votre inscription a été validée avec succès ! Un email de confirmation vient de vous être envoyé.',
         data: result.registration,
       });
     } catch (error) {
@@ -315,7 +315,7 @@ class FormationController {
   static async subscribeAlert(req, res, next) {
     try {
       const data = await FormationAlertService.subscribe(req.body.email);
-      res.json({ success: true, message: data.status === 'ALREADY' ? 'Tu es déjà inscrit(e) à cette alerte.' : 'Vérifie ta boîte mail : un lien te permet de confirmer ton alerte.', data });
+      res.json({ success: true, message: data.status === 'ALREADY' ? 'Vous êtes déjà inscrit(e) à cette alerte.' : 'Vérifiez votre boîte mail : un lien vous permet de confirmer votre alerte.', data });
     } catch (error) {
       next(error);
     }
@@ -323,7 +323,7 @@ class FormationController {
 
   static async confirmAlert(req, res, next) {
     try {
-      res.json({ success: true, message: 'Alerte confirmée : tu seras prévenu(e) par e-mail à la prochaine session.', data: await FormationAlertService.confirm(req.body.token) });
+      res.json({ success: true, message: 'Alerte confirmée : vous serez prévenu(e) par e-mail à la prochaine session.', data: await FormationAlertService.confirm(req.body.token) });
     } catch (error) {
       next(error);
     }
@@ -331,7 +331,7 @@ class FormationController {
 
   static async unsubscribeAlert(req, res, next) {
     try {
-      res.json({ success: true, message: "C'est noté : tu ne recevras plus d'alerte.", data: await FormationAlertService.unsubscribe(req.body.token) });
+      res.json({ success: true, message: "C'est noté : vous ne recevrez plus d'alerte.", data: await FormationAlertService.unsubscribe(req.body.token) });
     } catch (error) {
       next(error);
     }

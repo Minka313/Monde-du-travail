@@ -702,7 +702,7 @@
         <h2 style="margin:0 0 0.35rem;">Bonjour ${escapeHtml(user.firstName || '')} 👋</h2>
         <p style="margin:0 0 0.6rem;color:var(--color-muted);line-height:1.55;">${groups.length
           ? 'Voici les espaces que votre rôle vous ouvre. Vous ne voyez que ce qui vous concerne : le reste reste réservé à la Présidence.'
-          : 'Aucun espace de travail ne t\'a encore été attribué. La Présidence peut t\'en ouvrir un depuis « Administrateurs ».'}</p>
+          : 'Aucun espace de travail ne vous a encore été attribué. La Présidence peut vous en ouvrir un depuis « Administrateurs ».'}</p>
         <div class="home-roles">${roles.map((r) => `<span class="home-role">${escapeHtml(roleLabel(r))}</span>`).join('')}</div>
       </div>
       ${groups.map((group) => `
@@ -2243,7 +2243,7 @@
             <textarea name="advantages" rows="2" placeholder="Opportunités, perspectives, impact...">${escapeHtml(item?.advantages || '')}</textarea>
           </label>
           <label>Inconvénients & Contraintes terrain
-            <textarea name="disadvantages" rows="2" placeholder="Veille continue, stress, astreintes...">${escapeHtml(item?.disadvantages || '')}</textarea>
+            <textarea name="disadvantages" rows="2" placeholder="Veillez continue, stress, astreintes...">${escapeHtml(item?.disadvantages || '')}</textarea>
           </label>
         </div>
 
@@ -3741,7 +3741,7 @@
           <span class="badge badge-primary">${response.pagination?.total ?? items.length} sujets</span>
         </div>
         <div style="display:flex;gap:1rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap;">
-          <label>Filtre état&nbsp;
+          <label>Filtrez état&nbsp;
             <select id="forum-status-filter">${statusOptions}</select>
           </label>
           <div style="margin-left:auto;display:flex;gap:0.5rem;">
@@ -4027,7 +4027,7 @@
                 }
               </div>
               <div class="dossier-motivation-meta">
-                <span>Demande soumise le <strong>${new Date(latestMembership.createdAt).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</strong></span>
+                <span>Demandez soumise le <strong>${new Date(latestMembership.createdAt).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</strong></span>
                 ${latestMembership.reviewedAt ? `<span>Traitée le <strong>${new Date(latestMembership.reviewedAt).toLocaleDateString('fr-FR')}</strong></span>` : ''}
               </div>
 
@@ -4455,7 +4455,7 @@
         const comment = overlay.querySelector('#approval-decision-comment').value || 'Approuvé';
         try {
           await window.AdminApi.approvals.approve(w.id, comment);
-          showToast('Demande approuvée avec succès', 'success');
+          showToast('Demandez approuvée avec succès', 'success');
           close();
           loadPage('approvals');
         } catch (err) {
@@ -4471,7 +4471,7 @@
         }
         try {
           await window.AdminApi.approvals.reject(w.id, comment);
-          showToast('Demande refusée', 'warning');
+          showToast('Demandez refusée', 'warning');
           close();
           loadPage('approvals');
         } catch (err) {
@@ -7837,7 +7837,7 @@
           const id = btn.getAttribute('data-approve-workflow');
           try {
             await window.AdminApi.approvals.approve(id, 'Approuvé depuis la boîte d\'approbations');
-            showToast('Demande approuvée avec succès', 'success');
+            showToast('Demandez approuvée avec succès', 'success');
             loadPage('approvals');
           } catch (error) {
             showToast(error.message, 'error');

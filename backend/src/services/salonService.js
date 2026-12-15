@@ -26,7 +26,7 @@ const DEFAULT_CHANNELS = [
   { slug: 'general', name: 'Général', icon: '💬', description: 'Le salon de tout le club : échanges libres et entraide du quotidien.', position: 1 },
   { slug: 'annonces', name: 'Annonces', icon: '📣', description: 'Informations officielles du bureau : réunions, décisions, rendez-vous.', staffOnlyPost: true, position: 2 },
   { slug: 'projets', name: 'Projets', icon: '🌱', description: 'Agrinova et les autres projets du club : avancement, idées, coups de main.', position: 3 },
-  { slug: 'orientation', name: 'Orientation et concours', icon: '🎓', description: 'Concours, bourses, filières : partage ce que tu as appris, demande conseil.', position: 4 },
+  { slug: 'orientation', name: 'Orientation et concours', icon: '🎓', description: 'Concours, bourses, filières : partagez ce que vous avez appris, demandez conseil.', position: 4 },
 ];
 
 const slugify = (value) => String(value).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
@@ -217,16 +217,16 @@ class SalonService {
     if (channel.staffOnlyPost && !isStaffViewer) throw new ForbiddenError('Seul le bureau écrit dans ce salon');
     const text = cleanBody(body);
     const files = validAttachments(attachments);
-    if (!text && !files.length) throw new BadRequestError('Écris un message');
+    if (!text && !files.length) throw new BadRequestError('Écrivez un message');
     if (text.length > MAX_BODY) throw new BadRequestError(`Message trop long (${MAX_BODY} caractères maximum)`);
 
     const recent = await prisma.chatMessage.count({ where: { authorId: user.id, createdAt: { gt: new Date(Date.now() - FLOOD_WINDOW_MS) } } });
-    if (recent >= FLOOD_MAX) throw Object.assign(new BadRequestError('Doucement : attends quelques secondes avant d\'écrire à nouveau'), { statusCode: 429 });
+    if (recent >= FLOOD_MAX) throw Object.assign(new BadRequestError('Doucement : attendez quelques secondes avant d\'écrire à nouveau'), { statusCode: 429 });
 
     let replyTo = null;
     if (replyToId) {
       replyTo = await prisma.chatMessage.findUnique({ where: { id: replyToId }, select: { id: true, channelId: true, authorId: true } });
-      if (!replyTo || replyTo.channelId !== channelId) throw new BadRequestError('Le message auquel tu réponds est introuvable');
+      if (!replyTo || replyTo.channelId !== channelId) throw new BadRequestError('Le message auquel vous répondez est introuvable');
     }
     const mentions = await validMentions(channel, user, mentionIds);
     const created = await prisma.chatMessage.create({
@@ -246,8 +246,8 @@ class SalonService {
       const excerpt = (message.body || 'a envoyé un fichier').slice(0, 100);
       const url = `salon.html?salon=${encodeURIComponent(channel.slug)}`;
       const targets = new Map();
-      if (replyAuthorId && replyAuthorId !== user.id) targets.set(replyAuthorId, `${author} a répondu à ton message`);
-      mentions.forEach((id) => targets.set(id, `${author} t'a mentionné`));
+      if (replyAuthorId && replyAuthorId !== user.id) targets.set(replyAuthorId, `${author} a répondu à votre message`);
+      mentions.forEach((id) => targets.set(id, `${author} vous a mentionné`));
       const jobs = [...targets.entries()].map(([userId, title]) => notificationService.createNotification({
         userId, type: 'SYSTEM', title: `💬 ${title}`, message: `${channel.isPrivate ? 'Groupe' : 'Salon'} « ${channel.name} » : ${excerpt}`, url,
         dedupeKey: `salon:${message.id}:${userId}`,
@@ -292,7 +292,7 @@ class SalonService {
     const message = await prisma.chatMessage.findUnique({ where: { id: messageId } });
     if (!message || message.deletedAt) throw new NotFoundError('Message introuvable');
     await getChannel(message.channelId, user);
-    if (message.authorId !== user.id) throw new ForbiddenError('Tu ne peux modifier que tes messages');
+    if (message.authorId !== user.id) throw new ForbiddenError('Vous ne pouvez modifier que vos messages');
     const text = cleanBody(body);
     const hasFiles = Array.isArray(message.attachments) && message.attachments.length > 0;
     if (!text && !hasFiles) throw new BadRequestError('Le message est vide');
@@ -308,7 +308,7 @@ class SalonService {
     if (!message || message.deletedAt) throw new NotFoundError('Message introuvable');
     await getChannel(message.channelId, user);
     const own = message.authorId === user.id;
-    if (!own && !(await staffIds([user.id])).has(user.id)) throw new ForbiddenError('Tu ne peux supprimer que tes messages');
+    if (!own && !(await staffIds([user.id])).has(user.id)) throw new ForbiddenError('Vous ne pouvez supprimer que vos messages');
     // Le texte est effacé : un message retiré n'est plus lisible, même par le bureau
     await prisma.chatMessage.update({ where: { id: messageId }, data: { deletedAt: new Date(), body: '', mentions: [], attachments: null } });
     if (!own) {
@@ -389,12 +389,12 @@ class SalonService {
   static async createChannel(user, { name, description, icon, staffOnlyPost, isPrivate, memberIds }) {
     SalonService.requirePresident(user);
     const title = String(name || '').trim();
-    if (title.length < 2) throw new BadRequestError('Donne un nom au salon');
+    if (title.length < 2) throw new BadRequestError('Donnez un nom au salon');
     let slug = slugify(title) || 'salon';
     if (await prisma.chatChannel.findUnique({ where: { slug } })) slug = `${slug}-${Date.now().toString(36).slice(-4)}`;
     const position = (await prisma.chatChannel.count()) + 1;
     const members = isPrivate ? await SalonService.validMemberIds(memberIds) : [];
-    if (isPrivate && !members.length) throw new BadRequestError('Choisis au moins une personne pour le groupe privé');
+    if (isPrivate && !members.length) throw new BadRequestError('Choisissez au moins une personne pour le groupe privé');
     return prisma.chatChannel.create({
       data: {
         slug, name: title.slice(0, 60), description: description ? String(description).slice(0, 200) : null,
@@ -413,7 +413,7 @@ class SalonService {
     if (patch.icon !== undefined) data.icon = String(patch.icon).slice(0, 8) || '💬';
     if (patch.staffOnlyPost !== undefined) data.staffOnlyPost = Boolean(patch.staffOnlyPost);
     if (patch.isArchived !== undefined) data.isArchived = Boolean(patch.isArchived);
-    if (data.name !== undefined && data.name.length < 2) throw new BadRequestError('Donne un nom au salon');
+    if (data.name !== undefined && data.name.length < 2) throw new BadRequestError('Donnez un nom au salon');
     return prisma.chatChannel.update({ where: { id }, data });
   }
 
