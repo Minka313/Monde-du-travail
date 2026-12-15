@@ -3741,7 +3741,7 @@
           <span class="badge badge-primary">${response.pagination?.total ?? items.length} sujets</span>
         </div>
         <div style="display:flex;gap:1rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap;">
-          <label>Filtrez état&nbsp;
+          <label>Filtre état&nbsp;
             <select id="forum-status-filter">${statusOptions}</select>
           </label>
           <div style="margin-left:auto;display:flex;gap:0.5rem;">
@@ -4455,7 +4455,7 @@
         const comment = overlay.querySelector('#approval-decision-comment').value || 'Approuvé';
         try {
           await window.AdminApi.approvals.approve(w.id, comment);
-          showToast('Demandez approuvée avec succès', 'success');
+          showToast('Demande approuvée avec succès', 'success');
           close();
           loadPage('approvals');
         } catch (err) {
@@ -7837,7 +7837,7 @@
           const id = btn.getAttribute('data-approve-workflow');
           try {
             await window.AdminApi.approvals.approve(id, 'Approuvé depuis la boîte d\'approbations');
-            showToast('Demandez approuvée avec succès', 'success');
+            showToast('Demande approuvée avec succès', 'success');
             loadPage('approvals');
           } catch (error) {
             showToast(error.message, 'error');

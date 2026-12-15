@@ -257,7 +257,7 @@
   async function initQuotes() {
     const stage = $('asQuoteStage');
     if (!stage) return;
-    // Les citations se modifient dans l'admin (Vitrine & Éditorial › Citations). Listez vide : la bande est masquée.
+    // Les citations se modifient dans l'admin (Vitrine & Éditorial › Citations). Liste vide : la bande est masquée.
     const admin = (await getSettings())['about.quotes'];
     if (Array.isArray(admin)) {
       const valid = admin.filter((q) => q && q.text && q.author);

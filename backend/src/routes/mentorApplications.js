@@ -13,7 +13,7 @@ const applyLimiter = rateLimit({
   max: 5,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { success: false, message: 'Trop de candidatures envoyées. Réessaie dans une heure.' },
+  message: { success: false, message: 'Trop de candidatures envoyées. Réessayez dans une heure.' },
 });
 
 const schema = z.object({
@@ -34,7 +34,7 @@ const schema = z.object({
 });
 
 // Page personnelle d'un professionnel invité : le lien porte un jeton secret
-const lookupLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 60, standardHeaders: true, legacyHeaders: false, message: { success: false, message: 'Trop de tentatives. Réessaie plus tard.' } });
+const lookupLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 60, standardHeaders: true, legacyHeaders: false, message: { success: false, message: 'Trop de tentatives. Réessayez plus tard.' } });
 router.get('/invitation/:token', lookupLimiter, async (req, res, next) => {
   try {
     res.set('Cache-Control', 'no-store');

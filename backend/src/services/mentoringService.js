@@ -715,7 +715,7 @@ class MentoringService {
     if (!concern) throw new NotFoundError('Signalement introuvable');
     if (concern.status !== 'OPEN') throw new BadRequestError('Ce signalement est déjà traité');
     const note = String(resolution || '').trim();
-    if (note.length < 5) throw new BadRequestError('Note ce qui a été fait');
+    if (note.length < 5) throw new BadRequestError('Notez ce qui a été fait');
     const updated = await prisma.mentorshipConcern.update({ where: { id }, data: { status: 'RESOLVED', resolution: note, resolvedAt: new Date() } });
     await AuditService.log({ userId: user.id, action: 'mentoring.concern.resolve', module: 'mentoring', resource: 'MentorshipConcern', resourceId: id, ...meta });
     await notify([concern.authorId], {

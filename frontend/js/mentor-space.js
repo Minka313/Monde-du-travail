@@ -540,7 +540,7 @@
           <div class="ms-actions"><button type="button" class="ms-btn ms-btn-primary" data-file-save>Enregistrer la note</button><button type="button" class="ms-btn ms-btn-ghost" data-file-write>💬 Lui écrire</button><button type="button" class="ms-btn ms-btn-ghost" data-file-print>🖨️ Imprimer la fiche</button></div>
         </div>`, { wide: true, label: `Fiche de ${f.fullName}` });
       overlay.querySelector('[data-file-save]').addEventListener('click', async (e) => {
-        const res = await run(e.currentTarget, () => api(`/mentors/${encodeURIComponent(id)}/note`, json('PUT', { content: overlay.querySelector('.ms-file-note').value })), 'Notez enregistrée');
+        const res = await run(e.currentTarget, () => api(`/mentors/${encodeURIComponent(id)}/note`, json('PUT', { content: overlay.querySelector('.ms-file-note').value })), 'Note enregistrée');
         if (res) f.note = res.data.note;
       });
       overlay.querySelector('[data-file-print]').addEventListener('click', () => {

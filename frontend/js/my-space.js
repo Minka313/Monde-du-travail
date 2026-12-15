@@ -42,23 +42,23 @@
   // Pistes proposées selon la situation (liens vers des pages qui existent)
   const SUGGEST = {
     LYCEEN: [
-      ['🧭', 'Choisissez votre filière', 'Compare les métiers et les parcours pour savoir quoi viser après le bac.', 'job.html'],
+      ['🧭', 'Choisissez votre filière', 'Comparez les métiers et les parcours pour savoir quoi viser après le bac.', 'job.html'],
       ['🎯', 'Concours et bourses', 'Les concours à préparer, avec dates limites et liens officiels.', 'ressources.html'],
       ['🤝', 'Parlez à un mentor', 'Un regard extérieur pour avancer plus sûr(e) de vous.', 'mentors.html'],
     ],
     ETUDIANT: [
       ['🌍', 'Bourses et programmes', 'Bourses d\'études et programmes ouverts aux étudiants.', 'ressources.html'],
-      ['📚', 'Développe vos compétences', 'Les formations et ateliers du club, à votre rythme.', 'formations.html'],
+      ['📚', 'Développez vos compétences', 'Les formations et ateliers du club, à votre rythme.', 'formations.html'],
       ['🤝', 'Trouvez un mentor', 'Des aînés qui ont déjà fait le chemin.', 'mentors.html'],
     ],
     DIPLOME: [
       ['📣', 'Appels à candidatures', 'Concours et programmes ouverts, avec les conditions.', 'ressources.html'],
-      ['📚', 'Monte en compétences', 'Formations utiles pour entrer sur le marché du travail.', 'formations.html'],
+      ['📚', 'Montez en compétences', 'Formations utiles pour entrer sur le marché du travail.', 'formations.html'],
       ['💼', 'Explorez les métiers', 'Fiches détaillées : compétences et débouchés.', 'job.html'],
     ],
     EMPLOI: [
       ['📣', 'Opportunités à saisir', 'Concours, programmes et appels à candidatures.', 'ressources.html'],
-      ['📚', 'Développe vos compétences', 'Formations et ateliers pour vous démarquer.', 'formations.html'],
+      ['📚', 'Développez vos compétences', 'Formations et ateliers pour vous démarquer.', 'formations.html'],
       ['💬', 'Échangez avec la communauté', 'Partagez votre expérience et posez vos questions.', 'forum.html'],
     ],
     ENTREPRENEUR: [
@@ -167,7 +167,7 @@
     const steps = computeSteps();
     const done = steps.filter((s) => s.done).length;
     let text;
-    if (done === steps.length) text = 'Vous avez parcouru toutes les étapes. Continue d\'explorer, de poser des questions et de saisir les opportunités.';
+    if (done === steps.length) text = 'Vous avez parcouru toutes les étapes. Continuez d\'explorer, de poser des questions et de saisir les opportunités.';
     else if (done === 0) text = 'Bienvenue dans votre espace. Il vous guide pas à pas : on vous indique toujours la prochaine étape, vous avancez à votre rythme.';
     else text = `Vous avez déjà fait ${done} étape${done > 1 ? 's' : ''} sur ${steps.length}. Voici la suite.`;
     $('msHelloText').textContent = text;
@@ -194,7 +194,7 @@
     const next = steps.find((s) => !s.done);
     const box = $('msNext');
     if (!next) {
-      box.innerHTML = `<div class="ms-next"><div class="ms-next-icon" aria-hidden="true">🌟</div><div><div class="ms-next-label">Bravo</div><h3>Vous avez fait le tour des étapes</h3><p>Continue sur votre lancée : posez une question à la communauté, partagez votre expérience ou aide un autre jeune.</p></div><a class="ms-btn ms-btn-gold" href="forum.html">Aller au forum</a></div>`;
+      box.innerHTML = `<div class="ms-next"><div class="ms-next-icon" aria-hidden="true">🌟</div><div><div class="ms-next-label">Bravo</div><h3>Vous avez fait le tour des étapes</h3><p>Continuez sur votre lancée : posez une question à la communauté, partagez votre expérience ou aidez un autre jeune.</p></div><a class="ms-btn ms-btn-gold" href="forum.html">Aller au forum</a></div>`;
       return;
     }
     const COPY = {
@@ -202,7 +202,7 @@
       riasec: ['🧭', 'Découvrez votre profil d\'intérêts', 'Le test RIASEC prend 5 à 10 minutes. Vous obtenez votre code de Holland et des métiers classés pour vous.'],
       metiers: ['💼', state.riasec ? 'Explorez les métiers qui vous correspondent' : 'Explorez les métiers', state.riasec ? 'Votre profil est prêt : voyez les métiers classés par affinité et gardez ceux qui vous inspirent en favori.' : 'Parcourez les 21 familles professionnelles et gardez en favori les métiers qui vous inspirent.'],
       ressource: ['🎯', 'Repérez une opportunité à saisir', 'Concours, bourses, programmes : gardez une fiche en favori ou suivez votre candidature pour ne rien manquer.'],
-      formation: ['📚', 'Développe une compétence', 'Choisissez une formation ou un atelier du club et inscrivez-vous.'],
+      formation: ['📚', 'Développez une compétence', 'Choisissez une formation ou un atelier du club et inscrivez-vous.'],
       mentor: ['🤝', 'Faites-vous accompagner par un mentor', 'Un mentor vous aide à fixer des objectifs et à avancer étape par étape. Il suffit de faire une demande.'],
       adhesion: ['🏛️', 'Rejoignez le club pour être accompagné(e)', 'En devenant adhérent·e, vous accèdez aux formations, au mentorat, au salon et aux réunions.'],
     };
@@ -233,7 +233,7 @@
       renderHome();
     } catch (_) {
       document.querySelectorAll('#msSituationChips .ms-chip').forEach((b) => { b.disabled = false; b.setAttribute('aria-pressed', 'false'); });
-      const p = $('msNext').querySelector('p'); if (p) p.textContent = 'Impossible d\'enregistrer pour le moment. Réessaie dans un instant.';
+      const p = $('msNext').querySelector('p'); if (p) p.textContent = 'Impossible d\'enregistrer pour le moment. Réessayez dans un instant.';
     }
   }
 
@@ -306,7 +306,7 @@
         const day = when.toDateString() === new Date().toDateString() ? 'aujourd\'hui' : when.toDateString() === tomorrow.toDateString() ? 'demain' : fmtDay(when);
         out.push(['📅', `Séance avec ${m.mentor.fullName} ${day} à ${fmtHour(when)}`, 'Voir', '#mentor']);
       }
-      if ((m.toReview || []).length) out.push(['✍️', 'Donne votre avis sur votre dernière séance : ça aide votre mentor', 'Donner mon avis', '#mentor']);
+      if ((m.toReview || []).length) out.push(['✍️', 'Donnez votre avis sur votre dernière séance : ça aide votre mentor', 'Donner mon avis', '#mentor']);
     });
     if (state.listen.unread > 0) out.push(['🗨️', `Le club vous a répondu (${state.listen.unread} message${state.listen.unread > 1 ? 's' : ''})`, 'Lire', '#ecoute']);
     if (state.unread > 0) out.push(['🔔', `${state.unread} notification${state.unread > 1 ? 's' : ''} non lue${state.unread > 1 ? 's' : ''}`, 'Lire', '#notifications']);
@@ -333,7 +333,7 @@
       ['🤝', 'Mentors', 'Ils vous accompagnent', 'mentors.html'],
       ['💬', 'Forum', 'Posez votre question', 'forum.html'],
     ];
-    if (!state.isVisitor) tiles.push(['🗨️', 'Salon des membres', 'Discute avec les adhérents', 'salon.html']);
+    if (!state.isVisitor) tiles.push(['🗨️', 'Salon des membres', 'Discutez avec les adhérents', 'salon.html']);
     $('msShortcuts').innerHTML = `<div class="ms-card-head"><h3>Raccourcis</h3></div><div class="ms-tiles">${tiles.map(([i, t, d, h]) => `<a class="ms-tile" href="${h}"><span class="ms-tile-icon" aria-hidden="true">${i}</span><strong>${esc(t)}</strong><small>${esc(d)}</small></a>`).join('')}</div>`;
   }
 
@@ -466,7 +466,7 @@
     const stateLabel = { solved: ['✓ Résolue', 'ok'], 'to-close': ['Des réponses : choisissez la meilleure', 'todo'], waiting: ['En attente de réponse', ''] };
     const rows = [];
     a.meetings.forEach((m) => rows.push(`<a class="ms-act-row" href="${esc(m.url)}"><span aria-hidden="true">📅</span><span><strong>${esc(m.title)}${m.live ? '<span class="ms-live">EN DIRECT</span>' : ''}</strong><small>${esc(fmtDay(m.at))} à ${esc(fmtHour(m.at))}</small></span></a>`));
-    a.groups.forEach((g) => rows.push(`<a class="ms-act-row" href="${esc(g.url)}"><span aria-hidden="true">👥</span><span><strong>${esc(g.title)}</strong><small>${g.role === 'mentor' ? `Vous animez ce groupe${g.pendingCount ? ` · ${g.pendingCount} demande${g.pendingCount > 1 ? 's' : ''} à traiter` : ''}` : (g.pending ? 'Demandez envoyée, en attente de validation' : 'Vous êtes membre de ce groupe')}</small></span></a>`));
+    a.groups.forEach((g) => rows.push(`<a class="ms-act-row" href="${esc(g.url)}"><span aria-hidden="true">👥</span><span><strong>${esc(g.title)}</strong><small>${g.role === 'mentor' ? `Vous animez ce groupe${g.pendingCount ? ` · ${g.pendingCount} demande${g.pendingCount > 1 ? 's' : ''} à traiter` : ''}` : (g.pending ? 'Demande envoyée, en attente de validation' : 'Vous êtes membre de ce groupe')}</small></span></a>`));
     a.topics.forEach((t) => { const l = stateLabel[t.status] || ['', '']; rows.push(`<a class="ms-act-row" href="${esc(t.url)}"><span aria-hidden="true">💬</span><span><strong>${esc(t.title)}</strong><small class="${l[1] ? 'ms-act-' + l[1] : ''}">${esc(l[0])}${t.replyCount ? ` · ${t.replyCount} réponse${t.replyCount > 1 ? 's' : ''}` : ''}</small></span></a>`); });
     box.innerHTML = `<div class="ms-card ms-act">
       <div class="ms-card-head"><h3>Mon activité</h3><a class="ms-link" href="communaute.html">Le fil du club →</a></div>

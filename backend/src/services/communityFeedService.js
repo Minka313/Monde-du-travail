@@ -27,7 +27,7 @@ const BADGES = [
   { id: 'recognized', icon: '✅', label: 'Réponse reconnue', hint: 'Une de vos réponses validée par un mentor ou choisie comme solution.', url: 'forum.html?status=unanswered', public: true, test: (f) => f.recognized >= 1 },
   { id: 'solidarity', icon: '🤝', label: 'Esprit d\'entraide', hint: 'Répondez à 5 questions pour l\'obtenir.', url: 'forum.html?status=unanswered', public: true, test: (f) => f.helps >= 5, progress: (f) => `${Math.min(f.helps, 5)}/5` },
   { id: 'group', icon: '👥', label: 'En groupe', hint: 'Rejoignez un groupe de mentors de votre domaine.', url: 'groupes.html', test: (f) => f.groups >= 1 },
-  { id: 'mentor', icon: '🧑‍🏫', label: 'Mentor du club', hint: 'Vous voulez transmettre ? Deviens mentor du club.', url: 'devenir-mentor.html', test: (f) => f.mentor },
+  { id: 'mentor', icon: '🧑‍🏫', label: 'Mentor du club', hint: 'Vous voulez transmettre ? Devenez mentor du club.', url: 'devenir-mentor.html', test: (f) => f.mentor },
 ];
 
 async function badgeFacts(user, member) {

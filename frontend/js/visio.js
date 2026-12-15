@@ -213,7 +213,7 @@
   function loadScript(src) {
     scripts[src] = scripts[src] || new Promise((resolve, reject) => {
       const el = Object.assign(document.createElement('script'), { src, async: true, onload: resolve });
-      el.onerror = () => { delete scripts[src]; el.remove(); reject(new Error('Le service de visio ne répond pas. Vérifiez votre connexion puis réessaie.')); };
+      el.onerror = () => { delete scripts[src]; el.remove(); reject(new Error('Le service de visio ne répond pas. Vérifiez votre connexion puis réessayez.')); };
       document.head.appendChild(el);
     });
     return scripts[src];

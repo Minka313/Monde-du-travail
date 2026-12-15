@@ -969,12 +969,12 @@
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = '✅ Valider mon inscription';
               }
-              const msg = apiErr.message || 'Inscription impossible pour le moment. Réessaie dans quelques instants.';
+              const msg = apiErr.message || 'Inscription impossible pour le moment. Réessayez dans quelques instants.';
               if (window.toast?.error) window.toast.error(msg); else alert(msg);
               return;
             }
 
-            // 2. Sauvegardez persistante dans le navigateur
+            // 2. Sauvegarde persistante dans le navigateur
             try {
               const stored = JSON.parse(localStorage.getItem('member_registered_formations') || '[]');
               const already = stored.some(item => item.id === f.id);
@@ -1230,7 +1230,7 @@
             category: 'Management & Direction',
             duration: '6 semaines (45h)',
             icon: '🤝',
-            description: 'Développe votre capacité à inspirer, à fédérer et à piloter des équipes vers des objectifs communs avec bienveillance.',
+            description: 'Développez votre capacité à inspirer, à fédérer et à piloter des équipes vers des objectifs communs avec bienveillance.',
             objectives: 'Développer un leadership inclusif, animer des réunions productives, déléguer avec confiance et piloter la performance collective.',
             prerequisites: 'Avoir une première expérience de projet en équipe ou un rôle de coordination.',
             targetAudience: 'Chefs de projet, managers de proximité, directeurs de pôles, entrepreneurs.',

@@ -165,7 +165,7 @@
                     <div class="profile-box profile-bureau-box" id="profileSalonBox" hidden>
                         <h2><span>💬</span> Salon des membres</h2>
                         <p style="color: var(--color-gray-600); font-size: 0.95rem; margin: 0 0 1rem;">
-                            Discute avec les autres adhérents : annonces du bureau, projets du club, entraide sur l'orientation et les concours.
+                            Discutez avec les autres adhérents : annonces du bureau, projets du club, entraide sur l'orientation et les concours.
                         </p>
                         <a href="salon.html" class="btn btn-primary btn-sm">Ouvrir le salon &rarr;</a>
                     </div>
@@ -624,7 +624,7 @@
                 <summary style="cursor:pointer;color:var(--color-gray-600);">🔒 Signaler un problème avec votre accompagnement</summary>
                 <form data-concern="${escapeHtml(ms.id)}" style="margin-top:0.5rem;display:grid;gap:0.45rem;">
                   <p style="margin:0;color:var(--color-gray-600);">Seule la Présidence du club lit ce message : votre mentor n'en est pas informé.</p>
-                  <textarea name="message" rows="3" maxlength="3000" minlength="10" required class="form-input" style="width:100%;box-sizing:border-box;" placeholder="Explique la situation"></textarea>
+                  <textarea name="message" rows="3" maxlength="3000" minlength="10" required class="form-input" style="width:100%;box-sizing:border-box;" placeholder="Expliquez la situation"></textarea>
                   <button type="submit" class="btn btn-outline btn-sm" style="justify-self:start;">Envoyer à la Présidence</button>
                 </form>
               </details>
@@ -667,7 +667,7 @@
           const f = e.currentTarget;
           const status = document.getElementById('mentorRequestStatus');
           const data = Object.fromEntries(new FormData(f));
-          if ((data.goals || '').trim().length < 10) { status.style.color = '#b91c1c'; status.textContent = 'Explique en quelques mots ce que vous attendez (10 caractères minimum).'; return; }
+          if ((data.goals || '').trim().length < 10) { status.style.color = '#b91c1c'; status.textContent = 'Expliquez en quelques mots ce que vous attendez (10 caractères minimum).'; return; }
           f.querySelector('button').disabled = true;
           try {
             await window.Api.mentoring.request({ goals: data.goals.trim(), domain: data.domain.trim() || null, format: data.format, availability: data.availability.trim() || null });
@@ -698,7 +698,7 @@
         });
         body.querySelectorAll('form[data-concern]').forEach((f) => f.addEventListener('submit', async (e) => {
           e.preventDefault();
-          if ((f.message.value || '').trim().length < 10) { alert('Explique la situation en quelques mots.'); return; }
+          if ((f.message.value || '').trim().length < 10) { alert('Expliquez la situation en quelques mots.'); return; }
           f.querySelector('button').disabled = true;
           try {
             const res = await window.Api.mentoring.concern(f.dataset.concern, f.message.value.trim());
@@ -1216,7 +1216,7 @@ document.addEventListener('DOMContentLoaded', function () {
     '<div class="rxp-head"><div class="rxp-code">' + letters.map(function (l) { return '<span style="background:' + E.TYPES[l].color + '">' + esc(l) + '</span>'; }).join('') + '</div>' +
     '<div><strong>' + letters.map(function (l) { return esc(E.TYPES[l].name); }).join(' · ') + '</strong><br><small>Passé le ' + esc(date) + '</small></div></div>' +
     '<div class="rxp-bars">' + bars + '</div>' +
-    '<p class="rxp-advice">💡 Le test est une aide à la réflexion, pas un verdict. Croise-le avec vos résultats scolaires et les échanges avec les mentors.</p>' +
+    '<p class="rxp-advice">💡 Le test est une aide à la réflexion, pas un verdict. Croisez-le avec vos résultats scolaires et les échanges avec les mentors.</p>' +
     '<div class="rxp-actions"><a class="btn btn-primary btn-sm" href="test-riasec.html?resultat=1">Voir le détail et les métiers</a>' +
     '<a class="btn btn-outline btn-sm" href="test-riasec.html?resultat=1&pdf=1">⬇️ PDF</a>' +
     '<button type="button" class="btn btn-outline btn-sm" id="rxpDownload">💾 Enregistrer sur mon appareil</button>' +

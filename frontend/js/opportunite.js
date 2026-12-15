@@ -31,10 +31,10 @@
     DEFENSE: [
       'L\'entraînement physique se prépare des mois à l\'avance : course, pompes, abdominaux, natation selon les épreuves.',
       'La visite médicale est éliminatoire : faites un bilan (vue, dents, tension) avant de déposer votre dossier.',
-      'Révise la culture générale et l\'actualité : elles comptent souvent à l\'écrit comme à l\'oral.',
+      'Révisez la culture générale et l\'actualité : elles comptent souvent à l\'écrit comme à l\'oral.',
     ],
     SANTE: [
-      'Révise en priorité la biologie (SVT) et la chimie sur les sujets des sessions passées.',
+      'Révisez en priorité la biologie (SVT) et la chimie sur les sujets des sessions passées.',
       'Préparez une motivation claire pour les métiers de la santé : elle est évaluée à l\'entretien.',
     ],
     ENSEIGNEMENT: [
@@ -213,7 +213,7 @@
         <div class="opp-docs-progress"><div class="opp-docs-bar"><span style="width:${Math.round((done.length / documents.length) * 100)}%"></span></div><small id="oppDocsCount">${done.length} / ${documents.length} pièces prêtes</small></div>
         <ul class="opp-docs">${documents.map((d, i) => `
           <li><label><input type="checkbox" data-doc="${i}" ${done.includes(i) ? 'checked' : ''}><span>${esc(d)}</span></label></li>`).join('')}</ul>
-        <p class="opp-muted">Coche les pièces au fur et à mesure : votre progression reste enregistrée sur cet appareil.</p>` : ''),
+        <p class="opp-muted">Cochez les pièces au fur et à mesure : votre progression reste enregistrée sur cet appareil.</p>` : ''),
       section('epreuves', '📝', 'Épreuves', exams.length ? `
         <div class="opp-exams"><table><thead><tr><th>Épreuve</th><th>Durée</th><th>Coef.</th></tr></thead>
         <tbody>${exams.map((e) => `<tr><td>${esc(e.subject)}</td><td>${esc(e.duration || '—')}</td><td>${esc(e.coefficient || '—')}</td></tr>`).join('')}</tbody></table></div>` : ''),
@@ -448,7 +448,7 @@
     field.hidden = mode !== 'subscribe';
     field.querySelector('input').required = mode === 'subscribe';
     const texts = {
-      subscribe: ['🔔 M\'alerter par e-mail', 'Reçois un e-mail à l\'ouverture des candidatures, 7 jours puis 2 jours avant la date limite, et quand la nouvelle session est publiée. Sans compte, sans publicité.', 'M\'alerter'],
+      subscribe: ['🔔 M\'alerter par e-mail', 'Recevez un e-mail à l\'ouverture des candidatures, 7 jours puis 2 jours avant la date limite, et quand la nouvelle session est publiée. Sans compte, sans publicité.', 'M\'alerter'],
       confirm: ['🔔 Confirmation de votre alerte', 'Un instant, nous confirmons votre adresse…', ''],
       stop: ['🔕 Arrêter les alertes', 'Vous ne recevrez plus d\'e-mails pour cette annonce.', 'Arrêter les alertes'],
     }[mode];
@@ -485,7 +485,7 @@
       }
     } catch (error) {
       status.classList.add('is-error');
-      status.textContent = error.message || 'Impossible pour le moment. Réessaie plus tard.';
+      status.textContent = error.message || 'Impossible pour le moment. Réessayez plus tard.';
       submit.disabled = false;
     }
   }

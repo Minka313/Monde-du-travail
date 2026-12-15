@@ -94,7 +94,7 @@
       if (!m) return;
       if (action === 'copy') {
         const link = `${window.location.origin}/visio.html?reunion=${id}`;
-        try { await navigator.clipboard.writeText(link); toast('Lien copié (réservé aux invités, connexion demandée)'); } catch (_) { window.prompt('Copie ce lien :', link); }
+        try { await navigator.clipboard.writeText(link); toast('Lien copié (réservé aux invités, connexion demandée)'); } catch (_) { window.prompt('Copiez ce lien :', link); }
       }
       if (action === 'remind' && window.confirm(`Envoyer un rappel de « ${m.title} » à tous les invités ?`)) {
         try { const res = await api(`/${encodeURIComponent(id)}/remind`, json('POST')); toast(`Rappel envoyé à ${res.data.notified} personne${res.data.notified > 1 ? 's' : ''}`); await refresh(); } catch (error) { toast(error.message, 'error'); }

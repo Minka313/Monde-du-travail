@@ -65,7 +65,7 @@ describe('Photo de profil', () => {
     const res = await request(app).put('/api/auth/me/avatar').set('Authorization', `Bearer ${token}`)
       .send({ avatarUrl: `data:image/jpeg;base64,${'A'.repeat(50000)}` });
     expect(res.status).toBe(413);
-    expect(res.body.message).toMatch(/Recharge la page/);
+    expect(res.body.message).toMatch(/Rechargez la page/);
   });
 
   it('refuse les adresses dangereuses ou les images collées en texte', async () => {

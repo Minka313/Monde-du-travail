@@ -20,7 +20,7 @@
   ];
   const WITHIN = [['', 'Peu importe'], ['7', 'Dans 7 jours'], ['30', 'Dans 30 jours'], ['90', 'Dans 3 mois']];
   const GROUPS = [
-    { key: 'OPEN', title: 'Candidatures ouvertes', icon: '🟢', hint: 'Dépose votre dossier avant la date limite.' },
+    { key: 'OPEN', title: 'Candidatures ouvertes', icon: '🟢', hint: 'Déposez votre dossier avant la date limite.' },
     { key: 'SOON', title: 'Ouvrent bientôt', icon: '🔵', hint: 'Les dates sont annoncées : préparez votre dossier dès maintenant.' },
     { key: 'NEXT', title: 'Prochaine session attendue', icon: '🔁', hint: "La dernière session est passée : voici le calendrier habituel pour vous organiser." },
     { key: 'REFERENCE', title: 'Guides et documents', icon: '📘', hint: 'À consulter à tout moment : sources vérifiées par le club.' },
@@ -342,7 +342,7 @@
           <span class="opp-empty-icon" aria-hidden="true">🔎</span>
           ${total === 0
             ? "<strong>Aucune annonce pour le moment.</strong><br>L'équipe du club publie ici les concours, bourses et admissions dès qu'ils sont vérifiés."
-            : `<strong>Aucune annonce ne correspond à ces filtres.</strong><br>${state.filters.favorites ? 'Ajoutez des annonces à vos favoris avec l\'étoile ☆.' : 'Retire un filtre ou choisissez le statut « Toutes ».'}
+            : `<strong>Aucune annonce ne correspond à ces filtres.</strong><br>${state.filters.favorites ? 'Ajoutez des annonces à vos favoris avec l\'étoile ☆.' : 'Retirez un filtre ou choisissez le statut « Toutes ».'}
                <div style="margin-top:1rem;"><button type="button" class="btn btn-outline btn-sm" data-reset>Réinitialiser les filtres</button></div>`}
         </div>`;
       return;
@@ -578,7 +578,7 @@
       els.results.innerHTML = `
         <div class="opp-empty">
           <span class="opp-empty-icon" aria-hidden="true">⚠️</span>
-          <strong>Impossible de charger les annonces pour le moment.</strong><br>Vérifiez votre connexion puis recharge la page.
+          <strong>Impossible de charger les annonces pour le moment.</strong><br>Vérifiez votre connexion puis rechargez la page.
         </div>`;
       return;
     }

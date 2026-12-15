@@ -76,7 +76,7 @@
       const status = btn.dataset.sgResolve;
       let response = null;
       if (status === 'REJECTED') {
-        response = window.prompt('Explique au mentor pourquoi la proposition n\'est pas retenue :');
+        response = window.prompt('Expliquez au mentor pourquoi la proposition n\'est pas retenue :');
         if (!response || !response.trim()) return;
       } else {
         response = window.prompt('Un mot pour le mentor (facultatif) :', 'Corrigé, merci !');

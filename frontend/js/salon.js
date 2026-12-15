@@ -200,7 +200,7 @@
       // Les membres déjà dans le groupe restent proposés même s'ils ne sont plus dans la liste (ex. compte désactivé)
       const known = new Set(candidates.map((c) => c.id));
       current.forEach((m) => { if (!known.has(m.id)) candidates.push(m); });
-      const overlay = modal(`<h3>Membres de « ${esc(channel.name)} »</h3><p class="sl-hint">Coche les personnes qui ont accès à ce groupe. Celles que vous retirez ne le voient plus ; leurs messages restent.</p><div id="slPickBox"></div><div class="sl-modal-actions"><button type="button" class="btn btn-outline" data-close>Annuler</button><button type="button" class="btn btn-primary" id="slSaveMembers">Enregistrer</button></div>`, 'Membres du groupe');
+      const overlay = modal(`<h3>Membres de « ${esc(channel.name)} »</h3><p class="sl-hint">Cochez les personnes qui ont accès à ce groupe. Celles que vous retirez ne le voient plus ; leurs messages restent.</p><div id="slPickBox"></div><div class="sl-modal-actions"><button type="button" class="btn btn-outline" data-close>Annuler</button><button type="button" class="btn btn-primary" id="slSaveMembers">Enregistrer</button></div>`, 'Membres du groupe');
       const pick = picker(overlay.querySelector('#slPickBox'), candidates, current.map((m) => m.id));
       overlay.querySelector('#slSaveMembers').addEventListener('click', async () => {
         const ids = pick.ids();

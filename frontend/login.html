@@ -571,7 +571,7 @@
 
         async function handleLogin(email, password) {
           if (!window.Api || !window.Api.auth || typeof window.Api.auth.login !== 'function') {
-            showLoginError('Le service est temporairement indisponible. Vérifiez votre connexion et réessaie.');
+            showLoginError('Le service est temporairement indisponible. Vérifiez votre connexion et réessayez.');
             return;
           }
 
@@ -652,7 +652,7 @@
             } else if (status >= 500) {
               showLoginError("⚠️ Une erreur technique temporaire est survenue côté serveur. Nos équipes sont informées, réessaie dans un instant.");
             } else {
-              showLoginError(msg || "Impossible de joindre le serveur. Vérifiez votre connexion Internet et réessaie.");
+              showLoginError(msg || "Impossible de joindre le serveur. Vérifiez votre connexion Internet et réessayez.");
             }
           } finally {
             submitBtn.disabled = false;
@@ -722,7 +722,7 @@
               successDiv.style.cssText = 'background:#f0fdf4;border:1px solid #86efac;border-radius:0.75rem;padding:1.25rem;margin-top:1rem;text-align:center;';
               successDiv.innerHTML = `
                 <div style="font-size:2rem;margin-bottom:0.5rem;">✅</div>
-                <h3 style="margin:0 0 0.5rem 0;color:#15803d;font-size:1rem;">${isVisitor ? 'Compte créé !' : 'Demandez envoyée !'}</h3>
+                <h3 style="margin:0 0 0.5rem 0;color:#15803d;font-size:1rem;">${isVisitor ? 'Compte créé !' : 'Demande envoyée !'}</h3>
                 <p style="margin:0;color:#166534;font-size:0.875rem;line-height:1.5;">
                   ${isVisitor
                     ? 'Ouvrez l\'e-mail que nous venons de vous envoyer et cliquez sur « Activer mon compte » (pensez à regarder dans les spams). Vous pourrez ensuite vous connecter.'

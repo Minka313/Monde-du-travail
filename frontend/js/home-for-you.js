@@ -24,7 +24,7 @@
     programmes: { icon: '🌍', title: 'Bourses et programmes', text: 'Bourses d\'études et programmes ouverts aux étudiants, avec les conditions et les dates.', href: 'ressources.html', cta: 'Voir les ressources' },
     appels: { icon: '📣', title: 'Concours et appels à candidatures', text: 'Les concours et appels ouverts, avec les conditions et le lien officiel pour candidater.', href: 'ressources.html', cta: 'Voir les ressources' },
     projets: { icon: '💡', title: 'Appels et programmes pour projets', text: 'Les appels à candidatures et programmes à surveiller pour faire avancer votre projet.', href: 'ressources.html', cta: 'Voir les ressources' },
-    formations: { icon: '📚', title: 'Développe vos compétences', text: 'Les formations et ateliers du club, à votre rythme.', href: 'formations.html', cta: 'Voir les formations' },
+    formations: { icon: '📚', title: 'Développez vos compétences', text: 'Les formations et ateliers du club, à votre rythme.', href: 'formations.html', cta: 'Voir les formations' },
     mentors: { icon: '🤝', title: 'Parlez à un mentor', text: 'Des professionnels et étudiants avancés qui acceptent d\'accompagner des jeunes.', href: 'mentors.html', cta: 'Découvrir les mentors' },
     forum: { icon: '💬', title: 'Échangez avec la communauté', text: 'Posez vos questions et partagez votre expérience sur le forum.', href: 'forum.html', cta: 'Aller au forum' },
   };

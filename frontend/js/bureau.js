@@ -346,7 +346,7 @@
       if (state.tab === 'review') html = await renderSimpleList('review', ['📥', 'Rien à examiner', 'Les rapports soumis par le bureau arriveront ici.']);
       if (state.tab === 'team') html = await renderSimpleList('team', ['👥', 'Aucun rapport d\'équipe', 'Les rapports soumis par votre équipe ou votre adjoint apparaîtront ici.']);
       if (state.tab === 'bureau') html = await renderBureau();
-      if (state.tab === 'archives') html = `<p class="bx-muted">Rapports archivés par la Présidence : retirés des listes courantes, toujours consultables et exportables. « Restaurer » les remet dans les listes.</p>${await renderSimpleList('archives', ['🗄️', 'Aucun rapport archivé', 'Archive les rapports traités (validés ou en correction) pour garder des listes claires.'])}`;
+      if (state.tab === 'archives') html = `<p class="bx-muted">Rapports archivés par la Présidence : retirés des listes courantes, toujours consultables et exportables. « Restaurer » les remet dans les listes.</p>${await renderSimpleList('archives', ['🗄️', 'Aucun rapport archivé', 'Archivez les rapports traités (validés ou en correction) pour garder des listes claires.'])}`;
       if (state.tab === 'summary') html = await renderSummary();
       if (state.tab === 'document') {
         await window.ClubDocument.mount(root, {
@@ -409,7 +409,7 @@
       if (decision) {
         const comment = $('#bxReviewComment', modal).value.trim();
         if (decision === 'NEEDS_CHANGES' && !comment) {
-          toast('Explique les corrections attendues dans le commentaire', 'error');
+          toast('Expliquez les corrections attendues dans le commentaire', 'error');
           $('#bxReviewComment', modal).focus();
           return;
         }
@@ -691,7 +691,7 @@
   async function exportReports(ids, opts) {
     if (!ids.length) return;
     if (ids.length > 40) {
-      toast('Affine les filtres : 40 rapports au maximum par export', 'error');
+      toast('Affinez les filtres : 40 rapports au maximum par export', 'error');
       return;
     }
     try {

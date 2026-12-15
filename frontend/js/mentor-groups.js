@@ -151,9 +151,9 @@
       }
       render();
     } catch (error) {
-      if (error.status === 403) showAuth('<strong>Les groupes sont réservés aux adhérents.</strong><p style="margin:0.4rem 0 0.7rem;">Dépose votre demande d\'adhésion depuis « Mon espace » pour rejoindre un groupe.</p><a class="btn btn-primary btn-sm" href="profile.html">Mon espace</a>');
+      if (error.status === 403) showAuth('<strong>Les groupes sont réservés aux adhérents.</strong><p style="margin:0.4rem 0 0.7rem;">Déposez votre demande d\'adhésion depuis « Mon espace » pour rejoindre un groupe.</p><a class="btn btn-primary btn-sm" href="profile.html">Mon espace</a>');
       else if (error.status === 401) showAuth('<strong>Votre session a expiré.</strong><p style="margin:0.4rem 0 0.7rem;">Reconnectez-vous pour continuer.</p><a class="btn btn-primary btn-sm" href="login.html?redirect=groupes.html">Se connecter</a>');
-      else flash('Les groupes sont momentanément indisponibles. Réessaie dans quelques instants.', 'error');
+      else flash('Les groupes sont momentanément indisponibles. Réessayez dans quelques instants.', 'error');
     }
   }
 
@@ -173,7 +173,7 @@
       e.preventDefault();
       const id = f.dataset.id;
       const v = (n) => (f.elements[n] ? f.elements[n].value.trim() : '');
-      if (f.dataset.form === 'join') run(() => api(`/${id}/join`, send('POST', { message: v('message') || null })), 'Demandez envoyée : le mentor vous répondra.');
+      if (f.dataset.form === 'join') run(() => api(`/${id}/join`, send('POST', { message: v('message') || null })), 'Demande envoyée : le mentor vous répondra.');
       else if (f.dataset.form === 'settings') run(() => api(`/${id}`, send('PUT', { capacity: Number(v('capacity')) })), 'Réglages enregistrés');
       else if (f.dataset.form === 'session') {
         const startsAt = new Date(v('startsAt'));

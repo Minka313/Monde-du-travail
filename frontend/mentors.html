@@ -379,7 +379,7 @@
       } catch (_) {
         if (mine !== seq) return;
         status.textContent = '';
-        grid.innerHTML = '<div class="md-empty">L\'annuaire est momentanément indisponible. Réessaie dans quelques instants.</div>';
+        grid.innerHTML = '<div class="md-empty">L\'annuaire est momentanément indisponible. Réessayez dans quelques instants.</div>';
       }
     }
     const later = () => { clearTimeout(timer); timer = setTimeout(load, 300); };

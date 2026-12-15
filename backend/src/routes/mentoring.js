@@ -64,7 +64,7 @@ const schemas = {
   }),
   feedback: z.object({ body: z.object({ rating: z.number().int().min(1).max(5), comment: z.string().trim().max(1500).nullable().optional() }).strict() }),
   concern: z.object({ body: z.object({ message: z.string().trim().min(10, 'Expliquez la situation en quelques mots (10 caractères minimum)').max(3000) }).strict() }),
-  concernResolve: z.object({ body: z.object({ resolution: z.string().trim().min(5, 'Note ce qui a été fait').max(1500) }).strict() }),
+  concernResolve: z.object({ body: z.object({ resolution: z.string().trim().min(5, 'Notez ce qui a été fait').max(1500) }).strict() }),
   invitation: z.object({
     body: z.object({
       inviteeName: z.string().trim().max(150).nullable().optional(),

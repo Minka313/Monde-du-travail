@@ -279,7 +279,7 @@
       if (job.sourceEvoluPeches) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : Référentiel ÉvoluPêches">🌊 Référence ÉvoluPêches</span>`;
       if (job.sourceEnergierecrute) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : Energierecrute">⚡ Référence Energierecrute</span>`;
       if (job.sourceLetudiant) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : L'Étudiant">🎓 Référence L'Étudiant</span>`;
-      if (job.sourceImagineTonFutur) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : Imaginez ton Futur">📚 Référence Imagine ton Futur</span>`;
+      if (job.sourceImagineTonFutur) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : Imagine ton Futur">📚 Référence Imagine ton Futur</span>`;
       if (job.sourceOnisep) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : Onisep">⚙️ Référence Onisep</span>`;
       if (job.sourceBRGM) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : BRGM Géosciences">⛏️ Référence BRGM</span>`;
       if (job.sourcePoitiers) badgesHtml += `<span class="job-tag-pill pill-source" title="Source : Univ. Poitiers">🌍 Univ. Poitiers</span>`;

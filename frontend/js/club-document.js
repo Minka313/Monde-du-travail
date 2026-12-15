@@ -506,8 +506,8 @@
     ['## Titre', 'Section de la partie (numérotée 1., 2.…)'],
     ['### Titre', 'Sous-section (1.1, 1.2…)'],
     ['#### Titre', 'Petit titre sans numéro'],
-    ['- texte', 'Listez à puces (une ligne par élément)'],
-    ['1. texte', 'Listez numérotée'],
+    ['- texte', 'Liste à puces (une ligne par élément)'],
+    ['1. texte', 'Liste numérotée'],
     ['**texte**', 'Texte en gras'],
     ['*texte*', 'Texte en italique'],
     ['| A | B |', 'Tableau : une ligne par rangée, la première sert d\'en-tête'],
@@ -535,7 +535,7 @@
 
   const TOOLBAR = [
     ['chapter', 'Partie', 'Nouvelle partie (# Titre)'], ['section', 'Section', 'Section (## Titre)'], ['sub', 'Sous-section', 'Sous-section (### Titre)'],
-    ['bold', 'G', 'Gras (**texte**)'], ['italic', 'I', 'Italique (*texte*)'], ['list', '• Liste', 'Listez à puces'], ['olist', '1. Liste', 'Listez numérotée'],
+    ['bold', 'G', 'Gras (**texte**)'], ['italic', 'I', 'Italique (*texte*)'], ['list', '• Liste', 'Liste à puces'], ['olist', '1. Liste', 'Liste numérotée'],
     ['table', 'Tableau', 'Insérer un tableau'], ['callout', 'Encadré', 'Encadré doré'], ['cards', 'Cartes', 'Cartes côte à côte'],
     ['steps', 'Étapes', 'Frise d\'étapes'], ['quote', 'Citation', 'Citation avec auteur'],
   ];

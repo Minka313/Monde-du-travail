@@ -277,7 +277,7 @@
   const typeName = (t) => E.TYPES[t].name;
   const list = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}` : items[0] || '');
 
-  const ADVICE = '💡 Le test est une aide à la réflexion, pas un verdict. Croise-le avec vos résultats scolaires et les échanges avec les mentors.';
+  const ADVICE = '💡 Le test est une aide à la réflexion, pas un verdict. Croisez-le avec vos résultats scolaires et les échanges avec les mentors.';
 
   function heroHtml(r) {
     const [a, b, c] = r.ranking;
@@ -334,7 +334,7 @@
       faible: 'Vos deux premiers types sont opposés sur l\'hexagone : peu de métiers les réunissent. Vous pourrez chercher un métier pour l\'un et une activité (associative, créative…) pour l\'autre.',
     }[ind.consistency];
     const alerts = [];
-    if (ind.warnings.includes('uniform')) alerts.push('Vous avez donné presque toujours la même réponse : le résultat est peu fiable. Refais le test en nuançant vos réponses.');
+    if (ind.warnings.includes('uniform')) alerts.push('Vous avez donné presque toujours la même réponse : le résultat est peu fiable. Refaites le test en nuançant vos réponses.');
     if (ind.warnings.includes('fast')) alerts.push('Le test a été rempli très vite : prenez le temps de lire chaque activité pour un résultat plus juste.');
     if (r.ties.length) alerts.push(`Égalité entre ${r.ties.map(([x, y]) => `${typeName(x)} et ${typeName(y)}`).join(', ')} : votre code peut aussi se lire en inversant ces lettres.`);
     return `<section class="rx-section"><h2>Comment lire votre résultat</h2>
@@ -384,7 +384,7 @@
     if (!box) return;
     let jobs;
     try { jobs = await loadJobs(); } catch (_) {
-      box.innerHTML = '<p class="rx-note">Impossible de charger les métiers. Vérifiez votre connexion puis réessaie.</p>';
+      box.innerHTML = '<p class="rx-note">Impossible de charger les métiers. Vérifiez votre connexion puis réessayez.</p>';
       return;
     }
     const level = LEVELS.find((l) => l.key === state.level);
@@ -401,7 +401,7 @@
           <span class="rx-aff">${affinity} %</span>
         </div>
         <span class="rx-job-family">${shared.length ? `En commun : ${esc(list(shared.map(typeName)))}` : 'Profil complémentaire'}${job.level ? ` · ${esc(job.level)}` : ''}</span>
-      </a>`).join('') : '<p class="rx-note">Aucun métier du catalogue à ce niveau pour votre profil. Élargis le niveau d\'études.</p>';
+      </a>`).join('') : '<p class="rx-note">Aucun métier du catalogue à ce niveau pour votre profil. Élargissez le niveau d\'études.</p>';
     $('rxMore').hidden = all.length <= state.shown;
   }
 

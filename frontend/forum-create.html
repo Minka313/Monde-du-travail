@@ -331,7 +331,7 @@
           consentStatus.textContent = 'Vous pouvez choisir le résumé hebdomadaire et la mise en avant publique séparément : le consentement public n’est demandé que si vous l’acceptez.';
         } catch (error) {
           console.error('Impossible de charger le profil du forum :', error);
-          pseudonymStatus.textContent = 'Impossible de vérifier votre profil. Recharge la page avant de le modifier.';
+          pseudonymStatus.textContent = 'Impossible de vérifier votre profil. Rechargez la page avant de le modifier.';
           pseudonymStatus.classList.add('is-error');
           savePseudonymButton.disabled = true;
         }

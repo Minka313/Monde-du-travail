@@ -1,5 +1,5 @@
 /**
- * Admin — « Écoutez » : les messages que les jeunes écrivent à la Présidence depuis leur espace.
+ * Admin — « Écoute » : les messages que les jeunes écrivent à la Présidence depuis leur espace.
  * On répond dans le fil (le jeune reçoit une notification), puis on clôt la conversation.
  * Réservé à la Présidence : ces échanges peuvent être personnels.
  */

@@ -47,7 +47,7 @@
     const s = data.stats || {};
     $('cfStats').textContent = s.topics ? `${s.topics} question${s.topics > 1 ? 's' : ''} au forum${s.unanswered ? ` · ${s.unanswered} sans réponse` : ''}` : '';
     const help = $('cfHelpCount');
-    if (help) help.textContent = s.unanswered ? `${s.unanswered} question${s.unanswered > 1 ? 's' : ''} attend${s.unanswered > 1 ? 'ent' : ''} une réponse` : 'Aide une personne qui se pose une question';
+    if (help) help.textContent = s.unanswered ? `${s.unanswered} question${s.unanswered > 1 ? 's' : ''} attend${s.unanswered > 1 ? 'ent' : ''} une réponse` : 'Aidez une personne qui se pose une question';
   }
 
   async function init() {
@@ -56,7 +56,7 @@
       const res = await window.Api.request('/community/feed');
       data = res.data;
     } catch (_) {
-      $('cfUpcoming').innerHTML = '<div class="cf-empty">Le fil est momentanément indisponible. Réessaie dans un instant.</div>';
+      $('cfUpcoming').innerHTML = '<div class="cf-empty">Le fil est momentanément indisponible. Réessayez dans un instant.</div>';
       $('cfRecent').innerHTML = '<div class="cf-empty">Vous pouvez en attendant consulter le <a href="forum.html">forum</a> ou les <a href="blog.html">actualités</a>.</div>';
       return;
     }

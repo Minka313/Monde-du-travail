@@ -45,7 +45,7 @@
       environments: ['Agences de communication et studios', 'Médias et édition', 'Design, architecture, mode', 'Culture et spectacle'],
       strengths: ['Imagination', 'Sens esthétique', 'Expression', 'Originalité'],
       watch: 'Les cadres très rigides et les procédures strictes peuvent vous brider.',
-      tryIt: 'Constitue un petit portfolio (textes, visuels, vidéos) et montre-le à un professionnel du secteur.',
+      tryIt: 'Constituez un petit portfolio (textes, visuels, vidéos) et montre-le à un professionnel du secteur.',
     },
     S: {
       name: 'Social', short: 'Aider', icon: '🤝', color: '#059669',
@@ -63,7 +63,7 @@
       environments: ['Entreprises et startups', 'Commerce, vente et marketing', 'Management et direction de projets', 'Politique et associations'],
       strengths: ['Leadership', 'Persuasion', 'Prise d\'initiative', 'Goût du défi'],
       watch: 'Les activités très théoriques ou solitaires, sans enjeu visible, peuvent vite vous ennuyer.',
-      tryIt: 'Monte un petit projet (vente, événement, association) et pilote-le du début à la fin.',
+      tryIt: 'Montez un petit projet (vente, événement, association) et pilote-le du début à la fin.',
     },
     C: {
       name: 'Conventionnel', short: 'Organiser', icon: '📊', color: '#0f766e',

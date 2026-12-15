@@ -64,7 +64,7 @@ const alertLimiter = rateLimit({
   max: 10,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { success: false, message: 'Trop de demandes. Réessaie dans une heure.' },
+  message: { success: false, message: 'Trop de demandes. Réessayez dans une heure.' },
 });
 
 const adminGate = [authenticate, AdminApprovalMiddleware.middleware, requireModulePermission('formation')];
