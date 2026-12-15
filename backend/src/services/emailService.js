@@ -583,9 +583,9 @@ class EmailService {
           <div style="padding:26px 24px;">
             <h2 style="color:#0f172a;margin:0 0 12px;font-size:1.2rem;">${heading}</h2>
             ${body}
-            <div style="text-align:center;margin:26px 0 18px;">
+            ${ctaUrl ? `<div style="text-align:center;margin:26px 0 18px;">
               <a href="${ctaUrl}" style="background:#0f2b46;color:#ffffff;padding:13px 28px;border-radius:8px;font-weight:700;text-decoration:none;display:inline-block;">${ctaLabel}</a>
-            </div>
+            </div>` : ''}
           </div>
           <div style="background:#f8fafc;padding:14px 16px;text-align:center;border-top:1px solid #e2e8f0;font-size:0.78rem;color:#64748b;line-height:1.5;">${footer}</div>
         </div>
@@ -753,6 +753,26 @@ class EmailService {
       footer: 'Vous recevez ce message en tant que mentor du club. Une question ? Écrivez-nous à lemondedutravailsen@gmail.com.',
     });
     return this.sendMail({ to, subject: 'Annuaire des mentors : votre décision, en toute confidentialité', html });
+  }
+
+  /** Lettre d'excuses du président aux mentors (annuaire, tutoiement). Texte arrêté par la Présidence. */
+  static async notifyMentorApology({ to }) {
+    const p = (text) => `<p style="color:#334155;font-size:0.95rem;line-height:1.7;margin:0 0 14px;">${text}</p>`;
+    const html = this.opportunityMail({
+      kicker: 'Mentorat',
+      heading: 'Nos excuses',
+      body: `${p('Madame, Monsieur,')}
+        ${p("Au nom du club Le Monde du Travail et en ma qualité de président, je tiens à vous présenter nos sincères excuses à la suite du courriel que vous avez récemment reçu au sujet de l'annuaire des mentors.")}
+        ${p("Après relecture, nous reconnaissons que la formulation de ce message, notamment l'emploi du tutoiement, n'était pas appropriée dans une correspondance adressée à nos mentors. Nous regrettons ce manque de formalité et vous prions de bien vouloir nous en excuser.")}
+        ${p("Nous souhaitons surtout lever toute ambiguïté concernant la confidentialité de vos informations. Le message relatif à l'annuaire avait uniquement pour objet de vous proposer, si vous le souhaitiez, une visibilité auprès des jeunes accompagnés par le club. Il ne constituait en aucun cas une demande de renoncement à la confidentialité des informations que vous nous avez confiées. Votre présence dans cet annuaire est entièrement facultative : aucune information de votre profil ne doit être rendue publique sans votre accord exprès. En l'absence d'un tel accord, votre profil ne sera pas affiché dans l'annuaire.")}
+        ${p("Si vous ne souhaitez pas y figurer, votre décision sera naturellement respectée et n'aura aucune incidence sur votre qualité de mentor ni sur la considération que nous portons à votre engagement. Si vous avez déjà exprimé un refus, nous vous confirmons qu'il sera pris en compte et qu'aucune nouvelle sollicitation à ce sujet ne vous sera adressée.")}
+        ${p("Nous tenons également à vous remercier sincèrement pour le rôle que vous avez accepté de jouer auprès des jeunes. En partageant votre expérience, vos conseils et une partie de votre temps, vous contribuez à leur permettre de mieux comprendre les parcours de formation et les réalités du monde professionnel. Votre engagement est précieux pour notre mission et nous en mesurons pleinement la valeur.")}
+        ${p("Nous prenons vos remarques au sérieux et allons renforcer notre vigilance dans nos communications afin qu'elles soient toujours à la hauteur du respect dû à celles et ceux qui nous accordent leur confiance.")}
+        ${p("Veuillez recevoir, Madame, Monsieur, l'expression de notre considération distinguée.")}
+        <p style="color:#0f172a;font-size:0.95rem;line-height:1.6;margin:18px 0 0;"><strong>Cheikh Mohamdou Hady THIAM</strong><br>Président du club<br>Le Monde du Travail</p>`,
+      footer: 'Le Monde du Travail · WOW — « Demain se prépare aujourd’hui »',
+    });
+    return this.sendMail({ to, subject: "Nos excuses au sujet de l'annuaire des mentors", html });
   }
 
   static async notifyMentorApplicationDecision({ to, fullName, accepted, response, hasAccount, setupUrl = null }) {

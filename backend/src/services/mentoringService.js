@@ -282,11 +282,13 @@ class MentoringService {
       },
       orderBy: { firstName: 'asc' },
     });
+    const apology = await MentoringService.apologySentMap();
     return users.map((u) => ({
       id: u.id,
       fullName: fullName(u),
       email: u.email,
       avatarUrl: u.avatarUrl,
+      apologySentAt: apology[u.id] || null,
       mentorshipsCount: u._count.mentorships,
       formationsCount: u._count.formationTrainings,
       reportsCount: u._count.mentorReports,
@@ -335,6 +337,63 @@ class MentoringService {
       }
     }
     return { sent, total: list.length };
+  }
+
+  /**
+   * Lettre d'excuses du président, à envoyer UNE SEULE FOIS à chaque mentor choisi. Le registre des envois est conservé en base
+   * (clé « mentors.apologySent ») : un mentor déjà servi est ignoré, même si l'on clique deux fois ou si l'on revient plus tard.
+   */
+  static async sendApologyEmail(user, { mentorIds }) {
+    requirePresident(user);
+    const KEY = 'mentors.apologySent';
+    const valid = new Set(await mentorUserIds());
+    const wanted = [...new Set(mentorIds)];
+    if (wanted.some((id) => !valid.has(id))) throw new NotFoundError('Mentor introuvable');
+    const users = await prisma.user.findMany({ where: { id: { in: wanted }, isActive: true }, select: { id: true, email: true } });
+
+    // Réserve la place du mentor dans le registre avant l'envoi (écriture conditionnelle : pas de double envoi en cas de double clic)
+    const claim = async (id) => {
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        const row = await prisma.setting.findUnique({ where: { key: KEY } });
+        const map = row ? JSON.parse(row.value || '{}') : {};
+        if (map[id]) return false;
+        const next = JSON.stringify({ ...map, [id]: new Date().toISOString() });
+        if (!row) {
+          try { await prisma.setting.create({ data: { key: KEY, value: next, category: 'mentors', label: 'Lettre d\'excuses aux mentors : envois effectués' } }); return true; } catch (_) { continue; }
+        }
+        const done = await prisma.setting.updateMany({ where: { key: KEY, value: row.value }, data: { value: next } });
+        if (done.count === 1) return true;
+      }
+      return false;
+    };
+    const release = async (id) => {
+      const row = await prisma.setting.findUnique({ where: { key: KEY } });
+      if (!row) return;
+      const map = JSON.parse(row.value || '{}'); delete map[id];
+      await prisma.setting.update({ where: { key: KEY }, data: { value: JSON.stringify(map) } });
+    };
+
+    let sent = 0; let already = 0; let failed = 0;
+    for (const m of users) {
+      if (!(await claim(m.id))) { already += 1; continue; }
+      try {
+        const result = await EmailService.notifyMentorApology({ to: m.email });
+        if (result && result.success === false) throw new Error(result.error || 'envoi refusé');
+        sent += 1;
+      } catch (error) {
+        failed += 1;
+        await release(m.id);
+        logger.warn(`Lettre d'excuses non envoyée (${m.id}) : ${error.message}`);
+      }
+    }
+    await AuditService.log({ userId: user.id, action: 'mentor.apology_sent', module: 'Mentorat', resource: 'Mentor', metadata: { sent, already, failed }, result: 'SUCCESS' }).catch(() => {});
+    return { sent, already, failed };
+  }
+
+  /** Identifiants des mentors qui ont déjà reçu la lettre d'excuses (pour griser leur case côté Présidence). */
+  static async apologySentMap() {
+    const row = await prisma.setting.findUnique({ where: { key: 'mentors.apologySent' } });
+    try { return row ? JSON.parse(row.value || '{}') : {}; } catch (_) { return {}; }
   }
 
   /**

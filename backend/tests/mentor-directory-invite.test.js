@@ -29,6 +29,7 @@ describe('Invitation des mentors à choisir pour l\'annuaire', () => {
 
   afterAll(async () => {
     spy.mockRestore();
+    await prisma.setting.deleteMany({ where: { key: 'mentors.apologySent' } });
     await prisma.mentorProfile.deleteMany({ where: { userId: { in: [ultra.id, m1.id, m2.id] } } });
     await cleanupTestUsers(EMAILS);
     await prisma.$disconnect();
@@ -84,5 +85,33 @@ describe('Invitation des mentors à choisir pour l\'annuaire', () => {
     // l'invitation précédente n'a rien publié : la Présidence n'a jamais donné d'accord à la place de qui que ce soit
     const profile = await prisma.mentorProfile.findUnique({ where: { userId: ultra.id } });
     expect(profile?.isPublic ?? false).toBe(false);
+  });
+
+  it('envoie la lettre d\'excuses une seule fois par mentor choisi', async () => {
+    const apology = jest.spyOn(EmailService, 'notifyMentorApology').mockResolvedValue({ success: true });
+    const post = (token, body) => request(app).post('/api/mentoring/mentors/apology-email').set(as(token)).send(body);
+    expect((await post(t.m1, { mentorIds: [m1.id] })).status).toBe(403);
+    expect((await post(t.ultra, { mentorIds: ['inconnu'] })).status).toBe(404);
+    expect((await post(t.ultra, { mentorIds: [] })).status).toBe(400);
+
+    const first = await post(t.ultra, { mentorIds: [m1.id, m2.id] });
+    expect(first.body.data).toMatchObject({ sent: 2, already: 0, failed: 0 });
+    // second clic, même choix + un autre : personne ne reçoit la lettre deux fois
+    const second = await post(t.ultra, { mentorIds: [m1.id, ultra.id] });
+    expect(second.body.data).toMatchObject({ sent: 1, already: 1, failed: 0 });
+    expect(apology.mock.calls.map(([a]) => a.to).sort()).toEqual([EMAILS[0], EMAILS[1], EMAILS[2]].sort());
+
+    const list = (await request(app).get('/api/mentoring/mentors').set(as(t.ultra))).body.data;
+    expect(list.every((m) => m.apologySentAt)).toBe(true);
+    apology.mockRestore();
+  });
+
+  it('libère le mentor si l\'envoi échoue, pour pouvoir réessayer', async () => {
+    await prisma.setting.deleteMany({ where: { key: 'mentors.apologySent' } });
+    const apology = jest.spyOn(EmailService, 'notifyMentorApology').mockResolvedValueOnce({ success: false, error: 'panne' }).mockResolvedValue({ success: true });
+    const post = () => request(app).post('/api/mentoring/mentors/apology-email').set(as(t.ultra)).send({ mentorIds: [m1.id] });
+    expect((await post()).body.data).toMatchObject({ sent: 0, failed: 1 });
+    expect((await post()).body.data).toMatchObject({ sent: 1, failed: 0 });
+    apology.mockRestore();
   });
 });

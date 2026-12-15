@@ -149,6 +149,7 @@ router.get('/context', C.getContext);
 router.get('/mentors', C.listMentors);
 router.get('/mentors/pending', C.listPendingMentors);
 router.put('/mentors/:id/directory-decline', validate(z.object({ body: z.object({ declined: z.boolean() }).strict() })), C.setDirectoryDecline);
+router.post('/mentors/apology-email', validate(z.object({ body: z.object({ mentorIds: z.array(z.string().min(1)).min(1).max(100) }).strict() })), C.sendApologyEmail);
 router.post('/mentors/directory-invite', validate(z.object({ body: z.object({ mentorId: z.string().min(1).optional() }).strict() })), C.inviteToDirectory);
 router.get('/mentors/:id/file', C.getMentorFile);
 router.put('/mentors/:id/note', validate(z.object({ body: z.object({ content: z.string().max(5000).nullable().optional() }).strict() })), C.saveMentorNote);

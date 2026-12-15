@@ -20,6 +20,7 @@ const MentoringController = {
   listMentors: handle((req) => MentoringService.listMentors(req.user)),
   activatePendingMentor: handle((req) => MentorApplicationService.activatePendingMentor(req.user, req.params.id, meta(req)), { message: 'Espace mentor ouvert' }),
   setDirectoryDecline: handle((req) => MentoringService.setDirectoryDecline(req.user, req.params.id, req.body.declined), { message: 'Enregistré' }),
+  sendApologyEmail: handle((req) => MentoringService.sendApologyEmail(req.user, req.body), { message: 'Lettre d\'excuses envoyée' }),
   inviteToDirectory: handle((req) => MentoringService.inviteToDirectory(req.user, req.body), { message: 'Invitation envoyée' }),
   getMentorFile: handle((req) => MentoringService.getMentorFile(req.user, req.params.id)),
   saveMentorNote: handle((req) => MentoringService.saveMentorNote(req.user, req.params.id, req.body.content, meta(req)), { message: 'Note enregistrée' }),

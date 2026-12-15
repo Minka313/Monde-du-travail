@@ -185,6 +185,14 @@
         </div>
         ${pendingHtml}
         <section class="ms-card" style="margin-bottom:1rem;">
+          <h3 style="margin:0 0 0.35rem;">💌 Lettre d'excuses aux mentors</h3>
+          <p class="ms-hint" style="margin:0 0 0.6rem;">Cochez les mentors à qui envoyer la lettre d'excuses du président (annuaire et tutoiement). Chaque mentor ne la reçoit <strong>qu'une seule fois</strong> : ceux qui l'ont déjà reçue ne peuvent plus être sélectionnés.</p>
+          <div class="ms-actions">
+            <button type="button" class="ms-btn ms-btn-ghost" data-act="apology-all">☑️ Tout cocher</button>
+            <button type="button" class="ms-btn ms-btn-primary" data-act="apology-send" id="msApologyBtn" disabled>✉️ Envoyer la lettre (0)</button>
+          </div>
+        </section>
+        <section class="ms-card" style="margin-bottom:1rem;">
           <h3 style="margin:0 0 0.35rem;">📣 Annuaire public des mentors</h3>
           <p class="ms-hint" style="margin:0 0 0.6rem;"><strong>${state.mentors.filter((m) => m.profile?.isPublic).length}</strong> mentor(s) sur ${state.mentors.length} apparaissent dans l'annuaire. Un mentor n'y figure que s'il l'a accepté lui-même dans « Mon profil » : la Présidence peut l'inviter à choisir, mais pas le publier à sa place. Un mentor qui refuse n'est plus jamais sollicité (${state.mentors.filter((m) => m.directoryDeclined).length} refus enregistré(s)).</p>
           <div class="ms-actions">
@@ -200,6 +208,7 @@
             <article class="ms-card">
               <div class="ms-card-head"><span class="ms-avatar">${esc((m.fullName || '?')[0])}</span><div><strong>${esc(m.fullName)}</strong><span>${esc(m.profile?.headline ? `${m.profile.headline}${m.profile.organization ? ` · ${m.profile.organization}` : ''}` : m.email)}</span></div></div>
               ${m.profile?.domains ? `<p class="ms-meta">Domaines : ${esc(m.profile.domains)}</p>` : '<p class="ms-meta"><em>Profil de mentor à compléter</em></p>'}
+              <p class="ms-meta">${m.apologySentAt ? `💌 Lettre d'excuses envoyée le ${esc(frDate(m.apologySentAt))}` : `<label><input type="checkbox" data-apology="${esc(m.id)}"> Envoyer la lettre d'excuses</label>`}</p>
               <p class="ms-meta">${m.profile?.isPublic ? '🟢 Visible dans l\'annuaire public' : m.directoryDeclined ? '🚫 A refusé d\'apparaître dans l\'annuaire' : '⚪ Pas dans l\'annuaire (accord non donné)'}</p>
               <div class="ms-stats"><span><strong>${m.mentorshipsCount}</strong> binôme(s)</span><span><strong>${m.formationsCount}</strong> formation(s)</span><span><strong>${m.reportsCount}</strong> compte(s) rendu(s)</span></div>
               <div class="ms-actions">
@@ -1022,6 +1031,25 @@
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
       const { act, id } = btn.dataset;
+      if (act === 'apology-all') {
+        const boxes = [...root.querySelectorAll('input[data-apology]')];
+        const allOn = boxes.length && boxes.every((b) => b.checked);
+        boxes.forEach((b) => { b.checked = !allOn; });
+        refreshApologyButton();
+        return;
+      }
+      if (act === 'apology-send') {
+        const ids = [...root.querySelectorAll('input[data-apology]:checked')].map((b) => b.dataset.apology);
+        if (!ids.length) return;
+        if (!window.confirm(`Envoyer la lettre d'excuses à ${ids.length} mentor(s) ? L'envoi est définitif : chacun ne la recevra qu'une seule fois.`)) return;
+        const r = await run(btn, () => api('/mentors/apology-email', json('POST', { mentorIds: ids })));
+        if (r) {
+          const d = r.data || {};
+          toast(`${d.sent} lettre(s) envoyée(s)${d.already ? `, ${d.already} déjà envoyée(s)` : ''}${d.failed ? `, ${d.failed} échec(s)` : ''}`, d.failed ? 'error' : 'success');
+          refresh();
+        }
+        return;
+      }
       if (act === 'directory-refusal') {
         if (!window.confirm('Enregistrer que ce mentor refuse d\'apparaître dans l\'annuaire ? Il en sera retiré s\'il y figurait, et ne sera plus jamais sollicité à ce sujet.')) return;
         if (await run(btn, () => api(`/mentors/${id}/directory-decline`, json('PUT', { declined: true })), 'Refus enregistré')) refresh();
@@ -1111,7 +1139,12 @@
       }
     }
 
-    function onChange() { /* réservé : filtres futurs */ }
+    function refreshApologyButton() {
+      const n = root.querySelectorAll('input[data-apology]:checked').length;
+      const button = root.querySelector('#msApologyBtn');
+      if (button) { button.textContent = `✉️ Envoyer la lettre (${n})`; button.disabled = n === 0; }
+    }
+    function onChange(e) { if (e.target.matches && e.target.matches('input[data-apology]')) refreshApologyButton(); }
 
     async function onSubmit(e) {
       const profileForm = e.target.closest('[data-form="mentor-profile"]');
