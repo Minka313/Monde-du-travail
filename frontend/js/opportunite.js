@@ -127,11 +127,13 @@
     const officialUrl = o.officialUrl ? window.safeUrl(o.officialUrl) : '';
     const fav = O.favorites.has(o.id);
     const hasEvents = O.events(o).length > 0;
+    // Sans date limite unique : on met en avant la prochaine date clé du calendrier
+    const nextKey = !o.deadline ? O.events(o).find((e) => e.type === 'KEY') : null;
     const rows = [
       o.nextSession && O.expectedNext(o) ? ['Attendue vers', `${O.expectedNext(o).label} (estimation)`] : null,
       o.nextSession ? ['Calendrier habituel', o.usualPeriod || 'Dates à venir'] : null,
       !o.nextSession && !O.isReference(o) && o.openingDate ? ['Ouverture', O.formatDay(o.openingDate)] : null,
-      !o.nextSession && !O.isReference(o) ? ['Date limite', o.deadline ? O.formatDay(o.deadline) : 'Non communiquée'] : null,
+      !o.nextSession && !O.isReference(o) ? (o.deadline ? ['Date limite', O.formatDay(o.deadline)] : nextKey ? ['Prochaine date', O.formatDay(nextKey.date)] : ['Date limite', 'Non communiquée']) : null,
       o.fees ? ['Frais de dossier', o.fees] : null,
       o.places ? ['Places', String(o.places)] : null,
       o.funding ? ['Prise en charge', O.FUNDING[o.funding]] : null,
@@ -142,7 +144,7 @@
     if (O.isReference(o)) status = `<div class="opp-aside-status"><strong>${o.category === 'DOCUMENT' ? 'Document à consulter' : 'Guide à consulter'}</strong><span>${o.lastVerifiedAt ? `Source vérifiée le ${esc(O.formatDay(o.lastVerifiedAt))}` : 'Source en cours de vérification'}</span></div>`;
     else if (timer) status = `<div class="opp-aside-status${timer.urgent ? ' is-urgent' : ''}"><strong>${esc(timer.text)}</strong><span>${esc(o.phase === 'OPEN' ? `Clôture le ${O.formatDay(o.deadline)}` : `Ouverture le ${O.formatDay(o.openingDate)}`)}</span></div>`;
     else if (o.nextSession) status = `<div class="opp-aside-status is-next"><strong>Prochaine session attendue</strong><span>La session précédente est terminée. Les nouvelles dates seront publiées ici dès leur annonce officielle.</span></div>`;
-    else if (o.phase === 'OPEN') status = '<div class="opp-aside-status"><strong>Candidatures ouvertes</strong><span>Date limite non communiquée : renseigne-toi vite.</span></div>';
+    else if (o.phase === 'OPEN') status = `<div class="opp-aside-status"><strong>Candidatures ouvertes</strong><span>${nextKey ? `Prochaine date : ${esc(nextKey.label)} (${esc(O.formatDay(nextKey.date))}).` : 'Date limite non communiquée : renseigne-toi vite.'}</span></div>`;
     else status = `<div class="opp-aside-status is-closed"><strong>${esc(O.PHASE[o.phase] || '')}</strong><span>${o.deadline ? `Clôturé le ${esc(O.formatDay(o.deadline))}` : ''}</span></div>`;
 
     return `
@@ -188,7 +190,7 @@
 
     const timeline = keyDates.length || o.deadline || o.openingDate;
     const timelineItems = [
-      ...(o.openingDate ? [{ date: O.dayKey(o.openingDate), label: 'Ouverture des candidatures' }] : []),
+      ...(o.openingDate && !keyDates.some((d) => d.date === O.dayKey(o.openingDate)) ? [{ date: O.dayKey(o.openingDate), label: 'Ouverture des candidatures' }] : []),
       ...keyDates,
       ...(o.deadline && !keyDates.some((d) => d.date === O.dayKey(o.deadline)) ? [{ date: O.dayKey(o.deadline), label: 'Date limite de candidature' }] : []),
     ].sort((a, b) => a.date.localeCompare(b.date));

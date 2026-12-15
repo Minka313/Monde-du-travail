@@ -1,0 +1,31 @@
+{
+ "corrections": [
+  {
+   "slug": "campus-france-etudes-en-france-2027",
+   "funding": "NONE",
+   "selectionSteps": [
+    { "title": "Vérifier si ta formation est « connectée »", "detail": "Les formations connectées se candidatent sur la plateforme Études en France. Les autres (Parcoursup ou candidature directe à l'établissement) suivent un autre calendrier." },
+    { "title": "Déposer ton dossier sur Études en France", "detail": "Du 1er octobre au 15 décembre 2026. Les dates limites sont obligatoires à chaque étape." },
+    { "title": "Payer les frais de dossier", "detail": "Dès le courriel de demande de paiement, au plus tard le 19 décembre 2026." },
+    { "title": "Passer l'entretien pédagogique, s'il est proposé", "detail": "À prendre dans les 7 jours qui suivent le courriel d'autorisation." },
+    { "title": "Suivre les réponses et confirmer ton choix", "detail": "L'admission suit le calendrier de chaque établissement. Confirmation du choix de formation jusqu'au 31 mai 2027." },
+    { "title": "Demander ton visa étudiant", "detail": "La campagne de visas court du 15 mai au 27 août 2027, après le courriel de fin de procédure." }
+   ],
+   "_source": "https://senegal.campusfrance.org/calendrier-de-la-procedure-rentree-2027-2028",
+   "_note": "Étapes tirées de la fiche déjà vérifiée le 14 décembre 2026 : remplacent le parcours générique."
+  },
+  {
+   "slug": "bourse-eiffel-2027",
+   "funding": "PARTIAL",
+   "selectionSteps": [
+    { "title": "Choisir ta formation et contacter l'établissement français", "detail": "Seul un établissement français peut présenter ta candidature : écris au service des relations internationales avant tout." },
+    { "title": "Déposer ton dossier auprès de l'établissement", "detail": "Avant sa date limite interne, qui tombe bien avant le 6 janvier 2027." },
+    { "title": "L'établissement transmet à Campus France", "detail": "Les dossiers retenus sont déposés avant le 6 janvier 2027 inclus (date limite des établissements, pas la tienne)." },
+    { "title": "Résultats", "detail": "Les lauréats et les établissements sont prévenus par courriel courant de la semaine du 12 avril 2027." },
+    { "title": "Départ", "detail": "Le séjour financé commence entre le 1er septembre et le 30 novembre 2027 ; la date ne peut pas être reportée." }
+   ],
+   "_source": "https://www.campusfrance.org/fr/le-programme-de-bourses-d-excellence-eiffel",
+   "_note": "Financement partiel : allocation, billet et assurance, mais pas les frais de scolarité."
+  }
+ ]
+}
