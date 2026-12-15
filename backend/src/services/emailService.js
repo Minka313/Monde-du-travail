@@ -474,7 +474,7 @@ class EmailService {
 
   // 3. Confirmation d'inscription à une formation envoyée au participant
   static async notifyFormationRegistrationConfirmation({ to, candidateName, formationTitle, formationLocation, formationDuration, startDate }) {
-    const subject = `Confirmation de ta réservation : ${formationTitle} 🎓`;
+    const subject = `Confirmation de votre réservation : ${formationTitle} 🎓`;
     const dateFormatted = startDate ? new Date(startDate).toLocaleDateString('fr-FR', {
       weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
     }) : 'Prochaine session annoncée très prochainement';
@@ -496,7 +496,7 @@ class EmailService {
 
             <h2 style="color:#0f172a;margin:0 0 12px;font-size:1.25rem;">Félicitations ${candidateName || ''} !</h2>
             <p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 16px;">
-              Ta place pour la session <strong>« ${formationTitle} »</strong> est bien réservée. Notre équipe pédagogique prépare déjà les supports d'immersion pour cette masterclass.
+              Votre place pour la session <strong>« ${formationTitle} »</strong> est bien réservée. Notre équipe pédagogique prépare déjà les supports d'immersion pour cette masterclass.
             </p>
 
             <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin-bottom:20px;">
@@ -508,11 +508,11 @@ class EmailService {
             </div>
 
             <div style="background:#eff6ff;border-left:4px solid #0284c7;padding:14px;border-radius:6px;margin-bottom:20px;">
-              <h4 style="margin:0 0 6px;color:#1e40af;font-size:0.92rem;">💡 Conseils pour maximiser ton atelier :</h4>
+              <h4 style="margin:0 0 6px;color:#1e40af;font-size:0.92rem;">💡 Conseils pour tirer le meilleur de cet atelier :</h4>
               <ul style="margin:0;padding-left:18px;color:#334155;font-size:0.88rem;line-height:1.5;">
-                <li>Prépare un carnet de notes et tes questions précises.</li>
-                <li>Connecte-toi 10 minutes avant si la session se déroule en visioconférence.</li>
-                <li>N'hésite pas à échanger avec tes pairs sur notre forum communautaire.</li>
+                <li>Préparez un carnet de notes et vos questions précises.</li>
+                <li>Connectez-vous 10 minutes avant si la session se déroule en visioconférence.</li>
+                <li>N'hésitez pas à échanger avec les autres participants sur notre forum communautaire.</li>
               </ul>
             </div>
 
@@ -595,13 +595,13 @@ class EmailService {
   static async notifyOpportunityAlertConfirm({ to, title, confirmUrl }) {
     const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const html = this.opportunityMail({
-      heading: 'Confirme ton alerte 🔔',
-      body: `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0;">Tu as demandé à être prévenu(e) pour <strong>${esc(title)}</strong> : ouverture des candidatures, rappels avant la date limite et nouvelle session. Clique sur le bouton pour confirmer ton adresse.</p>`,
+      heading: 'Confirmez votre alerte 🔔',
+      body: `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0;">Vous avez demandé à être prévenu(e) pour <strong>${esc(title)}</strong> : ouverture des candidatures, rappels avant la date limite et nouvelle session. Cliquez sur le bouton pour confirmer votre adresse.</p>`,
       ctaLabel: 'Confirmer mon alerte',
       ctaUrl: confirmUrl,
-      footer: "Tu n'as rien demandé ? Ignore simplement cet e-mail : aucune alerte ne sera envoyée.",
+      footer: "Vous n'avez rien demandé ? Ignorez simplement cet e-mail : aucune alerte ne sera envoyée.",
     });
-    return this.sendMail({ to, subject: `Confirme ton alerte : ${title}`, html });
+    return this.sendMail({ to, subject: `Confirmez votre alerte : ${title}`, html });
   }
 
   static async notifyOpportunityAlert({ to, kind, opportunity, url, unsubscribeUrl }) {
@@ -609,19 +609,19 @@ class EmailService {
     const fr = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     const daysLeft = opportunity.deadline ? Math.max(1, Math.ceil((new Date(opportunity.deadline) - Date.now()) / 86400000)) : null;
     const texts = {
-      D2: [`⏰ Dernier rappel : ${opportunity.title}`, `Plus que <strong>${daysLeft} jour(s)</strong> : la date limite est le <strong>${opportunity.deadline ? fr(opportunity.deadline) : ''}</strong>. Termine ton dossier dès aujourd'hui.`],
-      D7: [`📅 J-${daysLeft} : ${opportunity.title}`, `La date limite approche : <strong>${opportunity.deadline ? fr(opportunity.deadline) : ''}</strong>. Vérifie les pièces demandées et prépare ton dossier.`],
+      D2: [`⏰ Dernier rappel : ${opportunity.title}`, `Plus que <strong>${daysLeft} jour(s)</strong> : la date limite est le <strong>${opportunity.deadline ? fr(opportunity.deadline) : ''}</strong>. Terminez votre dossier dès aujourd'hui.`],
+      D7: [`📅 J-${daysLeft} : ${opportunity.title}`, `La date limite approche : <strong>${opportunity.deadline ? fr(opportunity.deadline) : ''}</strong>. Vérifiez les pièces demandées et préparez votre dossier.`],
       OPEN: [`🟢 Les candidatures sont ouvertes : ${opportunity.title}`, `Les candidatures ont ouvert${opportunity.openingDate ? ` le <strong>${fr(opportunity.openingDate)}</strong>` : ''}${opportunity.deadline ? `, jusqu'au <strong>${fr(opportunity.deadline)}</strong>` : ''}.`],
-      SESSION: [`🔁 Nouvelle session : ${opportunity.title}`, "La nouvelle session de l'annonce que tu suivais est publiée. Découvre les dates et les conditions."],
+      SESSION: [`🔁 Nouvelle session : ${opportunity.title}`, "La nouvelle session de l'annonce que vous suiviez est publiée. Découvrez les dates et les conditions."],
     };
     const [subject, line] = texts[kind] || texts.SESSION;
     const html = this.opportunityMail({
       heading: esc(subject),
       body: `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 10px;">${esc(opportunity.organization)}</p><p style="color:#334155;font-size:0.95rem;line-height:1.6;margin:0;">${line}</p>
-        <p style="color:#64748b;font-size:0.85rem;line-height:1.5;margin:14px 0 0;">Vérifie toujours les informations sur le site officiel avant de candidater.</p>`,
+        <p style="color:#64748b;font-size:0.85rem;line-height:1.5;margin:14px 0 0;">Vérifiez toujours les informations sur le site officiel avant de candidater.</p>`,
       ctaLabel: "Voir l'annonce",
       ctaUrl: url,
-      footer: `Tu reçois cet e-mail car tu suis cette annonce sur lemondedutravail.org.<br><a href="${unsubscribeUrl}" style="color:#64748b;">Ne plus recevoir d'alertes pour cette annonce</a>`,
+      footer: `Vous recevez cet e-mail car vous suivez cette annonce sur lemondedutravail.org.<br><a href="${unsubscribeUrl}" style="color:#64748b;">Ne plus recevoir d'alertes pour cette annonce</a>`,
     });
     return this.sendMail({ to, subject, html });
   }
@@ -629,13 +629,13 @@ class EmailService {
   static async notifyFormationAlertConfirm({ to, confirmUrl }) {
     const html = this.opportunityMail({
       kicker: 'Formations',
-      heading: 'Confirme ton alerte 🔔',
-      body: '<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0;">Tu as demandé à être prévenu(e) dès que les inscriptions aux formations du club rouvriront. Confirme ton adresse pour recevoir l\'alerte.</p>',
+      heading: 'Confirmez votre alerte 🔔',
+      body: '<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0;">Vous avez demandé à être prévenu(e) dès que les inscriptions aux formations du club rouvriront. Confirmez votre adresse pour recevoir l\'alerte.</p>',
       ctaLabel: 'Confirmer mon alerte',
       ctaUrl: confirmUrl,
-      footer: "Tu n'as rien demandé ? Ignore simplement cet e-mail : aucune alerte ne sera envoyée.",
+      footer: "Vous n'avez rien demandé ? Ignorez simplement cet e-mail : aucune alerte ne sera envoyée.",
     });
-    return this.sendMail({ to, subject: 'Confirme ton alerte : prochaine session de formation', html });
+    return this.sendMail({ to, subject: 'Confirmez votre alerte : prochaine session de formation', html });
   }
 
   static async notifyFormationOpening({ to, url, unsubscribeUrl }) {
@@ -645,7 +645,7 @@ class EmailService {
       body: '<p style="color:#334155;font-size:0.95rem;line-height:1.6;margin:0;">Bonne nouvelle : les inscriptions aux formations du club viennent de rouvrir. Les places peuvent être limitées, ne tarde pas.</p>',
       ctaLabel: 'Voir les formations',
       ctaUrl: url,
-      footer: `Tu reçois cet e-mail car tu as demandé à être prévenu(e) de la prochaine session.<br><a href="${unsubscribeUrl}" style="color:#64748b;">Ne plus recevoir d'alerte</a>`,
+      footer: `Vous recevez cet e-mail car vous avez demandé à être prévenu(e) de la prochaine session.<br><a href="${unsubscribeUrl}" style="color:#64748b;">Ne plus recevoir d'alerte</a>`,
     });
     return this.sendMail({ to, subject: 'Les inscriptions aux formations sont ouvertes', html });
   }
@@ -684,7 +684,7 @@ class EmailService {
       body: `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0;">Ce qui s'est passé et ce qui arrive, en un seul message.</p>${sections.join('')}${help}`,
       ctaLabel: 'Ouvrir la communauté',
       ctaUrl: `${base}/communaute`,
-      footer: `Tu reçois ce résumé car tu l'as demandé. Pour l'arrêter, décoche « Recevoir le résumé de la semaine » dans <a href="${base}/profile#communaute" style="color:#64748b;">Mon espace › Mon activité</a>.`,
+      footer: `Vous recevez ce résumé car vous l'avez demandé. Pour l'arrêter, décochez « Recevoir le résumé de la semaine » dans <a href="${base}/profile#communaute" style="color:#64748b;">Mon espace › Mon activité</a>.`,
     });
     return this.sendMail({ to, subject: 'Le résumé de la semaine · Le Monde du Travail', html });
   }
@@ -692,15 +692,15 @@ class EmailService {
   static async notifyVisitorVerification({ to, firstName, url }) {
     const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const html = this.opportunityMail({
-      kicker: 'Ton compte',
-      heading: `Bienvenue ${esc(firstName)} ! Confirme ton adresse ✉️`,
-      body: `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 10px;">Clique sur le bouton pour activer ton compte gratuit. Tu pourras ensuite poser tes questions au forum, suivre des discussions et compléter ton profil d'orientation.</p>
-        <p style="color:#64748b;font-size:0.85rem;line-height:1.5;margin:0;">Le lien est valable 48 heures. Envie d'aller plus loin ? Depuis « Mon espace », tu pourras aussi demander à rejoindre le club (formations, mentorat).</p>`,
+      kicker: 'Votre compte',
+      heading: `Bienvenue ${esc(firstName)} ! Confirmez votre adresse ✉️`,
+      body: `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 10px;">Cliquez sur le bouton pour activer votre compte gratuit. Vous pourrez ensuite poser vos questions au forum, suivre des discussions et compléter votre profil d'orientation.</p>
+        <p style="color:#64748b;font-size:0.85rem;line-height:1.5;margin:0;">Le lien est valable 48 heures. Envie d'aller plus loin ? Depuis « Mon espace », vous pourrez aussi demander à rejoindre le club (formations, mentorat).</p>`,
       ctaLabel: 'Activer mon compte',
       ctaUrl: url,
-      footer: "Tu n'as pas créé de compte ? Ignore simplement cet e-mail : rien ne sera activé.",
+      footer: "Vous n'avez pas créé de compte ? Ignorez simplement cet e-mail : rien ne sera activé.",
     });
-    return this.sendMail({ to, subject: 'Active ton compte · Le Monde du Travail', html });
+    return this.sendMail({ to, subject: 'Activez votre compte · Le Monde du Travail', html });
   }
 
   static async notifyMentorSessionReminder({ to, firstName, mentorName, when, where, topic, url }) {
@@ -725,10 +725,11 @@ class EmailService {
     const until = new Date(expiresAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
     const html = this.opportunityMail({
       kicker: 'Invitation',
-      heading: `${name ? `${esc(name)}, ` : ''}le Monde du Travail t'invite à devenir mentor`,
-      body: `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 10px;">${esc(invitedBy)} te propose de rejoindre les mentors du club « Le Monde du Travail » : partager ton expérience avec des jeunes qui préparent leur orientation et leur entrée dans le monde professionnel, quelques heures par mois.</p>
+      heading: `${name ? `${esc(name)}, ` : ''}le Monde du Travail vous invite à devenir mentor`,
+      body: `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 10px;">${esc(invitedBy)} vous propose de rejoindre les mentors du club « Le Monde du Travail » : partager votre expérience avec des jeunes qui préparent leur orientation et leur entrée dans le monde professionnel, quelques heures par mois.</p>
         ${message ? `<p style="color:#0f2b46;font-size:0.95rem;line-height:1.6;margin:0 0 10px;padding:10px 14px;background:#fff6e0;border-left:3px solid #f5a623;border-radius:6px;">${esc(message).replace(/\n/g, '<br>')}</p>` : ''}
-        <p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0;">Il te suffit de remplir le formulaire de ta page personnelle (3 minutes) : coordonnées, métier, domaines d'expertise et disponibilités. Le lien est valable jusqu'au ${until}.</p>`,
+        <p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0;">Il vous suffit de remplir le formulaire de votre page personnelle (3 minutes) : coordonnées, métier, domaines d'expertise et disponibilités. Le lien est valable jusqu'au ${until}.</p>
+        <p style="color:#64748b;font-size:0.85rem;line-height:1.5;margin:12px 0 0;">Vos informations restent confidentielles : elles servent à examiner votre candidature puis à former les binômes, et rien n'est publié sans votre accord exprès.</p>`,
       ctaLabel: 'Remplir mes informations',
       ctaUrl: link,
       footer: 'Le Monde du Travail · WOW — « Demain se prépare aujourd’hui »',
@@ -739,17 +740,19 @@ class EmailService {
   static async notifyMentorDirectoryInvite({ to, firstName }) {
     const esc = (v) => String(v || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const base = (process.env.FRONTEND_URL || 'https://lemondedutravail.org').replace(/\/$/, '');
+    const p = (text, extra = '') => `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 10px;${extra}">${text}</p>`;
     const html = this.opportunityMail({
       kicker: 'Mentorat',
-      heading: `${esc(firstName)}, veux-tu apparaître dans l'annuaire des mentors ?`,
-      body: `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 10px;">Les jeunes peuvent découvrir les mentors du club dans un annuaire public. <strong>Tu y apparais uniquement si tu l'acceptes</strong> : rien n'est publié sans ton accord.</p>
-        <p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 10px;">Dans ton espace mentor, onglet « Mon profil », tu peux vérifier et compléter ton métier, tes domaines et ta présentation, puis cocher (ou non) la case de l'annuaire. Seuls ton nom, ta photo, ton métier, tes domaines, ta présentation, ta ville et tes langues seraient visibles : jamais ton e-mail, ton téléphone ni ton profil en ligne.</p>
-        <p style="color:#64748b;font-size:0.85rem;line-height:1.5;margin:0;">Tu peux changer d'avis à tout moment : décocher la case te retire aussitôt de l'annuaire.</p>`,
-      ctaLabel: 'Voir mon profil de mentor',
+      heading: `Annuaire des mentors : votre décision`,
+      body: `${p(`Bonjour ${esc(firstName)},`)}
+        ${p("Le club tient un annuaire public où les jeunes peuvent découvrir ses mentors. <strong>Vos informations restent confidentielles : vous n'y figurez pas, et rien ne sera publié sans votre accord exprès.</strong> Ce message n'appelle aucune action de votre part : si vous ne souhaitez pas apparaître, il vous suffit de ne rien faire.")}
+        ${p("Si vous y êtes favorable, vous pouvez l'indiquer dans l'onglet « Mon profil » de votre Espace mentor. Seraient alors visibles : votre nom, votre photo, votre métier, vos domaines, votre présentation, votre parcours, votre ville et vos langues. Votre adresse e-mail, votre téléphone et votre profil en ligne ne sont jamais publiés.")}
+        <p style="color:#64748b;font-size:0.85rem;line-height:1.5;margin:0;">Votre accord peut être retiré à tout moment : vous disparaissez alors aussitôt de l'annuaire. Vous pouvez aussi y indiquer que vous ne souhaitez pas apparaître ; nous ne vous solliciterons plus à ce sujet.</p>`,
+      ctaLabel: 'Consulter mon profil de mentor',
       ctaUrl: `${base}/mentor`,
-      footer: 'Tu reçois ce message car tu es mentor du club. Une question ? Écris à lemondedutravailsen@gmail.com.',
+      footer: 'Vous recevez ce message en tant que mentor du club. Une question ? Écrivez-nous à lemondedutravailsen@gmail.com.',
     });
-    return this.sendMail({ to, subject: "Annuaire des mentors : à toi de choisir", html });
+    return this.sendMail({ to, subject: 'Annuaire des mentors : votre décision, en toute confidentialité', html });
   }
 
   static async notifyMentorApplicationDecision({ to, fullName, accepted, response, hasAccount, setupUrl = null }) {
@@ -757,20 +760,20 @@ class EmailService {
     const base = (process.env.FRONTEND_URL || 'https://lemondedutravail.org').replace(/\/$/, '');
     const html = this.opportunityMail({
       kicker: 'Mentorat',
-      heading: accepted ? `Bienvenue parmi les mentors, ${esc(fullName)} ! 🌟` : `Merci pour ta candidature, ${esc(fullName)}`,
+      heading: accepted ? `Bienvenue parmi les mentors, ${esc(fullName)} ! 🌟` : `Merci pour votre candidature, ${esc(fullName)}`,
       body: accepted
-        ? `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 10px;">La Présidence du club a accepté ta candidature de mentor.${response ? ` ${esc(response)}` : ''}</p>
+        ? `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0 0 10px;">La Présidence du club a accepté votre candidature de mentor.${response ? ` ${esc(response)}` : ''}</p>
           <p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0;">${setupUrl
-            ? 'Nous avons créé ton compte avec <strong>cette adresse e-mail</strong> et ouvert ton Espace mentor. Il ne te reste qu\'à choisir ton mot de passe (lien valable 7 jours), puis à ouvrir « Mon espace » › « Ouvrir mon espace mentor ».'
+            ? 'Nous avons créé votre compte avec <strong>cette adresse e-mail</strong> et ouvert votre Espace mentor. Il ne vous reste qu\'à choisir votre mot de passe (lien valable 7 jours), puis à ouvrir « Mon espace » › « Ouvrir mon espace mentor ».'
             : hasAccount
-            ? 'Ton Espace mentor est déjà ouvert : connecte-toi et ouvre « Mon espace », puis « Ouvrir mon espace mentor ».'
-            : 'Crée ton compte sur le site avec <strong>cette adresse e-mail</strong> : ton Espace mentor s\'ouvrira automatiquement à ta première connexion.'}</p>`
+            ? 'Votre Espace mentor est déjà ouvert : connectez-vous et ouvrez « Mon espace », puis « Ouvrir mon espace mentor ».'
+            : 'Créez votre compte sur le site avec <strong>cette adresse e-mail</strong> : votre Espace mentor s\'ouvrira automatiquement à votre première connexion.'}</p>`
         : `<p style="color:#475569;font-size:0.95rem;line-height:1.6;margin:0;">${esc(response || 'Nous ne pouvons pas donner suite pour le moment.')}</p>`,
       ctaLabel: accepted ? (setupUrl ? 'Choisir mon mot de passe' : hasAccount ? 'Me connecter' : 'Créer mon compte') : 'Découvrir le club',
       ctaUrl: accepted ? (setupUrl || `${base}/login${hasAccount ? '' : '#register'}`) : `${base}/about`,
       footer: 'Le Monde du Travail · WOW — « Demain se prépare aujourd’hui »',
     });
-    return this.sendMail({ to, subject: accepted ? 'Ta candidature de mentor est acceptée' : 'Ta candidature de mentor', html });
+    return this.sendMail({ to, subject: accepted ? 'Votre candidature de mentor est acceptée' : 'Votre candidature de mentor', html });
   }
 }
 

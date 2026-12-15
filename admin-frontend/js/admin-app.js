@@ -63,12 +63,12 @@
         overlay.style.cssText = 'position:fixed;inset:0;z-index:20000;background:rgba(9,27,46,0.92);display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;';
         overlay.innerHTML = `
           <div role="dialog" aria-modal="true" aria-labelledby="f2fa-title" style="background:#fff;color:#0f172a;max-width:520px;width:100%;border-radius:16px;padding:1.75rem;box-shadow:0 25px 60px rgba(0,0,0,0.4);">
-            <h2 id="f2fa-title" style="margin:0 0 0.5rem;font-size:1.3rem;">🔐 Sécurise ton accès à l'administration</h2>
-            <p style="margin:0 0 1rem;color:#475569;line-height:1.55;font-size:0.95rem;">Pour protéger les données des membres, la <strong>double authentification</strong> est obligatoire pour toute l'équipe. À chaque connexion, un code à 6 chiffres te sera demandé en plus du mot de passe.</p>
-            <p style="margin:0 0 0.75rem;font-weight:700;font-size:0.95rem;">Choisis comment recevoir ton code :</p>
+            <h2 id="f2fa-title" style="margin:0 0 0.5rem;font-size:1.3rem;">🔐 Sécurisez votre accès à l'administration</h2>
+            <p style="margin:0 0 1rem;color:#475569;line-height:1.55;font-size:0.95rem;">Pour protéger les données des membres, la <strong>double authentification</strong> est obligatoire pour toute l'équipe. À chaque connexion, un code à 6 chiffres vous sera demandé en plus du mot de passe.</p>
+            <p style="margin:0 0 0.75rem;font-weight:700;font-size:0.95rem;">Choisissez comment recevoir votre code :</p>
             <div id="f2fa-step" style="display:grid;gap:0.6rem;">
               <button type="button" class="btn btn-secondary" id="f2fa-start" style="justify-content:flex-start;text-align:left;padding:0.85rem 1rem;line-height:1.4;"><span>📱 <strong>Application sur mon téléphone</strong><br><small style="font-weight:400;">Google Authenticator ou Microsoft Authenticator, fonctionne même sans connexion</small></span></button>
-              <button type="button" class="btn btn-secondary" id="f2fa-email" style="justify-content:flex-start;text-align:left;padding:0.85rem 1rem;line-height:1.4;"><span>✉️ <strong>Code par e-mail</strong> (sans téléphone)<br><small style="font-weight:400;">Un code arrive dans ta boîte e-mail à chaque connexion</small></span></button>
+              <button type="button" class="btn btn-secondary" id="f2fa-email" style="justify-content:flex-start;text-align:left;padding:0.85rem 1rem;line-height:1.4;"><span>✉️ <strong>Code par e-mail</strong> (sans téléphone)<br><small style="font-weight:400;">Un code arrive dans votre boîte e-mail à chaque connexion</small></span></button>
             </div>
             <p id="f2fa-error" role="alert" style="color:#b91c1c;font-size:0.88rem;min-height:1.2em;margin:0.75rem 0 0;"></p>
             <p style="margin:0.75rem 0 0;font-size:0.8rem;color:#64748b;text-align:center;">Pas maintenant ? <button type="button" id="f2fa-logout" style="border:0;background:none;color:#0369a1;text-decoration:underline;cursor:pointer;font:inherit;">Se déconnecter</button></p>
@@ -111,7 +111,7 @@
           step.style.display = 'block';
           step.style.textAlign = 'center';
           step.innerHTML = `
-            <p style="margin:0 0 0.75rem;font-size:0.92rem;color:#334155;">✉️ Un code à 6 chiffres vient d'être envoyé à <strong>${esc(data.sentTo || 'ton adresse e-mail')}</strong>. Il est valable ${esc(data.expiresInMinutes || 10)} minutes (pense à regarder dans les courriers indésirables).</p>
+            <p style="margin:0 0 0.75rem;font-size:0.92rem;color:#334155;">✉️ Un code à 6 chiffres vient d'être envoyé à <strong>${esc(data.sentTo || 'votre adresse e-mail')}</strong>. Il est valable ${esc(data.expiresInMinutes || 10)} minutes (pensez à regarder dans les courriers indésirables).</p>
             ${codeForm()}
             <p style="margin:0.75rem 0 0;font-size:0.82rem;"><button type="button" id="f2fa-resend" style="border:0;background:none;color:#0369a1;text-decoration:underline;cursor:pointer;font:inherit;">Renvoyer un code</button></p>`;
           bindCode((code) => window.AdminApi.twoFactor.verifyEmail(code));

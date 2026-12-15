@@ -45,7 +45,7 @@
     } },
     { title: 'Mentorat & communauté', modules: {
       mentorat: 'Mentors, binômes et demandes des jeunes',
-      espace_mentor: 'Tes mentorés, tes séances et tes comptes rendus',
+      espace_mentor: 'Vos mentorés, vos séances et vos comptes rendus',
       forum: 'Modération du forum',
       ecoute: 'Messages que les jeunes écrivent à la Présidence',
       notifications: 'Envoyer une notification aux membres',
@@ -640,7 +640,7 @@
           html = (await renderPriorities()) + renderHome();
           break;
         case 'espace_mentor':
-          html = '<div class="card"><div class="card-header"><div><h2 style="margin:0 0 0.25rem;">🤝 Mon espace mentor</h2><p style="margin:0;font-size:0.85rem;color:#64748b;">Tes mentorés, tes séances, tes formations et tes comptes rendus. Tu peux aussi y accéder depuis le site.</p></div><a class="btn btn-outline" style="text-decoration:none;" href="../frontend/mentor.html" target="_blank" rel="noopener">Ouvrir sur le site</a></div></div><div id="admin-mentor-root"></div>';
+          html = '<div class="card"><div class="card-header"><div><h2 style="margin:0 0 0.25rem;">🤝 Mon espace mentor</h2><p style="margin:0;font-size:0.85rem;color:#64748b;">Vos mentorés, vos séances, vos formations et vos comptes rendus. Vous pouvez aussi y accéder depuis le site.</p></div><a class="btn btn-outline" style="text-decoration:none;" href="../frontend/mentor.html" target="_blank" rel="noopener">Ouvrir sur le site</a></div></div><div id="admin-mentor-root"></div>';
           break;
         case 'mentorat':
           html = '<div class="card"><div class="card-header"><div><h2 style="margin:0 0 0.25rem;">🧑‍🏫 Mentorat</h2><p style="margin:0;font-size:0.85rem;color:#64748b;">Binômes, formations confiées aux mentors, comptes rendus à valider et messages. Les mentors travaillent depuis leur Espace Mentor sur le site.</p></div><a class="btn btn-outline" style="text-decoration:none;" href="../frontend/mentor.html" target="_blank" rel="noopener">Espace Mentor du site</a></div></div><div id="admin-mentor-root"></div>';
@@ -701,7 +701,7 @@
       <div class="card home-hero">
         <h2 style="margin:0 0 0.35rem;">Bonjour ${escapeHtml(user.firstName || '')} 👋</h2>
         <p style="margin:0 0 0.6rem;color:var(--color-muted);line-height:1.55;">${groups.length
-          ? 'Voici les espaces que ton rôle t\'ouvre. Tu ne vois que ce qui te concerne : le reste reste réservé à la Présidence.'
+          ? 'Voici les espaces que votre rôle vous ouvre. Vous ne voyez que ce qui vous concerne : le reste reste réservé à la Présidence.'
           : 'Aucun espace de travail ne t\'a encore été attribué. La Présidence peut t\'en ouvrir un depuis « Administrateurs ».'}</p>
         <div class="home-roles">${roles.map((r) => `<span class="home-role">${escapeHtml(roleLabel(r))}</span>`).join('')}</div>
       </div>
@@ -2032,7 +2032,7 @@
           </div>
         </div>
 
-        ${!isJob && waitingAlerts ? `<div style="margin:-0.25rem 0 1rem;padding:0.7rem 1rem;border-radius:10px;background:#fff7e6;border:1px solid #f0d49a;font-size:0.9rem;color:#5b4300;">🔔 <strong>${waitingAlerts.confirmed}</strong> personne${waitingAlerts.confirmed > 1 ? 's' : ''} attend${waitingAlerts.confirmed > 1 ? 'ent' : ''} la prochaine session${waitingAlerts.waiting ? ` (${waitingAlerts.waiting} adresse${waitingAlerts.waiting > 1 ? 's' : ''} pas encore confirmée${waitingAlerts.waiting > 1 ? 's' : ''})` : ''}. Elles sont prévenues par e-mail dès que tu rouvres les inscriptions. Le message affiché aux visiteurs se modifie dans Paramètres.</div>` : ''}
+        ${!isJob && waitingAlerts ? `<div style="margin:-0.25rem 0 1rem;padding:0.7rem 1rem;border-radius:10px;background:#fff7e6;border:1px solid #f0d49a;font-size:0.9rem;color:#5b4300;">🔔 <strong>${waitingAlerts.confirmed}</strong> personne${waitingAlerts.confirmed > 1 ? 's' : ''} attend${waitingAlerts.confirmed > 1 ? 'ent' : ''} la prochaine session${waitingAlerts.waiting ? ` (${waitingAlerts.waiting} adresse${waitingAlerts.waiting > 1 ? 's' : ''} pas encore confirmée${waitingAlerts.waiting > 1 ? 's' : ''})` : ''}. Elles sont prévenues par e-mail dès que vous rouvrez les inscriptions. Le message affiché aux visiteurs se modifie dans Paramètres.</div>` : ''}
 
         <!-- Bannière KPI & Recherche rapide -->
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.75rem;background:#f8fafc;padding:0.75rem 1rem;border-radius:8px;border:1px solid #e2e8f0;">
@@ -7261,7 +7261,7 @@
       document.getElementById('btn-formations-global-registration')?.addEventListener('click', async (e) => {
         const wasOpen = e.currentTarget.getAttribute('data-open') === 'true';
         const ok = window.confirm(wasOpen
-          ? 'Fermer les inscriptions à TOUTES les formations ? Les personnes ne pourront plus s\'inscrire tant que tu ne les rouvres pas.'
+          ? 'Fermer les inscriptions à TOUTES les formations ? Les personnes ne pourront plus s\'inscrire tant que vous ne les rouvrez pas.'
           : 'Rouvrir les inscriptions aux formations (celles fermées une par une le restent) ?');
         if (!ok) return;
         try {

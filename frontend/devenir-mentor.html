@@ -122,8 +122,8 @@
             <div class="hero-inner">
                 <div class="hero-content">
                     <span class="hero-label">🌟 Mentorat</span>
-                    <h1>Deviens mentor du club</h1>
-                    <p>Professionnel, entrepreneur, enseignant ou étudiant avancé : partage ce que l'école n'apprend pas. Quelques heures par mois suffisent pour aider un jeune à choisir sa voie, préparer un concours ou décrocher son premier stage.</p>
+                    <h1>Devenez mentor du club</h1>
+                    <p>Professionnel, entrepreneur, enseignant ou étudiant avancé : partagez ce que l'école n'apprend pas. Quelques heures par mois suffisent pour aider un jeune à choisir sa voie, préparer un concours ou décrocher son premier stage.</p>
                 </div>
             </div>
         </section>
@@ -132,16 +132,16 @@
             <aside class="guide-toc mentor-apply-aside" aria-label="Ce que fait un mentor">
                 <p class="guide-toc-title">Ce que fait un mentor</p>
                 <ul class="mentor-apply-list">
-                    <li><strong>Accompagner un ou deux jeunes</strong> confiés par la Présidence, selon ton domaine : une séance par mois environ, en visio sur le site, au téléphone ou en présentiel.</li>
-                    <li><strong>Répondre au forum</strong> : ton badge « Mentor vérifié » rassure les jeunes, et tu peux valider les bonnes réponses.</li>
-                    <li><strong>Animer une formation</strong> du club, si tu le souhaites.</li>
-                    <li><strong>Améliorer les fiches</strong> métiers et formations grâce à ton expérience du terrain.</li>
+                    <li><strong>Accompagner un ou deux jeunes</strong> confiés par la Présidence, selon votre domaine : une séance par mois environ, en visio sur le site, au téléphone ou en présentiel.</li>
+                    <li><strong>Répondre au forum</strong> : votre badge « Mentor vérifié » rassure les jeunes, et vous pouvez valider les bonnes réponses.</li>
+                    <li><strong>Animer une formation</strong> du club, si vous le souhaitez.</li>
+                    <li><strong>Améliorer les fiches</strong> métiers et formations grâce à votre expérience du terrain.</li>
                 </ul>
                 <p class="guide-toc-title" style="margin-top:1.25rem;">Comment ça se passe</p>
                 <ol class="mentor-apply-list">
-                    <li>Tu remplis ce formulaire.</li>
-                    <li>La Présidence du club examine ta candidature et te répond par e-mail.</li>
-                    <li>Si elle est acceptée, ton <strong>Espace mentor</strong> s'ouvre avec le compte qui porte cette adresse e-mail (tu peux le créer après).</li>
+                    <li>Vous remplissez ce formulaire.</li>
+                    <li>La Présidence du club examine votre candidature et vous répond par e-mail.</li>
+                    <li>Si elle est acceptée, votre <strong>Espace mentor</strong> s'ouvre avec le compte qui porte cette adresse e-mail (vous pouvez le créer après).</li>
                 </ol>
             </aside>
 
@@ -156,15 +156,15 @@
                             <label>Téléphone / WhatsApp<input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+221 …"></label>
                             <label>Métier ou études *<input name="profession" required minlength="2" maxlength="150" placeholder="Ex. : ingénieure géomètre, étudiant en master de finance"></label>
                             <label>Entreprise ou établissement<input name="organization" maxlength="150"></label>
-                            <label>Domaines où tu peux aider *<input name="domains" required minlength="2" maxlength="300" placeholder="Ex. : BTP, concours d'ingénieur, entrepreneuriat"></label>
+                            <label>Domaines où vous pouvez aider *<input name="domains" required minlength="2" maxlength="300" placeholder="Ex. : BTP, concours d'ingénieur, entrepreneuriat"></label>
                         </div>
-                        <label>Ton parcours en quelques lignes<textarea name="experience" rows="3" maxlength="1500" placeholder="Études, postes, réalisations…"></textarea></label>
-                        <label>Pourquoi veux-tu devenir mentor ? *<textarea name="motivation" rows="4" required minlength="30" maxlength="3000"></textarea></label>
+                        <label>Votre parcours en quelques lignes<textarea name="experience" rows="3" maxlength="1500" placeholder="Études, postes, réalisations…"></textarea></label>
+                        <label>Pourquoi souhaitez-vous devenir mentor ? *<textarea name="motivation" rows="4" required minlength="30" maxlength="3000"></textarea></label>
                         <div class="mentor-apply-grid">
-                            <label>Tes disponibilités<input name="availability" maxlength="300" placeholder="Ex. : deux samedis par mois, en soirée"></label>
+                            <label>Vos disponibilités<input name="availability" maxlength="300" placeholder="Ex. : deux samedis par mois, en soirée"></label>
                             <label>Profil en ligne (LinkedIn…)<input name="linkedinUrl" type="url" maxlength="300" placeholder="https://"></label>
                         </div>
-                        <label class="mentor-apply-consent"><input type="checkbox" name="consent" required> <span>J'accepte que le club conserve ces informations pour examiner ma candidature (voir la <a href="legal.html#confidentialite">politique de confidentialité</a>).</span></label>
+                        <label class="mentor-apply-consent"><input type="checkbox" name="consent" required> <span>J'accepte que le club conserve ces informations pour examiner ma candidature ; elles ne sont jamais publiées sans mon accord exprès (voir la <a href="legal.html#confidentialite">politique de confidentialité</a>).</span></label>
                         <p class="mentor-apply-status" id="mentorApplyStatus" role="status" aria-live="polite"></p>
                         <button type="submit" class="btn btn-primary" id="mentorApplySubmit">Envoyer ma candidature</button>
                     </form>
@@ -304,12 +304,12 @@
         invitationToken = invitation;
         if (d.inviteeName) form.fullName.value = d.inviteeName;
         if (d.inviteeEmail) form.email.value = d.inviteeEmail;
-        box.innerHTML = `<strong class="mi-title">👋 ${d.inviteeName ? `${escHtml(d.inviteeName)}, ` : ''}${escHtml(d.invitedBy || 'la Présidence')} t'invite à devenir mentor du club</strong>Il te suffit de renseigner tes informations ci-dessous : elles sont transmises directement à la Présidence et ton invitation est acceptée dès l'envoi, sans création de compte obligatoire.${d.message ? `<blockquote>${escHtml(d.message)}</blockquote>` : ''}`;
+        box.innerHTML = `<strong class="mi-title">👋 ${d.inviteeName ? `${escHtml(d.inviteeName)}, ` : ''}${escHtml(d.invitedBy || 'la Présidence')} vous invite à devenir mentor du club</strong>Il vous suffit de renseigner vos informations ci-dessous : elles sont transmises directement à la Présidence et votre invitation est acceptée dès l'envoi, sans création de compte obligatoire.${d.message ? `<blockquote>${escHtml(d.message)}</blockquote>` : ''}`;
         box.hidden = false;
         return true;
       } catch (error) {
         box.className = 'mentor-invite is-problem';
-        box.textContent = `${error.message || 'Ce lien d\'invitation n\'est pas valable.'} Tu peux tout de même déposer une candidature avec le formulaire ci-dessous.`;
+        box.textContent = `${error.message || 'Ce lien d\'invitation n\'est pas valable.'} Vous pouvez tout de même déposer une candidature avec le formulaire ci-dessous.`;
         box.hidden = false;
         return false;
       }
@@ -327,8 +327,8 @@
       const box = document.getElementById('mentorAccount');
       if (!box) return;
       box.innerHTML = data.accountCreated
-        ? '<h3>✅ Bienvenue parmi les mentors !</h3><p>Nous avons créé ton compte avec l\'adresse que tu viens d\'indiquer et ouvert ton <strong>Espace mentor</strong>. Un e-mail vient de t\'être envoyé : clique sur « Choisir mon mot de passe » et c\'est terminé (pense à regarder tes courriers indésirables).</p>'
-        : '<h3>✅ Bienvenue parmi les mentors !</h3><p>Ton Espace mentor est ouvert avec ton compte existant : <a href="login.html">connecte-toi</a>, puis ouvre « Mon espace ».</p>';
+        ? '<h3>✅ Bienvenue parmi les mentors !</h3><p>Nous avons créé votre compte avec l\'adresse que vous venez d\'indiquer et ouvert votre <strong>Espace mentor</strong>. Un e-mail vient de vous être envoyé : cliquez sur « Choisir mon mot de passe » et c\'est terminé (pensez à regarder vos courriers indésirables).</p>'
+        : '<h3>✅ Bienvenue parmi les mentors !</h3><p>Votre Espace mentor est ouvert avec votre compte existant : <a href="login.html">connectez-vous</a>, puis ouvrez « Mon espace ».</p>';
       box.hidden = false;
     }
 
@@ -338,11 +338,11 @@
       const parts = applied.fullName.split(/\s+/).filter(Boolean);
       const firstName = parts[0] || applied.fullName;
       const lastName = parts.slice(1).join(' ') || firstName;
-      box.innerHTML = `<h3>🔑 Crée ton compte en 1 minute</h3>
-        <p>${accepted ? 'Tu es accepté(e) comme mentor ! Pour ouvrir ton <strong>Espace mentor</strong>, crée ton compte' : 'Pour retrouver ton <strong>Espace mentor</strong> dès que la Présidence aura accepté ta candidature, crée ton compte'} avec l'adresse que tu viens de renseigner. Il ne te reste qu'à choisir un mot de passe.</p>
+      box.innerHTML = `<h3>🔑 Créez votre compte en 1 minute</h3>
+        <p>${accepted ? 'Vous êtes accepté(e) comme mentor ! Pour ouvrir votre <strong>Espace mentor</strong>, créez votre compte' : 'Pour retrouver votre <strong>Espace mentor</strong> dès que la Présidence aura accepté votre candidature, créez votre compte'} avec l'adresse que vous venez de renseigner. Il ne vous reste qu'à choisir un mot de passe.</p>
         <form id="mentorAccountForm" novalidate>
           <input type="email" value="${escHtml(applied.email)}" readonly aria-label="Adresse e-mail">
-          <input type="password" name="password" minlength="8" autocomplete="new-password" placeholder="Choisis un mot de passe (8 caractères, 1 lettre, 1 chiffre)" aria-label="Mot de passe" required>
+          <input type="password" name="password" minlength="8" autocomplete="new-password" placeholder="Choisissez un mot de passe (8 caractères, 1 lettre, 1 chiffre)" aria-label="Mot de passe" required>
           <button type="submit" class="btn btn-primary">Créer mon compte</button>
           <p class="ma-msg" role="status" aria-live="polite"></p>
         </form>`;
@@ -360,11 +360,11 @@
         try {
           await window.Api.auth.registerVisitor({ email: applied.email, password, firstName, lastName });
           try { window.AnalyticsTracker?.track?.('account_created', 'account', 'visitor', {}); } catch (_) { /* suivi facultatif */ }
-          box.innerHTML = `<h3>✅ Compte créé</h3><p>Un e-mail de confirmation vient de t'être envoyé : clique sur son lien pour activer ton compte. ${accepted ? 'Ton Espace mentor s\'ouvrira automatiquement dès que tu auras confirmé ton adresse.' : 'Quand la Présidence aura accepté ta candidature, ton Espace mentor s\'ouvrira automatiquement.'}</p>`;
+          box.innerHTML = `<h3>✅ Compte créé</h3><p>Un e-mail de confirmation vient de vous être envoyé : cliquez sur son lien pour activer votre compte. ${accepted ? 'Votre Espace mentor s\'ouvrira automatiquement dès que vous aurez confirmé votre adresse.' : 'Quand la Présidence aura accepté votre candidature, votre Espace mentor s\'ouvrira automatiquement.'}</p>`;
         } catch (error) {
           msg.classList.add('is-error');
           if (error.status === 409 || /déjà utilisé/i.test(error.message || '')) {
-            msg.innerHTML = 'Cette adresse a déjà un compte : <a href="login.html">connecte-toi</a>. Ton Espace mentor s\'ouvrira à l\'acceptation de ta candidature.';
+            msg.innerHTML = 'Cette adresse a déjà un compte : <a href="login.html">connectez-vous</a>. Votre Espace mentor s\'ouvrira à l\'acceptation de votre candidature.';
           } else {
             msg.textContent = error.message || 'Création impossible pour le moment.';
           }

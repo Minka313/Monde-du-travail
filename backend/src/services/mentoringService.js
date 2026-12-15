@@ -219,13 +219,14 @@ class MentoringService {
     });
     const ratingOf = Object.fromEntries(ratings.map((r) => [r.mentorshipId, { average: Math.round((r._avg.menteeRating || 0) * 10) / 10, count: r._count.menteeRating }]));
 
-    const ownProfile = isMentor(user) ? await prisma.mentorProfile.findUnique({ where: { userId: user.id }, select: { headline: true, domains: true, bio: true, isPublic: true } }) : null;
+    const ownProfile = isMentor(user) ? await prisma.mentorProfile.findUnique({ where: { userId: user.id }, select: { headline: true, domains: true, bio: true, isPublic: true, directoryDeclinedAt: true } }) : null;
 
     return {
       isMentor: isMentor(user),
       isPresident: president,
       profileComplete: Boolean(ownProfile?.headline && ownProfile?.domains && ownProfile?.bio),
       profilePublic: Boolean(ownProfile?.isPublic),
+      directoryDeclined: Boolean(ownProfile?.directoryDeclinedAt),
       stats: president ? await MentoringService.presidentStats(mentorships, pendingRequests) : null,
       templates: MENTOR_TEMPLATES,
       unreadMessages: unread,
@@ -290,7 +291,21 @@ class MentoringService {
       formationsCount: u._count.formationTrainings,
       reportsCount: u._count.mentorReports,
       profile: mentorProfileDto(u.mentorProfile),
+      directoryDeclined: Boolean(u.mentorProfile?.directoryDeclinedAt),
     }));
+  }
+
+  /**
+   * La Présidence enregistre le refus d'un mentor (reçu par écrit) : il quitte l'annuaire et n'est plus jamais invité.
+   * Elle ne peut pas, à l'inverse, publier un mentor à sa place.
+   */
+  static async setDirectoryDecline(user, mentorId, declined) {
+    requirePresident(user);
+    const ids = await mentorUserIds();
+    if (!ids.includes(mentorId)) throw new NotFoundError('Mentor introuvable');
+    const data = declined ? { directoryDeclinedAt: new Date(), isPublic: false } : { directoryDeclinedAt: null };
+    await prisma.mentorProfile.upsert({ where: { userId: mentorId }, update: data, create: { userId: mentorId, ...data } });
+    return { mentorId, declined: Boolean(declined) };
   }
 
   /**
@@ -302,7 +317,7 @@ class MentoringService {
     const ids = await mentorUserIds();
     if (mentorId && !ids.includes(mentorId)) throw new NotFoundError('Mentor introuvable');
     const targets = await prisma.user.findMany({
-      where: { id: { in: mentorId ? [mentorId] : ids }, isActive: true, mentorProfile: { is: { isPublic: false } } },
+      where: { id: { in: mentorId ? [mentorId] : ids }, isActive: true, mentorProfile: { is: { isPublic: false, directoryDeclinedAt: null } } },
       select: { id: true, email: true, firstName: true },
     });
     const withoutProfile = await prisma.user.findMany({
@@ -536,7 +551,7 @@ class MentoringService {
   static async getMyMentorProfile(user) {
     if (!isMentor(user)) throw new ForbiddenError('Réservé aux mentors du club');
     const profile = await prisma.mentorProfile.findUnique({ where: { userId: user.id } });
-    if (profile) return { ...mentorProfileDto(profile), complete: Boolean(profile.headline && profile.domains && profile.bio) };
+    if (profile) return { ...mentorProfileDto(profile), directoryDeclined: Boolean(profile.directoryDeclinedAt), complete: Boolean(profile.headline && profile.domains && profile.bio) };
     // Pas encore de profil : pré-rempli à partir de la candidature « Devenir mentor »
     const application = await prisma.mentorApplication.findFirst({
       where: { OR: [{ userId: user.id }, { email: { equals: user.email, mode: 'insensitive' } }], status: 'ACCEPTED' },
@@ -567,17 +582,24 @@ class MentoringService {
         const current = await prisma.mentorProfile.findUnique({ where: { userId: user.id } });
         const merged = { ...(current || {}), ...clean };
         if (!(merged.headline && merged.domains && merged.bio)) {
-          throw new BadRequestError('Complète ton titre, tes domaines et ta présentation avant d\'apparaître dans l\'annuaire public');
+          throw new BadRequestError('Complétez votre titre, vos domaines et votre présentation avant d\'apparaître dans l\'annuaire public');
         }
       }
       clean.isPublic = data.isPublic;
+      // Un accord donné annule un refus antérieur
+      if (data.isPublic) clean.directoryDeclinedAt = null;
+    }
+    if (typeof data.directoryDeclined === 'boolean') {
+      // Un refus retire aussitôt le mentor de l'annuaire et arrête toute invitation
+      clean.directoryDeclinedAt = data.directoryDeclined ? new Date() : null;
+      if (data.directoryDeclined) clean.isPublic = false;
     }
     const profile = await prisma.mentorProfile.upsert({
       where: { userId: user.id },
       update: clean,
       create: { userId: user.id, ...clean },
     });
-    return { ...mentorProfileDto(profile), complete: Boolean(profile.headline && profile.domains && profile.bio) };
+    return { ...mentorProfileDto(profile), directoryDeclined: Boolean(profile.directoryDeclinedAt), complete: Boolean(profile.headline && profile.domains && profile.bio) };
   }
 
   // ===== Indicateurs du mentorat (Présidence) =====
@@ -644,8 +666,8 @@ class MentoringService {
       data: { menteeRating: note, menteeComment: text, feedbackAt: new Date(), ...(session.status === 'PLANNED' ? { status: 'DONE', visioStatus: 'CLOSED' } : {}) },
     });
     await notify([session.mentorship.mentorId], {
-      title: '⭐ Avis de ton mentoré',
-      message: `${session.mentorship.menteeName} a noté la séance ${'★'.repeat(note)}${'☆'.repeat(5 - note)}. Merci pour ton accompagnement !`,
+      title: '⭐ Avis de votre mentoré',
+      message: `${session.mentorship.menteeName} a noté la séance ${'★'.repeat(note)}${'☆'.repeat(5 - note)}. Merci pour votre accompagnement !`,
       url: '/mentor.html',
     });
     // Séance mal vécue : la Présidence est alertée

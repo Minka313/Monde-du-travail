@@ -182,7 +182,7 @@ class MentorApplicationService {
     if (account && !account.created) {
       await NotificationService.createNotification({
         userId: account.id, type: 'SYSTEM', title: '🌟 Bienvenue parmi les mentors',
-        message: 'Tu es accepté comme mentor : ton Espace mentor est ouvert.', url: '/mentor.html',
+        message: 'Vous êtes accepté comme mentor : votre Espace mentor est ouvert.', url: '/mentor.html',
       }).catch(() => {});
     }
     await AuditService.log({
@@ -245,7 +245,7 @@ class MentorApplicationService {
       ? await prisma.mentorInvitation.findUnique({ where: { token }, include: { createdBy: { select: { firstName: true, lastName: true } } } })
       : null;
     if (!invitation || invitation.revokedAt) throw new NotFoundError('Ce lien d\'invitation n\'est plus valable. Demande-en un nouveau à la Présidence.');
-    if (invitation.usedAt) throw new BadRequestError('Cette invitation a déjà été utilisée : la Présidence a bien reçu ta réponse.');
+    if (invitation.usedAt) throw new BadRequestError('Cette invitation a déjà été utilisée : la Présidence a bien reçu votre réponse.');
     if (invitation.expiresAt < new Date()) throw new BadRequestError('Cette invitation a expiré. Demande-en une nouvelle à la Présidence.');
     return invitation;
   }
@@ -368,7 +368,7 @@ class MentorApplicationService {
     if (account && !account.created) {
       await NotificationService.createNotification({
         userId: account.id, type: 'SYSTEM', title: '🌟 Bienvenue parmi les mentors',
-        message: 'Ta candidature est acceptée : ton Espace mentor est ouvert.', url: '/mentor.html',
+        message: 'Votre candidature est acceptée : votre Espace mentor est ouvert.', url: '/mentor.html',
       }).catch(() => {});
     }
     return { ...dto(updated), accountCreated: Boolean(account?.created) };

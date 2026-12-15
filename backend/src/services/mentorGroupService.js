@@ -149,7 +149,7 @@ class MentorGroupService {
       include: INCLUDE,
     });
     await AuditService.log({ userId: user.id, action: 'mentor-group.create', module: 'mentoring', resource: 'MentorGroup', resourceId: group.id, metadata: { mentorId }, ...meta });
-    if (mentorId !== user.id) await notify(mentorId, { title: '👥 Un groupe de mentorat t\'est confié', message: `« ${group.title} » : tu animes ce groupe.`, url: '/groupes.html' });
+    if (mentorId !== user.id) await notify(mentorId, { title: '👥 Un groupe de mentorat vous est confié', message: `« ${group.title} » : vous animez ce groupe.`, url: '/groupes.html' });
     return dto(group, user);
   }
 
@@ -184,7 +184,7 @@ class MentorGroupService {
       update: { status: 'PENDING', message: text, decidedAt: null },
       create: { groupId: id, userId: user.id, message: text },
     });
-    await notify(group.mentorId, { title: '👥 Nouvelle demande pour ton groupe', message: `${fullName(user)} souhaite rejoindre « ${group.title} ».`, url: '/groupes.html' });
+    await notify(group.mentorId, { title: '👥 Nouvelle demande pour votre groupe', message: `${fullName(user)} souhaite rejoindre « ${group.title} ».`, url: '/groupes.html' });
     return dto(await load(id), user);
   }
 

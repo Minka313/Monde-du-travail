@@ -51,9 +51,38 @@ describe('Invitation des mentors à choisir pour l\'annuaire', () => {
     expect(sentTo).not.toContain(EMAILS[2]);
   });
 
+  it('n\'invite plus un mentor qui a refusé, et le retire de l\'annuaire', async () => {
+    spy.mockClear();
+    await prisma.mentorProfile.upsert({ where: { userId: m1.id }, update: { isPublic: true }, create: { userId: m1.id, isPublic: true } });
+    // refus enregistré par la Présidence (reçu par écrit) : retrait immédiat, aucune invitation ensuite
+    expect((await request(app).put(`/api/mentoring/mentors/${m1.id}/directory-decline`).set(as(t.ultra)).send({ declined: true })).status).toBe(200);
+    const profile = await prisma.mentorProfile.findUnique({ where: { userId: m1.id } });
+    expect(profile).toMatchObject({ isPublic: false });
+    expect(profile.directoryDeclinedAt).not.toBeNull();
+    await request(app).post('/api/mentoring/mentors/directory-invite').set(as(t.ultra)).send({});
+    expect(spy.mock.calls.map(([arg]) => arg.to)).not.toContain(EMAILS[1]);
+    const mentors = (await request(app).get('/api/mentoring/mentors').set(as(t.ultra))).body.data;
+    expect(mentors.find((m) => m.id === m1.id).directoryDeclined).toBe(true);
+    // un mentor ordinaire ne peut pas enregistrer un refus à la place d'un autre
+    expect((await request(app).put(`/api/mentoring/mentors/${m2.id}/directory-decline`).set(as(t.m1)).send({ declined: true })).status).toBe(403);
+  });
+
+  it('permet au mentor de refuser lui-même, puis d\'accepter plus tard', async () => {
+    const refuse = await request(app).put('/api/mentoring/profile').set(as(t.m1)).send({ directoryDeclined: true });
+    expect(refuse.status).toBe(200);
+    expect(refuse.body.data.directoryDeclined).toBe(true);
+    const ctx = (await request(app).get('/api/mentoring/context').set(as(t.m1))).body.data;
+    expect(ctx).toMatchObject({ directoryDeclined: true, profilePublic: false });
+    const accept = await request(app).put('/api/mentoring/profile').set(as(t.m1))
+      .send({ headline: 'Ingénieur', domains: 'BTP', bio: 'Je travaille sur les chantiers.', isPublic: true });
+    expect(accept.status).toBe(200);
+    expect((await prisma.mentorProfile.findUnique({ where: { userId: m1.id } })).directoryDeclinedAt).toBeNull();
+  });
+
   it('n\'envoie rien pour un mentor inconnu et ne publie jamais à la place du mentor', async () => {
     expect((await request(app).post('/api/mentoring/mentors/directory-invite').set(as(t.ultra)).send({ mentorId: 'inconnu' })).status).toBe(404);
-    const profile = await prisma.mentorProfile.findUnique({ where: { userId: m1.id } });
+    // l'invitation précédente n'a rien publié : la Présidence n'a jamais donné d'accord à la place de qui que ce soit
+    const profile = await prisma.mentorProfile.findUnique({ where: { userId: ultra.id } });
     expect(profile?.isPublic ?? false).toBe(false);
   });
 });

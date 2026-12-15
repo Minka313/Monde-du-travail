@@ -186,10 +186,10 @@
         ${pendingHtml}
         <section class="ms-card" style="margin-bottom:1rem;">
           <h3 style="margin:0 0 0.35rem;">📣 Annuaire public des mentors</h3>
-          <p class="ms-hint" style="margin:0 0 0.6rem;"><strong>${state.mentors.filter((m) => m.profile?.isPublic).length}</strong> mentor(s) sur ${state.mentors.length} apparaissent dans l'annuaire. Un mentor n'y figure que s'il l'a accepté lui-même dans « Mon profil » : la Présidence peut l'inviter à choisir, mais pas le publier à sa place.</p>
+          <p class="ms-hint" style="margin:0 0 0.6rem;"><strong>${state.mentors.filter((m) => m.profile?.isPublic).length}</strong> mentor(s) sur ${state.mentors.length} apparaissent dans l'annuaire. Un mentor n'y figure que s'il l'a accepté lui-même dans « Mon profil » : la Présidence peut l'inviter à choisir, mais pas le publier à sa place. Un mentor qui refuse n'est plus jamais sollicité (${state.mentors.filter((m) => m.directoryDeclined).length} refus enregistré(s)).</p>
           <div class="ms-actions">
             <a class="ms-btn ms-btn-ghost" href="mentors.html" target="_blank" rel="noopener">👀 Voir l'annuaire public</a>
-            ${state.mentors.some((m) => !m.profile?.isPublic) ? '<button type="button" class="ms-btn ms-btn-primary" data-act="directory-invite-all">✉️ Inviter les autres mentors à choisir</button>' : ''}
+            ${state.mentors.some((m) => !m.profile?.isPublic && !m.directoryDeclined) ? '<button type="button" class="ms-btn ms-btn-primary" data-act="directory-invite-all">✉️ Inviter les autres mentors à choisir</button>' : ''}
           </div>
         </section>
         ${(st.toWatch || []).length ? `<section class="ms-card ms-watch"><h3 style="margin:0 0 0.5rem;">⚠️ Mentorés à suivre</h3>
@@ -200,13 +200,13 @@
             <article class="ms-card">
               <div class="ms-card-head"><span class="ms-avatar">${esc((m.fullName || '?')[0])}</span><div><strong>${esc(m.fullName)}</strong><span>${esc(m.profile?.headline ? `${m.profile.headline}${m.profile.organization ? ` · ${m.profile.organization}` : ''}` : m.email)}</span></div></div>
               ${m.profile?.domains ? `<p class="ms-meta">Domaines : ${esc(m.profile.domains)}</p>` : '<p class="ms-meta"><em>Profil de mentor à compléter</em></p>'}
-              <p class="ms-meta">${m.profile?.isPublic ? '🟢 Visible dans l\'annuaire public' : '⚪ Pas dans l\'annuaire (accord non donné)'}</p>
+              <p class="ms-meta">${m.profile?.isPublic ? '🟢 Visible dans l\'annuaire public' : m.directoryDeclined ? '🚫 A refusé d\'apparaître dans l\'annuaire' : '⚪ Pas dans l\'annuaire (accord non donné)'}</p>
               <div class="ms-stats"><span><strong>${m.mentorshipsCount}</strong> binôme(s)</span><span><strong>${m.formationsCount}</strong> formation(s)</span><span><strong>${m.reportsCount}</strong> compte(s) rendu(s)</span></div>
               <div class="ms-actions">
                 <button type="button" class="ms-btn ms-btn-primary" data-act="mentor-file" data-id="${esc(m.id)}">📁 Fiche</button>
                 <button type="button" class="ms-btn ms-btn-ghost" data-act="pair-new" data-mentor="${esc(m.id)}">+ Confier un mentoré</button>
                 <button type="button" class="ms-btn ms-btn-ghost" data-act="open-thread" data-thread="${esc(m.id)}">💬 Écrire</button>
-                ${m.profile?.isPublic ? '' : `<button type="button" class="ms-btn ms-btn-ghost" data-act="directory-invite" data-id="${esc(m.id)}">✉️ Inviter à choisir</button>`}
+                ${m.profile?.isPublic || m.directoryDeclined ? '' : `<button type="button" class="ms-btn ms-btn-ghost" data-act="directory-invite" data-id="${esc(m.id)}">✉️ Inviter à choisir</button><button type="button" class="ms-btn ms-btn-ghost" data-act="directory-refusal" data-id="${esc(m.id)}">🚫 Il refuse</button>`}
               </div>
             </article>`).join('')}
         </div>`;
@@ -313,7 +313,7 @@
 
     async function viewMentees() {
       const list = state.ctx.mentorships.filter((m) => m.mentor.id === user.id);
-      return `${state.ctx.profileComplete ? '' : '<div class="ms-card ms-watch" style="margin-bottom:1rem;"><strong>🪪 Complète ton profil de mentor</strong><p class="ms-hint" style="margin:0.3rem 0 0.5rem;">Tes mentorés pourront découvrir ton métier et ton parcours.</p><button type="button" class="ms-btn ms-btn-primary" data-tab-go="myProfile">Compléter mon profil</button></div>'}${state.ctx.profilePublic ? '' : '<div class="ms-card" style="margin-bottom:1rem;"><strong>📣 Annuaire public des mentors : à toi de choisir</strong><p class="ms-hint" style="margin:0.3rem 0 0.5rem;">Les jeunes découvrent les mentors du club dans un annuaire. Tu n\'y apparais que si tu l\'acceptes, et tu peux changer d\'avis à tout moment. Ton e-mail et ton téléphone ne sont jamais affichés.</p><button type="button" class="ms-btn ms-btn-ghost" data-tab-go="myProfile">Voir et choisir</button></div>'}<div class="ms-grid">${list.length ? list.map((m) => mentorshipCard(m, { president: false })).join('') : empty('🤝', 'Aucun mentoré pour l\'instant', 'La Présidence vous confiera des mentorés : vous serez notifié.')}</div>`;
+      return `${state.ctx.profileComplete ? '' : '<div class="ms-card ms-watch" style="margin-bottom:1rem;"><strong>🪪 Complétez votre profil de mentor</strong><p class="ms-hint" style="margin:0.3rem 0 0.5rem;">Vos mentorés pourront découvrir votre métier et votre parcours.</p><button type="button" class="ms-btn ms-btn-primary" data-tab-go="myProfile">Compléter mon profil</button></div>'}${state.ctx.profilePublic || state.ctx.directoryDeclined ? '' : '<div class="ms-card" style="margin-bottom:1rem;"><strong>📣 Annuaire public des mentors : votre décision</strong><p class="ms-hint" style="margin:0.3rem 0 0.5rem;">Vos informations restent confidentielles : vous n\'apparaissez dans l\'annuaire que si vous l\'acceptez expressément, et vous pouvez changer d\'avis à tout moment. Si vous ne le souhaitez pas, il suffit de ne rien faire, ou de nous l\'indiquer pour ne plus être sollicité.</p><div class="ms-actions"><button type="button" class="ms-btn ms-btn-ghost" data-tab-go="myProfile">Voir les informations concernées</button><button type="button" class="ms-btn ms-btn-ghost" data-act="directory-decline-self">Je ne souhaite pas apparaître</button></div></div>'}<div class="ms-grid">${list.length ? list.map((m) => mentorshipCard(m, { president: false })).join('') : empty('🤝', 'Aucun mentoré pour l\'instant', 'La Présidence vous confiera des mentorés : vous serez notifié.')}</div>`;
     }
 
     async function viewMyTrainings() {
@@ -443,7 +443,7 @@
           <div class="ms-actions">
             <button type="button" class="ms-btn ms-btn-primary" data-act="invitation-copy" data-id="${esc(i.id)}">📋 Copier le lien</button>
             ${i.inviteeEmail ? `<button type="button" class="ms-btn ms-btn-ghost" data-act="invitation-email" data-id="${esc(i.id)}">✉️ ${i.emailedAt ? 'Renvoyer' : 'Envoyer'} par e-mail</button>` : ''}
-            <a class="ms-btn ms-btn-ghost" href="https://wa.me/?text=${encodeURIComponent(`Bonjour${i.inviteeName ? ` ${i.inviteeName}` : ''}, le club Le Monde du Travail t'invite à devenir mentor. Remplis tes informations ici : ${i.link}`)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+            <a class="ms-btn ms-btn-ghost" href="https://wa.me/?text=${encodeURIComponent(`Bonjour${i.inviteeName ? ` ${i.inviteeName}` : ''}, le club Le Monde du Travail vous invite à devenir mentor. Vous pouvez renseigner vos informations ici : ${i.link}`)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
             <button type="button" class="ms-btn ms-btn-ghost" data-act="invitation-revoke" data-id="${esc(i.id)}">Retirer</button>
           </div>` : ''}
         <p class="ms-meta">Créée le ${esc(frDate(i.createdAt))}${i.emailedAt ? ` · e-mail envoyé le ${esc(frDate(i.emailedAt))}` : ''}${active ? ` · valable jusqu'au ${esc(frDate(i.expiresAt))}` : ''}${i.usedAt ? ` · remplie le ${esc(frDate(i.usedAt))} (voir « Candidatures »)` : ''}</p>
@@ -584,20 +584,23 @@
       return `
         <section class="ms-card">
           <h3 style="margin:0 0 0.35rem;">🪪 Mon profil de mentor</h3>
-          <p class="ms-hint" style="margin:0 0 0.75rem;">Tes mentorés voient ce profil dans leur espace pour savoir qui les accompagne ; la Présidence s'en sert pour former les binômes. Ton e-mail et ton téléphone ne sont jamais affichés.${p.draft ? ' <strong>Pré-rempli avec ta candidature : vérifie et complète.</strong>' : ''}</p>
+          <p class="ms-hint" style="margin:0 0 0.75rem;">Vos mentorés voient ce profil dans leur espace pour savoir qui les accompagne ; la Présidence s'en sert pour former les binômes. Votre e-mail et votre téléphone ne sont jamais affichés.${p.draft ? ' <strong>Pré-rempli avec votre candidature : vérifiez et complétez.</strong>' : ''}</p>
           <form class="ms-form" data-form="mentor-profile">
             ${field('headline', 'Métier ou fonction *', { max: 150, placeholder: 'Ex. : ingénieure géomètre, étudiant en médecine (6e année)' })}
             ${field('organization', 'Entreprise ou établissement', { max: 150 })}
-            ${field('domains', 'Domaines où tu peux aider *', { placeholder: 'Ex. : BTP, concours d\'ingénieur, premier emploi' })}
-            ${field('bio', 'Présentation pour tes mentorés *', { area: true, max: 1500, placeholder: 'Qui tu es, ce que tu fais au quotidien, pourquoi tu accompagnes des jeunes…' })}
+            ${field('domains', 'Domaines où vous pouvez aider *', { placeholder: 'Ex. : BTP, concours d\'ingénieur, premier emploi' })}
+            ${field('bio', 'Présentation pour vos mentorés *', { area: true, max: 1500, placeholder: 'Qui vous êtes, ce que vous faites au quotidien, pourquoi vous accompagnez des jeunes…' })}
             ${field('experience', 'Parcours (études, postes)', { area: true, max: 1500 })}
             ${field('city', 'Ville', { max: 100 })}
             ${field('languages', 'Langues parlées', { max: 150, placeholder: 'Ex. : français, wolof, anglais' })}
             ${field('linkedinUrl', 'Profil en ligne (LinkedIn…)', { placeholder: 'https://' })}
-            <label style="display:flex;gap:0.55rem;align-items:flex-start;font-weight:400;">
-              <input type="checkbox" name="isPublic" ${p.isPublic ? 'checked' : ''} style="margin-top:0.25rem;">
-              <span><strong>Apparaître dans l'annuaire public des mentors</strong><br><span class="ms-hint">Les jeunes (même sans compte) verront ton nom, ta photo, ton métier, tes domaines, ta présentation, ta ville et tes langues. Jamais ton e-mail, ton téléphone ni ton profil en ligne. Tu peux retirer ton accord à tout moment ; ton métier, tes domaines et ta présentation doivent être remplis.</span></span>
-            </label>
+            <fieldset class="ms-directory" style="border:1px solid var(--border-subtle,#e2e8f0);border-radius:12px;padding:0.8rem 1rem;margin:0;">
+              <legend style="font-weight:700;padding:0 0.4rem;">📣 Annuaire public des mentors (facultatif)</legend>
+              <p class="ms-hint" style="margin:0 0 0.5rem;">Vos informations restent confidentielles : <strong>vous n'apparaissez dans l'annuaire que si vous le choisissez expressément</strong>. Les jeunes (même sans compte) verraient alors votre nom, votre photo, votre métier, vos domaines, votre présentation, votre parcours, votre ville et vos langues. Jamais votre e-mail, votre téléphone ni votre profil en ligne. Vous pouvez retirer votre accord à tout moment.</p>
+              ${[['public', 'J\'accepte d\'apparaître dans l\'annuaire public'], ['undecided', 'Je n\'ai pas décidé : mon profil reste privé'], ['declined', 'Je ne souhaite pas apparaître : ne plus me solliciter à ce sujet']].map(([value, label]) => `
+              <label style="display:flex;gap:0.55rem;align-items:flex-start;font-weight:400;margin:0.2rem 0;"><input type="radio" name="directory" value="${value}" ${(p.isPublic ? 'public' : p.directoryDeclined ? 'declined' : 'undecided') === value ? 'checked' : ''} style="margin-top:0.25rem;"><span>${label}</span></label>`).join('')}
+              <p class="ms-hint" style="margin:0.4rem 0 0;">Pour accepter, le métier, les domaines et la présentation doivent être remplis.</p>
+            </fieldset>
             <button type="submit" class="ms-btn ms-btn-primary">Enregistrer mon profil</button>
           </form>
         </section>`;
@@ -644,7 +647,7 @@
         const when = new Date(f.scheduledAt.value);
         if (Number.isNaN(when.getTime())) { toast('Choisis une date', 'error'); return; }
         const body = { scheduledAt: when.toISOString(), durationMinutes: Number(f.durationMinutes.value), format: f.format.value, place: f.place.value.trim() || null, topic: f.topic.value.trim() || null };
-        if (await run(f.querySelector('button[type=submit]'), () => api(`/mentorships/${mentorshipId}/sessions`, json('POST', body)), 'Séance planifiée : ton mentoré est prévenu')) {
+        if (await run(f.querySelector('button[type=submit]'), () => api(`/mentorships/${mentorshipId}/sessions`, json('POST', body)), 'Séance planifiée : votre mentoré est prévenu')) {
           closeModal();
           refresh();
         }
@@ -1019,6 +1022,14 @@
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
       const { act, id } = btn.dataset;
+      if (act === 'directory-refusal') {
+        if (!window.confirm('Enregistrer que ce mentor refuse d\'apparaître dans l\'annuaire ? Il en sera retiré s\'il y figurait, et ne sera plus jamais sollicité à ce sujet.')) return;
+        if (await run(btn, () => api(`/mentors/${id}/directory-decline`, json('PUT', { declined: true })), 'Refus enregistré')) refresh();
+      }
+      if (act === 'directory-decline-self') {
+        if (!window.confirm('Confirmer que vous ne souhaitez pas apparaître dans l\'annuaire public ? Vous ne serez plus sollicité à ce sujet.')) return;
+        if (await run(btn, () => api('/profile', json('PUT', { directoryDeclined: true })), 'C\'est noté : vous n\'apparaîtrez pas dans l\'annuaire')) refresh();
+      }
       if (act === 'directory-invite' || act === 'directory-invite-all') {
         const all = act === 'directory-invite-all';
         if (!window.confirm(all ? 'Envoyer un e-mail aux mentors qui ne sont pas encore dans l\'annuaire, pour les inviter à choisir ?' : 'Envoyer un e-mail à ce mentor pour l\'inviter à choisir ?')) return;
@@ -1107,8 +1118,10 @@
       if (profileForm) {
         e.preventDefault();
         const body = Object.fromEntries(['headline', 'organization', 'domains', 'bio', 'experience', 'city', 'languages', 'linkedinUrl'].map((k) => [k, profileForm[k].value.trim() || null]));
-        body.isPublic = Boolean(profileForm.isPublic?.checked);
-        if (!body.headline || !body.domains || !body.bio) { toast('Indique au moins ton métier, tes domaines et une présentation', 'error'); return; }
+        const choice = (profileForm.querySelector('input[name="directory"]:checked') || {}).value;
+        body.isPublic = choice === 'public';
+        body.directoryDeclined = choice === 'declined';
+        if (body.isPublic && (!body.headline || !body.domains || !body.bio)) { toast('Pour apparaître dans l\'annuaire, indiquez au moins votre métier, vos domaines et une présentation', 'error'); return; }
         if (await run(profileForm.querySelector('button[type=submit]'), () => api('/profile', json('PUT', body)), 'Profil de mentor enregistré')) refresh();
         return;
       }

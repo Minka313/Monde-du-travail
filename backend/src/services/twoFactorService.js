@@ -193,18 +193,18 @@ class TwoFactorService {
 
     const EmailService = require('./emailService');
     const intro = purpose === 'setup'
-      ? 'Voici ton code pour activer la double authentification par e-mail sur l\'administration du club :'
-      : 'Voici ton code de connexion à l\'administration du club :';
+      ? 'Voici votre code pour activer la double authentification par e-mail sur l\'administration du club :'
+      : 'Voici votre code de connexion à l\'administration du club :';
     await EmailService.sendMail({
       to: user.email,
-      subject: `${code} — ton code de connexion Le Monde du Travail`,
+      subject: `${code} — votre code de connexion Le Monde du Travail`,
       html: `
         <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;color:#0f172a;">
           <p>Bonjour ${String(user.firstName || '').replace(/[<>&"]/g, '')},</p>
           <p>${intro}</p>
           <p style="font-size:32px;font-weight:700;letter-spacing:8px;text-align:center;background:#f1f5f9;border-radius:10px;padding:16px;margin:20px 0;">${code}</p>
-          <p>Il est valable ${EMAIL_CODE_MINUTES} minutes. Si tu n'es pas à l'origine de cette demande, change ton mot de passe et préviens la Présidence.</p>
-          <p style="color:#64748b;font-size:13px;">Le Monde du Travail — ne transmets jamais ce code à personne, l'équipe du club ne te le demandera jamais.</p>
+          <p>Il est valable ${EMAIL_CODE_MINUTES} minutes. Si vous n'êtes pas à l'origine de cette demande, changez votre mot de passe et prévenez la Présidence.</p>
+          <p style="color:#64748b;font-size:13px;">Le Monde du Travail — ne transmettez jamais ce code à personne, l'équipe du club ne vous le demandera jamais.</p>
         </div>`,
     });
     return { sentTo: this.maskEmail(user.email), expiresInMinutes: EMAIL_CODE_MINUTES };

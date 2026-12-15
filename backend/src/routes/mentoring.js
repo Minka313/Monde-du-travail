@@ -59,6 +59,7 @@ const schemas = {
       city: z.string().trim().max(100).nullable().optional(),
       languages: z.string().trim().max(150).nullable().optional(),
       isPublic: z.boolean().optional(),
+      directoryDeclined: z.boolean().optional(),
     }).strict(),
   }),
   feedback: z.object({ body: z.object({ rating: z.number().int().min(1).max(5), comment: z.string().trim().max(1500).nullable().optional() }).strict() }),
@@ -147,6 +148,7 @@ router.get('/context', C.getContext);
 
 router.get('/mentors', C.listMentors);
 router.get('/mentors/pending', C.listPendingMentors);
+router.put('/mentors/:id/directory-decline', validate(z.object({ body: z.object({ declined: z.boolean() }).strict() })), C.setDirectoryDecline);
 router.post('/mentors/directory-invite', validate(z.object({ body: z.object({ mentorId: z.string().min(1).optional() }).strict() })), C.inviteToDirectory);
 router.get('/mentors/:id/file', C.getMentorFile);
 router.put('/mentors/:id/note', validate(z.object({ body: z.object({ content: z.string().max(5000).nullable().optional() }).strict() })), C.saveMentorNote);

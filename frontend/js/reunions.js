@@ -82,7 +82,7 @@
       root.innerHTML = `
         ${state.ctx.canOrganize ? '<div class="rn-toolbar"><button type="button" class="btn btn-primary" id="rnNew">+ Planifier une réunion</button></div>' : ''}
         <h2 class="rn-h">À venir</h2>
-        ${upcoming.length ? `<div class="rn-list">${upcoming.map(card).join('')}</div>` : '<div class="rn-empty"><div>📅</div><strong>Aucune réunion à venir</strong><p>Quand le bureau planifie une réunion où tu es invité(e), tu la retrouves ici et tu reçois une notification.</p></div>'}
+        ${upcoming.length ? `<div class="rn-list">${upcoming.map(card).join('')}</div>` : '<div class="rn-empty"><div>📅</div><strong>Aucune réunion à venir</strong><p>Quand le bureau planifie une réunion où vous êtes invité(e), vous la retrouvez ici et vous recevez une notification.</p></div>'}
         ${past.length ? `<h2 class="rn-h">Récentes</h2><div class="rn-list">${past.slice(0, 8).map(card).join('')}</div>` : ''}
         ${!state.ctx.jaas ? '<p class="rn-note">ℹ️ La visio intégrée au site n\'est pas activée : la réunion s\'ouvrira dans un nouvel onglet sur meet.jit.si.</p>' : ''}`;
       root.querySelector('#rnNew')?.addEventListener('click', () => openForm());
@@ -130,14 +130,14 @@
             <label>Durée (minutes)<input type="number" name="durationMinutes" min="15" max="480" step="5" value="${existing?.durationMinutes || 60}"></label>
           </div>
           <label>Ordre du jour <small>(facultatif)</small><textarea name="description" rows="3" maxlength="1500" placeholder="Sujets à aborder, documents à lire…">${esc(existing?.description || '')}</textarea></label>
-          <fieldset class="rn-aud"><legend>Qui invites-tu ?</legend>
+          <fieldset class="rn-aud"><legend>Qui invitez-vous ?</legend>
             ${Object.entries(AUDIENCE).filter(([k]) => state.ctx.audiencesAllowed.includes(k)).map(([k, l]) => `<label class="rn-check"><input type="checkbox" name="aud" value="${k}" ${existing?.audiences.includes(k) ? 'checked' : ''}> ${esc(l)}</label>`).join('')}
-            <p class="rn-hint">${state.ctx.audiencesAllowed.length < 3 ? 'En tant que mentor, tu invites les mentors et des personnes de ton entourage (tes mentorés, les autres mentors, le bureau).' : 'Et/ou des personnes précises :'}</p>
+            <p class="rn-hint">${state.ctx.audiencesAllowed.length < 3 ? 'En tant que mentor, vous invitez les mentors et des personnes de votre entourage (vos mentorés, les autres mentors, le bureau).' : 'Et/ou des personnes précises :'}</p>
             <input type="search" class="rn-search" placeholder="Rechercher un adhérent…" aria-label="Rechercher un adhérent">
             <div class="rn-pick-count"></div>
             <div class="rn-pick-list"></div>
           </fieldset>
-          <p class="rn-hint">Les invités sont prévenus à la création, rappelés automatiquement la veille et peu avant, puis prévenus quand tu ouvres la salle. Tu peux aussi envoyer un rappel à la main. Seules les personnes invitées peuvent entrer.</p>
+          <p class="rn-hint">Les invités sont prévenus à la création, rappelés automatiquement la veille et peu avant, puis prévenus quand vous ouvrez la salle. Vous pouvez aussi envoyer un rappel à la main. Seules les personnes invitées peuvent entrer.</p>
           <div class="rn-modal-actions"><button type="button" class="btn btn-outline" data-close>Annuler</button><button type="submit" class="btn btn-primary">${existing ? 'Enregistrer' : 'Planifier et prévenir'}</button></div>
         </form>`);
       const list = el.querySelector('.rn-pick-list');

@@ -189,7 +189,7 @@
 
   function deadlineStrip(deadlines, position = {}) {
     if (!deadlines && position.reportObligation === 'OPTIONAL') {
-      return '<p class="bx-muted">Pour ce poste, le rapport est <strong>facultatif</strong> : rédige-en un quand tu as quelque chose à signaler. Si la Présidence t\'en demande un, tu es prévenu(e) et l\'échéance s\'affiche ici.</p>';
+      return '<p class="bx-muted">Pour ce poste, le rapport est <strong>facultatif</strong> : rédigez-en un quand vous avez quelque chose à signaler. Si la Présidence vous en demande un, vous êtes prévenu(e) et l\'échéance s\'affiche ici.</p>';
     }
     if (!deadlines) return '<p class="bx-muted">Aucune échéance fixée pour ce poste : rédige un rapport quand c\'est utile.</p>';
     const label = { DONE: 'Rendu', LATE: 'En retard', DUE: 'À rendre' };
@@ -222,9 +222,9 @@
             <button type="button" class="bx-btn bx-btn-gold" data-action="new" data-position="${esc(p.position.id)}">+ Nouveau rapport</button>
           </header>
           <p class="bx-panel-desc">${esc(tpl.description)}</p>
-          ${p.memberRole === 'EQUIPE' ? '<p class="bx-muted">Tu fais partie de l\'équipe de ce poste : tes rapports sont lus par le ou la responsable et par la Présidence.</p>' : deadlineStrip(p.deadlines, p.position)}
+          ${p.memberRole === 'EQUIPE' ? '<p class="bx-muted">Vous faites partie de l\'équipe de ce poste : vos rapports sont lus par le ou la responsable et par la Présidence.</p>' : deadlineStrip(p.deadlines, p.position)}
           <div class="bx-list">
-            ${mine.length ? mine.map((r) => reportCard(r, { showAuthor: false })).join('') : emptyState('📝', 'Aucun rapport pour l\'instant', 'Commence par un brouillon : tu pourras le compléter avant de le soumettre.')}
+            ${mine.length ? mine.map((r) => reportCard(r, { showAuthor: false })).join('') : emptyState('📝', 'Aucun rapport pour l\'instant', 'Commencez par un brouillon : vous pourrez le compléter avant de le soumettre.')}
           </div>
         </section>`;
     }).join('');
@@ -344,7 +344,7 @@
       let html = '';
       if (state.tab === 'mine') html = await renderMine();
       if (state.tab === 'review') html = await renderSimpleList('review', ['📥', 'Rien à examiner', 'Les rapports soumis par le bureau arriveront ici.']);
-      if (state.tab === 'team') html = await renderSimpleList('team', ['👥', 'Aucun rapport d\'équipe', 'Les rapports soumis par ton équipe ou ton adjoint apparaîtront ici.']);
+      if (state.tab === 'team') html = await renderSimpleList('team', ['👥', 'Aucun rapport d\'équipe', 'Les rapports soumis par votre équipe ou votre adjoint apparaîtront ici.']);
       if (state.tab === 'bureau') html = await renderBureau();
       if (state.tab === 'archives') html = `<p class="bx-muted">Rapports archivés par la Présidence : retirés des listes courantes, toujours consultables et exportables. « Restaurer » les remet dans les listes.</p>${await renderSimpleList('archives', ['🗄️', 'Aucun rapport archivé', 'Archive les rapports traités (validés ou en correction) pour garder des listes claires.'])}`;
       if (state.tab === 'summary') html = await renderSummary();
@@ -511,7 +511,7 @@
   function openEditor({ positionId, report }) {
     const assignment = state.ctx.positions.find((p) => p.position.id === (report?.position.id || positionId));
     if (!assignment) {
-      toast('Ce poste ne fait pas partie de tes fonctions', 'error');
+      toast('Ce poste ne fait pas partie de vos fonctions', 'error');
       return;
     }
     const position = assignment.position;
@@ -656,7 +656,7 @@
     form.querySelector('[data-send]').addEventListener('click', async (e) => {
       const message = state.ctx.canReview
         ? 'Enregistrer ce rapport ? En tant que Présidence, il sera directement validé.'
-        : 'Soumettre ce rapport à la Présidence ? Tu ne pourras plus le modifier, sauf si des corrections te sont demandées.';
+        : 'Soumettre ce rapport à la Présidence ? Vous ne pourrez plus le modifier, sauf si des corrections vous sont demandées.';
       if (!window.confirm(message)) return;
       const btn = e.currentTarget;
       busy(btn, true, 'Envoi…');
@@ -676,7 +676,7 @@
   async function submitReport(id) {
     const message = state.ctx.canReview
       ? 'Enregistrer ce rapport ? En tant que Présidence, il sera directement validé.'
-      : 'Soumettre ce rapport à la Présidence ? Tu ne pourras plus le modifier, sauf si des corrections te sont demandées.';
+      : 'Soumettre ce rapport à la Présidence ? Vous ne pourrez plus le modifier, sauf si des corrections vous sont demandées.';
     if (!window.confirm(message)) return;
     try {
       const res = await window.Api.reports.submit(id);
