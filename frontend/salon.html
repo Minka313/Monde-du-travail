@@ -13,18 +13,18 @@
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#0f2b46">
     <link rel="apple-touch-icon" href="images/app/apple-touch-icon.png">
-    <meta name="description" content="Salon des membres — Le Monde du Travail. Espace de discussion réservé aux adhérents du club.">
+    <meta name="description" content="Le Salon du club Le Monde du Travail : annonces, groupes de discussion et de mentorat, appels. Les comptes gratuits y trouvent les annonces et les groupes où demander à entrer.">
     <meta name="robots" content="noindex, nofollow">
-    <title>Salon des membres — Le Monde du Travail</title>
+    <title>Salon et groupes — Le Monde du Travail</title>
     <link rel="icon" type="image/webp" href="logo.webp">
     <link rel="stylesheet" href="css/styles.min.css?v=20261024-4">
-    <link rel="stylesheet" href="css/salon.css?v=20261108-3">
+    <link rel="stylesheet" href="css/salon.css?v=20261216-2">
     <script src="js/theme-engine.js"></script>
     <script src="js/wow-brand.js?v=20261024-1"></script>
 <link rel="stylesheet" href="css/a11y.css?v=20261214-1">
 <link rel="stylesheet" href="css/community.css?v=20261214-1">
 </head>
-<body>
+<body class="salon-page">
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
 
 <header data-layout="header" class="site-header">
@@ -81,14 +81,6 @@
 </nav>
 
 <main id="main-content">
-    <section class="sl-hero">
-        <div class="container">
-            <a href="profile.html" class="sl-back">&larr; Mon espace membre</a>
-            <p class="sl-kicker">💬 Réservé aux adhérents</p>
-            <h1>Le salon des membres</h1>
-            <p class="sl-lead">L'endroit où le club se parle : annonces du bureau, projets, échanges entre adhérents. Une question qui peut servir à d'autres ? Posez-la plutôt au forum.</p>
-        </div>
-    </section>
     <section class="sl-body">
         <div class="container">
             <div id="salonRoot" class="sl-host"><p class="sl-loading">Chargement…</p></div>
@@ -158,7 +150,7 @@
                     <h4 class="footer-group-title">Pour aller plus loin</h4>
                     <ul class="footer-links-list">
                         <li><a href="test-riasec.html" class="footer-link">Test d'orientation RIASEC</a></li>
-                        <li><a href="groupes.html" class="footer-link">Groupes de mentorat</a></li>
+                        <li><a href="salon.html" class="footer-link">Salon &amp; groupes</a></li>
                         <li><a href="forum.html" class="footer-link">Forum &amp; Entraide</a></li>
                         <li><a href="blog.html" class="footer-link">Actualités &amp; Blog</a></li>
                         <li><a href="login.html" class="footer-link">Espace Membre</a></li>
@@ -205,7 +197,8 @@
 <script defer src="js/analytics-tracker.js"></script>
 <script defer src="js/layout.js"></script>
 <script defer src="js/main.js?v=20261107-2"></script>
-<script defer src="js/salon.js?v=20261108-2"></script>
+<script defer src="js/salon.js?v=20261216-1"></script>
+<script defer src="js/salon-admin.js?v=20261216-1"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     if (!window.Api?.getToken()) { window.location.href = 'login.html?redirect=' + encodeURIComponent('salon.html'); return; }

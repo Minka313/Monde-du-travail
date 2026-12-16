@@ -18,7 +18,7 @@ describe('Fil d\'activité de la Communauté', () => {
     tokens = { member: signAccessToken(member), visitor: signAccessToken(visitor) };
     topic = await prisma.topic.create({ data: { title: 'Comment choisir ma filière après le bac ?', content: 'Je suis en terminale et j\'hésite entre plusieurs voies.', category: 'Orientation & métiers', authorId: author.id } });
     meeting = await prisma.meeting.create({ data: { title: 'Réunion générale du samedi', startsAt: new Date(Date.now() + 2 * 86400000), audiences: ['MEMBERS'], createdById: author.id } });
-    group = await prisma.mentorGroup.create({ data: { title: 'Préparer le concours de l\'ENA', domain: 'Concours', mentorId: author.id, createdById: author.id, capacity: 8, status: 'OPEN' } });
+    group = await prisma.chatChannel.create({ data: { slug: `feed-test-ena-${Date.now().toString(36)}`, name: 'Préparer le concours de l\'ENA', domain: 'Concours', capacity: 8, visibility: 'LISTED', isPrivate: true, members: { create: { userId: author.id, role: 'ADMIN' } } } });
     channel = await prisma.chatChannel.findUnique({ where: { slug: 'annonces' } });
     if (!channel) { channel = await prisma.chatChannel.create({ data: { slug: 'annonces', name: 'Annonces', staffOnlyPost: true } }); channelCreated = true; }
     message = await prisma.chatMessage.create({ data: { channelId: channel.id, authorId: author.id, body: 'Rappel : la réunion générale a lieu samedi à 21 h.' } });
@@ -28,7 +28,7 @@ describe('Fil d\'activité de la Communauté', () => {
     await prisma.chatMessage.deleteMany({ where: { id: message.id } });
     // Le salon ne crée ses salons de départ que si la table est vide : on ne laisse pas un salon orphelin
     if (channelCreated) await prisma.chatChannel.deleteMany({ where: { id: channel.id } });
-    await prisma.mentorGroup.deleteMany({ where: { id: group.id } });
+    await prisma.chatChannel.deleteMany({ where: { id: group.id } });
     await prisma.meeting.deleteMany({ where: { id: meeting.id } });
     await prisma.topic.deleteMany({ where: { id: topic.id } });
     await cleanupTestUsers(EMAILS);
@@ -46,11 +46,12 @@ describe('Fil d\'activité de la Communauté', () => {
     expect(res.body.data.recent.some((i) => i.type === 'announcement')).toBe(false);
   });
 
-  it('un compte gratuit voit le public, pas les rencontres, groupes ni annonces', async () => {
+  it('un compte gratuit voit le public, les groupes proposés et les annonces, pas les rencontres', async () => {
     const res = await feed('visitor');
     expect(res.body.data.audience).toBe('visitor');
-    expect(res.body.data.upcoming).toEqual([]);
-    expect(res.body.data.recent.some((i) => i.type === 'announcement')).toBe(false);
+    expect(res.body.data.upcoming.map((i) => i.type)).toEqual(['group']);
+    expect(res.body.data.upcoming[0].url).toBe(`salon.html?salon=${group.slug}`);
+    expect(res.body.data.recent.some((i) => i.type === 'announcement' && /réunion générale/.test(i.excerpt))).toBe(true);
   });
 
   it('un adhérent voit en plus les rencontres, les groupes ouverts et les annonces du bureau', async () => {
@@ -58,7 +59,7 @@ describe('Fil d\'activité de la Communauté', () => {
     expect(res.body.data.audience).toBe('member');
     const types = res.body.data.upcoming.map((i) => i.type);
     expect(types).toEqual(expect.arrayContaining(['meeting', 'group']));
-    expect(res.body.data.upcoming.find((i) => i.type === 'group').excerpt).toMatch(/8 places/);
+    expect(res.body.data.upcoming.find((i) => i.type === 'group').excerpt).toMatch(/7 places/);
     expect(res.body.data.recent.some((i) => i.type === 'announcement' && /réunion générale/.test(i.excerpt))).toBe(true);
     // un jeton invalide ne casse pas le fil : on retombe sur le public
     const bad = await request(app).get('/api/community/feed').set({ Authorization: 'Bearer nimporte.quoi' });
@@ -79,7 +80,7 @@ describe('Fil d\'activité de la Communauté', () => {
       const res = await request(app).get('/api/community/me').set({ Authorization: `Bearer ${authorToken}` });
       expect(res.status).toBe(200);
       expect(res.body.data.topics.find((t) => t.title === topic.title)).toMatchObject({ status: 'waiting', url: `forum-topic.html?id=${topic.id}` });
-      expect(res.body.data.groups.find((g) => g.title === group.title)).toMatchObject({ role: 'mentor' });
+      expect(res.body.data.groups.find((g) => g.title === group.name)).toMatchObject({ role: 'mentor' });
       expect(res.body.data.digestOptIn).toBe(false);
     });
 
@@ -96,7 +97,7 @@ describe('Fil d\'activité de la Communauté', () => {
       const visitorRow = await prisma.user.findUnique({ where: { email: EMAILS[2] } });
       const mine = await CommunityFeedService.weeklyForMember(memberRow, new Date());
       expect(mine.meetings.map((m) => m.title)).toContain(meeting.title);
-      expect(mine.groups.map((g) => g.title)).toContain(group.title);
+      expect(mine.groups.map((g) => g.title)).toContain(group.name);
       expect(await CommunityFeedService.weeklyForMember(visitorRow, new Date())).toEqual({ meetings: [], groups: [] });
     });
 

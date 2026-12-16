@@ -68,32 +68,32 @@ model Job {
 }
 
 model Formation {
-  id             String        @id @default(cuid())
+  id               String        @id @default(cuid())
   // Identifiant lisible, lien avec la fiche pédagogique frontend/data/formations/<slug>.json
-  slug           String?       @unique
-  title          String
-  description    String
-  content        String?
-  category       String?
-  icon           String?
-  image          String?
-  startDate      DateTime?
-  endDate        DateTime?
-  duration       String?
-  location       String?
-  objectives     String?
-  prerequisites  String?
-  targetAudience String?
-  syllabus       Json?
-  certification  String?
-  videoUrl       String?
+  slug             String?       @unique
+  title            String
+  description      String
+  content          String?
+  category         String?
+  icon             String?
+  image            String?
+  startDate        DateTime?
+  endDate          DateTime?
+  duration         String?
+  location         String?
+  objectives       String?
+  prerequisites    String?
+  targetAudience   String?
+  syllabus         Json?
+  certification    String?
+  videoUrl         String?
   // Inscriptions ouvertes ? (interrupteur par formation ; un réglage global existe aussi)
-  registrationOpen Boolean     @default(true)
-  status         ContentStatus @default(DRAFT)
-  createdById    String?
-  createdBy      User?         @relation("FormationCreator", fields: [createdById], references: [id])
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @updatedAt
+  registrationOpen Boolean       @default(true)
+  status           ContentStatus @default(DRAFT)
+  createdById      String?
+  createdBy        User?         @relation("FormationCreator", fields: [createdById], references: [id])
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
 
   registrations FormationRegistration[]
   trainers      FormationTrainer[]
@@ -255,6 +255,7 @@ model Post {
   authorId    String
   author      User         @relation(fields: [authorId], references: [id])
   likes       PostLike[]
+  chatMessage ChatMessage?
 
   @@index([status])
   @@index([publishedAt])
@@ -364,12 +365,20 @@ model ChatChannel {
   staffOnlyPost Boolean       @default(false)
   // true : groupe privé, visible et lisible uniquement par les personnes choisies par la Présidence (ChatMember)
   isPrivate     Boolean       @default(false)
+  // OPEN : tous les adhérents ; LISTED : visible de tous les comptes (gratuits compris), on y entre sur demande
+  // validée par les admins du groupe ; HIDDEN : invisible pour qui n'y est pas invité (isPrivate le reflète)
+  visibility    String        @default("OPEN")
+  // true : lisible par tout compte connecté, même gratuit (annonces) ; seul le bureau y écrit
+  publicRead    Boolean       @default(false)
+  domain        String?
+  capacity      Int?
   position      Int           @default(0)
   isArchived    Boolean       @default(false)
   createdAt     DateTime      @default(now())
   messages      ChatMessage[]
   reads         ChatRead[]
   members       ChatMember[]
+  meetings      Meeting[]
 
   @@map("chat_channels")
 }
@@ -386,6 +395,9 @@ model ChatMessage {
   createdAt   DateTime      @default(now())
   editedAt    DateTime?
   deletedAt   DateTime?
+  // Annonce miroir d'un article « Annonce » des Actualités (synchronisés dans les deux sens)
+  postId      String?       @unique
+  post        Post?         @relation(fields: [postId], references: [id], onDelete: SetNull)
   channel     ChatChannel   @relation(fields: [channelId], references: [id], onDelete: Cascade)
   author      User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
   replyTo     ChatMessage?  @relation("ChatReplies", fields: [replyToId], references: [id], onDelete: SetNull)
@@ -396,17 +408,25 @@ model ChatMessage {
   @@map("chat_messages")
 }
 
-// Personnes admises dans un groupe privé du salon
+// Personnes d'un groupe. role : MEMBER | ADMIN (administre le groupe : demandes, membres, messages).
+// status : ACTIVE (membre), PENDING (demande en attente), REFUSED, LEFT (parti ou retiré), BLOCKED (ne peut plus demander).
 model ChatMember {
-  id        String      @id @default(cuid())
-  channelId String
-  userId    String
-  addedAt   DateTime    @default(now())
-  channel   ChatChannel @relation(fields: [channelId], references: [id], onDelete: Cascade)
-  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id          String      @id @default(cuid())
+  channelId   String
+  userId      String
+  addedAt     DateTime    @default(now())
+  role        String      @default("MEMBER")
+  status      String      @default("ACTIVE")
+  message     String?
+  decidedAt   DateTime?
+  grantedById String?
+  grantedAt   DateTime?
+  channel     ChatChannel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([channelId, userId])
   @@index([userId])
+  @@index([channelId, status])
   @@map("chat_members")
 }
 
@@ -846,6 +866,9 @@ model Meeting {
   // Groupes invités : BUREAU, MENTORS, MEMBERS (tous les adhérents)
   audiences          String[]            @default([])
   createdById        String
+  // Appel ou rencontre d'un groupe du Salon : tous les membres actifs du groupe y ont accès
+  channelId          String?
+  channel            ChatChannel?        @relation(fields: [channelId], references: [id], onDelete: SetNull)
   visioStatus        String              @default("CLOSED")
   visioRoomId        String?
   cancelledAt        DateTime?
@@ -861,6 +884,7 @@ model Meeting {
 
   @@index([startsAt])
   @@index([createdById])
+  @@index([channelId])
   @@map("meetings")
 }
 
@@ -889,23 +913,23 @@ model MentorNote {
 }
 
 model MentorProfile {
-  id           String   @id @default(cuid())
-  userId       String   @unique
-  headline     String?
-  organization String?
-  domains      String?
-  bio          String?
-  experience   String?
-  linkedinUrl  String?
-  city         String?
-  languages    String?
+  id                  String    @id @default(cuid())
+  userId              String    @unique
+  headline            String?
+  organization        String?
+  domains             String?
+  bio                 String?
+  experience          String?
+  linkedinUrl         String?
+  city                String?
+  languages           String?
   // Consentement du mentor à figurer dans l'annuaire public (désactivé par défaut)
-  isPublic     Boolean  @default(false)
+  isPublic            Boolean   @default(false)
   // Refus d'apparaître dans l'annuaire : plus aucune invitation ne lui est envoyée
   directoryDeclinedAt DateTime?
-  updatedAt    DateTime @updatedAt
-  createdAt    DateTime @default(now())
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  updatedAt           DateTime  @updatedAt
+  createdAt           DateTime  @default(now())
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([isPublic])
   @@map("mentor_profiles")

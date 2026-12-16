@@ -333,7 +333,7 @@
       ['🤝', 'Mentors', 'Ils vous accompagnent', 'mentors.html'],
       ['💬', 'Forum', 'Posez votre question', 'forum.html'],
     ];
-    if (!state.isVisitor) tiles.push(['🗨️', 'Salon des membres', 'Discutez avec les adhérents', 'salon.html']);
+    tiles.push(['🗨️', 'Salon et groupes', state.isVisitor ? 'Annonces et groupes où demander à entrer' : 'Discutez, rejoignez un groupe, appelez', 'salon.html']);
     $('msShortcuts').innerHTML = `<div class="ms-card-head"><h3>Raccourcis</h3></div><div class="ms-tiles">${tiles.map(([i, t, d, h]) => `<a class="ms-tile" href="${h}"><span class="ms-tile-icon" aria-hidden="true">${i}</span><strong>${esc(t)}</strong><small>${esc(d)}</small></a>`).join('')}</div>`;
   }
 
@@ -366,10 +366,10 @@
     // Communauté
     const c = slot('communaute');
     c.innerHTML = `<div id="msCProfile"></div><div id="msActivity"></div><div class="ms-tiles">
-      <a class="ms-tile" href="communaute.html"><span class="ms-tile-icon" aria-hidden="true">🏠</span><strong>Le fil de la communauté</strong><small>Tout ce qui se passe, au même endroit.</small></a>
+      <a class="ms-tile" href="communaute.html"><span class="ms-tile-icon" aria-hidden="true">🏠</span><strong>L'accueil de la communauté</strong><small>Tout ce qui se passe, au même endroit.</small></a>
       <a class="ms-tile" href="forum-create.html"><span class="ms-tile-icon" aria-hidden="true">✍️</span><strong>Poser une question</strong><small>La communauté vous répond.</small></a>
       <a class="ms-tile" href="forum.html"><span class="ms-tile-icon" aria-hidden="true">💬</span><strong>Discussions actives</strong><small>Lisez et participez.</small></a>
-      <a class="ms-tile" href="groupes.html"><span class="ms-tile-icon" aria-hidden="true">👥</span><strong>Groupes de mentors</strong><small>Rejoignez un groupe de votre domaine.</small></a>
+      <a class="ms-tile" href="salon.html"><span class="ms-tile-icon" aria-hidden="true">👥</span><strong>Salon et groupes</strong><small>Annonces, groupes de votre domaine, appels.</small></a>
       <a class="ms-tile" href="blog.html"><span class="ms-tile-icon" aria-hidden="true">📰</span><strong>Blog</strong><small>Conseils et témoignages.</small></a>
       <a class="ms-tile" href="communaute.html"><span class="ms-tile-icon" aria-hidden="true">🌍</span><strong>Toute la communauté</strong><small>Salon, réunions, salon annuel.</small></a></div>`;
     move('profileForumBox', 'communaute');
@@ -469,7 +469,7 @@
     a.groups.forEach((g) => rows.push(`<a class="ms-act-row" href="${esc(g.url)}"><span aria-hidden="true">👥</span><span><strong>${esc(g.title)}</strong><small>${g.role === 'mentor' ? `Vous animez ce groupe${g.pendingCount ? ` · ${g.pendingCount} demande${g.pendingCount > 1 ? 's' : ''} à traiter` : ''}` : (g.pending ? 'Demande envoyée, en attente de validation' : 'Vous êtes membre de ce groupe')}</small></span></a>`));
     a.topics.forEach((t) => { const l = stateLabel[t.status] || ['', '']; rows.push(`<a class="ms-act-row" href="${esc(t.url)}"><span aria-hidden="true">💬</span><span><strong>${esc(t.title)}</strong><small class="${l[1] ? 'ms-act-' + l[1] : ''}">${esc(l[0])}${t.replyCount ? ` · ${t.replyCount} réponse${t.replyCount > 1 ? 's' : ''}` : ''}</small></span></a>`); });
     box.innerHTML = `<div class="ms-card ms-act">
-      <div class="ms-card-head"><h3>Mon activité</h3><a class="ms-link" href="communaute.html">Le fil du club →</a></div>
+      <div class="ms-card-head"><h3>Mon activité</h3><a class="ms-link" href="communaute.html">L'accueil du club →</a></div>
       ${rows.length ? `<div class="ms-act-list">${rows.join('')}</div>` : '<p class="ms-empty">Rien pour le moment. Posez une question, rejoignez un groupe ou inscrivez-vous à une rencontre : tout ce qui vous concerne apparaîtra ici.</p>'}
       <label class="ms-act-digest"><input type="checkbox" id="msDigest"${a.digestOptIn ? ' checked' : ''}> <span><strong>Recevoir le résumé de la semaine</strong><small>Un seul e-mail le lundi : discussions, nouveaux articles et rencontres à venir. Vous pouvez l'arrêter à tout moment.</small></span></label>
       <p class="ms-hint" id="msDigestStatus" role="status" aria-live="polite"></p>

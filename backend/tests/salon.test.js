@@ -41,11 +41,17 @@ describe('Salon des membres', () => {
     await prisma.$disconnect();
   });
 
-  it('ferme tout le salon aux visiteurs, même connectés', async () => {
-    expect((await get('/channels', 'visiteur')).status).toBe(403);
-    expect((await get(`/channels/${general.id}/messages`, 'visiteur')).status).toBe(403);
-    expect((await send('post', `/channels/${general.id}/messages`, 'visiteur', { body: 'Salut' })).status).toBe(403);
-    expect((await get('/unread', 'visiteur')).body.data.unread).toBe(0);
+  it('ne montre à un compte gratuit que les annonces (en lecture) : le reste du salon lui est introuvable', async () => {
+    const res = await get('/channels', 'visiteur');
+    expect(res.status).toBe(200);
+    expect(res.body.data.channels.map((c) => c.slug)).toEqual(['annonces']);
+    expect(res.body.data.channels[0]).toMatchObject({ canRead: true, canPost: false });
+    expect(res.body.data.isAdherent).toBe(false);
+    expect((await get(`/channels/${annonces.id}/messages`, 'visiteur')).status).toBe(200);
+    expect((await get(`/channels/${general.id}/messages`, 'visiteur')).status).toBe(404);
+    expect((await send('post', `/channels/${general.id}/messages`, 'visiteur', { body: 'Salut' })).status).toBe(404);
+    expect((await send('post', `/channels/${annonces.id}/messages`, 'visiteur', { body: 'Salut' })).status).toBe(403);
+    expect((await get('/unread', 'visiteur')).status).toBe(200);
     expect((await request(app).get('/api/salon/channels')).status).toBe(401);
   });
 
@@ -122,25 +128,26 @@ describe('Salon des membres', () => {
 
   it('laisse la Présidence créer et archiver des salons', async () => {
     expect((await send('post', '/channels', 'bureau', { name: `${TAG} Test` })).status).toBe(403);
+    expect((await send('post', '/channels', 'membre', { name: `${TAG} Test` })).status).toBe(403);
     const created = await send('post', '/channels', 'pres', { name: `${TAG} Test`, staffOnlyPost: false });
     expect(created.status).toBe(201);
     expect((await send('patch', `/channels/${created.body.data.id}`, 'pres', { isArchived: true })).status).toBe(200);
     expect((await get('/channels', 'membre')).body.data.channels.map((c) => c.id)).not.toContain(created.body.data.id);
-    expect((await send('post', `/channels/${created.body.data.id}/messages`, 'membre', { body: 'Ici ?' })).status).toBe(400);
+    expect((await send('post', `/channels/${created.body.data.id}/messages`, 'membre', { body: 'Ici ?' })).status).toBe(404);
   });
 
   describe('Groupes privés, mentions, notifications et fichiers', () => {
     let group;
     const people = async (who, channelId) => (await get(`/channels/${channelId}/people`, who)).body.data;
 
-    it('crée un groupe privé avec les personnes choisies, invisible des autres', async () => {
+    it('crée un groupe caché avec les personnes choisies, invisible des autres', async () => {
       expect((await send('post', '/channels', 'bureau', { name: `${TAG} Privé`, isPrivate: true, memberIds: [users.membre.id] })).status).toBe(403);
       expect((await send('post', '/channels', 'pres', { name: `${TAG} Privé`, isPrivate: true, memberIds: [] })).status).toBe(400);
-      // Un visiteur n'est jamais admis, même choisi
-      const res = await send('post', '/channels', 'pres', { name: `${TAG} Privé`, isPrivate: true, memberIds: [users.membre.id, users.visiteur.id] });
+      const res = await send('post', '/channels', 'pres', { name: `${TAG} Privé`, isPrivate: true, memberIds: [users.membre.id] });
       expect(res.status).toBe(201);
       group = res.body.data;
-      expect((await get(`/channels/${group.id}/members`, 'pres')).body.data.map((m) => m.name)).toEqual(['Moussa Diallo']);
+      expect(group.visibility).toBe('HIDDEN');
+      expect((await get(`/channels/${group.id}/members`, 'pres')).body.data.members.map((m) => m.name)).toEqual(['Moussa Diallo']);
       const listFor = async (who) => (await get('/channels', who)).body.data.channels.find((c) => c.id === group.id);
       expect(await listFor('membre')).toMatchObject({ isPrivate: true, memberCount: 1, canPost: true });
       expect(await listFor('autre')).toBeUndefined();
@@ -157,20 +164,21 @@ describe('Salon des membres', () => {
     });
 
     it('permet à la Présidence d\'ajouter puis de retirer des membres', async () => {
-      expect((await send('put', `/channels/${group.id}/members`, 'bureau', { userIds: [users.autre.id] })).status).toBe(403);
-      expect((await send('put', `/channels/${group.id}/members`, 'pres', { userIds: [] })).status).toBe(400);
-      const added = await send('put', `/channels/${group.id}/members`, 'pres', { userIds: [users.membre.id, users.autre.id] });
-      expect(added.body.data.map((m) => m.name).sort()).toEqual(['Ibrahima Sow', 'Moussa Diallo']);
+      expect((await send('post', `/channels/${group.id}/members`, 'bureau', { userIds: [users.autre.id] })).status).toBe(404);
+      const added = await send('post', `/channels/${group.id}/members`, 'pres', { userIds: [users.autre.id] });
+      expect(added.body.data).toEqual({ added: 1, skipped: 0 });
       expect((await get(`/channels/${group.id}/messages`, 'autre')).status).toBe(200);
-      await send('put', `/channels/${group.id}/members`, 'pres', { userIds: [users.membre.id] });
+      const row = (await get(`/channels/${group.id}/members`, 'pres')).body.data.members.find((m) => m.userId === users.autre.id);
+      await send('post', `/channels/${group.id}/members/${row.id}/decision`, 'pres', { decision: 'REMOVED' });
       expect((await get(`/channels/${group.id}/messages`, 'autre')).status).toBe(404);
     });
 
-    it('propose les adhérents à la Présidence seulement', async () => {
+    it('propose les personnes à inviter à la Présidence ; un simple adhérent n\'y a pas accès', async () => {
       expect((await get('/candidates', 'membre')).status).toBe(403);
       const names = (await get('/candidates?search=sow', 'pres')).body.data.map((c) => c.name);
       expect(names).toEqual(['Ibrahima Sow']);
-      expect((await get('/candidates', 'pres')).body.data.map((c) => c.id)).not.toContain(users.visiteur.id);
+      // La Présidence peut aussi inviter un compte gratuit dans un groupe
+      expect((await get('/candidates', 'pres')).body.data.map((c) => c.id)).toContain(users.visiteur.id);
     });
 
     it('limite les mentions aux personnes qui ont accès au salon, et prévient les personnes mentionnées ou citées', async () => {
@@ -247,7 +255,7 @@ describe('Salon des membres', () => {
     it('refuse un téléversement de visiteur ou d\'un format non autorisé', async () => {
       const png = Buffer.from('89504e470d0a1a0a', 'hex');
       const up = (who, name, type) => request(app).post('/api/salon/upload').set(as(who)).attach('file', png, { filename: name, contentType: type });
-      expect((await up('visiteur', 'a.png', 'image/png')).status).toBe(403);
+      expect((await up('visiteur', 'a.png', 'image/png')).status).toBe(403); // compte gratuit sans groupe
       expect((await up('membre', 'a.html', 'text/html')).status).toBe(400);
     });
   });
@@ -255,15 +263,16 @@ describe('Salon des membres', () => {
   describe('Passer visiteur <-> adhérent', () => {
     const toggle = (id, value, who = 'pres') => request(app).post(`/api/users/${id}/membership`).set(as(who)).send({ member: value });
 
-    it('ouvre le salon à un visiteur accepté, puis le referme', async () => {
-      expect((await get('/channels', 'visiteur')).status).toBe(403);
+    it('ouvre tout le salon à un visiteur accepté, puis le referme', async () => {
+      const slugs = async () => (await get('/channels', 'visiteur')).body.data.channels.map((c) => c.slug);
+      expect(await slugs()).toEqual(['annonces']);
       const up = await toggle(users.visiteur.id, true);
       expect(up.status).toBe(200);
       expect(up.body.data.role).toBe('MEMBER');
-      expect((await get('/channels', 'visiteur')).status).toBe(200);
+      expect(await slugs()).toEqual(expect.arrayContaining(['general', 'annonces', 'projets']));
       const down = await toggle(users.visiteur.id, false);
       expect(down.body.data.role).toBe('VISITOR');
-      expect((await get('/channels', 'visiteur')).status).toBe(403);
+      expect(await slugs()).toEqual(['annonces']);
     });
 
     it('clôt la demande d\'adhésion en attente quand on accepte le compte', async () => {

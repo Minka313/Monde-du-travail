@@ -359,6 +359,7 @@ class ApprovalService {
           where: { id: workflow.resourceId },
           data: { status: 'PUBLISHED', publishedAt: new Date() },
         });
+        await require('./announcementSyncService').fromPost(workflow.resourceId);
       }
     }
   }

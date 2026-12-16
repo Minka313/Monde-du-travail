@@ -1,14 +1,14 @@
 /**
  * Menu commun de la Communauté : sur toutes les pages communautaires, on se sent dans le même lieu.
- * Fil · Questions · Groupes · Rencontres · Salon · Actualités · Écrire au club.
+ * Accueil · Questions · Salon (annonces et groupes) · Rencontres · Actualités · Écrire au club.
  * Les pages réservées aux adhérents portent un cadenas pour les autres : elles expliquent comment rejoindre.
  */
 (function () {
   'use strict';
   const PAGE = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
   const ACTIVE = {
-    communaute: 'fil', forum: 'questions', 'forum-topic': 'questions', 'forum-create': 'questions',
-    groupes: 'groupes', reunions: 'rencontres', salon: 'salon', blog: 'actus', 'blog-post': 'actus',
+    communaute: 'accueil', forum: 'questions', 'forum-topic': 'questions', 'forum-create': 'questions',
+    reunions: 'rencontres', salon: 'salon', blog: 'actus', 'blog-post': 'actus',
   }[PAGE];
   if (!ACTIVE) return;
 
@@ -22,11 +22,10 @@
   function build() {
     const member = isAdherent();
     const items = [
-      ['fil', '🏠', 'Fil', 'communaute.html', false],
+      ['accueil', '🏠', 'Accueil', 'communaute.html', false],
       ['questions', '💬', 'Questions', 'forum.html', false],
-      ['groupes', '👥', 'Groupes', 'groupes.html', true],
+      ['salon', '🗨️', 'Salon', 'salon.html', false],
       ['rencontres', '🎥', 'Rencontres', 'reunions.html', true],
-      ['salon', '🗨️', 'Salon', 'salon.html', true],
       ['actus', '📰', 'Actualités', 'blog.html', false],
     ];
     const nav = document.createElement('nav');

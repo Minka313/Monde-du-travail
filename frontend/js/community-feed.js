@@ -1,5 +1,5 @@
 /**
- * Page Communauté : le fil d'activité (questions, actualités, rencontres, groupes, annonces).
+ * Page Communauté : l'accueil de la communauté (questions, actualités, rencontres, groupes, annonces).
  * Données : GET /api/community/feed (public ; plus riche pour un adhérent connecté).
  */
 (function () {
@@ -29,7 +29,7 @@
   function renderUpcoming() {
     const box = $('cfUpcoming');
     if (data.audience !== 'member') {
-      box.innerHTML = `<div class="cf-lock">🔒 Les <strong>rencontres en visio</strong>, les <strong>groupes de mentorat</strong> et le <strong>salon</strong> sont réservés aux adhérents du club.<br>${data.audience === 'public' ? '<a class="btn btn-primary btn-sm" href="login.html">Me connecter ou créer un compte</a>' : '<a class="btn btn-primary btn-sm" href="profile.html#accueil">Demander mon adhésion</a>'}</div>`;
+      box.innerHTML = `<div class="cf-lock">🔒 Les <strong>rencontres en visio</strong> sont réservées aux adhérents du club. Les groupes, les annonces et le forum restent accessibles depuis le <a href="salon.html">Salon</a>.<br>${data.audience === 'public' ? '<a class="btn btn-primary btn-sm" href="login.html">Me connecter ou créer un compte</a>' : '<a class="btn btn-primary btn-sm" href="profile.html#accueil">Demander mon adhésion</a>'}</div>`;
       return;
     }
     box.innerHTML = data.upcoming.length
@@ -56,7 +56,7 @@
       const res = await window.Api.request('/community/feed');
       data = res.data;
     } catch (_) {
-      $('cfUpcoming').innerHTML = '<div class="cf-empty">Le fil est momentanément indisponible. Réessayez dans un instant.</div>';
+      $('cfUpcoming').innerHTML = '<div class="cf-empty">L'accueil de la communauté est momentanément indisponible. Réessayez dans un instant.</div>';
       $('cfRecent').innerHTML = '<div class="cf-empty">Vous pouvez en attendant consulter le <a href="forum.html">forum</a> ou les <a href="blog.html">actualités</a>.</div>';
       return;
     }

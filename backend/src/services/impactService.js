@@ -77,6 +77,10 @@ async function accompaniedRows() {
           AND (m.status = 'ACTIVE' OR EXISTS (SELECT 1 FROM mentor_sessions s WHERE s."mentorshipId" = m.id AND s.status = 'DONE'))
       UNION ALL
       SELECT "userId", 'group', COALESCE("decidedAt", "createdAt") FROM mentor_group_members WHERE status = 'ACTIVE'
+      UNION ALL
+      SELECT cm."userId", 'group', COALESCE(cm."decidedAt", cm."addedAt") FROM chat_members cm
+        JOIN chat_channels c ON c.id = cm."channelId"
+        WHERE cm.status = 'ACTIVE' AND cm.role = 'MEMBER' AND c.visibility <> 'OPEN' AND c."isArchived" = false
     )
     SELECT a.user_id AS "userId", MIN(a.at) AS "firstAt", array_agg(DISTINCT a.kind) AS kinds, u."profileType" AS "profileType"
     FROM actions a

@@ -32,7 +32,6 @@ const uploadRoutes = require('./routes/upload');
 const reportRoutes = require('./routes/reports');
 const mentoringRoutes = require('./routes/mentoring');
 const mentorDirectoryRoutes = require('./routes/mentorDirectory');
-const mentorGroupRoutes = require('./routes/mentorGroups');
 const mentorshipGoalRoutes = require('./routes/mentorshipGoals');
 const listeningRoutes = require('./routes/listening');
 const shareRoutes = require('./routes/share');
@@ -94,14 +93,27 @@ if (!isProduction) {
 // Limitation du taux de requêtes
 // 500 requêtes / 15 min : une navigation normale du site public fait
 // 5-10 appels par page, 100 était trop bas pour la production.
+// Le chat en direct patiente quelques secondes côté serveur puis se relance : il a son propre plafond
+// (plusieurs personnes peuvent partager une même connexion), les autres appels gardent le plafond général.
+const isLiveChatPoll = (req) => req.method === 'GET' && Boolean(req.query.wait) && /^\/salon\/channels\/[^/]+\/messages$/.test(req.path);
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 500,
   standardHeaders: true,
   legacyHeaders: false,
+  skip: isLiveChatPoll,
+  message: { success: false, message: 'Trop de requêtes, veuillez réessayer plus tard.' },
+});
+const liveChatLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 240,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => !isLiveChatPoll(req),
   message: { success: false, message: 'Trop de requêtes, veuillez réessayer plus tard.' },
 });
 app.use('/api/', limiter);
+app.use('/api/', liveChatLimiter);
 
 // Parsing du corps de la requête
 // Les rapports du bureau (tableaux de trésorerie, PV) dépassent la limite générale
@@ -164,7 +176,6 @@ app.use('/api/upload', uploadRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/mentoring', mentoringRoutes);
 app.use('/api/mentors', mentorDirectoryRoutes);
-app.use('/api/mentor-groups', mentorGroupRoutes);
 app.use('/api/mentorship-goals', mentorshipGoalRoutes);
 app.use('/api/listening', listeningRoutes);
 app.use('/api/community', communityRoutes);

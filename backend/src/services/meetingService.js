@@ -20,20 +20,25 @@ const ADHERENT_WHERE = { isActive: true, OR: [{ role: { not: 'VISITOR' } }, { ad
 
 /** Ce qui qualifie une personne pour les groupes invités */
 async function profileOf(user) {
-  const [assignments, mentorRole] = await Promise.all([
+  const [assignments, mentorRole, channels] = await Promise.all([
     prisma.clubAssignment.count({ where: { userId: user.id, isActive: true } }),
     prisma.userAdminRole.count({ where: { userId: user.id, isActive: true, status: 'APPROVED', role: { name: MENTOR_ROLE }, OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }] } }),
+    // Groupes du Salon dont la personne est membre active : leurs appels et rencontres lui sont ouverts
+    prisma.chatMember.findMany({ where: { userId: user.id, status: 'ACTIVE' }, select: { channelId: true, role: true } }),
   ]);
   return {
     isBureau: user.role === 'ULTRA_ADMIN' || user.role === 'ADMIN' || assignments > 0,
     isMentor: mentorRole > 0,
     isAdherent: user.role !== 'VISITOR' || (user.adminRoles || []).length > 0,
+    channelIds: new Set(channels.map((c) => c.channelId)),
+    channelAdminIds: new Set(channels.filter((c) => c.role === 'ADMIN').map((c) => c.channelId)),
   };
 }
 
 function isInvited(user, meeting, profile) {
   if (meeting.createdById === user.id || isPresident(user)) return true;
   if (meeting.invitees.some((i) => i.userId === user.id)) return true;
+  if (meeting.channelId && (profile.channelIds?.has(meeting.channelId) || user.role === 'ADMIN')) return true;
   return (meeting.audiences.includes('BUREAU') && profile.isBureau)
     || (meeting.audiences.includes('MENTORS') && profile.isMentor)
     || (meeting.audiences.includes('MEMBERS') && profile.isAdherent);
@@ -51,8 +56,8 @@ const canOrganize = async (user) => Boolean(await organizerLevel(user));
 async function mentorCircleIds(user) {
   const [mentees, groupMembers, mentors, bureau] = await Promise.all([
     prisma.mentorship.findMany({ where: { mentorId: user.id, menteeId: { not: null } }, select: { menteeId: true } }),
-    // Membres actifs des groupes de mentorat collectif animés par ce mentor
-    prisma.mentorGroupMember.findMany({ where: { status: 'ACTIVE', group: { mentorId: user.id } }, select: { userId: true } }),
+    // Membres actifs des groupes du Salon dont ce mentor est admin
+    prisma.chatMember.findMany({ where: { status: 'ACTIVE', channel: { members: { some: { userId: user.id, role: 'ADMIN', status: 'ACTIVE' } } } }, select: { userId: true } }),
     prisma.userAdminRole.findMany({ where: { isActive: true, status: 'APPROVED', role: { name: MENTOR_ROLE } }, select: { userId: true } }),
     prisma.clubAssignment.findMany({ where: { isActive: true }, select: { userId: true } }),
   ]);
@@ -70,7 +75,13 @@ async function load(user, id) {
   const profile = await profileOf(user);
   // Une réunion à laquelle on n'est pas invité n'existe pas pour soi
   if (!isInvited(user, meeting, profile)) throw new NotFoundError('Réunion introuvable');
-  return { meeting, profile, isHost: meeting.createdById === user.id || isPresident(user) };
+  return { meeting, profile, isHost: isHostOf(user, meeting, profile) };
+}
+
+// Organisateur, Présidence ; pour un appel ou une rencontre de groupe, aussi les admins du groupe et les administrateurs
+function isHostOf(user, meeting, profile) {
+  if (meeting.createdById === user.id || isPresident(user)) return true;
+  return Boolean(meeting.channelId) && (user.role === 'ADMIN' || Boolean(profile?.channelAdminIds?.has(meeting.channelId)));
 }
 
 function dto(meeting, { user, isHost }) {
@@ -111,6 +122,9 @@ async function recipientsOf(meeting) {
       ? prisma.user.findMany({ where: ADHERENT_WHERE, select: { id: true } }).then((r) => r.map((u) => u.id)) : [],
   ]);
   lists.flat().forEach((id) => ids.add(id));
+  if (meeting.channelId) {
+    (await prisma.chatMember.findMany({ where: { channelId: meeting.channelId, status: 'ACTIVE', user: { isActive: true } }, select: { userId: true } })).forEach((m) => ids.add(m.userId));
+  }
   ids.delete(meeting.createdById);
   return [...ids];
 }
@@ -166,8 +180,9 @@ class MeetingService {
       take: 200,
     });
     return rows
-      .filter((m) => isInvited(user, m, profile))
-      .map((m) => dto(m, { user, isHost: m.createdById === user.id || isPresident(user) }));
+      // Les appels instantanés d'un groupe n'encombrent pas les Rencontres une fois terminés
+      .filter((m) => isInvited(user, m, profile) && !(m.channelId && m.title.startsWith('📞') && m.visioStatus !== 'LIVE'))
+      .map((m) => dto(m, { user, isHost: isHostOf(user, m, profile) }));
   }
 
   static async create(user, data, meta = {}) {
@@ -234,6 +249,41 @@ class MeetingService {
     await AuditService.log({ userId: user.id, action: 'meeting.cancel', module: 'meetings', resource: 'Meeting', resourceId: id, ...meta });
     await notifyAll(await recipientsOf(meeting), { title: `❌ Réunion annulée : ${meeting.title}`, message: `Elle était prévue ${when(meeting.startsAt)}.`, url: '/reunions.html' });
     return { id };
+  }
+
+  /** Rencontre planifiée d'un groupe du Salon (admins du groupe, Présidence, administrateurs) : tous les membres actifs sont conviés */
+  static async createChannelMeeting(user, channel, data, meta = {}) {
+    const base = clean({ ...data, title: data.topic ? `${channel.name} — ${String(data.topic).trim()}` : `${channel.name} — rencontre` });
+    const created = await prisma.meeting.create({
+      data: { ...base, description: data.description ? String(data.description).trim().slice(0, 1500) : `Rencontre du groupe « ${channel.name} ».`, audiences: [], createdById: user.id, channelId: channel.id },
+      include: INCLUDE,
+    });
+    await AuditService.log({ userId: user.id, action: 'meeting.create', module: 'meetings', resource: 'Meeting', resourceId: created.id, metadata: { channelId: channel.id }, ...meta });
+    const recipients = await recipientsOf(created);
+    await notifyAll(recipients, {
+      title: `📅 Rencontre du groupe « ${channel.name} »`,
+      message: `${when(created.startsAt)} · organisée par ${fullName(created.createdBy)}.`,
+      url: `/visio.html?reunion=${created.id}`,
+      dedupeKey: null,
+    });
+    return { ...dto(created, { user, isHost: true }), notified: recipients.length };
+  }
+
+  /** Appel immédiat dans un groupe : salle ouverte tout de suite, membres prévenus */
+  static async startChannelCall(user, channel, { moderator = false } = {}) {
+    const roomId = `lmdt-appel-${crypto.randomBytes(8).toString('hex')}`;
+    const created = await prisma.meeting.create({
+      data: {
+        title: `📞 Appel — ${channel.name}`, description: `Appel lancé dans le groupe « ${channel.name} ».`, startsAt: new Date(), durationMinutes: 60,
+        audiences: [], createdById: user.id, channelId: channel.id, visioStatus: 'LIVE', visioRoomId: roomId,
+      },
+      include: INCLUDE,
+    });
+    const recipients = await recipientsOf(created);
+    await notifyAll(recipients, {
+      title: `📞 ${fullName(created.createdBy)} lance un appel`, message: `Groupe « ${channel.name} » : rejoignez l'appel.`, url: `/visio.html?reunion=${created.id}`, dedupeKey: null,
+    });
+    return { id: created.id, startedAt: created.createdAt, by: fullName(created.createdBy), url: `/visio.html?reunion=${created.id}`, moderator };
   }
 
   /** Adhérents qu'on peut inviter (organisateurs) */

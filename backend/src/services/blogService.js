@@ -621,6 +621,7 @@ class BlogService {
     });
 
     logger.info('Article mis à jour', { postId: post.id });
+    await require('./announcementSyncService').fromPost(post.id);
     return post;
   }
 
@@ -662,6 +663,7 @@ class BlogService {
       },
     });
 
+    await require('./announcementSyncService').beforePostDelete(id);
     await prisma.post.delete({ where: { id } });
     logger.info('Article supprimé', { postId: id });
   }
@@ -714,6 +716,7 @@ class BlogService {
     });
 
     logger.info('Article publié', { postId: id });
+    await require('./announcementSyncService').fromPost(id);
 
     // Déclencher la notification push et in-app automatique
     try {
@@ -771,6 +774,7 @@ class BlogService {
     });
 
     logger.info('Article dépublié', { postId: id });
+    await require('./announcementSyncService').fromPost(id);
     return updated;
   }
 
@@ -799,7 +803,7 @@ class BlogService {
       throw new BadRequestError('Cet article est déjà archivé');
     }
 
-    return prisma.post.update({
+    const archived = await prisma.post.update({
       where: { id },
       data: { status: 'ARCHIVED' },
       select: {
@@ -810,6 +814,8 @@ class BlogService {
         updatedAt: true,
       },
     });
+    await require('./announcementSyncService').fromPost(id);
+    return archived;
   }
 
 }
