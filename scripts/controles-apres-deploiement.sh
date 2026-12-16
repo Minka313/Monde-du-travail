@@ -72,11 +72,11 @@ if complet; then
   echo "— Mentorat —"
   get "Page Nos mentors" "/mentors" 200 "mdGrid"
   get "Annuaire public (API)" "/api/mentors" 200 '"success":true'
-  get "Page Groupes de mentorat" "/groupes" 200 "gpMine"
+  get "Page Salon et groupes" "/salon.html" 200 "salon-admin"
 
   echo
   echo "— Accès réservés (doivent refuser sans connexion) —"
-  for chemin in /api/me/profile /api/me/outcomes /api/mentor-groups /api/analytics/impact; do
+  for chemin in /api/me/profile /api/me/outcomes /api/salon/channels /api/analytics/impact; do
     code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$BASE$chemin")
     if [ "$code" = "401" ] || [ "$code" = "403" ]; then pass "$chemin protégé ($code)"; else fail "$chemin répond $code sans connexion (attendu 401 ou 403)"; fi
   done
