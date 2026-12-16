@@ -110,13 +110,17 @@
       const app = root.querySelector('.sl-app');
       if (!app) return;
       const top = app.getBoundingClientRect().top + window.scrollY;
-      app.style.setProperty('--sl-h', `${Math.max(window.innerHeight - top - 8, 420)}px`);
+      app.style.setProperty('--sl-h', `${Math.max(window.innerHeight - top - 8, 320)}px`);
     }
+    // Recalculé quand la page au-dessus change de hauteur (message d'accueil fermé, police chargée…)
+    let fitFrame = 0;
+    const fitSoon = () => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(fitHeight); };
+    if (window.ResizeObserver) new ResizeObserver(fitSoon).observe(document.body);
 
     // ===== Structure =====
 
     function renderShell() {
-      root.innerHTML = `<div class="sl-app" data-view="${state.view}">
+      root.innerHTML = `<div class="sl-app" data-lenis-prevent data-view="${state.view}">
         <aside class="sl-side" aria-label="Salons et groupes">
           <div class="sl-search-wrap"><input type="search" class="sl-filter" id="slFilter" placeholder="Rechercher un salon ou un groupe…" aria-label="Rechercher un salon ou un groupe"></div>
           <nav class="sl-list" id="slChannels"></nav>
@@ -181,7 +185,9 @@
       if (!state.isAdherent) {
         html += '<p class="sl-free-note">Compte gratuit : vous lisez les annonces, vous demandez à entrer dans les groupes et vous participez au forum. <a href="profile.html#accueil">Devenir adhérent</a> ouvre tous les salons.</p>';
       }
+      const keep = box.scrollTop;
       box.innerHTML = html;
+      box.scrollTop = keep;
       box.querySelectorAll('[data-id]').forEach((b) => b.addEventListener('click', () => openChannel(b.dataset.id)));
       box.querySelectorAll('[data-move]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); moveChannel(b.closest('[data-row]').dataset.row, Number(b.dataset.move)); }));
       const total = state.channels.reduce((n, c) => n + (c.unread || 0), 0);

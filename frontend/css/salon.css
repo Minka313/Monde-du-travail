@@ -154,8 +154,9 @@
 
 /* ===== Mise en page façon messagerie : la page ne défile pas, seules la liste et les messages défilent ===== */
 .salon-page .site-footer { display: none; }
+.salon-page .guide-welcome { display: none; }
 .sl-body .container { max-width: 1320px; padding: .6rem .75rem 0; box-sizing: border-box; }
-.sl-app { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: .75rem; height: var(--sl-h, calc(100dvh - 190px)); min-height: 420px; }
+.sl-app { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: .75rem; height: var(--sl-h, calc(100dvh - 190px)); min-height: 320px; }
 .sl-side { padding: .7rem .5rem; gap: .5rem; overflow: hidden; }
 .sl-search-wrap { padding: 0 .3rem; }
 .sl-filter { width: 100%; box-sizing: border-box; padding: .55rem .8rem; border: 1px solid var(--sl-border); border-radius: 12px; background: var(--sl-soft); color: var(--sl-text); font: inherit; font-size: .9rem; }
