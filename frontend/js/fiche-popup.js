@@ -5,6 +5,8 @@
  */
 (function () {
   'use strict';
+  // Dans une fenêtre déjà ouverte (iframe) : pas de fenêtre dans la fenêtre, les liens gardent leur comportement
+  if (window.top !== window.self) return;
 
   const LINK = /(^|\/)(ressource|job-detail)\.html\?(slug|id)=/;
   let overlay = null;
