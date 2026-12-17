@@ -404,7 +404,17 @@
   function restorePosition(saved) {
     if (!saved) return;
     const go = () => { if (window.lenis) window.lenis.scrollTo(saved.y, { immediate: true, force: true }); else window.scrollTo(0, saved.y); };
-    requestAnimationFrame(() => { go(); setTimeout(go, 250); });
+    // La page finit de se construire (images, polices) : on réessaie un court instant tant que la position n'est pas atteinte
+    let tries = 0;
+    const settle = () => {
+      if (Math.abs(window.scrollY - saved.y) > 2) go();
+      tries += 1;
+      if (tries < 30 && !userScrolled) setTimeout(settle, 120);
+    };
+    let userScrolled = false;
+    const stop = () => { userScrolled = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, stop, { once: true, passive: true }));
+    requestAnimationFrame(settle);
   }
 
   // ---------- Adresse (filtres partageables) ----------
