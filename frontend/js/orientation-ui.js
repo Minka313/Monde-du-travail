@@ -2022,7 +2022,10 @@
     if (!jobOrSlug) return;
     const slug = typeof jobOrSlug === 'string' ? jobOrSlug : (jobOrSlug.slug || jobOrSlug.id);
     if (!slug) return;
-    window.location.href = 'job-detail.html?slug=' + encodeURIComponent(slug);
+    const url = 'job-detail.html?slug=' + encodeURIComponent(slug);
+    // La fiche s'ouvre dans une fenêtre au-dessus de la liste (js/fiche-popup.js) ; page entière si la fenêtre est indisponible
+    if (window.FichePopup && window.FichePopup.open(url, typeof jobOrSlug === 'string' ? '' : (jobOrSlug.title || ''))) return;
+    window.location.href = url;
   }
 
   // Alias rétrocompatible pour les appels externes éventuels

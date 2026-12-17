@@ -25,6 +25,23 @@
     <link rel="icon" type="image/webp" href="logo.webp">
     <link rel="stylesheet" href="css/styles.css?v=20261024-4">
     <link rel="stylesheet" href="css/print-dossier.css?v=20261029-1" media="print">
+    <link rel="stylesheet" href="css/fiche-embed.css?v=20261217-1">
+    <script>
+    /* Fiche affichée dans la fenêtre de la liste (?embed=1) : pas d'en-tête ni de pied de page ; les liens vers d'autres fiches restent dans la fenêtre, les autres ouvrent la page entière. */
+    (function () {
+      if (!/[?&]embed=1(&|$)/.test(location.search)) return;
+      document.documentElement.classList.add('fiche-embed');
+      var base = document.createElement('base');
+      base.target = '_top';
+      document.head.appendChild(base);
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || a.target) return;
+        var href = a.getAttribute('href') || '';
+        if (/^(ressource|job-detail)\.html\?/.test(href) && href.indexOf('embed=1') === -1) { a.setAttribute('href', href + '&embed=1'); a.target = '_self'; }
+      }, true);
+    })();
+    </script>
     <script src="js/theme-engine.js"></script>
     <script src="js/wow-brand.js?v=20261024-1"></script>
 <link rel="stylesheet" href="css/a11y.css?v=20261214-1">
@@ -611,7 +628,7 @@
 <script defer src="js/analytics-tracker.js"></script>
 <script defer src="js/job-merge.js"></script>
 <script defer src="js/riasec-engine.js?v=20261024-1"></script>
-<script defer src="js/job-detail.js?v=20261028-3"></script>
+<script defer src="js/job-detail.js?v=20261217-1"></script>
 <script defer src="js/notifications.js?v=2.3.2"></script>
 <script defer src="js/layout.js?v=2.3.1"></script>
 <script defer src="js/main.js?v=20261107-2"></script>

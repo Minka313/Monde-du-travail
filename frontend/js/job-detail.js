@@ -403,6 +403,12 @@
       });
     }
 
+    // Partage : l'adresse sans le mode « fenêtre » (?embed=1)
+    function shareUrl() {
+      const u = new URL(window.location.href);
+      u.searchParams.delete('embed');
+      return u.href;
+    }
     // Partage
     const btnShare = document.getElementById('btnShareJob');
     if (btnShare) {
@@ -410,7 +416,7 @@
         const shareData = {
           title: `${job.title} — Le Monde du Travail`,
           text: `Découvrez la fiche métier détaillée de ${job.title} : formations au Sénégal, compétences et salaires !`,
-          url: window.location.href
+          url: shareUrl()
         };
 
         if (navigator.share) {
@@ -430,13 +436,13 @@
 
     function copyLinkFallback() {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(window.location.href).then(() => {
+        navigator.clipboard.writeText(shareUrl()).then(() => {
           showToast('Lien copié dans le presse-papier !', '📋');
         }).catch(() => {
-          showToast('URL : ' + window.location.href, '🔗');
+          showToast('URL : ' + shareUrl(), '🔗');
         });
       } else {
-        showToast('URL : ' + window.location.href, '🔗');
+        showToast('URL : ' + shareUrl(), '🔗');
       }
     }
 

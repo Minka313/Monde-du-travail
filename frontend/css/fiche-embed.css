@@ -1,0 +1,4 @@
+/* Fiche ouverte dans une fenêtre au-dessus d'une liste (?embed=1) : seul le contenu de la fiche reste affiché. */
+.fiche-embed body > :not(main):not(dialog):not(script):not(style):not([class*="toast"]) { display: none !important; }
+.fiche-embed main, .fiche-embed #main-content { padding-top: 0 !important; margin-top: 0 !important; }
+.fiche-embed .job-detail-topbar-wrapper, .fiche-embed .opp-breadcrumb, .fiche-embed .guide-welcome, .fiche-embed .pwa-banner, .fiche-embed #wowLoader { display: none !important; }

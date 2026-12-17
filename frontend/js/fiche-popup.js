@@ -1,12 +1,12 @@
 /**
- * Ressources : une fiche s'ouvre dans une fenêtre au-dessus de la liste (sans quitter la page).
- * La fiche est la page ressource.html affichée en mode « fenêtre » (?embed=1) : mêmes contenus, mêmes alertes.
+ * Ressources et métiers : une fiche s'ouvre dans une fenêtre au-dessus de la liste (sans quitter la page).
+ * La fiche est la page ressource.html ou job-detail.html affichée en mode « fenêtre » (?embed=1) : mêmes contenus.
  * Un clic avec Ctrl, Maj ou la molette garde le comportement habituel (nouvel onglet). Le bouton « Retour » ferme la fenêtre.
  */
 (function () {
   'use strict';
 
-  const LINK = /(^|\/)ressource\.html\?(slug|id)=/;
+  const LINK = /(^|\/)(ressource|job-detail)\.html\?(slug|id)=/;
   let overlay = null;
   let opener = null;
   let pushed = false;
@@ -70,4 +70,7 @@
   });
 
   window.addEventListener('popstate', () => { if (overlay) close(true); });
+
+  // Pour les pages qui ouvrent une fiche par script (ex. cartes de métiers) : retourne false si la fenêtre n'a pas pu s'ouvrir
+  window.FichePopup = { open: (href, title) => { if (!LINK.test(href)) return false; opener = document.activeElement; open(href, title || 'Fiche'); return true; } };
 })();
