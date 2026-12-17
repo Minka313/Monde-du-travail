@@ -263,8 +263,9 @@
     box.setAttribute('aria-label', 'Suivi de votre candidature');
     host.prepend(box);
     if (!window.Api?.isLoggedIn?.()) {
-      const back = encodeURIComponent(`ressource.html${location.search}`);
-      box.innerHTML = `<h3>Où en êtes-vous ?</h3><p class="opp-muted">Connectez-vous pour noter où vous en êtes : vous suivez votre parcours et vous nous aides à mesurer ce que le club vous apporte.</p><a class="btn btn-outline btn-sm" href="login.html?redirect=${back}">Se connecter</a>`;
+      const plain = new URLSearchParams(location.search); plain.delete('embed'); // la fiche ouverte en fenêtre revient en pleine page après la connexion
+      const back = encodeURIComponent(`ressource.html?${plain.toString()}`);
+      box.innerHTML = `<h3>Où en êtes-vous ?</h3><p class="opp-muted">Connectez-vous pour noter où vous en êtes : vous suivez votre parcours et vous nous aidez à mesurer ce que le club vous apporte.</p><a class="btn btn-outline btn-sm" href="login.html?redirect=${back}">Se connecter</a>`;
       return;
     }
     let current = null;
@@ -533,6 +534,14 @@
     }
     if (!o) { notFound('Cette annonce est introuvable.'); return; }
     state.o = o;
+
+    // Fil d'Ariane : retour à la liste telle qu'on l'avait laissée (filtres et position)
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('lmdt_ressources_liste') || 'null');
+      if (saved && typeof saved.search === 'string' && /^(\?[a-zA-Z0-9_%=&,.+-]*)?$/.test(saved.search)) {
+        document.querySelectorAll('.opp-breadcrumb a[href="ressources.html"]').forEach((a) => { a.href = `ressources.html${saved.search}`; });
+      }
+    } catch (_) { /* sans importance */ }
 
     setMeta(o);
     document.getElementById('oppHead').innerHTML = renderHead(o);

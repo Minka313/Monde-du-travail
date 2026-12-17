@@ -382,6 +382,31 @@
     els.soon.innerHTML = entries.map(({ e, o }) => soonCard(e, o)).join('');
   }
 
+  // ---------- Reprendre là où on s'était arrêté ----------
+  // Avant d'ouvrir une fiche, on garde les filtres (déjà dans l'adresse), le défilement et les rubriques dépliées : au retour
+  // (bouton « Précédent » ou fil d'Ariane de la fiche), la liste se réaffiche exactement comme on l'avait laissée.
+  const MEMORY_KEY = 'lmdt_ressources_liste';
+  const memory = {
+    read() { try { return JSON.parse(sessionStorage.getItem(MEMORY_KEY) || 'null'); } catch (_) { return null; } },
+    write(v) { try { sessionStorage.setItem(MEMORY_KEY, JSON.stringify(v)); } catch (_) { /* stockage indisponible */ } },
+  };
+  function rememberPosition() {
+    memory.write({ search: window.location.search, y: Math.round(window.scrollY), expanded: [...state.expanded], open: state.open, at: Date.now() });
+  }
+  // Retour depuis une fiche (précédent ou fil d'Ariane) : on ne restaure que dans ce cas, jamais à une arrivée « neuve »
+  function savedPosition() {
+    const saved = memory.read();
+    if (!saved || Date.now() - saved.at > 6 * 3600000 || saved.search !== window.location.search) return null;
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    const back = (nav && nav.type === 'back_forward') || /\/ressource(\.html)?(\?|$)/.test(document.referrer || '');
+    return back ? saved : null;
+  }
+  function restorePosition(saved) {
+    if (!saved) return;
+    const go = () => { if (window.lenis) window.lenis.scrollTo(saved.y, { immediate: true, force: true }); else window.scrollTo(0, saved.y); };
+    requestAnimationFrame(() => { go(); setTimeout(go, 250); });
+  }
+
   // ---------- Adresse (filtres partageables) ----------
   function writeUrl() {
     const f = state.filters;
@@ -568,7 +593,14 @@
 
     readUrl();
     els.search.value = state.filters.search;
+    const resume = savedPosition();
+    if (resume) { (resume.expanded || []).forEach((k) => state.expanded.add(k)); state.open = resume.open || {}; }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     bind();
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (a && /(^|\/)ressource\.html\?/.test(a.getAttribute('href') || '')) rememberPosition();
+    }, true);
 
     try {
       const res = await window.Api.opportunities.getAll();
@@ -585,6 +617,7 @@
     renderStats();
     renderSoon();
     render();
+    restorePosition(resume);
   }
 
   if (document.readyState === 'loading') {

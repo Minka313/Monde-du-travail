@@ -26,7 +26,23 @@
     <link rel="icon" type="image/webp" href="logo.webp">
     <link rel="stylesheet" href="css/styles.min.css?v=20261024-4">
     <link rel="stylesheet" href="css/opportunites.css?v=20261214-6">
-    <link rel="stylesheet" href="css/opportunite-detail.css?v=20261214-1">
+    <link rel="stylesheet" href="css/opportunite-detail.css?v=20261217-2">
+    <script>
+    /* Fiche affichée dans la fenêtre de la liste (?embed=1) : pas d'en-tête ni de pied de page ; les liens vers d'autres fiches restent dans la fenêtre, les autres ouvrent la page entière. */
+    (function () {
+      if (!/[?&]embed=1(&|$)/.test(location.search)) return;
+      document.documentElement.classList.add('opp-embed');
+      var base = document.createElement('base');
+      base.target = '_top';
+      document.head.appendChild(base);
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || a.target) return;
+        var href = a.getAttribute('href') || '';
+        if (/^ressource\.html\?/.test(href) && href.indexOf('embed=1') === -1) { a.setAttribute('href', href + '&embed=1'); a.target = '_self'; }
+      }, true);
+    })();
+    </script>
     <script src="js/theme-engine.js"></script>
     <script src="js/wow-brand.js?v=20261024-1"></script>
 <link rel="stylesheet" href="css/a11y.css?v=20261214-1">
@@ -285,7 +301,7 @@
     <script defer src="js/layout.js"></script>
     <script defer src="js/main.js?v=20261107-2"></script>
     <script defer src="js/opportunity-common.js?v=20261214-2"></script>
-    <script defer src="js/opportunite.js?v=20261215-1"></script>
+    <script defer src="js/opportunite.js?v=20261217-1"></script>
 <script defer src="js/pwa.js?v=20261028-1"></script>
 <script defer src="js/guide-hint.js?v=20261029-4"></script>
 <script defer src="js/account-sync.js?v=20261029-1"></script>
